@@ -1,0 +1,555 @@
+[
+  {
+    "id": "SAINT.AUGUSTINE",
+    "romcal_id": "augustine_of_hippo_bishop",
+    "role": "saint",
+    "born": 354,
+    "died": 430,
+    "image_id": "augustine-of-hippo",
+    "works": [
+      "WORK.AUGUSTINE.CIVITATE_DEI",
+      "WORK.AUGUSTINE.CONFESSIONES",
+      "WORK.AUGUSTINE.ENCHIRIDION",
+      "WORK.AUGUSTINE.GRATIA_LIBERO_ARBITRIO",
+      "WORK.AUGUSTINE.IN_IOHANNIS_EVANGELIUM",
+      "WORK.AUGUSTINE.LIBERO_ARBITRIO",
+      "WORK.AUGUSTINE.SANCTA_VIRGINITATE",
+      "WORK.AUGUSTINE.SERMONES",
+      "WORK.AUGUSTINE.TRINITATE"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.THOMAS_AQUINAS",
+    "romcal_id": "thomas_aquinas_priest",
+    "role": "saint",
+    "born": 1225,
+    "died": 1274,
+    "image_id": "thomas-aquinas",
+    "works": [
+      "WORK.THOMAS.DE_MALO",
+      "WORK.THOMAS.SUMMA_CONTRA_GENTILES",
+      "WORK.THOMAS.SUMMA_THEOLOGIAE"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.AMBROSE",
+    "romcal_id": "ambrose_of_milan_bishop",
+    "role": "saint",
+    "born": 339,
+    "died": 397,
+    "image_id": "ambrose",
+    "works": [
+      "WORK.AMBROSE.DE_FIDE",
+      "WORK.AMBROSE.DE_OFFICIIS",
+      "WORK.AMBROSE.DE_SACRAMENTIS",
+      "WORK.AMBROSE.LUCAM"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.JEROME",
+    "romcal_id": "jerome_of_stridon_priest",
+    "role": "saint",
+    "born": 347,
+    "died": 420,
+    "image_id": "jerome",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.JOHN_CHRYSOSTOM",
+    "romcal_id": "john_chrysostom_bishop",
+    "role": "saint",
+    "born": 349,
+    "died": 407,
+    "image_id": "john-chrysostom",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.BASIL",
+    "romcal_id": "basil_the_great_and_gregory_nazianzen_bishops",
+    "role": "saint",
+    "born": 330,
+    "died": 379,
+    "image_id": "basil-the-great",
+    "works": [
+      "WORK.BASIL.DE_SPIRITU_SANCTO"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.GREGORY_NAZIANZEN",
+    "romcal_id": "basil_the_great_and_gregory_nazianzen_bishops",
+    "role": "saint",
+    "born": 329,
+    "died": 390,
+    "image_id": "gregory-of-nazianzus",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.ATHANASIUS",
+    "romcal_id": "athanasius_of_alexandria_bishop",
+    "role": "saint",
+    "born": 296,
+    "died": 373,
+    "image_id": "athanasius-of-alexandria",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.CYRIL_JERUSALEM",
+    "romcal_id": "cyril_of_jerusalem_bishop",
+    "role": "saint",
+    "born": 313,
+    "died": 386,
+    "image_id": "cyril-of-jerusalem",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.CYRIL_ALEXANDRIA",
+    "romcal_id": "cyril_of_alexandria_bishop",
+    "role": "saint",
+    "born": 376,
+    "died": 444,
+    "image_id": "cyril-of-alexandria",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.JOHN_DAMASCENE",
+    "romcal_id": "john_damascene_priest",
+    "role": "saint",
+    "born": 675,
+    "died": 749,
+    "image_id": "john-of-damascus",
+    "works": [
+      "WORK.JOHN_DAMASCENE.FIDE_ORTHODOXA"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.EPHREM",
+    "romcal_id": "ephrem_the_syrian_deacon",
+    "role": "saint",
+    "born": 306,
+    "died": 373,
+    "image_id": "ephrem-the-syrian",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.LEO_THE_GREAT",
+    "romcal_id": "leo_i_the_great_pope",
+    "role": "saint",
+    "born": 400,
+    "died": 461,
+    "image_id": "pope-leo-the-great",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.GREGORY_THE_GREAT",
+    "romcal_id": "gregory_i_the_great_pope",
+    "role": "saint",
+    "born": 540,
+    "died": 604,
+    "image_id": "gregory-the-great",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.BONAVENTURE",
+    "romcal_id": "bonaventure_of_bagnoregio_bishop",
+    "role": "saint",
+    "born": 1221,
+    "died": 1274,
+    "image_id": "bonaventure",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.ANSELM",
+    "romcal_id": "anselm_of_canterbury_bishop",
+    "role": "saint",
+    "born": 1033,
+    "died": 1109,
+    "image_id": "anselm-of-canterbury",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.BERNARD",
+    "romcal_id": "bernard_of_clairvaux_abbot",
+    "role": "saint",
+    "born": 1090,
+    "died": 1153,
+    "image_id": "bernard-of-clairvaux",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.HILARY",
+    "romcal_id": "hilary_of_poitiers_bishop",
+    "role": "saint",
+    "born": 310,
+    "died": 367,
+    "image_id": "hilary-of-poitiers",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.IRENAEUS",
+    "romcal_id": "irenaeus_of_lyon_bishop",
+    "role": "saint",
+    "born": 130,
+    "died": 202,
+    "image_id": "irenaeus-of-lyons",
+    "works": [
+      "WORK.IRENAEUS.ADVERSUS_HAERESES"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.ALPHONSUS_LIGUORI",
+    "romcal_id": "alphonsus_mary_liguori_bishop",
+    "role": "saint",
+    "born": 1696,
+    "died": 1787,
+    "image_id": "alphonsus-liguori",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.FRANCIS_SALES",
+    "romcal_id": "francis_de_sales_bishop",
+    "role": "saint",
+    "born": 1567,
+    "died": 1622,
+    "image_id": "francis-de-sales",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.ROBERT_BELLARMINE",
+    "romcal_id": "robert_bellarmine_bishop",
+    "role": "saint",
+    "born": 1542,
+    "died": 1621,
+    "image_id": "robert-bellarmine",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.JOHN_OF_THE_CROSS",
+    "romcal_id": "john_of_the_cross_priest",
+    "role": "saint",
+    "born": 1542,
+    "died": 1591,
+    "image_id": "john-of-the-cross",
+    "works": [
+      "WORK.JOHN_CROSS.SUBIDA_CARMELO"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.TERESA_AVILA",
+    "romcal_id": "teresa_of_jesus_of_avila_virgin",
+    "role": "saint",
+    "born": 1515,
+    "died": 1582,
+    "image_id": "teresa-of-avila",
+    "works": [
+      "WORK.TERESA.CAMINO_PERFECCION"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.CATHERINE_SIENA",
+    "romcal_id": "catherine_of_siena_virgin",
+    "role": "saint",
+    "born": 1347,
+    "died": 1380,
+    "image_id": "catherine-of-siena",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.BEDE",
+    "romcal_id": "bede_the_venerable_priest",
+    "role": "saint",
+    "born": 673,
+    "died": 735,
+    "image_id": "bede",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.ISIDORE",
+    "romcal_id": "isidore_of_seville_bishop",
+    "role": "saint",
+    "born": 560,
+    "died": 636,
+    "image_id": "isidore-of-seville",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.PETER_CHRYSOLOGUS",
+    "romcal_id": "peter_chrysologus_bishop",
+    "role": "saint",
+    "born": 380,
+    "died": 450,
+    "image_id": "peter-chrysologus",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.PETER_DAMIAN",
+    "romcal_id": "peter_damian_bishop",
+    "role": "saint",
+    "born": 1007,
+    "died": 1072,
+    "image_id": "peter-damian",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.PETER_CANISIUS",
+    "romcal_id": "peter_canisius_priest",
+    "role": "saint",
+    "born": 1521,
+    "died": 1597,
+    "image_id": "peter-canisius",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.ALBERT_THE_GREAT",
+    "romcal_id": "albert_the_great_bishop",
+    "role": "saint",
+    "born": 1200,
+    "died": 1280,
+    "image_id": "albert-the-great",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.ANTHONY_OF_PADUA",
+    "romcal_id": "anthony_of_padua_priest",
+    "role": "saint",
+    "born": 1195,
+    "died": 1231,
+    "image_id": "anthony-of-padua",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.LAWRENCE_BRINDISI",
+    "romcal_id": "lawrence_of_brindisi_priest",
+    "role": "saint",
+    "born": 1559,
+    "died": 1619,
+    "image_id": "lawrence-of-brindisi",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.THERESE_LISIEUX",
+    "romcal_id": "therese_of_the_child_jesus_and_the_holy_face_of_lisieux_virgin",
+    "role": "saint",
+    "born": 1873,
+    "died": 1897,
+    "image_id": "therese-of-lisieux",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.JOHN_OF_AVILA",
+    "romcal_id": "john_of_avila_priest",
+    "role": "saint",
+    "born": 1499,
+    "died": 1569,
+    "image_id": "john-of-avila",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.HILDEGARD",
+    "romcal_id": "hildegard_of_bingen_abbess",
+    "role": "saint",
+    "born": 1098,
+    "died": 1179,
+    "image_id": "hildegard-of-bingen",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.GREGORY_NAREK",
+    "romcal_id": "gregory_of_narek_abbot",
+    "role": "saint",
+    "born": 950,
+    "died": 1005,
+    "image_id": "gregory-of-narek",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.NEWMAN",
+    "romcal_id": "",
+    "role": "saint",
+    "born": 1801,
+    "died": 1890,
+    "image_id": "john-henry-newman",
+    "works": [],
+    "names": {
+      "en": "Saint John Henry Newman",
+      "es": "San John Henry Newman",
+      "la": "Sanctus Ioannes Henricus Newman"
+    }
+  },
+  {
+    "id": "SAINT.IGNATIUS_ANTIOCH",
+    "romcal_id": "ignatius_of_antioch_bishop",
+    "role": "saint",
+    "born": 35,
+    "died": 108,
+    "image_id": "",
+    "works": [
+      "WORK.IGNATIUS.AD_MAGNESIOS",
+      "WORK.IGNATIUS.AD_PHILIPPENSES",
+      "WORK.IGNATIUS.AD_ROMANOS"
+    ],
+    "names": null
+  },
+  {
+    "id": "SAINT.CYPRIAN",
+    "romcal_id": "cornelius_i_pope_and_cyprian_of_carthage_bishop_martyrs",
+    "role": "saint",
+    "born": 210,
+    "died": 258,
+    "image_id": "",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.CLEMENT",
+    "romcal_id": "clement_i_pope",
+    "role": "saint",
+    "born": 35,
+    "died": 99,
+    "image_id": "",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.POLYCARP",
+    "romcal_id": "polycarp_of_smyrna_bishop",
+    "role": "saint",
+    "born": 69,
+    "died": 155,
+    "image_id": "",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.JUSTIN_MARTYR",
+    "romcal_id": "justin_martyr",
+    "role": "saint",
+    "born": 100,
+    "died": 165,
+    "image_id": "",
+    "works": [],
+    "names": null
+  },
+  {
+    "id": "SAINT.GREGORY_NYSSA",
+    "romcal_id": "",
+    "role": "saint",
+    "born": 335,
+    "died": 395,
+    "image_id": "",
+    "works": [],
+    "names": {
+      "en": "Saint Gregory of Nyssa",
+      "es": "San Gregorio de Nisa",
+      "la": "Sanctus Gregorius Nyssenus"
+    }
+  },
+  {
+    "id": "SAINT.CASSIAN",
+    "romcal_id": "",
+    "role": "saint",
+    "born": 360,
+    "died": 435,
+    "image_id": "",
+    "works": [],
+    "names": {
+      "en": "Saint John Cassian",
+      "es": "San Juan Casiano",
+      "la": "Sanctus Ioannes Cassianus"
+    }
+  },
+  {
+    "id": "SAINT.FULGENTIUS",
+    "romcal_id": "",
+    "role": "saint",
+    "born": 462,
+    "died": 527,
+    "image_id": "",
+    "works": [],
+    "names": {
+      "en": "Saint Fulgentius of Ruspe",
+      "es": "San Fulgencio de Ruspe",
+      "la": "Sanctus Fulgentius Ruspensis"
+    }
+  },
+  {
+    "id": "SAINT.ORIGEN",
+    "romcal_id": "",
+    "role": "father",
+    "born": 185,
+    "died": 253,
+    "image_id": "",
+    "works": [
+      "WORK.ORIGEN.CONTRA_CELSUM"
+    ],
+    "names": {
+      "en": "Origen",
+      "es": "Orígenes",
+      "la": "Origenes"
+    }
+  },
+  {
+    "id": "SAINT.TERTULLIAN",
+    "romcal_id": "",
+    "role": "father",
+    "born": 155,
+    "died": 220,
+    "image_id": "",
+    "works": [],
+    "names": {
+      "en": "Tertullian",
+      "es": "Tertuliano",
+      "la": "Tertullianus"
+    }
+  },
+  {
+    "id": "SAINT.EUSEBIUS",
+    "romcal_id": "",
+    "role": "father",
+    "born": 260,
+    "died": 339,
+    "image_id": "",
+    "works": [],
+    "names": {
+      "en": "Eusebius of Caesarea",
+      "es": "Eusebio de Cesarea",
+      "la": "Eusebius Caesariensis"
+    }
+  }
+]

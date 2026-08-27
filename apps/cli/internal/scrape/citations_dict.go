@@ -175,8 +175,6 @@ var saintIDs = map[string]string{
 	"ignatius":                 "SAINT.IGNATIUS_ANTIOCH",
 	"tertuliano":               "SAINT.TERTULLIAN",
 	"tertullian":               "SAINT.TERTULLIAN",
-	"cirilo":                   "SAINT.CYRIL",
-	"cyril":                    "SAINT.CYRIL",
 	"cirilo de alejandria":     "SAINT.CYRIL_ALEXANDRIA",
 	"cirilo de jerusalen":      "SAINT.CYRIL_JERUSALEM",
 	"justino":                  "SAINT.JUSTIN_MARTYR",

@@ -35,6 +35,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
 
   const [saint, setSaint] = useState<SaintDetail | null>(null);
   const [status, setStatus] = useState<'loading' | 'ok' | 'notfound' | 'error'>('loading');
+  const [imgFailed, setImgFailed] = useState(false);
 
   const load = useCallback(async () => {
     setStatus('loading');
@@ -74,11 +75,15 @@ export function SaintDetailScreen({ navigation, route }: Props) {
       {status === 'ok' && saint && (
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
           <YStack items="center" gap="$3" mb="$5">
-            {saint.image_url ? (
+            {saint.image_url && !imgFailed ? (
               <Image
                 source={{ uri: saint.image_url }}
                 style={{ width: 160, height: 160, borderRadius: 12 }}
                 resizeMode="cover"
+                onError={(e) => {
+                  console.warn('[saint image failed]', saint.image_url, e.nativeEvent?.error);
+                  setImgFailed(true);
+                }}
               />
             ) : (
               <View width={160} height={160} rounded={12} bg={c.chip} items="center" justify="center">

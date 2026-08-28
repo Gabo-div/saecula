@@ -24,6 +24,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
 
   const [saints, setSaints] = useState<SaintListItem[] | null>(null);
   const [error, setError] = useState(false);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
 
   const load = useCallback(async () => {
     setError(false);
@@ -69,10 +70,14 @@ export function SaintsIndexScreen({ navigation }: Props) {
               onPress={() => navigation.navigate('SaintDetail', { key: s.id })}
               pressStyle={{ opacity: 0.75 }}
             >
-              {s.image_url ? (
+              {s.image_url && !failed[s.id] ? (
                 <Image
                   source={{ uri: s.image_url }}
                   style={{ width: 48, height: 48, borderRadius: 24 }}
+                  onError={(e) => {
+                    console.warn('[saint image failed]', s.image_url, e.nativeEvent?.error);
+                    setFailed((f) => ({ ...f, [s.id]: true }));
+                  }}
                 />
               ) : (
                 <View width={48} height={48} rounded={24} bg={c.chip} items="center" justify="center">

@@ -35,10 +35,15 @@ type Config struct {
 	// serves the same tool layer.
 	MCPRatePerMin int
 
-	// ImageBaseURL is the public base (CDN/R2) prepended to the relative image
-	// keys stored in image_assets.variants. Kept out of the DB so the domain
-	// can change in one place. Sourced from R2_PUBLIC_BASE.
+	// ImageBaseURL is the base prepended to the relative image keys in
+	// image_assets.variants when building response URLs. Defaults to
+	// R2_PUBLIC_BASE (serve straight from R2); set IMAGE_PUBLIC_BASE to route
+	// image URLs through the backend proxy instead (e.g. when the client can
+	// reach the backend but not the public internet).
 	ImageBaseURL string
+	// ImageOriginBase is where the /img proxy fetches bytes from — always the
+	// real R2 public base. The backend needs internet; the client does not.
+	ImageOriginBase string
 }
 
 func Load() (*Config, error) {
@@ -59,8 +64,9 @@ func Load() (*Config, error) {
 
 		MCPRatePerMin: getEnvInt("MCP_RATE_PER_MIN", 60),
 
-		ImageBaseURL: strings.TrimRight(getEnv("R2_PUBLIC_BASE", ""), "/"),
+		ImageOriginBase: strings.TrimRight(getEnv("R2_PUBLIC_BASE", ""), "/"),
 	}
+	cfg.ImageBaseURL = strings.TrimRight(getEnv("IMAGE_PUBLIC_BASE", cfg.ImageOriginBase), "/")
 
 	if len(cfg.JWTSecret) == 0 {
 		if os.Getenv("APP_ENV") == "production" {

@@ -154,6 +154,9 @@ func run() error {
 	// authenticated by API key rather than a session token. It is only mounted
 	// when the tools exist, so hosts never see an empty tool list.
 	publicAPIs := []server.API{authAPI}
+	if cfg.ImageOriginBase != "" {
+		publicAPIs = append(publicAPIs, images.NewProxyAPI(cfg.ImageOriginBase))
+	}
 	if mcpAPI := mcpapi.New(tools, apiKeyRepo, cfg.MCPRatePerMin); mcpAPI != nil {
 		publicAPIs = append(publicAPIs, mcpAPI)
 		slog.Info("public MCP endpoint mounted", "path", "/mcp", "tools", len(tools))

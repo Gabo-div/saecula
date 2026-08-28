@@ -418,7 +418,7 @@
     "role": "saint",
     "born": 35,
     "died": 108,
-    "image_id": "",
+    "image_id": "ignatius-of-antioch",
     "works": [
       "WORK.IGNATIUS.AD_MAGNESIOS",
       "WORK.IGNATIUS.AD_PHILIPPENSES",
@@ -432,7 +432,7 @@
     "role": "saint",
     "born": 210,
     "died": 258,
-    "image_id": "",
+    "image_id": "cyprian-of-carthage",
     "works": [],
     "names": null
   },
@@ -442,7 +442,7 @@
     "role": "saint",
     "born": 35,
     "died": 99,
-    "image_id": "",
+    "image_id": "clement-of-rome",
     "works": [],
     "names": null
   },
@@ -452,7 +452,7 @@
     "role": "saint",
     "born": 69,
     "died": 155,
-    "image_id": "",
+    "image_id": "polycarp-of-smyrna",
     "works": [],
     "names": null
   },
@@ -462,7 +462,7 @@
     "role": "saint",
     "born": 100,
     "died": 165,
-    "image_id": "",
+    "image_id": "justin-martyr",
     "works": [],
     "names": null
   },
@@ -472,7 +472,7 @@
     "role": "saint",
     "born": 335,
     "died": 395,
-    "image_id": "",
+    "image_id": "gregory-of-nyssa",
     "works": [],
     "names": {
       "en": "Saint Gregory of Nyssa",
@@ -486,7 +486,7 @@
     "role": "saint",
     "born": 360,
     "died": 435,
-    "image_id": "",
+    "image_id": "john-cassian",
     "works": [],
     "names": {
       "en": "Saint John Cassian",
@@ -500,7 +500,7 @@
     "role": "saint",
     "born": 462,
     "died": 527,
-    "image_id": "",
+    "image_id": "fulgentius-of-ruspe",
     "works": [],
     "names": {
       "en": "Saint Fulgentius of Ruspe",
@@ -514,7 +514,7 @@
     "role": "father",
     "born": 185,
     "died": 253,
-    "image_id": "",
+    "image_id": "origen",
     "works": [
       "WORK.ORIGEN.CONTRA_CELSUM"
     ],
@@ -530,7 +530,7 @@
     "role": "father",
     "born": 155,
     "died": 220,
-    "image_id": "",
+    "image_id": "tertullian",
     "works": [],
     "names": {
       "en": "Tertullian",
@@ -544,7 +544,7 @@
     "role": "father",
     "born": 260,
     "died": 339,
-    "image_id": "",
+    "image_id": "eusebius-of-caesarea",
     "works": [],
     "names": {
       "en": "Eusebius of Caesarea",

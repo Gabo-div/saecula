@@ -44,7 +44,11 @@ type Celebration struct {
 // language then ISO date.
 type API struct {
 	byLang map[string]map[string][]Celebration
-	now    func() time.Time // injected clock so "today" is testable
+	// nameByID indexes a celebration's localized name by its stable id, per
+	// language — so other modules (e.g. saints) can resolve a romcal day id to
+	// its name without re-scanning the calendar.
+	nameByID map[string]map[string]string
+	now      func() time.Time // injected clock so "today" is testable
 }
 
 // NewAPI parses the embedded calendars once. It fails fast if an embedded
@@ -62,7 +66,31 @@ func NewAPI() (*API, error) {
 		}
 		byLang[lang] = days
 	}
-	return &API{byLang: byLang, now: time.Now}, nil
+
+	nameByID := make(map[string]map[string]string, len(byLang))
+	for lang, days := range byLang {
+		names := map[string]string{}
+		for _, cels := range days {
+			for _, c := range cels {
+				if _, seen := names[c.ID]; !seen {
+					names[c.ID] = c.Name
+				}
+			}
+		}
+		nameByID[lang] = names
+	}
+	return &API{byLang: byLang, nameByID: nameByID, now: time.Now}, nil
+}
+
+// NameByID returns the localized name for a calendar day id (e.g.
+// "augustine_of_hippo_bishop"), or ("", false) if the language or id is unknown.
+func (a *API) NameByID(lang, id string) (string, bool) {
+	m := a.nameByID[lang]
+	if m == nil {
+		m = a.nameByID["en"]
+	}
+	name, ok := m[id]
+	return name, ok
 }
 
 var langFiles = map[string]string{

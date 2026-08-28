@@ -13,6 +13,8 @@ import { CelebrationsScreen } from '@/screens/CelebrationsScreen';
 import { ConversationsScreen } from '@/screens/ConversationsScreen';
 import { DailyReadingsScreen } from '@/screens/DailyReadingsScreen';
 import { ExploreScreen } from '@/screens/ExploreScreen';
+import { SaintsIndexScreen } from '@/screens/SaintsIndexScreen';
+import { SaintDetailScreen } from '@/screens/SaintDetailScreen';
 import { GuidedPrayerScreen } from '@/screens/GuidedPrayerScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { PrayerDetailScreen } from '@/screens/PrayerDetailScreen';
@@ -32,7 +34,7 @@ export type RootTabParamList = {
   Home: undefined;
   Bible: undefined;
   Catechism: undefined;
-  Explore: undefined;
+  Explore: NavigatorScreenParams<ExploreStackParamList> | undefined;
   Calendar: NavigatorScreenParams<CalendarStackParamList> | undefined;
   Prayers: NavigatorScreenParams<PrayersStackParamList> | undefined; // from Home; hidden tab
   Ask: NavigatorScreenParams<AskStackParamList> | undefined; // from Home; hidden tab
@@ -52,12 +54,22 @@ export type AskStackParamList = {
 };
 
 // The Calendar tab hosts a stack: a hub of dated sections (daily readings,
-// saints, celebrations) that push on top of it.
+// saints, celebrations) that push on top of it. SaintDetail is reachable from a
+// tapped santoral row.
 export type CalendarStackParamList = {
   CalendarHome: undefined;
   DailyReadings: { date?: string } | undefined;
   SaintsCalendar: undefined;
   Celebrations: undefined;
+  SaintDetail: { key: string };
+};
+
+// The Explore tab hosts a stack: a landing hub → the saints index → a saint's
+// profile. `key` is our saint id (SAINT.*) or a romcal day id.
+export type ExploreStackParamList = {
+  ExploreHome: undefined;
+  SaintsIndex: undefined;
+  SaintDetail: { key: string };
 };
 
 // Prayers (hidden tab, opened from Home): a hub of individual + guided
@@ -93,6 +105,7 @@ const TAB_ICONS: Record<keyof RootTabParamList, IconName> = {
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 const CalendarStack = createNativeStackNavigator<CalendarStackParamList>();
+const ExploreStack = createNativeStackNavigator<ExploreStackParamList>();
 const PrayersStack = createNativeStackNavigator<PrayersStackParamList>();
 const ProfileStack = createNativeStackNavigator<ProfileStackParamList>();
 const AskStack = createNativeStackNavigator<AskStackParamList>();
@@ -121,7 +134,21 @@ function CalendarStackNavigator() {
       <CalendarStack.Screen name="DailyReadings" component={DailyReadingsScreen} />
       <CalendarStack.Screen name="SaintsCalendar" component={SaintsScreen} />
       <CalendarStack.Screen name="Celebrations" component={CelebrationsScreen} />
+      <CalendarStack.Screen name="SaintDetail" component={SaintDetailScreen} />
     </CalendarStack.Navigator>
+  );
+}
+
+function ExploreStackNavigator() {
+  const c = useAppTheme();
+  return (
+    <ExploreStack.Navigator
+      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}
+    >
+      <ExploreStack.Screen name="ExploreHome" component={ExploreScreen} />
+      <ExploreStack.Screen name="SaintsIndex" component={SaintsIndexScreen} />
+      <ExploreStack.Screen name="SaintDetail" component={SaintDetailScreen} />
+    </ExploreStack.Navigator>
   );
 }
 
@@ -190,7 +217,7 @@ export function RootTabs() {
         />
         <Tab.Screen
           name="Explore"
-          component={ExploreScreen}
+          component={ExploreStackNavigator}
           options={{ tabBarLabel: t('tabs.explore'), tabBarButtonTestID: 'tab-explore' }}
         />
         <Tab.Screen

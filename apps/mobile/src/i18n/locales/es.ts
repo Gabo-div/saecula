@@ -110,6 +110,14 @@ const es: typeof en = {
     comingTitle: 'Próximamente',
     comingBody: 'La línea del tiempo estará disponible aquí muy pronto.',
   },
+  saints: {
+    title: 'Santos',
+    exploreCardBody: 'Padres y Doctores de la Iglesia',
+    roleFather: 'Padre de la Iglesia',
+    works: 'Obras',
+    loadError: 'No se pudieron cargar los santos',
+    noDetail: 'Aún no hay detalles de este santo.',
+  },
   profile: {
     title: 'Perfil',
     account: 'Cuenta',

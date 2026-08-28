@@ -168,14 +168,24 @@ Antioch, Cyprian, Clement of Rome, Gregory of Nyssa, Justin Martyr, John
 Cassian, Polycarp, Fulgentius, + the 3 Fathers (Origen, Tertullian, Eusebius of
 Caesarea). Each `image_id` wired into `saints.json`.
 
-### Slice 4 — Mobile santoral detail (optional)
+### Slice 4 — Explore index + SaintDetail (implemented)
 
-Make santoral rows tappable → detail sheet keyed on `Celebration.id`:
-
-- Backend `GET /saints/{romcal_id}` → saint (Postgres) + citing paragraphs and
-  works (graph). New handler + repository query.
-- Mobile: `SaintsScreen` row `onPress` → detail sheet (mirrors the existing
-  celebrations sheet), image + dates + citing CCC paragraphs.
+- **Work titles**: `saints.json` works became `{id, names:{en,es,la}}`; `mapSaints`
+  emits localized title text records (translation `saecula`). 25 works × 3 langs.
+- **Backend** `/api/saints` module (chi + sqlc, mirrors `images`):
+  - `GET /api/saints?lang=` → index `{id, name, role, image_url}` for all 49.
+  - `GET /api/saints/{key}?lang=` → detail `{id, romcal_id, name, role, born,
+    died, image_url, works:[{id,title}]}`; `key` matches our id or a romcal id
+    (`WHERE id=$1 OR romcal_id=$1`). Works from the graph `WROTE` edges, titles
+    from the authored text store.
+  - Name resolves from romcal (via a `NameByID` lookup added to `calendar`) or
+    the authored name for the 7 non-romcal saints. Image URL built from the
+    `image_assets` variants + `R2_PUBLIC_BASE`.
+- **Mobile**: Explore became a stack — `ExploreHome` (Saints card) → `SaintsIndex`
+  (the 49) → `SaintDetail` (portrait, dates, role, **works list**). Santoral rows
+  are tappable → `SaintDetail` (by romcal id); 404 → "no details yet". Contract
+  types + `fetchSaints`/`fetchSaint` added; i18n in en/es/la.
+- Citing CCC paragraphs in the detail: still deferred (the `CITES` edges exist).
 
 ## Data-quality note (already fixed on this branch)
 

@@ -7,15 +7,78 @@
     "died": 430,
     "image_id": "augustine-of-hippo",
     "works": [
-      "WORK.AUGUSTINE.CIVITATE_DEI",
-      "WORK.AUGUSTINE.CONFESSIONES",
-      "WORK.AUGUSTINE.ENCHIRIDION",
-      "WORK.AUGUSTINE.GRATIA_LIBERO_ARBITRIO",
-      "WORK.AUGUSTINE.IN_IOHANNIS_EVANGELIUM",
-      "WORK.AUGUSTINE.LIBERO_ARBITRIO",
-      "WORK.AUGUSTINE.SANCTA_VIRGINITATE",
-      "WORK.AUGUSTINE.SERMONES",
-      "WORK.AUGUSTINE.TRINITATE"
+      {
+        "id": "WORK.AUGUSTINE.CIVITATE_DEI",
+        "names": {
+          "en": "The City of God",
+          "es": "La ciudad de Dios",
+          "la": "De Civitate Dei"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.CONFESSIONES",
+        "names": {
+          "en": "Confessions",
+          "es": "Confesiones",
+          "la": "Confessiones"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.ENCHIRIDION",
+        "names": {
+          "en": "Enchiridion",
+          "es": "Enquiridión",
+          "la": "Enchiridion ad Laurentium"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.GRATIA_LIBERO_ARBITRIO",
+        "names": {
+          "en": "On Grace and Free Will",
+          "es": "Sobre la gracia y el libre albedrío",
+          "la": "De Gratia et Libero Arbitrio"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.IN_IOHANNIS_EVANGELIUM",
+        "names": {
+          "en": "Tractates on the Gospel of John",
+          "es": "Tratados sobre el Evangelio de Juan",
+          "la": "In Iohannis Evangelium Tractatus"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.LIBERO_ARBITRIO",
+        "names": {
+          "en": "On Free Choice of the Will",
+          "es": "Sobre el libre albedrío",
+          "la": "De Libero Arbitrio"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.SANCTA_VIRGINITATE",
+        "names": {
+          "en": "On Holy Virginity",
+          "es": "Sobre la santa virginidad",
+          "la": "De Sancta Virginitate"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.SERMONES",
+        "names": {
+          "en": "Sermons",
+          "es": "Sermones",
+          "la": "Sermones"
+        }
+      },
+      {
+        "id": "WORK.AUGUSTINE.TRINITATE",
+        "names": {
+          "en": "On the Trinity",
+          "es": "Sobre la Trinidad",
+          "la": "De Trinitate"
+        }
+      }
     ],
     "names": null
   },
@@ -27,9 +90,30 @@
     "died": 1274,
     "image_id": "thomas-aquinas",
     "works": [
-      "WORK.THOMAS.DE_MALO",
-      "WORK.THOMAS.SUMMA_CONTRA_GENTILES",
-      "WORK.THOMAS.SUMMA_THEOLOGIAE"
+      {
+        "id": "WORK.THOMAS.DE_MALO",
+        "names": {
+          "en": "On Evil",
+          "es": "Cuestiones disputadas sobre el mal",
+          "la": "Quaestiones Disputatae de Malo"
+        }
+      },
+      {
+        "id": "WORK.THOMAS.SUMMA_CONTRA_GENTILES",
+        "names": {
+          "en": "Summa Contra Gentiles",
+          "es": "Suma contra los gentiles",
+          "la": "Summa contra Gentiles"
+        }
+      },
+      {
+        "id": "WORK.THOMAS.SUMMA_THEOLOGIAE",
+        "names": {
+          "en": "Summa Theologiae",
+          "es": "Suma teológica",
+          "la": "Summa Theologiae"
+        }
+      }
     ],
     "names": null
   },
@@ -41,10 +125,38 @@
     "died": 397,
     "image_id": "ambrose",
     "works": [
-      "WORK.AMBROSE.DE_FIDE",
-      "WORK.AMBROSE.DE_OFFICIIS",
-      "WORK.AMBROSE.DE_SACRAMENTIS",
-      "WORK.AMBROSE.LUCAM"
+      {
+        "id": "WORK.AMBROSE.DE_FIDE",
+        "names": {
+          "en": "On the Faith",
+          "es": "Sobre la fe",
+          "la": "De Fide"
+        }
+      },
+      {
+        "id": "WORK.AMBROSE.DE_OFFICIIS",
+        "names": {
+          "en": "On the Duties of the Clergy",
+          "es": "Sobre los deberes de los ministros",
+          "la": "De Officiis Ministrorum"
+        }
+      },
+      {
+        "id": "WORK.AMBROSE.DE_SACRAMENTIS",
+        "names": {
+          "en": "On the Sacraments",
+          "es": "Sobre los sacramentos",
+          "la": "De Sacramentis"
+        }
+      },
+      {
+        "id": "WORK.AMBROSE.LUCAM",
+        "names": {
+          "en": "Commentary on the Gospel of Luke",
+          "es": "Comentario al Evangelio de Lucas",
+          "la": "Expositio Evangelii secundum Lucam"
+        }
+      }
     ],
     "names": null
   },
@@ -76,7 +188,14 @@
     "died": 379,
     "image_id": "basil-the-great",
     "works": [
-      "WORK.BASIL.DE_SPIRITU_SANCTO"
+      {
+        "id": "WORK.BASIL.DE_SPIRITU_SANCTO",
+        "names": {
+          "en": "On the Holy Spirit",
+          "es": "Sobre el Espíritu Santo",
+          "la": "De Spiritu Sancto"
+        }
+      }
     ],
     "names": null
   },
@@ -128,7 +247,14 @@
     "died": 749,
     "image_id": "john-of-damascus",
     "works": [
-      "WORK.JOHN_DAMASCENE.FIDE_ORTHODOXA"
+      {
+        "id": "WORK.JOHN_DAMASCENE.FIDE_ORTHODOXA",
+        "names": {
+          "en": "An Exposition of the Orthodox Faith",
+          "es": "Exposición de la fe ortodoxa",
+          "la": "De Fide Orthodoxa"
+        }
+      }
     ],
     "names": null
   },
@@ -210,7 +336,14 @@
     "died": 202,
     "image_id": "irenaeus-of-lyons",
     "works": [
-      "WORK.IRENAEUS.ADVERSUS_HAERESES"
+      {
+        "id": "WORK.IRENAEUS.ADVERSUS_HAERESES",
+        "names": {
+          "en": "Against Heresies",
+          "es": "Contra las herejías",
+          "la": "Adversus Haereses"
+        }
+      }
     ],
     "names": null
   },
@@ -252,7 +385,14 @@
     "died": 1591,
     "image_id": "john-of-the-cross",
     "works": [
-      "WORK.JOHN_CROSS.SUBIDA_CARMELO"
+      {
+        "id": "WORK.JOHN_CROSS.SUBIDA_CARMELO",
+        "names": {
+          "en": "The Ascent of Mount Carmel",
+          "es": "Subida del Monte Carmelo",
+          "la": "Ascensus Montis Carmeli"
+        }
+      }
     ],
     "names": null
   },
@@ -264,7 +404,14 @@
     "died": 1582,
     "image_id": "teresa-of-avila",
     "works": [
-      "WORK.TERESA.CAMINO_PERFECCION"
+      {
+        "id": "WORK.TERESA.CAMINO_PERFECCION",
+        "names": {
+          "en": "The Way of Perfection",
+          "es": "Camino de perfección",
+          "la": "Via Perfectionis"
+        }
+      }
     ],
     "names": null
   },
@@ -420,9 +567,30 @@
     "died": 108,
     "image_id": "ignatius-of-antioch",
     "works": [
-      "WORK.IGNATIUS.AD_MAGNESIOS",
-      "WORK.IGNATIUS.AD_PHILIPPENSES",
-      "WORK.IGNATIUS.AD_ROMANOS"
+      {
+        "id": "WORK.IGNATIUS.AD_MAGNESIOS",
+        "names": {
+          "en": "Letter to the Magnesians",
+          "es": "Carta a los magnesios",
+          "la": "Epistula ad Magnesios"
+        }
+      },
+      {
+        "id": "WORK.IGNATIUS.AD_PHILIPPENSES",
+        "names": {
+          "en": "Letter to the Philippians",
+          "es": "Carta a los filipenses",
+          "la": "Epistula ad Philippenses"
+        }
+      },
+      {
+        "id": "WORK.IGNATIUS.AD_ROMANOS",
+        "names": {
+          "en": "Letter to the Romans",
+          "es": "Carta a los romanos",
+          "la": "Epistula ad Romanos"
+        }
+      }
     ],
     "names": null
   },
@@ -516,7 +684,14 @@
     "died": 253,
     "image_id": "origen",
     "works": [
-      "WORK.ORIGEN.CONTRA_CELSUM"
+      {
+        "id": "WORK.ORIGEN.CONTRA_CELSUM",
+        "names": {
+          "en": "Against Celsus",
+          "es": "Contra Celso",
+          "la": "Contra Celsum"
+        }
+      }
     ],
     "names": {
       "en": "Origen",

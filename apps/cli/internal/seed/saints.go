@@ -23,8 +23,14 @@ type SaintPayload struct {
 	Died     *int              `json:"died"`
 	ImageID  string            `json:"image_id"`
 	Names    map[string]string `json:"names"` // lang -> name; only for RomcalID == ""
-	Works    []string          `json:"works"` // WORK.* ids this saint wrote
+	Works    []WorkPayload     `json:"works"` // works this saint wrote
 	Meta     json.RawMessage   `json:"meta,omitempty"`
+}
+
+// WorkPayload is one cited work with its localized titles.
+type WorkPayload struct {
+	ID    string            `json:"id"`    // citation key, e.g. "WORK.AUGUSTINE.CONFESSIONES"
+	Names map[string]string `json:"names"` // lang -> title
 }
 
 // SaintRow is one row destined for PostgreSQL's saints table.
@@ -106,15 +112,29 @@ func mapSaints(saints []SaintPayload) ([]SaintRow, []GraphNode, []Relationship, 
 		}
 		nodes = append(nodes, GraphNode{Label: "Saint", ID: p.ID, Props: props})
 
-		works := append([]string(nil), p.Works...)
-		sort.Strings(works)
+		works := append([]WorkPayload(nil), p.Works...)
+		sort.Slice(works, func(i, j int) bool { return works[i].ID < works[j].ID })
 		for _, w := range works {
-			nodes = append(nodes, GraphNode{Label: "Work", ID: w, Props: map[string]any{}})
+			nodes = append(nodes, GraphNode{Label: "Work", ID: w.ID, Props: map[string]any{}})
 			rels = append(rels, Relationship{
 				FromID: p.ID, FromLabel: "Saint",
 				Type: "WROTE",
-				ToID: w, ToLabel: "Work",
+				ToID: w.ID, ToLabel: "Work",
 			})
+			langs := make([]string, 0, len(w.Names))
+			for lang := range w.Names {
+				langs = append(langs, lang)
+			}
+			sort.Strings(langs)
+			for _, lang := range langs {
+				texts = append(texts, TextRecord{
+					EntityID:      w.ID,
+					LanguageCode:  lang,
+					TranslationID: saintsTranslationID,
+					RawContent:    w.Names[lang],
+					Metadata:      json.RawMessage(`{}`),
+				})
+			}
 		}
 
 		langs := make([]string, 0, len(p.Names))

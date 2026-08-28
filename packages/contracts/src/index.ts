@@ -155,6 +155,35 @@ export interface CalendarYearResponse {
   days: Record<string, Celebration[]>; // ISO date → celebrations
 }
 
+// --- Saints -----------------------------------------------------------------
+
+export interface SaintListItem {
+  id: string;
+  name: string;
+  role: string; // "saint" | "father"
+  image_url?: string;
+}
+
+export interface SaintsListResponse {
+  saints: SaintListItem[];
+}
+
+export interface SaintWork {
+  id: string;
+  title: string;
+}
+
+export interface SaintDetail {
+  id: string;
+  romcal_id?: string;
+  name: string;
+  role: string;
+  born?: number; // year; negative = BC
+  died?: number;
+  image_url?: string;
+  works: SaintWork[];
+}
+
 // --- Catechism --------------------------------------------------------------
 
 export interface CatechismParagraph {

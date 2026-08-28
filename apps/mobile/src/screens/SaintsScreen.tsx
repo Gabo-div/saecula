@@ -178,7 +178,13 @@ export function SaintsScreen({ navigation }: Props) {
               {/* Celebrations that day */}
               <YStack flex={1} gap="$2">
                 {e.cels.map((cel, i) => (
-                  <XStack key={`${cel.id}-${i}`} gap="$2" items="flex-start">
+                  <XStack
+                    key={`${cel.id}-${i}`}
+                    gap="$2"
+                    items="flex-start"
+                    onPress={() => navigation.navigate('SaintDetail', { key: cel.id })}
+                    pressStyle={{ opacity: 0.6 }}
+                  >
                     <View
                       width={8}
                       height={8}
@@ -201,6 +207,7 @@ export function SaintsScreen({ navigation }: Props) {
                         )}
                       </XStack>
                     </YStack>
+                    <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} style={{ marginTop: 2 }} />
                   </XStack>
                 ))}
               </YStack>

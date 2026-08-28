@@ -9,7 +9,9 @@ func TestMapSaints(t *testing.T) {
 		{
 			ID: "SAINT.AUGUSTINE", RomcalID: "augustine_of_hippo_bishop", Role: "saint",
 			Born: intp(354), Died: intp(430), ImageID: "augustine-of-hippo",
-			Works: []string{"WORK.AUGUSTINE.CONFESSIONES"},
+			Works: []WorkPayload{{ID: "WORK.AUGUSTINE.CONFESSIONES", Names: map[string]string{
+				"en": "Confessions", "es": "Confesiones", "la": "Confessiones",
+			}}},
 		},
 		{
 			// No romcal feast: name is authored, romcal_id stays null.
@@ -48,13 +50,18 @@ func TestMapSaints(t *testing.T) {
 		t.Errorf("WROTE edge wrong: %+v", rels)
 	}
 
-	// Names authored only for Origen (3 langs); Augustine borrows from romcal.
-	if len(texts) != 3 {
-		t.Fatalf("got %d name records, want 3: %+v", len(texts), texts)
+	// Text records: Origen's 3 names + Augustine's work's 3 titles = 6.
+	if len(texts) != 6 {
+		t.Fatalf("got %d text records, want 6: %+v", len(texts), texts)
 	}
+	byEntity := map[string]int{}
 	for _, r := range texts {
-		if r.EntityID != "SAINT.ORIGEN" || r.TranslationID != saintsTranslationID {
-			t.Errorf("unexpected name record %+v", r)
+		if r.TranslationID != saintsTranslationID {
+			t.Errorf("unexpected translation_id %+v", r)
 		}
+		byEntity[r.EntityID]++
+	}
+	if byEntity["SAINT.ORIGEN"] != 3 || byEntity["WORK.AUGUSTINE.CONFESSIONES"] != 3 {
+		t.Errorf("expected 3 name + 3 work-title records: %+v", byEntity)
 	}
 }

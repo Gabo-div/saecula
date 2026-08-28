@@ -110,6 +110,14 @@ const en: Translations = {
     comingTitle: 'Coming soon',
     comingBody: 'The timeline will be available here soon.',
   },
+  saints: {
+    title: 'Saints',
+    exploreCardBody: 'Fathers and Doctors of the Church',
+    roleFather: 'Church Father',
+    works: 'Works',
+    loadError: 'Could not load the saints',
+    noDetail: 'No details for this saint yet.',
+  },
   profile: {
     title: 'Profile',
     account: 'Account',
@@ -335,6 +343,14 @@ export interface Translations {
     title: string;
     comingTitle: string;
     comingBody: string;
+  };
+  saints: {
+    title: string;
+    exploreCardBody: string;
+    roleFather: string;
+    works: string;
+    loadError: string;
+    noDetail: string;
   };
   profile: { title: string; account: string; signOut: string };
   apiKeys: {

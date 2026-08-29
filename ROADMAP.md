@@ -15,30 +15,7 @@ Detailed roadmap: [`specs/2026-08-18-notifications-roadmap.md`](specs/2026-08-18
 
 ---
 
-## 2. Account verification & password recovery
-
-**Problem.** Auth is register/login only (`internal/auth`, JWT). No email
-verification, no way to recover a forgotten password.
-
-**Approach.**
-- **Email sending** — pick a provider (SMTP or transactional API) and add a
-  small mailer; this is the shared prerequisite for both flows.
-- **Verify email.** Add `email_verified` to `users` + a short-lived token
-  (signed or a `verification_tokens` row). `POST /auth/verify/request` (resend),
-  `GET/POST /auth/verify/confirm`. Decide whether an unverified account is
-  limited or just nagged.
-- **Reset password.** `POST /auth/password/forgot` (email a token, always 200 to
-  avoid account enumeration), `POST /auth/password/reset` (token + new password).
-  Invalidate existing sessions on reset.
-- **Mobile** — verify-pending banner, "forgot password" screen, reset-token
-  deep link (ties into notifications/deep-linking work).
-
-**Open questions.** Email provider; token delivery (deep link vs code entry);
-whether verification is mandatory before use.
-
----
-
-## 3. Friends & shared streaks
+## 2. Friends & shared streaks
 
 **Problem.** Streaks are solo. A social layer (friends, seeing each other's
 streaks) is a strong retention driver.
@@ -64,7 +41,7 @@ their streak".
 
 ---
 
-## 4. Concept graph, Timeline & public MCP
+## 3. Concept graph, Timeline & public MCP
 
 **Problem.** The Neo4j concept graph is thin, so graph-backed features are
 stubbed: the `graph_related` tool and cross-reference queries have little to
@@ -106,7 +83,7 @@ Remaining in this area:
 
 ---
 
-## 5. Original-language texts (Hebrew, Aramaic, Greek)
+## 4. Original-language texts (Hebrew, Aramaic, Greek)
 
 **Goal.** Add the source-language text alongside the modern translations, so a
 verse can be read in its original — Hebrew (OT), Aramaic (the Aramaic portions
@@ -143,28 +120,37 @@ whether to show morphology/interlinear or plain text first; storage size.
 - **More guided prayers** — Stations of the Cross, Divine Mercy, Angelus.
 - **Feast art** — extend curated images beyond the current fixed feasts (rides
   on the shipped image storage/CDN).
-- **Profile editing** — edit account profile (ties into item 2).
+- **Profile editing** — edit account profile (ties into the shipped account
+  verification work).
 
 ---
 
 ## Dependencies
 
-- Items 2 and 3 both want **email/notifications** (item 1) for their best UX
-  (verification links, friend-request alerts) — build the mailer/notification
-  plumbing early.
-- Item 3's friend-request and streak-nudge alerts layer directly on item 1.
+- Item 2 (Friends) wants **email/notifications** (item 1) for its best UX
+  (friend-request alerts) — the mailer already exists (built for account
+  verification); build the notification plumbing early.
+- Item 2's friend-request and streak-nudge alerts layer directly on item 1.
 - The **Feast art** backlog item depends on the shipped image storage/CDN.
 
 ---
 
 ## Shipped
 
+- **Account verification & password recovery.** Mandatory 6-digit emailed
+  code before a new account can log in; the same code mechanism resets a
+  forgotten password, invalidating existing sessions. Resend-backed mailer
+  (`internal/mailer`, dev-mode logging fallback so no real account is needed
+  locally), a purpose-scoped `auth_codes` table, four new `/auth/verify/*`
+  and `/auth/password/*` endpoints, session revocation on password change,
+  and the mobile `LoginScreen` verify/forgot/reset flow. See
+  [`specs/2026-08-29-account-verification-design.md`](specs/2026-08-29-account-verification-design.md).
 - **Own image service (off Wikimedia).** Backgrounds, share images, and
   daily/feast art ship from Cloudflare R2 via the `image_assets` catalog and
   `saecula-cli images` (seed/publish); the daily response carries attribution.
   A dev-only `/img` proxy (`IMAGE_PUBLIC_BASE`) fronts R2 for clients without
   direct internet. No runtime Wikimedia dependency remains.
-- **Saints slice of the concept graph** (see item 4 and
+- **Saints slice of the concept graph** (see item 3 and
   [`specs/2026-08-27-saints-graph-design.md`](specs/2026-08-27-saints-graph-design.md)) —
   `Saint`/`Work` nodes + `CITES`/`WROTE`/scripture edges, a romcal-compatible
   `saints` table, 49 curated portraits, the generic `/api/related` (shared with

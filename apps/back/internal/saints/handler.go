@@ -69,18 +69,11 @@ type Page struct {
 	HasMore bool       `json:"has_more"`
 }
 
-// Citations is a catechism paragraph's cited saints and works.
-type Citations struct {
-	Saints []ListItem `json:"saints"`
-	Works  []Work     `json:"works"`
-}
-
 // Repository is the saints data source.
 type Repository interface {
 	List(ctx context.Context, p ListParams) ([]ListItem, int, error)
 	Get(ctx context.Context, key, lang string) (*Detail, error)
 	RomcalIDs(ctx context.Context) ([]string, error)
-	CitationsFor(ctx context.Context, cccNums []int, lang string) (map[int]Citations, error)
 }
 
 type API struct {
@@ -95,36 +88,8 @@ func (a *API) Routes() chi.Router {
 	r := chi.NewRouter()
 	r.Get("/", a.List)
 	r.Get("/romcal-ids", a.RomcalIDs)
-	r.Get("/citations", a.Citations)
 	r.Get("/{key}", a.Get)
 	return r
-}
-
-// Citations returns the cited saints and works for a set of catechism
-// paragraphs (query param ccc="1,8,27"), keyed by paragraph number — so the
-// catechism reader can annotate a whole page in one request.
-func (a *API) Citations(w http.ResponseWriter, r *http.Request) {
-	nums := []int{}
-	seen := map[int]bool{}
-	for _, part := range strings.Split(r.URL.Query().Get("ccc"), ",") {
-		if n, err := strconv.Atoi(strings.TrimSpace(part)); err == nil && n > 0 && !seen[n] {
-			seen[n] = true
-			nums = append(nums, n)
-			if len(nums) >= 200 {
-				break
-			}
-		}
-	}
-	byNum, err := a.repo.CitationsFor(r.Context(), nums, lang(r))
-	if err != nil {
-		httpx.WriteError(w, http.StatusInternalServerError, "load citations")
-		return
-	}
-	out := make(map[string]Citations, len(byNum))
-	for n, cit := range byNum {
-		out[strconv.Itoa(n)] = cit
-	}
-	httpx.WriteJSON(w, http.StatusOK, out)
 }
 
 // RomcalIDs returns the calendar day ids that have a saint profile, so the

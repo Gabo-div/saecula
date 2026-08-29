@@ -14,6 +14,9 @@ func TestMapCitations(t *testing.T) {
 		Works: map[string]*scrape.EntityRef{
 			"WORK.AUGUSTINE.CONFESSIONES": {Paragraphs: map[int][]string{27: {"es"}}},
 		},
+		Scripture: map[string]*scrape.EntityRef{
+			"BIBLE.JHN.3.16": {Paragraphs: map[int][]string{27: {"es"}}},
+		},
 	}
 
 	nodes, rels := mapCitations(cat)
@@ -41,6 +44,8 @@ func TestMapCitations(t *testing.T) {
 		{"CCC.1", "SAINT.AUGUSTINE", "Saint"},
 		{"CCC.27", "SAINT.AUGUSTINE", "Saint"},
 		{"CCC.27", "WORK.AUGUSTINE.CONFESSIONES", "Work"},
+		// Scripture edge points at the Verse node id (BIBLE. prefix stripped).
+		{"CCC.27", "JHN.3.16", "Verse"},
 	}
 	if len(rels) != len(want) {
 		t.Fatalf("got %d rels, want %d: %+v", len(rels), len(want), rels)

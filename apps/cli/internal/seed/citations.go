@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strings"
 
 	"saecula/cli/internal/scrape"
 )
@@ -68,5 +69,30 @@ func mapCitations(cat *scrape.Catalog) ([]GraphNode, []Relationship) {
 
 	emit("Saint", cat.Saints)
 	emit("Work", cat.Works)
+
+	// Scripture: link paragraphs to Verse nodes. The catalog keys carry a
+	// "BIBLE." prefix; verse nodes are keyed without it (e.g. "JHN.3.16"), so
+	// strip it. No node is emitted — MergeRelationships stubs the target, and a
+	// real verse (from a bible seed) MERGEs by the same id.
+	sids := make([]string, 0, len(cat.Scripture))
+	for id := range cat.Scripture {
+		sids = append(sids, id)
+	}
+	sort.Strings(sids)
+	for _, id := range sids {
+		verseID := strings.TrimPrefix(id, "BIBLE.")
+		paras := make([]int, 0, len(cat.Scripture[id].Paragraphs))
+		for p := range cat.Scripture[id].Paragraphs {
+			paras = append(paras, p)
+		}
+		sort.Ints(paras)
+		for _, p := range paras {
+			rels = append(rels, Relationship{
+				FromID: fmt.Sprintf("CCC.%d", p), FromLabel: "CatechismParagraph",
+				Type: "CITES",
+				ToID: verseID, ToLabel: "Verse",
+			})
+		}
+	}
 	return nodes, rels
 }

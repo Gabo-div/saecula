@@ -65,11 +65,9 @@ export function SaintsIndexScreen({ navigation }: Props) {
 
   const filtered = useMemo(() => {
     const q = fold(query.trim());
-    return (saints ?? []).filter((s) => {
-      if (month > 0 && s.feast_month !== month) return false;
-      if (q && !fold(s.name).includes(q)) return false;
-      return true;
-    });
+    // A search spans every saint; the month chip only narrows when not searching.
+    if (q) return (saints ?? []).filter((s) => fold(s.name).includes(q));
+    return (saints ?? []).filter((s) => month === 0 || s.feast_month === month);
   }, [saints, query, month]);
 
   return (

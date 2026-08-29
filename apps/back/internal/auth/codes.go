@@ -5,9 +5,15 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"math/big"
 	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"saecula/db/gen"
 )
 
 //nolint:unused // consumed by Task 6 (PostgresCodeRepository) and Task 9 (handlers)
@@ -63,4 +69,66 @@ type CodeRepository interface {
 	// marks it consumed on success. On mismatch it increments the row's
 	// attempt counter and returns ErrInvalidCode.
 	Consume(ctx context.Context, userID string, purpose CodePurpose, code string) error
+}
+
+var (
+	ErrNoActiveCode    = errors.New("no active code")
+	ErrInvalidCode     = errors.New("invalid code")
+	ErrTooManyAttempts = errors.New("too many attempts")
+)
+
+type PostgresCodeRepository struct {
+	q *gen.Queries
+}
+
+var _ CodeRepository = (*PostgresCodeRepository)(nil)
+
+func NewPostgresCodeRepository(pool *pgxpool.Pool) *PostgresCodeRepository {
+	return &PostgresCodeRepository{q: gen.New(pool)}
+}
+
+func (r *PostgresCodeRepository) Create(ctx context.Context, userID string, purpose CodePurpose, code string) error {
+	err := r.q.CreateAuthCode(ctx, gen.CreateAuthCodeParams{
+		UserID:    userID,
+		Purpose:   string(purpose),
+		CodeHash:  hashCode(code),
+		ExpiresAt: time.Now().Add(codeTTL),
+	})
+	if err != nil {
+		return fmt.Errorf("insert auth code: %w", err)
+	}
+	return nil
+}
+
+func (r *PostgresCodeRepository) Active(ctx context.Context, userID string, purpose CodePurpose) (*Code, error) {
+	row, err := r.q.ActiveAuthCode(ctx, gen.ActiveAuthCodeParams{UserID: userID, Purpose: string(purpose)})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, ErrNoActiveCode
+	}
+	if err != nil {
+		return nil, fmt.Errorf("select active auth code: %w", err)
+	}
+	return &Code{ID: row.ID, CodeHash: row.CodeHash, ExpiresAt: row.ExpiresAt, Attempts: int(row.Attempts), CreatedAt: row.CreatedAt}, nil
+}
+
+func (r *PostgresCodeRepository) Consume(ctx context.Context, userID string, purpose CodePurpose, code string) error {
+	active, err := r.Active(ctx, userID, purpose)
+	if err != nil {
+		return err
+	}
+	if active.Attempts >= maxCodeAttempts {
+		return ErrTooManyAttempts
+	}
+
+	rows, err := r.q.ConsumeAuthCode(ctx, gen.ConsumeAuthCodeParams{ID: active.ID, CodeHash: hashCode(code)})
+	if err != nil {
+		return fmt.Errorf("consume auth code: %w", err)
+	}
+	if rows == 0 {
+		if incErr := r.q.IncrementAuthCodeAttempts(ctx, active.ID); incErr != nil {
+			return fmt.Errorf("increment auth code attempts: %w", incErr)
+		}
+		return ErrInvalidCode
+	}
+	return nil
 }

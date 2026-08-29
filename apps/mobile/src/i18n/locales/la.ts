@@ -111,6 +111,18 @@ const la: typeof en = {
     comingTitle: 'Mox aderit',
     comingBody: 'Linea temporum mox hic praesto erit.',
   },
+  saints: {
+    title: 'Sancti',
+    exploreCardBody: 'Patres et Doctores Ecclesiae',
+    roleFather: 'Pater Ecclesiae',
+    roleSaint: 'Sanctus',
+    works: 'Opera',
+    loadError: 'Sancti onerari non potuerunt',
+    noDetail: 'Nullae adhuc notitiae de hoc sancto.',
+    searchPlaceholder: 'Quaere sanctos',
+    monthAll: 'Omnes',
+    noResults: 'Nullus sanctus congruit.',
+  },
   profile: {
     title: 'Persona',
     account: 'Ratio',

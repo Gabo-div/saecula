@@ -990,5 +990,170 @@
     },
     "subject_kind": "saint",
     "subject_id": "john-henry-newman"
+  },
+  {
+    "id": "ignatius-of-antioch",
+    "title": "Ignatius of Antioch",
+    "artist": "Anonymous",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Hosios_Loukas_%28south_west_chapel%2C_south_side%29_-_Ignatios.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_%28south_west_chapel%2C_south_side%29_-_Ignatios.jpg",
+    "license": "Public domain",
+    "attribution": "Anonymous — Public domain (Wikimedia Commons)",
+    "variants": {
+      "600": "saints/ignatius-of-antioch-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "ignatius-of-antioch"
+  },
+  {
+    "id": "cyprian-of-carthage",
+    "title": "Cyprian of Carthage",
+    "artist": "SuzzaneMcg",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/FlorenceBaptistery%20Cyprian.png?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FlorenceBaptistery%20Cyprian.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "SuzzaneMcg — CC BY 4.0 (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/cyprian-of-carthage-1200.jpg",
+      "600": "saints/cyprian-of-carthage-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "cyprian-of-carthage"
+  },
+  {
+    "id": "clement-of-rome",
+    "title": "Clement of Rome",
+    "artist": "Oleografia Panigati e Meneghini Milano",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Clemens%20I.%20Clemente%20I%2C%20santo%20e%20papa.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Clemens%20I.%20Clemente%20I%2C%20santo%20e%20papa.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Oleografia Panigati e Meneghini Milano — CC0 (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/clement-of-rome-1200.jpg",
+      "600": "saints/clement-of-rome-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "clement-of-rome"
+  },
+  {
+    "id": "polycarp-of-smyrna",
+    "title": "Polycarp of Smyrna",
+    "artist": "PravoslavnyChristianin",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Polycarp_of_Smyrna2.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna2.jpg",
+    "license": "CC0",
+    "attribution": "PravoslavnyChristianin — CC0 (Wikimedia Commons)",
+    "variants": {
+      "600": "saints/polycarp-of-smyrna-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "polycarp-of-smyrna"
+  },
+  {
+    "id": "justin-martyr",
+    "title": "Justin Martyr",
+    "artist": "Deror avi",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosaic%20of%20St.%20Justin%20Martyr%2C%20Mount%20of%20the%20Beatitudes.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mosaic%20of%20St.%20Justin%20Martyr%2C%20Mount%20of%20the%20Beatitudes.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Deror avi — CC BY-SA 3.0 (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/justin-martyr-1200.jpg",
+      "600": "saints/justin-martyr-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "justin-martyr"
+  },
+  {
+    "id": "gregory-of-nyssa",
+    "title": "Gregory of Nyssa",
+    "artist": "Menologion of Basil II",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gregory%20of%20Nyssa%20%28Menologion%20of%20Basil%20II%29.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gregory%20of%20Nyssa%20%28Menologion%20of%20Basil%20II%29.jpg",
+    "license": "Public domain",
+    "attribution": "Menologion of Basil II — Public domain (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/gregory-of-nyssa-1200.jpg",
+      "600": "saints/gregory-of-nyssa-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "gregory-of-nyssa"
+  },
+  {
+    "id": "john-cassian",
+    "title": "John Cassian",
+    "artist": "Unknown author",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Cassian.jpeg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:John_Cassian.jpeg",
+    "license": "Public domain",
+    "attribution": "Unknown author — Public domain (Wikimedia Commons)",
+    "variants": {
+      "600": "saints/john-cassian-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "john-cassian"
+  },
+  {
+    "id": "fulgentius-of-ruspe",
+    "title": "Fulgentius of Ruspe",
+    "artist": "Anonymous",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Fulgentius_von_Ruspe_17Jh.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fulgentius_von_Ruspe_17Jh.jpg",
+    "license": "Public domain",
+    "attribution": "Anonymous — Public domain (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/fulgentius-of-ruspe-1200.jpg",
+      "600": "saints/fulgentius-of-ruspe-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "fulgentius-of-ruspe"
+  },
+  {
+    "id": "origen",
+    "title": "Origen",
+    "artist": "Unknown",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Origen.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Origen.jpg",
+    "license": "Public domain",
+    "attribution": "Unknown — Public domain (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/origen-1200.jpg",
+      "600": "saints/origen-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "origen"
+  },
+  {
+    "id": "tertullian",
+    "title": "Tertullian",
+    "artist": "André Thevet",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Tertullian2.png?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tertullian2.png",
+    "license": "Public domain",
+    "attribution": "André Thevet — Public domain (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/tertullian-1200.jpg",
+      "600": "saints/tertullian-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "tertullian"
+  },
+  {
+    "id": "eusebius-of-caesarea",
+    "title": "Eusebius of Caesarea",
+    "artist": "Unknown",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Eusebius%20of%20Caesarea.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Eusebius%20of%20Caesarea.jpg",
+    "license": "Public domain",
+    "attribution": "Unknown — Public domain (Wikimedia Commons)",
+    "variants": {
+      "1200": "saints/eusebius-of-caesarea-1200.jpg",
+      "600": "saints/eusebius-of-caesarea-600.jpg"
+    },
+    "subject_kind": "saint",
+    "subject_id": "eusebius-of-caesarea"
   }
 ]

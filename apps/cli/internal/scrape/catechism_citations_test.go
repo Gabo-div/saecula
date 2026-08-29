@@ -70,6 +70,37 @@ func TestExtractCitationsScripture(t *testing.T) {
 	}
 }
 
+func TestExtractCitationsCyrilDisambiguated(t *testing.T) {
+	// A qualified name must not also emit the bare, ambiguous alias: "Cyril of
+	// Jerusalem" Contains "Cyril", but only the specific saint should survive.
+	html := `<p>San Cirilo de Jerusal&eacute;n, Catequesis; San Cirilo de Alejandr&iacute;a.</p>`
+	cites := extractCitations(html)
+	got := map[string]bool{}
+	for _, c := range cites {
+		got[c.ID] = true
+	}
+	for _, want := range []string{"SAINT.CYRIL_JERUSALEM", "SAINT.CYRIL_ALEXANDRIA"} {
+		if !got[want] {
+			t.Errorf("missing %s in %+v", want, cites)
+		}
+	}
+	if got["SAINT.CYRIL"] {
+		t.Errorf("phantom SAINT.CYRIL emitted: %+v", cites)
+	}
+}
+
+func TestMatchDictLongestWins(t *testing.T) {
+	dict := map[string]string{"cyril": "X", "cyril of jerusalem": "Y"}
+	out := matchDict(dict, "saint", "Cyril of Jerusalem wrote his catecheses")
+	ids := map[string]bool{}
+	for _, c := range out {
+		ids[c.ID] = true
+	}
+	if !ids["Y"] || ids["X"] {
+		t.Errorf("want only Y (most specific), got %+v", out)
+	}
+}
+
 func TestExtractCitationsSaint(t *testing.T) {
 	html := `<p>San Agust&iacute;n, <i>Confessiones</i>, 1,1,1; Santo Tom&aacute;s de Aquino.</p>`
 	cites := extractCitations(html)

@@ -44,7 +44,13 @@ type Celebration struct {
 // language then ISO date.
 type API struct {
 	byLang map[string]map[string][]Celebration
-	now    func() time.Time // injected clock so "today" is testable
+	// nameByID indexes a celebration's localized name by its stable id, per
+	// language — so other modules (e.g. saints) can resolve a romcal day id to
+	// its name without re-scanning the calendar.
+	nameByID map[string]map[string]string
+	// monthByID maps a day id to its feast month (1-12), language-agnostic.
+	monthByID map[string]int
+	now       func() time.Time // injected clock so "today" is testable
 }
 
 // NewAPI parses the embedded calendars once. It fails fast if an embedded
@@ -62,7 +68,56 @@ func NewAPI() (*API, error) {
 		}
 		byLang[lang] = days
 	}
-	return &API{byLang: byLang, now: time.Now}, nil
+
+	nameByID := make(map[string]map[string]string, len(byLang))
+	for lang, days := range byLang {
+		names := map[string]string{}
+		for _, cels := range days {
+			for _, c := range cels {
+				if _, seen := names[c.ID]; !seen {
+					names[c.ID] = c.Name
+				}
+			}
+		}
+		nameByID[lang] = names
+	}
+
+	// Feast month per id, from the ISO date keys ("2024-08-28" → 8). Fixed
+	// saints repeat the same date every year, so the first occurrence wins.
+	monthByID := map[string]int{}
+	for date, cels := range byLang["en"] {
+		if len(date) < 7 {
+			continue
+		}
+		m, err := strconv.Atoi(date[5:7])
+		if err != nil {
+			continue
+		}
+		for _, c := range cels {
+			if _, seen := monthByID[c.ID]; !seen {
+				monthByID[c.ID] = m
+			}
+		}
+	}
+	return &API{byLang: byLang, nameByID: nameByID, monthByID: monthByID, now: time.Now}, nil
+}
+
+// FeastMonthByID returns the feast month (1-12) for a calendar day id, or
+// (0, false) if the id is unknown.
+func (a *API) FeastMonthByID(id string) (int, bool) {
+	m, ok := a.monthByID[id]
+	return m, ok
+}
+
+// NameByID returns the localized name for a calendar day id (e.g.
+// "augustine_of_hippo_bishop"), or ("", false) if the language or id is unknown.
+func (a *API) NameByID(lang, id string) (string, bool) {
+	m := a.nameByID[lang]
+	if m == nil {
+		m = a.nameByID["en"]
+	}
+	name, ok := m[id]
+	return name, ok
 }
 
 var langFiles = map[string]string{

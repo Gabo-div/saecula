@@ -54,14 +54,16 @@ type Report struct {
 	RelationshipsMerged int
 }
 
-// Seeder maps documents to store operations. Both stores are injected.
+// Seeder maps documents to store operations. Stores are injected; saints may be
+// nil for callers that never seed saint basic data.
 type Seeder struct {
-	texts TextStore
-	graph GraphStore
+	texts  TextStore
+	graph  GraphStore
+	saints SaintStore
 }
 
-func New(texts TextStore, graph GraphStore) *Seeder {
-	return &Seeder{texts: texts, graph: graph}
+func New(texts TextStore, graph GraphStore, saints SaintStore) *Seeder {
+	return &Seeder{texts: texts, graph: graph, saints: saints}
 }
 
 // SeedFile loads one generic document file and persists it.

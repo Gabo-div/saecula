@@ -16,6 +16,8 @@ import (
 
 var seedOpts struct {
 	files         []string
+	citations     []string
+	saints        []string
 	testUser      bool
 	postgresDSN   string
 	neo4jURI      string
@@ -56,8 +58,8 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 	ctx, cancel := context.WithTimeout(cmd.Context(), 5*time.Minute)
 	defer cancel()
 
-	if len(seedOpts.files) == 0 && !seedOpts.testUser {
-		return fmt.Errorf("nothing to do: pass --file and/or --test-user")
+	if len(seedOpts.files) == 0 && len(seedOpts.citations) == 0 && len(seedOpts.saints) == 0 && !seedOpts.testUser {
+		return fmt.Errorf("nothing to do: pass --file, --citations, --saints and/or --test-user")
 	}
 
 	// Postgres is needed for both the test user and text documents.
@@ -95,11 +97,11 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 		fmt.Printf("dev MCP key ready: %s (used by .mcp.json)\n", devMCPKey)
 	}
 
-	if len(seedOpts.files) == 0 {
+	if len(seedOpts.files) == 0 && len(seedOpts.citations) == 0 && len(seedOpts.saints) == 0 {
 		return nil
 	}
 
-	// Neo4j only when there are documents to seed.
+	// Neo4j only when there is graph content to seed.
 	driver, err := neo4j.NewDriverWithContext(seedOpts.neo4jURI,
 		neo4j.BasicAuth(seedOpts.neo4jUser, seedOpts.neo4jPassword, ""))
 	if err != nil {
@@ -114,6 +116,7 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 	seeder := seed.New(
 		seed.NewPostgresTextStore(pool),
 		seed.NewNeo4jGraphStore(driver),
+		seed.NewPostgresSaintStore(pool),
 	)
 
 	for _, file := range seedOpts.files {
@@ -124,11 +127,33 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 		fmt.Printf("%s: %d texts upserted, %d nodes and %d relationships merged\n",
 			file, report.TextsUpserted, report.NodesMerged, report.RelationshipsMerged)
 	}
+
+	for _, file := range seedOpts.citations {
+		report, err := seeder.SeedCitations(ctx, file)
+		if err != nil {
+			return fmt.Errorf("%s: %w", file, err)
+		}
+		fmt.Printf("%s: %d nodes and %d relationships merged\n",
+			file, report.NodesMerged, report.RelationshipsMerged)
+	}
+
+	for _, file := range seedOpts.saints {
+		report, err := seeder.SeedSaints(ctx, file)
+		if err != nil {
+			return fmt.Errorf("%s: %w", file, err)
+		}
+		fmt.Printf("%s: %d names upserted, %d nodes and %d relationships merged\n",
+			file, report.TextsUpserted, report.NodesMerged, report.RelationshipsMerged)
+	}
 	return nil
 }
 
 func init() {
 	seedCmd.Flags().StringArrayVar(&seedOpts.files, "file", nil, "generic JSON document to seed (repeatable)")
+	seedCmd.Flags().StringArrayVar(&seedOpts.citations, "citations", nil,
+		"Catechism citation catalog to wire into the graph as Saint/Work nodes + CITES edges (repeatable)")
+	seedCmd.Flags().StringArrayVar(&seedOpts.saints, "saints", nil,
+		"saints basic-data file (data/saints.json) → saints table, node props, WROTE edges, authored names (repeatable)")
 	seedCmd.Flags().BoolVar(&seedOpts.testUser, "test-user", false,
 		"seed the dev login test@saecula.app / saecula123 (Postgres only)")
 

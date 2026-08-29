@@ -74,6 +74,17 @@ type ImageAsset struct {
 	CreatedAt    time.Time
 }
 
+type Saint struct {
+	ID        string
+	RomcalID  *string
+	Role      string
+	Born      pgtype.Int4
+	Died      pgtype.Int4
+	ImageID   *string
+	Meta      []byte
+	CreatedAt time.Time
+}
+
 type TextDocument struct {
 	EntityID      string
 	LanguageCode  string

@@ -110,6 +110,18 @@ const es: typeof en = {
     comingTitle: 'Próximamente',
     comingBody: 'La línea del tiempo estará disponible aquí muy pronto.',
   },
+  saints: {
+    title: 'Santos',
+    exploreCardBody: 'Padres y Doctores de la Iglesia',
+    roleFather: 'Padre de la Iglesia',
+    roleSaint: 'Santo',
+    works: 'Obras',
+    loadError: 'No se pudieron cargar los santos',
+    noDetail: 'Aún no hay detalles de este santo.',
+    searchPlaceholder: 'Buscar santos',
+    monthAll: 'Todos',
+    noResults: 'Ningún santo coincide con los filtros.',
+  },
   profile: {
     title: 'Perfil',
     account: 'Cuenta',

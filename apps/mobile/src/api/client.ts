@@ -20,6 +20,9 @@ import type {
   DailyVerseResponse,
   SavedVersesResponse,
   SavedVerse,
+  SaintsListResponse,
+  SaintsListParams,
+  SaintDetail,
   CreatedApiKey,
   CreateBookmarkGroupRequest,
   StreakHistoryResponse,
@@ -213,6 +216,26 @@ export async function fetchCalendarYear(year: number): Promise<CalendarYearRespo
     params: { lang },
   });
   calendarYearCache.set(key, data);
+  return data;
+}
+
+// fetchSaints loads one page of the curated saints index (Doctors + Fathers).
+// Search, month filter, sort and pagination all run on the backend.
+export async function fetchSaints(params: SaintsListParams = {}): Promise<SaintsListResponse> {
+  const lang = useLanguageStore.getState().language;
+  const { data } = await api.get<SaintsListResponse>('/api/saints', {
+    params: { lang, ...params },
+  });
+  return data;
+}
+
+// fetchSaint loads one saint's profile by our id (SAINT.*) or a romcal day id
+// (so a santoral row can open it), localized.
+export async function fetchSaint(key: string): Promise<SaintDetail> {
+  const lang = useLanguageStore.getState().language;
+  const { data } = await api.get<SaintDetail>(`/api/saints/${encodeURIComponent(key)}`, {
+    params: { lang },
+  });
   return data;
 }
 

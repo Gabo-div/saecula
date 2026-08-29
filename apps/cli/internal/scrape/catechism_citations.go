@@ -202,7 +202,6 @@ func parseCitationParagraphs(page string) []ParagraphCitations {
 // extractCitations pulls every normalized citation from one paragraph chunk.
 func extractCitations(html string) []Citation {
 	var cites []Citation
-	add := func(c Citation) { cites = append(cites, c) }
 	seen := map[string]bool{}
 	dedupe := func(c Citation) {
 		key := c.Type + "|" + c.ID + "|" + c.Ref
@@ -266,28 +265,47 @@ func extractCitations(html string) []Citation {
 	}
 
 	// 6. Saints and their works, councils, liturgical texts — dictionary
-	// substring matches (robust across name variants and editions).
-	for key, id := range saintIDs {
-		if containsWord(text, key) {
-			add(Citation{Type: "saint", ID: id, Label: key})
-		}
-	}
-	for key, id := range workIDs {
-		if containsWord(text, key) {
-			add(Citation{Type: "work", ID: id, Label: key})
-		}
-	}
-	for key, id := range councilIDs {
-		if containsWord(text, key) {
-			add(Citation{Type: "council", ID: id, Label: key})
-		}
-	}
-	for key, id := range liturgicalIDs {
-		if containsWord(text, key) {
-			add(Citation{Type: "liturgical", ID: id, Label: key})
-		}
-	}
+	// substring matches (robust across name variants and editions), keeping
+	// only the most specific alias per group.
+	cites = append(cites, matchDict(saintIDs, "saint", text)...)
+	cites = append(cites, matchDict(workIDs, "work", text)...)
+	cites = append(cites, matchDict(councilIDs, "council", text)...)
+	cites = append(cites, matchDict(liturgicalIDs, "liturgical", text)...)
 	return cites
+}
+
+// matchDict returns one citation per dictionary key found in text, keeping only
+// the most specific match: when a matched key's folded form is a substring of
+// another matched key's, the shorter (less specific) one is dropped. Without
+// this, a bare alias like "cyril" would Contains-match inside "cyril of
+// jerusalem" and emit a second, ambiguous citation next to the real one.
+func matchDict(dict map[string]string, typ, text string) []Citation {
+	folded := citationKey(text)
+	type match struct{ folded, id string }
+	var matched []match
+	for key, id := range dict {
+		fk := citationKey(key)
+		if strings.Contains(folded, fk) {
+			matched = append(matched, match{fk, id})
+		}
+	}
+	seenID := map[string]bool{}
+	var out []Citation
+	for i, a := range matched {
+		subsumed := false
+		for j, b := range matched {
+			if i != j && a.folded != b.folded && strings.Contains(b.folded, a.folded) {
+				subsumed = true
+				break
+			}
+		}
+		if subsumed || seenID[a.id] {
+			continue
+		}
+		seenID[a.id] = true
+		out = append(out, Citation{Type: typ, ID: a.id, Label: a.folded})
+	}
+	return out
 }
 
 // resolveScripture resolves one inline scripture segment ("Mt 10,32" /

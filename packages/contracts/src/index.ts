@@ -155,6 +155,52 @@ export interface CalendarYearResponse {
   days: Record<string, Celebration[]>; // ISO date → celebrations
 }
 
+// --- Saints -----------------------------------------------------------------
+
+export interface SaintListItem {
+  id: string;
+  name: string;
+  title?: string; // office/rank, e.g. "obispo y doctor de la Iglesia"
+  role: string; // "saint" | "father"
+  feast_month?: number; // 1-12; absent = no feast (non-romcal)
+  image_url?: string;
+}
+
+export interface SaintsListResponse {
+  saints: SaintListItem[];
+  total: number;
+  offset: number;
+  limit: number;
+  has_more: boolean;
+}
+
+export type SaintSort = 'name' | 'feast';
+
+export interface SaintsListParams {
+  q?: string;
+  month?: number; // 1-12; 0/undefined = any
+  sort?: SaintSort;
+  limit?: number;
+  offset?: number;
+}
+
+export interface SaintWork {
+  id: string;
+  title: string;
+}
+
+export interface SaintDetail {
+  id: string;
+  romcal_id?: string;
+  name: string;
+  title?: string; // office/rank, e.g. "obispo y doctor de la Iglesia"
+  role: string;
+  born?: number; // year; negative = BC
+  died?: number;
+  image_url?: string;
+  works: SaintWork[];
+}
+
 // --- Catechism --------------------------------------------------------------
 
 export interface CatechismParagraph {

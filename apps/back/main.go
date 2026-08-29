@@ -23,6 +23,7 @@ import (
 	"saecula/back/internal/mcpapi"
 	"saecula/back/internal/mcptools"
 	"saecula/back/internal/readings"
+	"saecula/back/internal/saints"
 	"saecula/back/internal/server"
 	"saecula/back/internal/streak"
 	"saecula/back/internal/timeline"
@@ -127,6 +128,7 @@ func run() error {
 	streakAPI := streak.NewAPI(streak.NewPostgresRepository(pool))
 	keysAPI := apikeys.NewAPI(apiKeyRepo)
 	imagesAPI := images.NewAPI(images.NewPostgresRepository(pool, cfg.ImageBaseURL))
+	saintsAPI := saints.NewAPI(saints.NewPostgresRepository(pool, driver, cfg.ImageBaseURL, calendarAPI))
 
 	// AI assistant ("Ask"): Genkit runs the agent; the tools read the app's
 	// own content and graph. Disabled (503) when no Gemini key is set.
@@ -152,6 +154,9 @@ func run() error {
 	// authenticated by API key rather than a session token. It is only mounted
 	// when the tools exist, so hosts never see an empty tool list.
 	publicAPIs := []server.API{authAPI}
+	if cfg.ImageOriginBase != "" {
+		publicAPIs = append(publicAPIs, images.NewProxyAPI(cfg.ImageOriginBase))
+	}
 	if mcpAPI := mcpapi.New(tools, apiKeyRepo, cfg.MCPRatePerMin); mcpAPI != nil {
 		publicAPIs = append(publicAPIs, mcpAPI)
 		slog.Info("public MCP endpoint mounted", "path", "/mcp", "tools", len(tools))
@@ -162,7 +167,7 @@ func run() error {
 		Addr:           cfg.HTTPAddr,
 		AuthMiddleware: auth.Middleware(tokens),
 		PublicAPIs:     publicAPIs,
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI},
 	})
 
 	return srv.Run(ctx)

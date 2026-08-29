@@ -117,6 +117,9 @@ const en: Translations = {
     works: 'Works',
     loadError: 'Could not load the saints',
     noDetail: 'No details for this saint yet.',
+    searchPlaceholder: 'Search saints',
+    monthAll: 'All',
+    noResults: 'No saints match your filters.',
   },
   profile: {
     title: 'Profile',
@@ -351,6 +354,9 @@ export interface Translations {
     works: string;
     loadError: string;
     noDetail: string;
+    searchPlaceholder: string;
+    monthAll: string;
+    noResults: string;
   };
   profile: { title: string; account: string; signOut: string };
   apiKeys: {

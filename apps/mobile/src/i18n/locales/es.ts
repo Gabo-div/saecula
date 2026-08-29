@@ -117,6 +117,9 @@ const es: typeof en = {
     works: 'Obras',
     loadError: 'No se pudieron cargar los santos',
     noDetail: 'Aún no hay detalles de este santo.',
+    searchPlaceholder: 'Buscar santos',
+    monthAll: 'Todos',
+    noResults: 'Ningún santo coincide con los filtros.',
   },
   profile: {
     title: 'Perfil',

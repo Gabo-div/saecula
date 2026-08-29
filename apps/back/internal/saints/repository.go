@@ -14,10 +14,12 @@ import (
 	"saecula/db/gen"
 )
 
-// NameResolver maps a romcal calendar day id to its localized name. The
-// calendar module implements it; saints stays decoupled from calendar data.
+// NameResolver maps a romcal calendar day id to its localized name and feast
+// month. The calendar module implements it; saints stays decoupled from
+// calendar data.
 type NameResolver interface {
 	NameByID(lang, id string) (string, bool)
+	FeastMonthByID(id string) (int, bool)
 }
 
 type PostgresRepository struct {
@@ -83,12 +85,19 @@ func (r *PostgresRepository) List(ctx context.Context, lang string) ([]ListItem,
 	out := make([]ListItem, 0, len(rows))
 	for _, row := range rows {
 		name, title := r.nameAndTitle(row.ID, row.RomcalID, row.AuthoredName, lang)
+		month := 0
+		if row.RomcalID != nil {
+			if m, ok := r.names.FeastMonthByID(*row.RomcalID); ok {
+				month = m
+			}
+		}
 		out = append(out, ListItem{
-			ID:       row.ID,
-			Name:     name,
-			Title:    title,
-			Role:     row.Role,
-			ImageURL: r.imageURL(row.ImageVariants, "600"),
+			ID:         row.ID,
+			Name:       name,
+			Title:      title,
+			Role:       row.Role,
+			FeastMonth: month,
+			ImageURL:   r.imageURL(row.ImageVariants, "600"),
 		})
 	}
 	return out, nil

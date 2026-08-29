@@ -21,11 +21,12 @@ var ErrNotFound = errors.New("saint not found")
 // follows the name in the romcal entry (e.g. "obispo y doctor de la Iglesia"),
 // split off so the client can show it on its own line.
 type ListItem struct {
-	ID       string `json:"id"`
-	Name     string `json:"name"`
-	Title    string `json:"title,omitempty"`
-	Role     string `json:"role"`
-	ImageURL string `json:"image_url,omitempty"`
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Title      string `json:"title,omitempty"`
+	Role       string `json:"role"`
+	FeastMonth int    `json:"feast_month,omitempty"` // 1-12; 0 = no feast (non-romcal)
+	ImageURL   string `json:"image_url,omitempty"`
 }
 
 // Work is one cited work with its localized title.

@@ -118,6 +118,9 @@ const la: typeof en = {
     works: 'Opera',
     loadError: 'Sancti onerari non potuerunt',
     noDetail: 'Nullae adhuc notitiae de hoc sancto.',
+    searchPlaceholder: 'Quaere sanctos',
+    monthAll: 'Omnes',
+    noResults: 'Nullus sanctus congruit.',
   },
   profile: {
     title: 'Persona',

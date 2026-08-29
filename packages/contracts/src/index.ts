@@ -162,6 +162,7 @@ export interface SaintListItem {
   name: string;
   title?: string; // office/rank, e.g. "obispo y doctor de la Iglesia"
   role: string; // "saint" | "father"
+  feast_month?: number; // 1-12; absent = no feast (non-romcal)
   image_url?: string;
 }
 

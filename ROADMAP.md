@@ -125,18 +125,19 @@ a thin romcal-compatible `saints` table + 49 curated portraits; a generic
 citation row, the verse selection sheet's Related tab, and the Explore saints
 index/detail); public MCP endpoint is mounted (`/mcp`).
 
+Also done: `graph_related` (MCP) and `/api/related` share one `related.Service`
+(one traversal + labeling path); the verse Related tab's neighbors navigate
+(saint → SaintDetail, verse → Bible, paragraph → Catechism).
+
 Remaining in this area:
 - **Other citation types as edges + labels** — councils, papal documents,
   Denzinger, liturgical are in the catalog but not yet seeded as `CITES` edges;
   `/api/related` labels them by id until they have resolution (and detail pages).
 - **Timeline (Explore)** — still a placeholder; saints now carry `born`/`died`,
   so `Saint` nodes can populate it.
-- **Unify `graph_related`** — the MCP tool and `/api/related` do the same
-  traversal; fold the MCP tool onto the shared logic.
-- **Tappable related neighbors** — in the verse Related tab, only saints
-  navigate; make verse/paragraph/day neighbors open the reader/calendar.
 - **"Cited in the Catechism" on SaintDetail** — the endpoint already answers it
   (`ids=SAINT.X&kinds=CatechismParagraph`); surface it on the profile.
+- **LiturgicalDay neighbors** — not yet tappable (need a calendar-day target).
 
 ---
 
@@ -174,8 +175,6 @@ whether to show morphology/interlinear or plain text first; storage size.
 - **Saint name sort** — the index sorts by the full display name, so "San
   Agustín" sorts under S; add a sort key that ignores the San/Santo/Santa
   honorific for A-based ordering.
-- **Saint art licensing** — Cyprian and Justin use CC-BY / CC-BY-SA portraits
-  (attributed); swap to public-domain if strict PD-only is wanted.
 - **More guided prayers** — Stations of the Cross, Divine Mercy, Angelus.
 - **Feast art** — extend curated images beyond the current fixed feasts (rides
   on item 2's storage/CDN work).

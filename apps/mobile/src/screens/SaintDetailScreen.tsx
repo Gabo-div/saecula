@@ -1,7 +1,8 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, ScrollView } from 'react-native';
+import { Image, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Spinner, Text, View, XStack, YStack } from 'tamagui';
 
@@ -32,6 +33,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
+  const { width } = useWindowDimensions();
 
   const [saint, setSaint] = useState<SaintDetail | null>(null);
   const [status, setStatus] = useState<'loading' | 'ok' | 'notfound' | 'error'>('loading');
@@ -39,6 +41,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
 
   const load = useCallback(async () => {
     setStatus('loading');
+    setImgFailed(false);
     try {
       setSaint(await fetchSaint(route.params.key));
       setStatus('ok');
@@ -52,92 +55,106 @@ export function SaintDetailScreen({ navigation, route }: Props) {
     void load();
   }, [load, language]);
 
-  const dates = saint ? lifespan(saint.born, saint.died) : '';
+  if (status !== 'ok' || !saint) {
+    return (
+      <View flex={1} bg={c.bg} pt={insets.top + 8}>
+        <ScreenHeader title={t('saints.title')} onBack={() => navigation.goBack()} />
+        <View flex={1} items="center" justify="center" px="$8">
+          {status === 'loading' ? (
+            <Spinner color={c.accent} />
+          ) : (
+            <Text color={c.muted} text="center">
+              {t(status === 'notfound' ? 'saints.noDetail' : 'saints.loadError')}
+            </Text>
+          )}
+        </View>
+      </View>
+    );
+  }
+
+  const dates = lifespan(saint.born, saint.died);
+  const office = saint.title || (saint.role === 'father' ? t('saints.roleFather') : '');
+  const heroH = Math.min(Math.round(width * 1.08), 460);
 
   return (
-    <View flex={1} bg={c.bg} pt={insets.top + 8}>
-      <ScreenHeader title={saint?.name ?? t('saints.title')} onBack={() => navigation.goBack()} />
-
-      {status === 'loading' && (
-        <View flex={1} items="center" justify="center">
-          <Spinner color={c.accent} />
-        </View>
-      )}
-
-      {(status === 'notfound' || status === 'error') && (
-        <View flex={1} items="center" justify="center" px="$8">
-          <Text color={c.muted} text="center">
-            {t(status === 'notfound' ? 'saints.noDetail' : 'saints.loadError')}
-          </Text>
-        </View>
-      )}
-
-      {status === 'ok' && saint && (
-        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-          <YStack items="center" gap="$3" mb="$5">
-            {saint.image_url && !imgFailed ? (
-              <Image
-                source={{ uri: saint.image_url }}
-                style={{ width: 160, height: 160, borderRadius: 12 }}
-                resizeMode="cover"
-                onError={(e) => {
-                  console.warn('[saint image failed]', saint.image_url, e.nativeEvent?.error);
-                  setImgFailed(true);
-                }}
-              />
-            ) : (
-              <View width={160} height={160} rounded={12} bg={c.chip} items="center" justify="center">
-                <MaterialCommunityIcons name="account" size={72} color={c.accentDim} />
-              </View>
-            )}
-            <Text color={c.strong} fontFamily={serif} fontSize={22} text="center">
+    <View flex={1} bg={c.bg}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 44 }} showsVerticalScrollIndicator={false}>
+        {/* Hero: the portrait bleeding into the page, name laid over the fade. */}
+        <View width={width} height={heroH}>
+          {saint.image_url && !imgFailed ? (
+            <Image
+              source={{ uri: saint.image_url }}
+              style={StyleSheet.absoluteFillObject}
+              resizeMode="cover"
+              onError={() => setImgFailed(true)}
+            />
+          ) : (
+            <View style={StyleSheet.absoluteFillObject} bg={c.chip} items="center" justify="center">
+              <MaterialCommunityIcons name="account" size={96} color={c.accentDim} />
+            </View>
+          )}
+          <LinearGradient colors={c.overlay} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFillObject} />
+          <YStack position="absolute" b={0} l={0} r={0} px="$5" pb="$5" gap="$2">
+            <Text color={c.strong} fontFamily={serif} fontSize={28} lineHeight={32}>
               {saint.name}
             </Text>
-            {!!saint.title && (
-              <Text color={c.muted} fontSize={12} text="center" textTransform="uppercase" letterSpacing={0.6}>
-                {saint.title}
+            {!!office && (
+              <Text color={c.accent} fontSize={12} letterSpacing={1} textTransform="uppercase">
+                {office}
               </Text>
             )}
             {!!dates && (
-              <Text color={c.muted} fontSize={14}>
+              <Text color={c.muted} fontSize={13}>
                 {dates}
               </Text>
             )}
-            {saint.role === 'father' && (
-              <View px="$3" py="$1" rounded="$10" bg={c.chip}>
-                <Text color={c.accent} fontSize={11} textTransform="uppercase" letterSpacing={0.5}>
-                  {t('saints.roleFather')}
-                </Text>
-              </View>
-            )}
           </YStack>
+        </View>
 
-          {saint.works.length > 0 && (
-            <YStack gap="$2">
-              <Text color={c.strong} fontFamily={serif} fontSize={17} mb="$1">
+        {/* Works */}
+        {saint.works.length > 0 && (
+          <YStack px="$5" pt="$6" gap="$1">
+            <XStack items="center" gap="$3" mb="$2">
+              <View flex={1} height={1} bg={c.border} />
+              <Text color={c.accent} fontFamily={serif} fontSize={12} letterSpacing={2} textTransform="uppercase">
                 {t('saints.works')}
               </Text>
-              {saint.works.map((w) => (
-                <XStack
-                  key={w.id}
-                  items="center"
-                  gap="$3"
-                  p="$3"
-                  rounded="$8"
-                  bg={c.bgElevated}
-                  borderWidth={1}
-                  borderColor={c.border}
-                >
-                  <MaterialCommunityIcons name="book-open-variant" size={20} color={c.accent} />
-                  <Text flex={1} color={c.strong} fontSize={15}>
-                    {w.title}
-                  </Text>
-                </XStack>
-              ))}
-            </YStack>
-          )}
-        </ScrollView>
-      )}
+              <View flex={1} height={1} bg={c.border} />
+            </XStack>
+            {saint.works.map((w, i) => (
+              <XStack
+                key={w.id}
+                items="center"
+                gap="$3"
+                py="$3"
+                borderBottomWidth={i === saint.works.length - 1 ? 0 : 1}
+                borderColor={c.border}
+              >
+                <MaterialCommunityIcons name="book-open-page-variant-outline" size={20} color={c.accentDim} />
+                <Text flex={1} color={c.text} fontFamily={serif} fontSize={16} lineHeight={21}>
+                  {w.title}
+                </Text>
+              </XStack>
+            ))}
+          </YStack>
+        )}
+      </ScrollView>
+
+      {/* Floating back button over the hero. */}
+      <View position="absolute" t={insets.top + 8} l={12}>
+        <View
+          width={40}
+          height={40}
+          rounded={20}
+          bg={c.chip}
+          items="center"
+          justify="center"
+          onPress={() => navigation.goBack()}
+          pressStyle={{ opacity: 0.7 }}
+        >
+          <MaterialCommunityIcons name="chevron-left" size={26} color={c.strong} />
+        </View>
+      </View>
     </View>
   );
 }

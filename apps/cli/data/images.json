@@ -1008,14 +1008,12 @@
   {
     "id": "cyprian-of-carthage",
     "title": "Cyprian of Carthage",
-    "artist": "SuzzaneMcg",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/FlorenceBaptistery%20Cyprian.png?width=1600",
-    "source_url": "https://commons.wikimedia.org/wiki/File:FlorenceBaptistery%20Cyprian.png",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "attribution": "SuzzaneMcg — CC BY 4.0 (Wikimedia Commons)",
+    "artist": "Master of Messkirch",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Heiliger%20Cyprianus.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heiliger%20Cyprianus.jpg",
+    "license": "Public domain",
+    "attribution": "Master of Messkirch — Public domain (Wikimedia Commons)",
     "variants": {
-      "1200": "saints/cyprian-of-carthage-1200.jpg",
       "600": "saints/cyprian-of-carthage-600.jpg"
     },
     "subject_kind": "saint",
@@ -1054,14 +1052,12 @@
   {
     "id": "justin-martyr",
     "title": "Justin Martyr",
-    "artist": "Deror avi",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosaic%20of%20St.%20Justin%20Martyr%2C%20Mount%20of%20the%20Beatitudes.jpg?width=1600",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Mosaic%20of%20St.%20Justin%20Martyr%2C%20Mount%20of%20the%20Beatitudes.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "attribution": "Deror avi — CC BY-SA 3.0 (Wikimedia Commons)",
+    "artist": "André Thevet",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Justin%20Martyr.jpg?width=1600",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Justin%20Martyr.jpg",
+    "license": "Public domain",
+    "attribution": "André Thevet — Public domain (Wikimedia Commons)",
     "variants": {
-      "1200": "saints/justin-martyr-1200.jpg",
       "600": "saints/justin-martyr-600.jpg"
     },
     "subject_kind": "saint",

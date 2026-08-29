@@ -17,6 +17,8 @@ import { fetchRelated } from '@/api/client';
 import { groupLabel } from '@/lib/verseRange';
 import { navigationRef } from '@/navigation/ref';
 import { useBookmarksStore } from '@/store/bookmarksStore';
+import { useCatechismStore } from '@/store/catechismStore';
+import { useReaderStore } from '@/store/readerStore';
 import { selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
@@ -78,13 +80,30 @@ export function SelectionSheet() {
     };
   }, [tab, expanded, sourceId, relatedFor]);
 
-  const openSaint = (id: string) => {
+  // A related neighbor opens its own reader: saints → SaintDetail, verses →
+  // the Bible at that verse, paragraphs → the Catechism at that paragraph.
+  const nav = navigationRef.navigate as (name: string, params?: unknown) => void;
+  const openNeighbor = (n: RelatedNeighbor) => {
     onCancel();
-    (navigationRef.navigate as (name: string, params: unknown) => void)('Explore', {
-      screen: 'SaintDetail',
-      params: { key: id },
-    });
+    if (n.kind === 'Saint') {
+      nav('Explore', { screen: 'SaintDetail', params: { key: n.id } });
+    } else if (n.kind === 'Verse') {
+      const [book, ch, v] = n.id.split('.');
+      if (book && ch && v) {
+        useReaderStore.getState().setLocation(book, Number(ch), Number(v));
+        nav('Bible');
+      }
+    } else if (n.kind === 'CatechismParagraph') {
+      const num = Number(n.id.replace('CCC.', ''));
+      if (num > 0) {
+        useCatechismStore.getState().focus(num);
+        nav('Catechism');
+      }
+    }
   };
+
+  const isTappable = (kind: string) =>
+    kind === 'Saint' || kind === 'Verse' || kind === 'CatechismParagraph';
 
   const expandedHeight = height - insets.top - 24;
   const progress = useSharedValue(0);
@@ -252,7 +271,7 @@ export function SelectionSheet() {
                     ) : (
                       <YStack gap="$2">
                         {related.map((n) => {
-                          const isSaint = n.kind === 'Saint';
+                          const tappable = isTappable(n.kind);
                           return (
                             <XStack
                               key={`${n.relation}-${n.id}`}
@@ -263,10 +282,10 @@ export function SelectionSheet() {
                               bg={c.bgElevated}
                               borderWidth={1}
                               borderColor={c.border}
-                              onPress={isSaint ? () => openSaint(n.id) : undefined}
-                              pressStyle={isSaint ? { opacity: 0.7 } : undefined}
+                              onPress={tappable ? () => openNeighbor(n) : undefined}
+                              pressStyle={tappable ? { opacity: 0.7 } : undefined}
                             >
-                              {isSaint && n.image_url ? (
+                              {n.kind === 'Saint' && n.image_url ? (
                                 <Image
                                   source={{ uri: n.image_url }}
                                   style={{ width: 32, height: 32, borderRadius: 16 }}
@@ -281,7 +300,7 @@ export function SelectionSheet() {
                               <Text flex={1} color={c.strong} fontSize={14} numberOfLines={1}>
                                 {n.label}
                               </Text>
-                              {isSaint && (
+                              {tappable && (
                                 <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} />
                               )}
                             </XStack>

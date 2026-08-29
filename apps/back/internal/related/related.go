@@ -39,14 +39,22 @@ type Labeler interface {
 	Titles(ctx context.Context, ids []string, lang string) (map[string]string, error)
 }
 
-type API struct {
+// Service is the shared graph-relations logic, used by both the HTTP API and
+// the MCP graph_related tool so there is one traversal + labeling path.
+type Service struct {
 	driver neo4j.DriverWithContext
 	labels Labeler
 }
 
-func NewAPI(driver neo4j.DriverWithContext, labels Labeler) *API {
-	return &API{driver: driver, labels: labels}
+func NewService(driver neo4j.DriverWithContext, labels Labeler) *Service {
+	return &Service{driver: driver, labels: labels}
 }
+
+type API struct {
+	svc *Service
+}
+
+func NewAPI(svc *Service) *API { return &API{svc: svc} }
 
 func (a *API) Pattern() string { return "/related" }
 
@@ -64,7 +72,7 @@ func (a *API) Related(w http.ResponseWriter, r *http.Request) {
 		lang = "en"
 	}
 
-	byID, err := a.related(r.Context(), ids, kinds, lang)
+	byID, err := a.svc.Neighbors(r.Context(), ids, kinds, lang)
 	if err != nil {
 		httpx.WriteError(w, http.StatusInternalServerError, "load related")
 		return
@@ -72,7 +80,9 @@ func (a *API) Related(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, byID)
 }
 
-func (a *API) related(ctx context.Context, ids []string, kinds map[string]bool, lang string) (map[string][]Neighbor, error) {
+// Neighbors returns, per requested id, its graph neighbors — resolved labels,
+// optional kind filter. The one place the traversal + labeling lives.
+func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]bool, lang string) (map[string][]Neighbor, error) {
 	out := map[string][]Neighbor{}
 	if len(ids) == 0 {
 		return out, nil
@@ -84,7 +94,7 @@ func (a *API) related(ctx context.Context, ids []string, kinds map[string]bool, 
 		RETURN sid AS source, type(rel) AS relation,
 		       startNode(rel).id = sid AS outgoing,
 		       m.id AS mid, labels(m)[0] AS kind, properties(m) AS props`
-	res, err := neo4j.ExecuteQuery(ctx, a.driver, cypher,
+	res, err := neo4j.ExecuteQuery(ctx, s.driver, cypher,
 		map[string]any{"ids": ids},
 		neo4j.EagerResultTransformer,
 		neo4j.ExecuteQueryWithReadersRouting(),
@@ -125,11 +135,11 @@ func (a *API) related(ctx context.Context, ids []string, kinds map[string]bool, 
 		rows = append(rows, x)
 	}
 
-	saintByID, err := a.labels.SaintsByIDs(ctx, keys(saintIDs), lang)
+	saintByID, err := s.labels.SaintsByIDs(ctx, keys(saintIDs), lang)
 	if err != nil {
 		return nil, err
 	}
-	workTitles, err := a.labels.Titles(ctx, keys(workIDs), lang)
+	workTitles, err := s.labels.Titles(ctx, keys(workIDs), lang)
 	if err != nil {
 		return nil, err
 	}
@@ -138,9 +148,9 @@ func (a *API) related(ctx context.Context, ids []string, kinds map[string]bool, 
 		n := Neighbor{ID: x.id, Kind: x.kind, Relation: x.relation, Outgoing: x.outgoing}
 		switch x.kind {
 		case "Saint":
-			if s, ok := saintByID[x.id]; ok {
-				n.Label = s.Name
-				n.ImageURL = s.ImageURL
+			if si, ok := saintByID[x.id]; ok {
+				n.Label = si.Name
+				n.ImageURL = si.ImageURL
 			}
 		case "Work":
 			n.Label = workTitles[x.id]

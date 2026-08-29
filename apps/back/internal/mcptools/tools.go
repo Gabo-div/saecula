@@ -16,9 +16,9 @@ import (
 	"github.com/firebase/genkit/go/ai"
 	"github.com/firebase/genkit/go/genkit"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
 
 	"saecula/back/internal/bible"
+	"saecula/back/internal/related"
 	"saecula/db/gen"
 )
 
@@ -32,7 +32,7 @@ type ScriptureRepo interface {
 type Deps struct {
 	Scripture ScriptureRepo
 	Pool      *pgxpool.Pool
-	Neo4j     neo4j.DriverWithContext
+	Related   *related.Service
 }
 
 const maxResults = 15
@@ -213,54 +213,21 @@ type graphRelatedIn struct {
 	EntityID string `json:"entity_id"`
 }
 
-type graphNeighbor struct {
-	EntityID string `json:"entity_id"`
-	Relation string `json:"relation"`
-	Label    string `json:"label"`
-	Kind     string `json:"kind"`
-	Outgoing bool   `json:"outgoing"`
-}
-
-func (d Deps) graphRelated(ctx *ai.ToolContext, in graphRelatedIn) ([]graphNeighbor, error) {
+func (d Deps) graphRelated(ctx *ai.ToolContext, in graphRelatedIn) ([]related.Neighbor, error) {
 	id := strings.TrimSpace(in.EntityID)
 	if id == "" {
 		return nil, fmt.Errorf("entity_id is required")
 	}
-	const cypher = `
-		MATCH (n {id: $id})-[r]-(m)
-		RETURN type(r) AS relation,
-		       startNode(r).id = $id AS outgoing,
-		       m.id AS id,
-		       coalesce(m.title, m.book + ' ' + toString(m.chapter) + ':' + toString(m.number), m.id) AS label,
-		       labels(m)[0] AS kind
-		LIMIT $limit`
-	res, err := neo4j.ExecuteQuery(ctx.Context, d.Neo4j, cypher,
-		map[string]any{"id": id, "limit": maxResults},
-		neo4j.EagerResultTransformer,
-		neo4j.ExecuteQueryWithReadersRouting(),
-	)
+	byID, err := d.Related.Neighbors(ctx.Context, []string{id}, nil, "en")
 	if err != nil {
 		return nil, err
 	}
-	out := []graphNeighbor{}
-	for _, rec := range res.Records {
-		var n graphNeighbor
-		if v, ok := rec.Get("relation"); ok {
-			n.Relation, _ = v.(string)
-		}
-		if v, ok := rec.Get("outgoing"); ok {
-			n.Outgoing, _ = v.(bool)
-		}
-		if v, ok := rec.Get("id"); ok {
-			n.EntityID, _ = v.(string)
-		}
-		if v, ok := rec.Get("label"); ok {
-			n.Label, _ = v.(string)
-		}
-		if v, ok := rec.Get("kind"); ok {
-			n.Kind, _ = v.(string)
-		}
-		out = append(out, n)
+	out := byID[id]
+	if len(out) > maxResults {
+		out = out[:maxResults]
+	}
+	if out == nil {
+		out = []related.Neighbor{}
 	}
 	return out, nil
 }

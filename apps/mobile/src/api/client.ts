@@ -24,6 +24,7 @@ import type {
   SaintsListParams,
   SaintRomcalIdsResponse,
   RelatedResponse,
+  RegisterResponse,
   SaintDetail,
   CreatedApiKey,
   CreateBookmarkGroupRequest,
@@ -107,9 +108,8 @@ api.interceptors.response.use(
 // Typed endpoint wrappers
 // ---------------------------------------------------------------------------
 
-export async function register(email: string, password: string): Promise<AuthResponse> {
-  const { data } = await api.post<AuthResponse>('/auth/register', { email, password });
-  useAuthStore.getState().setSession(data.token, data.expires_at, data.user);
+export async function register(email: string, password: string): Promise<RegisterResponse> {
+  const { data } = await api.post<RegisterResponse>('/auth/register', { email, password });
   return data;
 }
 
@@ -117,6 +117,24 @@ export async function login(email: string, password: string): Promise<AuthRespon
   const { data } = await api.post<AuthResponse>('/auth/login', { email, password });
   useAuthStore.getState().setSession(data.token, data.expires_at, data.user);
   return data;
+}
+
+export async function requestVerifyCode(email: string): Promise<void> {
+  await api.post('/auth/verify/request', { email });
+}
+
+export async function confirmVerifyCode(email: string, code: string): Promise<AuthResponse> {
+  const { data } = await api.post<AuthResponse>('/auth/verify/confirm', { email, code });
+  useAuthStore.getState().setSession(data.token, data.expires_at, data.user);
+  return data;
+}
+
+export async function forgotPassword(email: string): Promise<void> {
+  await api.post('/auth/password/forgot', { email });
+}
+
+export async function resetPassword(email: string, code: string, newPassword: string): Promise<void> {
+  await api.post('/auth/password/reset', { email, code, new_password: newPassword });
 }
 
 export async function fetchTimeline(startYear: number, endYear: number): Promise<TimelineResponse> {

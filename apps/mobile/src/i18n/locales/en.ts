@@ -166,6 +166,21 @@ const en: Translations = {
     haveAccount: 'Already have an account? Sign in',
     noAccount: "Don't have an account? Register",
     connectionFailed: 'Connection failed',
+    forgotPassword: 'Forgot password?',
+    verifyTitle: 'Verify your email',
+    verifySubtitle: 'Enter the 6-digit code we just emailed you.',
+    codePlaceholder: 'Verification code',
+    confirmCode: 'Confirm',
+    resendCode: 'Resend code',
+    invalidCode: 'Invalid or expired code',
+    emailNotVerified: 'Please verify your email to continue',
+    forgotTitle: 'Reset your password',
+    forgotSubtitle: 'Enter your email and we will send you a code.',
+    sendResetCode: 'Send code',
+    resetSubtitle: 'Enter the code and your new password.',
+    newPassword: 'New password',
+    resetPassword: 'Reset password',
+    backToLogin: 'Back to sign in',
   },
   chat: {
     title: 'Ask',
@@ -441,6 +456,21 @@ export interface Translations {
     haveAccount: string;
     noAccount: string;
     connectionFailed: string;
+    forgotPassword: string;
+    verifyTitle: string;
+    verifySubtitle: string;
+    codePlaceholder: string;
+    confirmCode: string;
+    resendCode: string;
+    invalidCode: string;
+    emailNotVerified: string;
+    forgotTitle: string;
+    forgotSubtitle: string;
+    sendResetCode: string;
+    resetSubtitle: string;
+    newPassword: string;
+    resetPassword: string;
+    backToLogin: string;
   };
   bookmarks: {
     title: string;

@@ -3,12 +3,28 @@
 export interface User {
   id: string;
   email: string;
+  email_verified: boolean;
 }
 
 export interface AuthResponse {
   token: string;
   expires_at: string;
   user: User;
+}
+
+export interface RegisterResponse {
+  user: User;
+}
+
+export interface VerifyConfirmRequest {
+  email: string;
+  code: string;
+}
+
+export interface PasswordResetRequest {
+  email: string;
+  code: string;
+  new_password: string;
 }
 
 export interface LocalizedText {

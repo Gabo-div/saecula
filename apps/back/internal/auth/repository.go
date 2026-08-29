@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -21,9 +22,10 @@ var (
 
 // User is the credential record needed by the auth flows.
 type User struct {
-	ID           string
-	Email        string
-	PasswordHash string
+	ID            string
+	Email         string
+	PasswordHash  string
+	EmailVerified bool
 }
 
 // UserRepository abstracts credential storage so handlers never touch a
@@ -34,6 +36,14 @@ type UserRepository interface {
 	Create(ctx context.Context, email, passwordHash string) (*User, error)
 	// ByEmail returns ErrUserNotFound when no user has that email.
 	ByEmail(ctx context.Context, email string) (*User, error)
+	// MarkEmailVerified sets email_verified = true for userID.
+	MarkEmailVerified(ctx context.Context, userID string) error
+	// UpdatePassword sets a new password hash and bumps password_changed_at,
+	// which invalidates every token issued before the call.
+	UpdatePassword(ctx context.Context, userID, passwordHash string) error
+	// PasswordChangedAt is used by the auth middleware to reject tokens
+	// issued before the account's last password change.
+	PasswordChangedAt(ctx context.Context, userID string) (time.Time, error)
 }
 
 const uniqueViolationCode = "23505"
@@ -70,5 +80,27 @@ func (r *PostgresUserRepository) ByEmail(ctx context.Context, email string) (*Us
 	if err != nil {
 		return nil, fmt.Errorf("select user: %w", err)
 	}
-	return &User{ID: row.ID, Email: email, PasswordHash: row.PasswordHash}, nil
+	return &User{ID: row.ID, Email: email, PasswordHash: row.PasswordHash, EmailVerified: row.EmailVerified}, nil
+}
+
+func (r *PostgresUserRepository) MarkEmailVerified(ctx context.Context, userID string) error {
+	if err := r.q.MarkEmailVerified(ctx, userID); err != nil {
+		return fmt.Errorf("mark email verified: %w", err)
+	}
+	return nil
+}
+
+func (r *PostgresUserRepository) UpdatePassword(ctx context.Context, userID, passwordHash string) error {
+	if err := r.q.UpdatePassword(ctx, gen.UpdatePasswordParams{ID: userID, PasswordHash: passwordHash}); err != nil {
+		return fmt.Errorf("update password: %w", err)
+	}
+	return nil
+}
+
+func (r *PostgresUserRepository) PasswordChangedAt(ctx context.Context, userID string) (time.Time, error) {
+	t, err := r.q.PasswordChangedAt(ctx, userID)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("select password_changed_at: %w", err)
+	}
+	return t, nil
 }

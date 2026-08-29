@@ -7,7 +7,83 @@ package gen
 
 import (
 	"context"
+	"time"
 )
+
+const activeAuthCode = `-- name: ActiveAuthCode :one
+SELECT id, code_hash, expires_at, attempts, created_at
+FROM auth_codes
+WHERE user_id = $1 AND purpose = $2 AND consumed_at IS NULL
+ORDER BY created_at DESC
+LIMIT 1
+`
+
+type ActiveAuthCodeParams struct {
+	UserID  string
+	Purpose string
+}
+
+type ActiveAuthCodeRow struct {
+	ID        string
+	CodeHash  string
+	ExpiresAt time.Time
+	Attempts  int32
+	CreatedAt time.Time
+}
+
+func (q *Queries) ActiveAuthCode(ctx context.Context, arg ActiveAuthCodeParams) (ActiveAuthCodeRow, error) {
+	row := q.db.QueryRow(ctx, activeAuthCode, arg.UserID, arg.Purpose)
+	var i ActiveAuthCodeRow
+	err := row.Scan(
+		&i.ID,
+		&i.CodeHash,
+		&i.ExpiresAt,
+		&i.Attempts,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
+const consumeAuthCode = `-- name: ConsumeAuthCode :execrows
+UPDATE auth_codes
+SET consumed_at = now()
+WHERE id = $1 AND code_hash = $2 AND consumed_at IS NULL AND expires_at > now()
+`
+
+type ConsumeAuthCodeParams struct {
+	ID       string
+	CodeHash string
+}
+
+func (q *Queries) ConsumeAuthCode(ctx context.Context, arg ConsumeAuthCodeParams) (int64, error) {
+	result, err := q.db.Exec(ctx, consumeAuthCode, arg.ID, arg.CodeHash)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const createAuthCode = `-- name: CreateAuthCode :exec
+INSERT INTO auth_codes (user_id, purpose, code_hash, expires_at)
+VALUES ($1, $2, $3, $4)
+`
+
+type CreateAuthCodeParams struct {
+	UserID    string
+	Purpose   string
+	CodeHash  string
+	ExpiresAt time.Time
+}
+
+func (q *Queries) CreateAuthCode(ctx context.Context, arg CreateAuthCodeParams) error {
+	_, err := q.db.Exec(ctx, createAuthCode,
+		arg.UserID,
+		arg.Purpose,
+		arg.CodeHash,
+		arg.ExpiresAt,
+	)
+	return err
+}
 
 const createUser = `-- name: CreateUser :one
 INSERT INTO users (email, password_hash)
@@ -28,17 +104,63 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (string,
 }
 
 const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, password_hash FROM users WHERE email = $1
+SELECT id, password_hash, email_verified FROM users WHERE email = $1
 `
 
 type GetUserByEmailRow struct {
-	ID           string
-	PasswordHash string
+	ID            string
+	PasswordHash  string
+	EmailVerified bool
 }
 
 func (q *Queries) GetUserByEmail(ctx context.Context, email string) (GetUserByEmailRow, error) {
 	row := q.db.QueryRow(ctx, getUserByEmail, email)
 	var i GetUserByEmailRow
-	err := row.Scan(&i.ID, &i.PasswordHash)
+	err := row.Scan(&i.ID, &i.PasswordHash, &i.EmailVerified)
 	return i, err
+}
+
+const incrementAuthCodeAttempts = `-- name: IncrementAuthCodeAttempts :exec
+UPDATE auth_codes SET attempts = attempts + 1 WHERE id = $1
+`
+
+func (q *Queries) IncrementAuthCodeAttempts(ctx context.Context, id string) error {
+	_, err := q.db.Exec(ctx, incrementAuthCodeAttempts, id)
+	return err
+}
+
+const markEmailVerified = `-- name: MarkEmailVerified :exec
+UPDATE users SET email_verified = true WHERE id = $1
+`
+
+func (q *Queries) MarkEmailVerified(ctx context.Context, id string) error {
+	_, err := q.db.Exec(ctx, markEmailVerified, id)
+	return err
+}
+
+const passwordChangedAt = `-- name: PasswordChangedAt :one
+SELECT password_changed_at FROM users WHERE id = $1
+`
+
+func (q *Queries) PasswordChangedAt(ctx context.Context, id string) (time.Time, error) {
+	row := q.db.QueryRow(ctx, passwordChangedAt, id)
+	var password_changed_at time.Time
+	err := row.Scan(&password_changed_at)
+	return password_changed_at, err
+}
+
+const updatePassword = `-- name: UpdatePassword :exec
+UPDATE users
+SET password_hash = $2, password_changed_at = now()
+WHERE id = $1
+`
+
+type UpdatePasswordParams struct {
+	ID           string
+	PasswordHash string
+}
+
+func (q *Queries) UpdatePassword(ctx context.Context, arg UpdatePasswordParams) error {
+	_, err := q.db.Exec(ctx, updatePassword, arg.ID, arg.PasswordHash)
+	return err
 }

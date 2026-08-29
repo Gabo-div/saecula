@@ -17,10 +17,13 @@ import (
 // ErrNotFound signals no saint matched the requested key.
 var ErrNotFound = errors.New("saint not found")
 
-// ListItem is one row of the explore index.
+// ListItem is one row of the explore index. Title is the office/rank that
+// follows the name in the romcal entry (e.g. "obispo y doctor de la Iglesia"),
+// split off so the client can show it on its own line.
 type ListItem struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
+	Title    string `json:"title,omitempty"`
 	Role     string `json:"role"`
 	ImageURL string `json:"image_url,omitempty"`
 }
@@ -36,6 +39,7 @@ type Detail struct {
 	ID       string `json:"id"`
 	RomcalID string `json:"romcal_id,omitempty"`
 	Name     string `json:"name"`
+	Title    string `json:"title,omitempty"`
 	Role     string `json:"role"`
 	Born     *int32 `json:"born,omitempty"`
 	Died     *int32 `json:"died,omitempty"`

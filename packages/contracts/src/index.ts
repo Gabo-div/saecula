@@ -160,6 +160,7 @@ export interface CalendarYearResponse {
 export interface SaintListItem {
   id: string;
   name: string;
+  title?: string; // office/rank, e.g. "obispo y doctor de la Iglesia"
   role: string; // "saint" | "father"
   image_url?: string;
 }
@@ -177,6 +178,7 @@ export interface SaintDetail {
   id: string;
   romcal_id?: string;
   name: string;
+  title?: string; // office/rank, e.g. "obispo y doctor de la Iglesia"
   role: string;
   born?: number; // year; negative = BC
   died?: number;

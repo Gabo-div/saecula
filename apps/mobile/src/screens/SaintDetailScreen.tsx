@@ -93,6 +93,11 @@ export function SaintDetailScreen({ navigation, route }: Props) {
             <Text color={c.strong} fontFamily={serif} fontSize={22} text="center">
               {saint.name}
             </Text>
+            {!!saint.title && (
+              <Text color={c.muted} fontSize={14} text="center">
+                {saint.title}
+              </Text>
+            )}
             {!!dates && (
               <Text color={c.muted} fontSize={14}>
                 {dates}

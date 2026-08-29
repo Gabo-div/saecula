@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"sort"
+	"strings"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -55,18 +56,23 @@ func (r *PostgresRepository) imageURL(raw []byte, width string) string {
 	return r.imageBase + "/" + key
 }
 
-// name resolves the display name: the authored name when present (saints romcal
-// doesn't cover), otherwise the romcal name for the day, else the raw id.
-func (r *PostgresRepository) name(id string, romcalID, authored *string, lang string) string {
+// nameAndTitle resolves the display name and, for romcal saints, splits off the
+// office/rank that follows the first comma ("San Agustín de Hipona, obispo y
+// doctor de la Iglesia" → "San Agustín de Hipona" + "obispo y doctor de la
+// Iglesia"). Authored names (the non-romcal saints) carry no title.
+func (r *PostgresRepository) nameAndTitle(id string, romcalID, authored *string, lang string) (string, string) {
 	if authored != nil && *authored != "" {
-		return *authored
+		return *authored, ""
 	}
 	if romcalID != nil && *romcalID != "" {
 		if n, ok := r.names.NameByID(lang, *romcalID); ok {
-			return n
+			if i := strings.Index(n, ", "); i >= 0 {
+				return n[:i], n[i+2:]
+			}
+			return n, ""
 		}
 	}
-	return id
+	return id, ""
 }
 
 func (r *PostgresRepository) List(ctx context.Context, lang string) ([]ListItem, error) {
@@ -76,9 +82,11 @@ func (r *PostgresRepository) List(ctx context.Context, lang string) ([]ListItem,
 	}
 	out := make([]ListItem, 0, len(rows))
 	for _, row := range rows {
+		name, title := r.nameAndTitle(row.ID, row.RomcalID, row.AuthoredName, lang)
 		out = append(out, ListItem{
 			ID:       row.ID,
-			Name:     r.name(row.ID, row.RomcalID, row.AuthoredName, lang),
+			Name:     name,
+			Title:    title,
 			Role:     row.Role,
 			ImageURL: r.imageURL(row.ImageVariants, "600"),
 		})
@@ -100,9 +108,11 @@ func (r *PostgresRepository) Get(ctx context.Context, key, lang string) (*Detail
 		return nil, err
 	}
 
+	name, title := r.nameAndTitle(row.ID, row.RomcalID, row.AuthoredName, lang)
 	d := &Detail{
 		ID:       row.ID,
-		Name:     r.name(row.ID, row.RomcalID, row.AuthoredName, lang),
+		Name:     name,
+		Title:    title,
 		Role:     row.Role,
 		ImageURL: r.imageURL(row.ImageVariants, "1200"),
 		Works:    works,

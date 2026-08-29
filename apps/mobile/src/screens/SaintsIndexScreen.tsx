@@ -88,11 +88,11 @@ export function SaintsIndexScreen({ navigation }: Props) {
                 <Text color={c.strong} fontFamily={serif} fontSize={16}>
                   {s.name}
                 </Text>
-                {s.role === 'father' && (
+                {(s.role === 'father' ? t('saints.roleFather') : s.title) ? (
                   <Text color={c.muted} fontSize={12}>
-                    {t('saints.roleFather')}
+                    {s.role === 'father' ? t('saints.roleFather') : s.title}
                   </Text>
-                )}
+                ) : null}
               </YStack>
               <MaterialCommunityIcons name="chevron-right" size={20} color={c.muted} />
             </XStack>

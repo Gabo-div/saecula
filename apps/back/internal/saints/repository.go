@@ -111,8 +111,15 @@ func (r *PostgresRepository) List(ctx context.Context, p ListParams) ([]ListItem
 		})
 	}
 
+	page, total := selectPage(all, p)
+	return page, total, nil
+}
+
+// selectPage is the pure filter → sort → paginate step over the resolved
+// catalog (no I/O), so the index's real logic is unit-testable.
+func selectPage(all []ListItem, p ListParams) ([]ListItem, int) {
 	// Filter: a search spans the whole catalog; otherwise the month narrows it.
-	filtered := all[:0:0]
+	filtered := make([]ListItem, 0, len(all))
 	q := fold(p.Query)
 	for _, it := range all {
 		if q != "" {
@@ -147,7 +154,7 @@ func (r *PostgresRepository) List(ctx context.Context, p ListParams) ([]ListItem
 	if hi > total {
 		hi = total
 	}
-	return filtered[lo:hi], total, nil
+	return filtered[lo:hi], total
 }
 
 // monthKey sorts months 1-12 in order and pushes the feast-less saints (0) last.

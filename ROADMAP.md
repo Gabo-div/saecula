@@ -15,42 +15,7 @@ Detailed roadmap: [`specs/2026-08-18-notifications-roadmap.md`](specs/2026-08-18
 
 ---
 
-## 2. Move images to our own service (off Wikimedia)
-
-**Problem.** Home backgrounds and the daily-verse art are fetched at runtime
-straight from Wikimedia Commons (`HomeScreen.tsx` `wikimedia()` +
-`daily_features.image_url`). That means hotlinking a third party: no control
-over availability, sizing, or licensing display; needs a custom `User-Agent`;
-can rate-limit or 404 without warning.
-
-**Goal.** Serve curated art from storage we control, behind stable URLs.
-
-**Approach.**
-- Curate the image set once; store originals in object storage (S3 / Cloudflare
-  R2 / Supabase Storage) with pre-generated sizes (e.g. 1200w for the hero).
-- Serve via a CDN URL or a thin backend redirect; keep licence/attribution
-  metadata alongside each asset.
-- Populate `daily_features.image_url` (column already exists) with our URLs; the
-  mobile client keeps reading `image_url` unchanged.
-- Replace the `BACKGROUNDS`/`wikimedia()` fallback in `HomeScreen.tsx` with our
-  default asset(s).
-
-**Open questions.** Which storage/CDN; do we need on-the-fly resizing or just
-pre-sized variants; how attribution is displayed in-app.
-
-**Status: done.** Home backgrounds, share images, and daily/feast-day art all
-ship from Cloudflare R2 via the `image_assets` catalog and `saecula-cli images`
-(seed/publish). Feast dates link to catalog assets (`daily_feasts.json`
-`image_id` → `daily.go` sets `daily_features.image_asset_id`), and the daily
-response carries `attribution`. No runtime Wikimedia dependency remains.
-Curated set: 17 feast paintings + 10 backgrounds; plus 49 saint portraits (38
-Doctors + 11 cited Fathers) published, catalogued, and wired to `saints.image_id`
-for the santoral/profile feature (item 5). A dev-only backend `/img` proxy
-(`IMAGE_PUBLIC_BASE`) can front R2 for clients without direct internet.
-
----
-
-## 3. Account verification & password recovery
+## 2. Account verification & password recovery
 
 **Problem.** Auth is register/login only (`internal/auth`, JWT). No email
 verification, no way to recover a forgotten password.
@@ -73,7 +38,7 @@ whether verification is mandatory before use.
 
 ---
 
-## 4. Friends & shared streaks
+## 3. Friends & shared streaks
 
 **Problem.** Streaks are solo. A social layer (friends, seeing each other's
 streaks) is a strong retention driver.
@@ -99,7 +64,7 @@ their streak".
 
 ---
 
-## 5. Concept graph, Timeline & public MCP
+## 4. Concept graph, Timeline & public MCP
 
 **Problem.** The Neo4j concept graph is thin, so graph-backed features are
 stubbed: the `graph_related` tool and cross-reference queries have little to
@@ -141,7 +106,7 @@ Remaining in this area:
 
 ---
 
-## 6. Original-language texts (Hebrew, Aramaic, Greek)
+## 5. Original-language texts (Hebrew, Aramaic, Greek)
 
 **Goal.** Add the source-language text alongside the modern translations, so a
 verse can be read in its original — Hebrew (OT), Aramaic (the Aramaic portions
@@ -177,15 +142,31 @@ whether to show morphology/interlinear or plain text first; storage size.
   honorific for A-based ordering.
 - **More guided prayers** — Stations of the Cross, Divine Mercy, Angelus.
 - **Feast art** — extend curated images beyond the current fixed feasts (rides
-  on item 2's storage/CDN work).
-- **Profile editing** — edit account profile (ties into item 3).
+  on the shipped image storage/CDN).
+- **Profile editing** — edit account profile (ties into item 2).
 
 ---
 
 ## Dependencies
 
-- Items 3 and 4 both want **email/notifications** (item 1) for their best UX
+- Items 2 and 3 both want **email/notifications** (item 1) for their best UX
   (verification links, friend-request alerts) — build the mailer/notification
   plumbing early.
-- Item 4's friend-request and streak-nudge alerts layer directly on item 1.
-- The **Feast art** backlog item depends on item 2's image storage/CDN.
+- Item 3's friend-request and streak-nudge alerts layer directly on item 1.
+- The **Feast art** backlog item depends on the shipped image storage/CDN.
+
+---
+
+## Shipped
+
+- **Own image service (off Wikimedia).** Backgrounds, share images, and
+  daily/feast art ship from Cloudflare R2 via the `image_assets` catalog and
+  `saecula-cli images` (seed/publish); the daily response carries attribution.
+  A dev-only `/img` proxy (`IMAGE_PUBLIC_BASE`) fronts R2 for clients without
+  direct internet. No runtime Wikimedia dependency remains.
+- **Saints slice of the concept graph** (see item 4 and
+  [`specs/2026-08-27-saints-graph-design.md`](specs/2026-08-27-saints-graph-design.md)) —
+  `Saint`/`Work` nodes + `CITES`/`WROTE`/scripture edges, a romcal-compatible
+  `saints` table, 49 curated portraits, the generic `/api/related` (shared with
+  the `graph_related` MCP tool), catechism-reader citations, the santoral
+  detail + Explore saints index, and the verse Related tab.

@@ -193,6 +193,15 @@ export interface SaintWork {
   title: string;
 }
 
+// A catechism paragraph's cited saints and works.
+export interface SaintCitations {
+  saints: SaintListItem[];
+  works: SaintWork[];
+}
+
+// Citations keyed by paragraph number (as a string), for a page of paragraphs.
+export type CatechismCitationsResponse = Record<string, SaintCitations>;
+
 export interface SaintDetail {
   id: string;
   romcal_id?: string;

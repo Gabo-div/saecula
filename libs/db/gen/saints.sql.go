@@ -134,6 +134,59 @@ func (q *Queries) SaintRomcalIDs(ctx context.Context) ([]*string, error) {
 	return items, nil
 }
 
+const saintsByIDs = `-- name: SaintsByIDs :many
+SELECT s.id, s.romcal_id, s.role, s.image_id,
+       ia.variants AS image_variants,
+       td.raw_content AS authored_name
+FROM saints s
+LEFT JOIN image_assets ia ON ia.id = s.image_id
+LEFT JOIN text_documents td ON td.entity_id = s.id
+     AND td.translation_id = 'saecula' AND td.language_code = $1::text
+WHERE s.id = ANY($2::text[])
+`
+
+type SaintsByIDsParams struct {
+	Lang string
+	Ids  []string
+}
+
+type SaintsByIDsRow struct {
+	ID            string
+	RomcalID      *string
+	Role          string
+	ImageID       *string
+	ImageVariants []byte
+	AuthoredName  *string
+}
+
+// Resolve a set of saints (for the citations of a catechism page).
+func (q *Queries) SaintsByIDs(ctx context.Context, arg SaintsByIDsParams) ([]SaintsByIDsRow, error) {
+	rows, err := q.db.Query(ctx, saintsByIDs, arg.Lang, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []SaintsByIDsRow
+	for rows.Next() {
+		var i SaintsByIDsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.RomcalID,
+			&i.Role,
+			&i.ImageID,
+			&i.ImageVariants,
+			&i.AuthoredName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const textTitles = `-- name: TextTitles :many
 SELECT entity_id, raw_content
 FROM text_documents

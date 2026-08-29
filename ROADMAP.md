@@ -43,10 +43,10 @@ ship from Cloudflare R2 via the `image_assets` catalog and `saecula-cli images`
 (seed/publish). Feast dates link to catalog assets (`daily_feasts.json`
 `image_id` → `daily.go` sets `daily_features.image_asset_id`), and the daily
 response carries `attribution`. No runtime Wikimedia dependency remains.
-Curated set: 17 feast paintings + 10 backgrounds; plus 38 Doctor-of-the-Church
-portraits published and catalogued, staged for the santoral/profile feature
-(item 5) — their `subject_kind`/`subject_id` ride in the manifest and get a DB
-column when that feature lands.
+Curated set: 17 feast paintings + 10 backgrounds; plus 49 saint portraits (38
+Doctors + 11 cited Fathers) published, catalogued, and wired to `saints.image_id`
+for the santoral/profile feature (item 5). A dev-only backend `/img` proxy
+(`IMAGE_PUBLIC_BASE`) can front R2 for clients without direct internet.
 
 ---
 
@@ -117,6 +117,27 @@ endpoint and `fetchTimeline` client already exist).
   `get_verses`, `search_catechism`, `get_catechism`, `graph_related`) as a
   public MCP endpoint for external hosts (Claude, etc.).
 
+**Progress (saints slice, [`specs/2026-08-27-saints-graph-design.md`](specs/2026-08-27-saints-graph-design.md)).**
+Done: `Saint`/`Work` nodes + `CITES`/`WROTE` edges seeded from the catechism
+citation catalog; `(:CatechismParagraph)-[:CITES]->(:Verse)` scripture edges;
+a thin romcal-compatible `saints` table + 49 curated portraits; a generic
+`GET /api/related?ids=&kinds=` endpoint (reused by the catechism reader's
+citation row, the verse selection sheet's Related tab, and the Explore saints
+index/detail); public MCP endpoint is mounted (`/mcp`).
+
+Remaining in this area:
+- **Other citation types as edges + labels** — councils, papal documents,
+  Denzinger, liturgical are in the catalog but not yet seeded as `CITES` edges;
+  `/api/related` labels them by id until they have resolution (and detail pages).
+- **Timeline (Explore)** — still a placeholder; saints now carry `born`/`died`,
+  so `Saint` nodes can populate it.
+- **Unify `graph_related`** — the MCP tool and `/api/related` do the same
+  traversal; fold the MCP tool onto the shared logic.
+- **Tappable related neighbors** — in the verse Related tab, only saints
+  navigate; make verse/paragraph/day neighbors open the reader/calendar.
+- **"Cited in the Catechism" on SaintDetail** — the endpoint already answers it
+  (`ids=SAINT.X&kinds=CatechismParagraph`); surface it on the profile.
+
 ---
 
 ## 6. Original-language texts (Hebrew, Aramaic, Greek)
@@ -145,8 +166,16 @@ whether to show morphology/interlinear or plain text first; storage size.
 
 ## Content & smaller backlog
 
-- **Santoral detail** — the saints calendar lists days but rows aren't
-  tappable; add a saint detail sheet like the celebrations one.
+- **Santoral detail** — *done.* Santoral rows that have a saint profile are
+  tappable → `SaintDetail` (portrait hero, dates, works); non-saint feasts stay
+  inert. Explore also has a searchable/paginated saints index.
+- **Saint bios** — `saints.json`/`saints.meta` (JSONB) is ready but carries no
+  prose bio yet; author short bios and show them on `SaintDetail`.
+- **Saint name sort** — the index sorts by the full display name, so "San
+  Agustín" sorts under S; add a sort key that ignores the San/Santo/Santa
+  honorific for A-based ordering.
+- **Saint art licensing** — Cyprian and Justin use CC-BY / CC-BY-SA portraits
+  (attributed); swap to public-domain if strict PD-only is wanted.
 - **More guided prayers** — Stations of the Cross, Divine Mercy, Angelus.
 - **Feast art** — extend curated images beyond the current fixed feasts (rides
   on item 2's storage/CDN work).

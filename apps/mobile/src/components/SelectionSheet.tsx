@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, BackHandler, ScrollView, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
+import { Alert, BackHandler, Image, ScrollView, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   interpolate,
@@ -11,15 +11,26 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, Text, View, XStack, YStack } from 'tamagui';
 
+import { fetchRelated } from '@/api/client';
 import { groupLabel } from '@/lib/verseRange';
 import { navigationRef } from '@/navigation/ref';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
-import type { SavedVerse } from '@/types/api';
+import type { RelatedNeighbor, SavedVerse } from '@/types/api';
+
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+
+const KIND_ICON: Record<string, IconName> = {
+  Saint: 'account',
+  Work: 'book-open-page-variant-outline',
+  Verse: 'book-cross',
+  CatechismParagraph: 'book-open-variant',
+  LiturgicalDay: 'calendar-star',
+};
 
 const HIGHLIGHT_COLORS = ['#F5D063', '#E88B8B', '#7BAFD4', '#8BC68B', '#B39DDB'];
 const MINI_HEIGHT = 176;
@@ -40,6 +51,40 @@ export function SelectionSheet() {
   const [tab, setTab] = useState<'saved' | 'related'>('saved');
   const [noteMode, setNoteMode] = useState(false);
   const [noteText, setNoteText] = useState('');
+
+  // Related tab: graph neighbors of the (first) selected entity, minus the
+  // adjacent-verse FOLLOWS noise. Fetched lazily when the tab is opened.
+  const [related, setRelated] = useState<RelatedNeighbor[] | null>(null);
+  const [relatedFor, setRelatedFor] = useState<string | null>(null);
+  const sourceId = items[0]?.entityId ?? null;
+
+  useEffect(() => {
+    if (tab !== 'related' || !expanded || !sourceId || relatedFor === sourceId) return;
+    setRelated(null);
+    let cancelled = false;
+    fetchRelated([sourceId])
+      .then((res) => {
+        if (cancelled) return;
+        setRelated((res[sourceId] ?? []).filter((n) => n.relation !== 'FOLLOWS'));
+        setRelatedFor(sourceId);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setRelated([]);
+        setRelatedFor(sourceId);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, expanded, sourceId, relatedFor]);
+
+  const openSaint = (id: string) => {
+    onCancel();
+    (navigationRef.navigate as (name: string, params: unknown) => void)('Explore', {
+      screen: 'SaintDetail',
+      params: { key: id },
+    });
+  };
 
   const expandedHeight = height - insets.top - 24;
   const progress = useSharedValue(0);
@@ -198,9 +243,52 @@ export function SelectionSheet() {
                 </XStack>
                 <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}>
                   {tab === 'related' ? (
-                    <Text color={c.muted} fontSize={14} text="center" mt="$6">
-                      {t('bookmarks.relatedEmpty')}
-                    </Text>
+                    related === null ? (
+                      <Spinner mt="$6" color={c.accent} />
+                    ) : related.length === 0 ? (
+                      <Text color={c.muted} fontSize={14} text="center" mt="$6">
+                        {t('bookmarks.relatedEmpty')}
+                      </Text>
+                    ) : (
+                      <YStack gap="$2">
+                        {related.map((n) => {
+                          const isSaint = n.kind === 'Saint';
+                          return (
+                            <XStack
+                              key={`${n.relation}-${n.id}`}
+                              items="center"
+                              gap="$3"
+                              p="$3"
+                              rounded="$8"
+                              bg={c.bgElevated}
+                              borderWidth={1}
+                              borderColor={c.border}
+                              onPress={isSaint ? () => openSaint(n.id) : undefined}
+                              pressStyle={isSaint ? { opacity: 0.7 } : undefined}
+                            >
+                              {isSaint && n.image_url ? (
+                                <Image
+                                  source={{ uri: n.image_url }}
+                                  style={{ width: 32, height: 32, borderRadius: 16 }}
+                                />
+                              ) : (
+                                <MaterialCommunityIcons
+                                  name={KIND_ICON[n.kind] ?? 'link-variant'}
+                                  size={22}
+                                  color={c.accentDim}
+                                />
+                              )}
+                              <Text flex={1} color={c.strong} fontSize={14} numberOfLines={1}>
+                                {n.label}
+                              </Text>
+                              {isSaint && (
+                                <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} />
+                              )}
+                            </XStack>
+                          );
+                        })}
+                      </YStack>
+                    )
                   ) : savedEntries.length === 0 ? (
                     <Text color={c.muted} fontSize={14} text="center" mt="$6">
                       {t('bookmarks.empty')}

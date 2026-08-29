@@ -193,14 +193,20 @@ export interface SaintWork {
   title: string;
 }
 
-// A catechism paragraph's cited saints and works.
-export interface SaintCitations {
-  saints: SaintListItem[];
-  works: SaintWork[];
+// --- Related (generic graph relations) --------------------------------------
+
+// One entity related to a queried id in the concept graph.
+export interface RelatedNeighbor {
+  id: string;
+  kind: string; // Saint | Work | Verse | CatechismParagraph | LiturgicalDay
+  relation: string; // CITES | WROTE | READS_* | FOLLOWS
+  outgoing: boolean; // true = queried entity → neighbor
+  label: string;
+  image_url?: string;
 }
 
-// Citations keyed by paragraph number (as a string), for a page of paragraphs.
-export type CatechismCitationsResponse = Record<string, SaintCitations>;
+// Neighbors keyed by the queried entity id, for a batch of ids.
+export type RelatedResponse = Record<string, RelatedNeighbor[]>;
 
 export interface SaintDetail {
   id: string;

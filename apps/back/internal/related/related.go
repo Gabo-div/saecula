@@ -1,0 +1,252 @@
+// Package related serves a generic "what is connected to this?" query over the
+// concept graph, for any entity id (verse, catechism paragraph, saint, …). One
+// endpoint the whole app reuses: the catechism reader (a paragraph's cited
+// saints/works), the verse selection sheet (a verse's citing paragraphs and
+// reading days), saint "cited by", and so on — with an optional kind filter.
+package related
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/go-chi/chi/v5"
+	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
+
+	"saecula/back/internal/httpx"
+	"saecula/back/internal/saints"
+)
+
+const maxIDs = 200
+
+// Neighbor is one related entity.
+type Neighbor struct {
+	ID       string `json:"id"`
+	Kind     string `json:"kind"`     // Saint | Work | Verse | CatechismParagraph | LiturgicalDay
+	Relation string `json:"relation"` // CITES | WROTE | READS_* | FOLLOWS
+	Outgoing bool   `json:"outgoing"` // true = source → neighbor
+	Label    string `json:"label"`
+	ImageURL string `json:"image_url,omitempty"`
+}
+
+// Labeler resolves saint names/portraits and work titles. Implemented by the
+// saints repository, so name/title resolution lives in one place.
+type Labeler interface {
+	SaintsByIDs(ctx context.Context, ids []string, lang string) (map[string]saints.ListItem, error)
+	Titles(ctx context.Context, ids []string, lang string) (map[string]string, error)
+}
+
+type API struct {
+	driver neo4j.DriverWithContext
+	labels Labeler
+}
+
+func NewAPI(driver neo4j.DriverWithContext, labels Labeler) *API {
+	return &API{driver: driver, labels: labels}
+}
+
+func (a *API) Pattern() string { return "/related" }
+
+func (a *API) Routes() chi.Router {
+	r := chi.NewRouter()
+	r.Get("/", a.Related)
+	return r
+}
+
+func (a *API) Related(w http.ResponseWriter, r *http.Request) {
+	ids := parseIDs(r.URL.Query().Get("ids"))
+	kinds := parseKinds(r.URL.Query().Get("kinds"))
+	lang := r.URL.Query().Get("lang")
+	if lang == "" {
+		lang = "en"
+	}
+
+	byID, err := a.related(r.Context(), ids, kinds, lang)
+	if err != nil {
+		httpx.WriteError(w, http.StatusInternalServerError, "load related")
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, byID)
+}
+
+func (a *API) related(ctx context.Context, ids []string, kinds map[string]bool, lang string) (map[string][]Neighbor, error) {
+	out := map[string][]Neighbor{}
+	if len(ids) == 0 {
+		return out, nil
+	}
+
+	const cypher = `
+		UNWIND $ids AS sid
+		MATCH (n {id: sid})-[rel]-(m)
+		RETURN sid AS source, type(rel) AS relation,
+		       startNode(rel).id = sid AS outgoing,
+		       m.id AS mid, labels(m)[0] AS kind, properties(m) AS props`
+	res, err := neo4j.ExecuteQuery(ctx, a.driver, cypher,
+		map[string]any{"ids": ids},
+		neo4j.EagerResultTransformer,
+		neo4j.ExecuteQueryWithReadersRouting(),
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	type raw struct {
+		source, relation, id, kind string
+		outgoing                   bool
+		props                      map[string]any
+	}
+	var rows []raw
+	saintIDs := map[string]bool{}
+	workIDs := map[string]bool{}
+	for _, rec := range res.Records {
+		var x raw
+		x.source, _ = str(rec, "source")
+		x.relation, _ = str(rec, "relation")
+		x.id, _ = str(rec, "mid")
+		x.kind, _ = str(rec, "kind")
+		if v, ok := rec.Get("outgoing"); ok {
+			x.outgoing, _ = v.(bool)
+		}
+		if v, ok := rec.Get("props"); ok {
+			x.props, _ = v.(map[string]any)
+		}
+		if x.id == "" || (len(kinds) > 0 && !kinds[x.kind]) {
+			continue
+		}
+		switch x.kind {
+		case "Saint":
+			saintIDs[x.id] = true
+		case "Work":
+			workIDs[x.id] = true
+		}
+		rows = append(rows, x)
+	}
+
+	saintByID, err := a.labels.SaintsByIDs(ctx, keys(saintIDs), lang)
+	if err != nil {
+		return nil, err
+	}
+	workTitles, err := a.labels.Titles(ctx, keys(workIDs), lang)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, x := range rows {
+		n := Neighbor{ID: x.id, Kind: x.kind, Relation: x.relation, Outgoing: x.outgoing}
+		switch x.kind {
+		case "Saint":
+			if s, ok := saintByID[x.id]; ok {
+				n.Label = s.Name
+				n.ImageURL = s.ImageURL
+			}
+		case "Work":
+			n.Label = workTitles[x.id]
+		default:
+			n.Label = label(x.kind, x.id, x.props)
+		}
+		if n.Label == "" {
+			n.Label = x.id
+		}
+		out[x.source] = append(out[x.source], n)
+	}
+
+	for _, ns := range out {
+		sort.SliceStable(ns, func(i, j int) bool {
+			if ns[i].Kind != ns[j].Kind {
+				return ns[i].Kind < ns[j].Kind
+			}
+			return ns[i].Label < ns[j].Label
+		})
+	}
+	return out, nil
+}
+
+// label builds a display label from a node's own properties, for kinds whose
+// name isn't stored elsewhere.
+func label(kind, id string, props map[string]any) string {
+	switch kind {
+	case "Verse":
+		book, _ := props["book"].(string)
+		ch := asInt(props["chapter"])
+		v := asInt(props["number"])
+		if book != "" && ch > 0 {
+			return fmt.Sprintf("%s %d:%d", book, ch, v)
+		}
+	case "CatechismParagraph":
+		if n := asInt(props["official_number"]); n > 0 {
+			return fmt.Sprintf("CCC %d", n)
+		}
+		return strings.Replace(id, "CCC.", "CCC ", 1)
+	case "LiturgicalDay":
+		if title, ok := props["title"].(string); ok && title != "" {
+			return title
+		}
+		if date, ok := props["date"].(string); ok {
+			return date
+		}
+	}
+	return ""
+}
+
+func parseIDs(csv string) []string {
+	seen := map[string]bool{}
+	var ids []string
+	for _, part := range strings.Split(csv, ",") {
+		p := strings.TrimSpace(part)
+		if p == "" || seen[p] {
+			continue
+		}
+		seen[p] = true
+		ids = append(ids, p)
+		if len(ids) >= maxIDs {
+			break
+		}
+	}
+	return ids
+}
+
+func parseKinds(csv string) map[string]bool {
+	kinds := map[string]bool{}
+	for _, part := range strings.Split(csv, ",") {
+		if p := strings.TrimSpace(part); p != "" {
+			kinds[p] = true
+		}
+	}
+	return kinds
+}
+
+func str(rec *neo4j.Record, key string) (string, bool) {
+	if v, ok := rec.Get(key); ok {
+		s, ok := v.(string)
+		return s, ok
+	}
+	return "", false
+}
+
+func asInt(v any) int {
+	switch n := v.(type) {
+	case int64:
+		return int(n)
+	case int:
+		return n
+	case float64:
+		return int(n)
+	}
+	if s, ok := v.(string); ok {
+		if n, err := strconv.Atoi(s); err == nil {
+			return n
+		}
+	}
+	return 0
+}
+
+func keys(m map[string]bool) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	return out
+}

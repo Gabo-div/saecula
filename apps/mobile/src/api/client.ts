@@ -23,7 +23,7 @@ import type {
   SaintsListResponse,
   SaintsListParams,
   SaintRomcalIdsResponse,
-  CatechismCitationsResponse,
+  RelatedResponse,
   SaintDetail,
   CreatedApiKey,
   CreateBookmarkGroupRequest,
@@ -231,15 +231,16 @@ export async function fetchSaints(params: SaintsListParams = {}): Promise<Saints
   return data;
 }
 
-// fetchCatechismCitations returns cited saints/works for a set of CCC paragraph
-// numbers, keyed by number — one call annotates a whole page of the reader.
-export async function fetchCatechismCitations(
-  numbers: number[],
-): Promise<CatechismCitationsResponse> {
-  if (numbers.length === 0) return {};
+// fetchRelated returns graph neighbors for one or more entity ids (verse,
+// catechism paragraph, saint, …), keyed by id, optionally filtered by kind.
+export async function fetchRelated(
+  ids: string[],
+  opts: { kinds?: string[] } = {},
+): Promise<RelatedResponse> {
+  if (ids.length === 0) return {};
   const lang = useLanguageStore.getState().language;
-  const { data } = await api.get<CatechismCitationsResponse>('/api/saints/citations', {
-    params: { lang, ccc: numbers.join(',') },
+  const { data } = await api.get<RelatedResponse>('/api/related', {
+    params: { lang, ids: ids.join(','), kinds: opts.kinds?.join(',') },
   });
   return data;
 }

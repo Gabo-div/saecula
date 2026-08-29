@@ -8,7 +8,7 @@ import { FlatList, Image, LayoutAnimation, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
 
-import { fetchCatechism, fetchCatechismCitations, searchCatechism } from '@/api/client';
+import { fetchCatechism, fetchRelated, searchCatechism } from '@/api/client';
 import {
   ReaderMiniBar,
   ReaderSearchSheet,
@@ -30,7 +30,7 @@ import { useReaderPrefs } from '@/store/readerPrefsStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
-import type { CatechismParagraph, SaintCitations } from '@/types/api';
+import type { CatechismParagraph, RelatedNeighbor } from '@/types/api';
 
 const PAGE = 50;
 const LANGS = ['en', 'es', 'la'] as const;
@@ -335,26 +335,29 @@ export function CatechismScreen({ navigation }: Props) {
   const [items, setItems] = useState<CatechismParagraph[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Cited saints/works per paragraph number ({} means fetched, none found).
-  const [citations, setCitations] = useState<Record<number, SaintCitations>>({});
+  // Cited saints/works per paragraph number ([] means fetched, none found).
+  const [citations, setCitations] = useState<Record<number, RelatedNeighbor[]>>({});
 
-  // Names/titles are localized, so drop cached citations when the language changes.
+  // Labels are localized, so drop cached citations when the language changes.
   useEffect(() => {
     setCitations({});
   }, [lang]);
 
-  // Annotate loaded paragraphs with their citations, one batched call per set of
-  // newly loaded numbers.
+  // Annotate loaded paragraphs with their cited saints/works, one batched
+  // related() call per set of newly loaded numbers.
   useEffect(() => {
     const missing = items.map((p) => p.number).filter((n) => citations[n] === undefined);
     if (missing.length === 0) return;
     let cancelled = false;
-    fetchCatechismCitations(missing)
+    fetchRelated(
+      missing.map((n) => `CCC.${n}`),
+      { kinds: ['Saint', 'Work'] },
+    )
       .then((res) => {
         if (cancelled) return;
         setCitations((prev) => {
           const next = { ...prev };
-          for (const n of missing) next[n] = res[String(n)] ?? { saints: [], works: [] };
+          for (const n of missing) next[n] = res[`CCC.${n}`] ?? [];
           return next;
         });
       })
@@ -643,11 +646,13 @@ export function CatechismScreen({ navigation }: Props) {
                 </Text>
                 {(() => {
                   const cit = citations[item.number];
-                  if (!cit || (cit.saints.length === 0 && cit.works.length === 0)) return null;
+                  if (!cit || cit.length === 0) return null;
+                  const saints = cit.filter((n) => n.kind === 'Saint');
+                  const works = cit.filter((n) => n.kind === 'Work');
                   return (
                     <XStack flexWrap="wrap" gap="$2" mt="$2.5" items="center">
                       <MaterialCommunityIcons name="format-quote-close" size={14} color={c.accentDim} />
-                      {cit.saints.map((s) => (
+                      {saints.map((s) => (
                         <XStack
                           key={s.id}
                           items="center"
@@ -674,13 +679,13 @@ export function CatechismScreen({ navigation }: Props) {
                             <MaterialCommunityIcons name="account" size={16} color={c.accentDim} />
                           )}
                           <Text color={c.strong} fontSize={12}>
-                            {s.name}
+                            {s.label}
                           </Text>
                         </XStack>
                       ))}
-                      {cit.works.map((w) => (
+                      {works.map((w) => (
                         <Text key={w.id} color={c.muted} fontSize={12} fontStyle="italic">
-                          {w.title}
+                          {w.label}
                         </Text>
                       ))}
                     </XStack>

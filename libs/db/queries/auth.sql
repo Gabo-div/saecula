@@ -33,5 +33,10 @@ UPDATE auth_codes
 SET consumed_at = now()
 WHERE id = $1 AND code_hash = $2 AND consumed_at IS NULL AND expires_at > now();
 
--- name: IncrementAuthCodeAttempts :exec
-UPDATE auth_codes SET attempts = attempts + 1 WHERE id = $1;
+-- name: IncrementAuthCodeAttempts :execrows
+UPDATE auth_codes SET attempts = attempts + 1
+WHERE id = $1 AND attempts < $2;
+
+-- name: InvalidateOtherAuthCodes :exec
+UPDATE auth_codes SET consumed_at = now()
+WHERE user_id = $1 AND purpose = $2 AND consumed_at IS NULL;

@@ -18,6 +18,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"regexp"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -108,7 +109,7 @@ func TestMain(m *testing.M) {
 	readingsGraphRepo := readings.NewNeo4jGraphRepository(driver)
 	readingsTextRepo := readings.NewPostgresTextRepository(pool)
 
-	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), testMailer)
+	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), testMailer, 1000)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleGraphRepo, bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
@@ -326,6 +327,36 @@ func TestAuthRegisterVerifyLogin(t *testing.T) {
 	}
 }
 
+func TestEmailNormalizedCaseInsensitive(t *testing.T) {
+	lower := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
+	mixed := "  " + strings.ToUpper(lower[:1]) + lower[1:] + " "
+
+	resp, raw := do(t, http.MethodPost, "/auth/register", map[string]string{
+		"email": mixed, "password": "correct-horse",
+	}, "")
+	if resp.StatusCode != http.StatusCreated {
+		t.Fatalf("register (mixed case) = %d, want 201 (%s)", resp.StatusCode, raw)
+	}
+	created := decode[registerResponse](t, raw)
+	if created.User.Email != lower {
+		t.Fatalf("stored email = %q, want normalized %q", created.User.Email, lower)
+	}
+
+	code := testMailer.codeFor(t, lower)
+	resp, raw = do(t, http.MethodPost, "/auth/verify/confirm", map[string]string{"email": mixed, "code": code}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("verify/confirm (mixed case) = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+
+	// A differently-cased email at login time still resolves to the same account.
+	resp, raw = do(t, http.MethodPost, "/auth/login", map[string]string{
+		"email": strings.ToUpper(lower), "password": "correct-horse",
+	}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("login (upper case) = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+}
+
 func TestPasswordResetInvalidatesOldTokens(t *testing.T) {
 	email := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
 	do(t, http.MethodPost, "/auth/register", map[string]string{"email": email, "password": "correct-horse"}, "")
@@ -335,6 +366,13 @@ func TestPasswordResetInvalidatesOldTokens(t *testing.T) {
 		t.Fatalf("verify/confirm = %d, want 200 (%s)", resp.StatusCode, raw)
 	}
 	oldToken := decode[authResponse](t, raw).Token
+
+	// The middleware tolerates a small clock-skew grace between the token's
+	// issue time and password_changed_at (see auth.clockSkewGrace), so a
+	// reset that lands inside that window wouldn't yet invalidate oldToken.
+	// Sleep past it so this test exercises genuine revocation, not the
+	// grace window itself.
+	time.Sleep(2200 * time.Millisecond)
 
 	resp, raw = do(t, http.MethodPost, "/auth/password/forgot", map[string]string{"email": email}, "")
 	if resp.StatusCode != http.StatusOK {
@@ -366,13 +404,22 @@ func TestPasswordResetInvalidatesOldTokens(t *testing.T) {
 	}
 }
 
-func TestVerifyRequestCooldown(t *testing.T) {
+func TestVerifyRequestCooldownDoesNotResend(t *testing.T) {
 	email := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
 	do(t, http.MethodPost, "/auth/register", map[string]string{"email": email, "password": "correct-horse"}, "")
+	firstCode := testMailer.codeFor(t, email)
 
+	// An immediate resend is on cooldown, but the response is still the
+	// generic 200 — a 429 here would let a caller distinguish "this account
+	// exists and just got a code" from "this email doesn't exist" by calling
+	// twice in a row. The cooldown's real effect (no new code) is verified
+	// by the captured email staying exactly what registration sent.
 	resp, raw := do(t, http.MethodPost, "/auth/verify/request", map[string]string{"email": email}, "")
-	if resp.StatusCode != http.StatusTooManyRequests {
-		t.Fatalf("immediate resend = %d, want 429 (%s)", resp.StatusCode, raw)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("resend on cooldown = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+	if got := testMailer.codeFor(t, email); got != firstCode {
+		t.Fatalf("resend on cooldown sent a new code: got %s, want unchanged %s", got, firstCode)
 	}
 
 	// An unknown email is still a generic 200 (no enumeration).

@@ -29,6 +29,12 @@ type Config struct {
 	ResendAPIKey string
 	EmailFrom    string
 
+	// Rate limit (per remote address) on the three endpoints that send
+	// email — Register, VerifyRequest, PasswordForgot — to bound outbound
+	// mail volume and Resend cost/deliverability risk, independent of the
+	// per-account 60s resend cooldown.
+	AuthEmailRatePerMin int
+
 	// AI chat (Ask). Chat is enabled only when GeminiAPIKey is set; otherwise
 	// the endpoint is mounted but returns 503.
 	GeminiAPIKey        string
@@ -64,6 +70,8 @@ func Load() (*Config, error) {
 
 		ResendAPIKey: getEnv("RESEND_API_KEY", ""),
 		EmailFrom:    getEnv("EMAIL_FROM", "Saecula <onboarding@saecula.app>"),
+
+		AuthEmailRatePerMin: getEnvInt("AUTH_EMAIL_RATE_PER_MIN", 10),
 
 		GeminiAPIKey:        getEnv("GEMINI_API_KEY", ""),
 		ChatModel:           getEnv("CHAT_MODEL", "googleai/gemini-flash-latest"),

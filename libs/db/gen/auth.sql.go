@@ -120,12 +120,36 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (GetUserByEm
 	return i, err
 }
 
-const incrementAuthCodeAttempts = `-- name: IncrementAuthCodeAttempts :exec
-UPDATE auth_codes SET attempts = attempts + 1 WHERE id = $1
+const incrementAuthCodeAttempts = `-- name: IncrementAuthCodeAttempts :execrows
+UPDATE auth_codes SET attempts = attempts + 1
+WHERE id = $1 AND attempts < $2
 `
 
-func (q *Queries) IncrementAuthCodeAttempts(ctx context.Context, id string) error {
-	_, err := q.db.Exec(ctx, incrementAuthCodeAttempts, id)
+type IncrementAuthCodeAttemptsParams struct {
+	ID       string
+	Attempts int32
+}
+
+func (q *Queries) IncrementAuthCodeAttempts(ctx context.Context, arg IncrementAuthCodeAttemptsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, incrementAuthCodeAttempts, arg.ID, arg.Attempts)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const invalidateOtherAuthCodes = `-- name: InvalidateOtherAuthCodes :exec
+UPDATE auth_codes SET consumed_at = now()
+WHERE user_id = $1 AND purpose = $2 AND consumed_at IS NULL
+`
+
+type InvalidateOtherAuthCodesParams struct {
+	UserID  string
+	Purpose string
+}
+
+func (q *Queries) InvalidateOtherAuthCodes(ctx context.Context, arg InvalidateOtherAuthCodesParams) error {
+	_, err := q.db.Exec(ctx, invalidateOtherAuthCodes, arg.UserID, arg.Purpose)
 	return err
 }
 

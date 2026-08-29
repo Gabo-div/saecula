@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strings"
 	"time"
@@ -17,8 +18,9 @@ func init() {
 	// jwt's default TimePrecision truncates iat/exp to whole seconds, which
 	// would make any token issued in the same wall-clock second as a users
 	// row write (registration, password reset) impossible to order correctly
-	// against that row's timestamp. Matching precision keeps the ordering
-	// exact instead of racy.
+	// against that row's timestamp. Matching precision removes truncation as
+	// a source of false rejections; clockSkewGrace (below) separately
+	// tolerates real clock drift between this process and Postgres.
 	jwt.TimePrecision = time.Microsecond
 }
 
@@ -28,6 +30,13 @@ const (
 	ctxKeyUserID contextKey = "saecula.user_id"
 	ctxKeyEmail  contextKey = "saecula.email"
 )
+
+// clockSkewGrace tolerates drift between the app server's and Postgres's
+// clocks when comparing a token's issue time against password_changed_at.
+// A token has to be stale by more than this to be rejected — the revocation
+// window only weakens by this amount, which is immaterial against the
+// threat (a leaked token from before a password change) it defends.
+const clockSkewGrace = 2 * time.Second
 
 // Claims is the JWT payload issued at login/registration.
 type Claims struct {
@@ -111,8 +120,8 @@ func (tm *TokenManager) Validate(tokenString string) (*Claims, error) {
 
 // Middleware returns a chi/net-http middleware that rejects requests
 // without a valid Bearer token and injects the authenticated user's ID and
-// email into the request context. It only needs a TokenValidator, so tests
-// can inject a stub.
+// email into the request context. Both dependencies are interfaces, so
+// tests can inject stubs for either.
 func Middleware(validator TokenValidator, checker PasswordChangeChecker) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -134,7 +143,12 @@ func Middleware(validator TokenValidator, checker PasswordChangeChecker) func(ht
 			}
 
 			changedAt, err := checker.PasswordChangedAt(r.Context(), claims.Subject)
-			if err != nil || claims.IssuedAt == nil || claims.IssuedAt.Before(changedAt) {
+			if err != nil {
+				slog.Error("password changed at lookup", "error", err)
+				httpx.WriteError(w, http.StatusInternalServerError, "internal error")
+				return
+			}
+			if claims.IssuedAt == nil || claims.IssuedAt.Add(clockSkewGrace).Before(changedAt) {
 				httpx.WriteError(w, http.StatusUnauthorized, "invalid or expired token")
 				return
 			}

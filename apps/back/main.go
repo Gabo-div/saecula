@@ -125,7 +125,7 @@ func run() error {
 	}
 
 	// --- APIs ---------------------------------------------------------------
-	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), mail)
+	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), mail, cfg.AuthEmailRatePerMin)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleGraphRepo, bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)

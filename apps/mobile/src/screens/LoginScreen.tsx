@@ -55,6 +55,7 @@ export function LoginScreen() {
         const status = (e as { response?: { status?: number } })?.response?.status;
         if (mode === 'login' && status === 403) {
           setMode('verify');
+          setError(t('login.emailNotVerified'));
           return;
         }
         setError(errorMessage(e, t('login.connectionFailed')));
@@ -66,8 +67,8 @@ export function LoginScreen() {
       try {
         await confirmVerifyCode(email.trim(), code.trim());
         // Success: authStore now holds the session and App.tsx re-renders.
-      } catch (e: unknown) {
-        setError(errorMessage(e, t('login.invalidCode')));
+      } catch {
+        setError(t('login.invalidCode'));
       }
     });
 
@@ -98,8 +99,8 @@ export function LoginScreen() {
         setPassword('');
         setCode('');
         setNewPassword('');
-      } catch (e: unknown) {
-        setError(errorMessage(e, t('login.invalidCode')));
+      } catch {
+        setError(t('login.invalidCode'));
       }
     });
 

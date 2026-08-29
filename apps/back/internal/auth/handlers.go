@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/mail"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -13,19 +14,41 @@ import (
 
 	"saecula/back/internal/httpx"
 	"saecula/back/internal/mailer"
+	"saecula/back/internal/ratelimit"
 )
 
 // API serves /auth. All collaborators are injected as interfaces, so
 // storage, token strategy, and mail delivery are swappable.
 type API struct {
-	users  UserRepository
-	tokens TokenIssuer
-	codes  CodeRepository
-	mail   mailer.Mailer
+	users   UserRepository
+	tokens  TokenIssuer
+	codes   CodeRepository
+	mail    mailer.Mailer
+	limiter *ratelimit.Window
 }
 
-func NewAPI(users UserRepository, tokens TokenIssuer, codes CodeRepository, mail mailer.Mailer) *API {
-	return &API{users: users, tokens: tokens, codes: codes, mail: mail}
+func NewAPI(users UserRepository, tokens TokenIssuer, codes CodeRepository, mail mailer.Mailer, emailRatePerMin int) *API {
+	return &API{users: users, tokens: tokens, codes: codes, mail: mail, limiter: ratelimit.New(emailRatePerMin)}
+}
+
+// dummyPasswordHash is a real bcrypt hash of an arbitrary password, compared
+// against on an unknown-email login so a nonexistent account costs the same
+// wall-clock time as a wrong password on a real one.
+var dummyPasswordHash = mustHash("saecula-timing-oracle-dummy-password")
+
+func mustHash(password string) string {
+	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		panic(err)
+	}
+	return string(hash)
+}
+
+// normalizeEmail canonicalizes an email address for storage and lookup:
+// lowercased, trimmed. Applied consistently everywhere an email is read
+// from a request, so casing never creates a duplicate identity.
+func normalizeEmail(email string) string {
+	return strings.ToLower(strings.TrimSpace(email))
 }
 
 func (a *API) Pattern() string { return "/auth" }
@@ -83,6 +106,11 @@ func (a *API) Register(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
+	if !a.limiter.Allow(r.RemoteAddr) {
+		httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
+		return
+	}
+	req.Email = normalizeEmail(req.Email)
 	if _, err := mail.ParseAddress(req.Email); err != nil {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid email address")
 		return
@@ -112,8 +140,6 @@ func (a *API) Register(w http.ResponseWriter, r *http.Request) {
 
 	if err := a.sendCode(r.Context(), user, CodePurposeVerify, "Verify your email"); err != nil {
 		slog.Error("send verify code", "error", err)
-		httpx.WriteError(w, http.StatusInternalServerError, "internal error")
-		return
 	}
 
 	httpx.WriteJSON(w, http.StatusCreated, registerResponse{User: toUserDTO(user)})
@@ -125,10 +151,11 @@ func (a *API) Login(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
+	req.Email = normalizeEmail(req.Email)
 
 	user, err := a.users.ByEmail(r.Context(), req.Email)
 	if errors.Is(err, ErrUserNotFound) {
-		// Same response as a bad password: don't leak which emails exist.
+		bcrypt.CompareHashAndPassword([]byte(dummyPasswordHash), []byte(req.Password)) //nolint:errcheck // dummy compare purely to burn equivalent time; result is never meaningful
 		httpx.WriteError(w, http.StatusUnauthorized, "invalid credentials")
 		return
 	}
@@ -157,6 +184,11 @@ func (a *API) VerifyRequest(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
+	if !a.limiter.Allow(r.RemoteAddr) {
+		httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
+		return
+	}
+	req.Email = normalizeEmail(req.Email)
 
 	user, err := a.users.ByEmail(r.Context(), req.Email)
 	if err != nil {
@@ -170,7 +202,10 @@ func (a *API) VerifyRequest(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if a.onCooldown(r.Context(), user.ID, CodePurposeVerify) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "please wait before requesting another code")
+		// Same generic 200 as the unknown-email and already-verified cases
+		// above: a distinct cooldown response would let a caller learn that
+		// an account exists by requesting twice in a row.
+		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 		return
 	}
 
@@ -188,6 +223,7 @@ func (a *API) VerifyConfirm(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
+	req.Email = normalizeEmail(req.Email)
 
 	user, err := a.users.ByEmail(r.Context(), req.Email)
 	if err != nil {
@@ -216,6 +252,11 @@ func (a *API) PasswordForgot(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
+	if !a.limiter.Allow(r.RemoteAddr) {
+		httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
+		return
+	}
+	req.Email = normalizeEmail(req.Email)
 
 	user, err := a.users.ByEmail(r.Context(), req.Email)
 	if err != nil {
@@ -224,7 +265,10 @@ func (a *API) PasswordForgot(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if a.onCooldown(r.Context(), user.ID, CodePurposeReset) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "please wait before requesting another code")
+		// Same generic 200 as the unknown-email case above: a distinct
+		// cooldown response would let a caller learn that an account exists
+		// by requesting twice in a row.
+		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 		return
 	}
 
@@ -242,6 +286,7 @@ func (a *API) PasswordReset(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
+	req.Email = normalizeEmail(req.Email)
 	if len(req.NewPassword) < 8 {
 		httpx.WriteError(w, http.StatusBadRequest, "password must be at least 8 characters")
 		return
@@ -290,8 +335,11 @@ func (a *API) sendCode(ctx context.Context, user *User, purpose CodePurpose, sub
 // (e.g. already consumed) is never on cooldown.
 func (a *API) onCooldown(ctx context.Context, userID string, purpose CodePurpose) bool {
 	active, err := a.codes.Active(ctx, userID, purpose)
-	if err != nil {
+	if errors.Is(err, ErrNoActiveCode) {
 		return false
+	}
+	if err != nil {
+		return true // fail closed: a DB problem shouldn't silently disable the cooldown
 	}
 	return time.Since(active.CreatedAt) < codeResendCooldown
 }

@@ -16,7 +16,6 @@ import (
 	"saecula/db/gen"
 )
 
-//nolint:unused // consumed by Task 6 (PostgresCodeRepository) and Task 9 (handlers)
 const (
 	codeTTL            = 15 * time.Minute
 	codeResendCooldown = 60 * time.Second
@@ -125,10 +124,21 @@ func (r *PostgresCodeRepository) Consume(ctx context.Context, userID string, pur
 		return fmt.Errorf("consume auth code: %w", err)
 	}
 	if rows == 0 {
-		if incErr := r.q.IncrementAuthCodeAttempts(ctx, active.ID); incErr != nil {
+		// Conditioned on attempts < maxCodeAttempts in the SQL itself, so
+		// concurrent wrong guesses can't push the counter past the cap no
+		// matter how many land in the same race window — the read above is
+		// just a fast-path that skips the round-trip once already capped.
+		if _, incErr := r.q.IncrementAuthCodeAttempts(ctx, gen.IncrementAuthCodeAttemptsParams{ID: active.ID, Attempts: maxCodeAttempts}); incErr != nil {
 			return fmt.Errorf("increment auth code attempts: %w", incErr)
 		}
 		return ErrInvalidCode
+	}
+
+	// A successful consume invalidates any other still-active code for this
+	// (user, purpose) — otherwise an older, unconsumed code from an earlier
+	// resend stays a live credential for the rest of its TTL.
+	if err := r.q.InvalidateOtherAuthCodes(ctx, gen.InvalidateOtherAuthCodesParams{UserID: userID, Purpose: string(purpose)}); err != nil {
+		return fmt.Errorf("invalidate other auth codes: %w", err)
 	}
 	return nil
 }

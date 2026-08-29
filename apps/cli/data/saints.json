@@ -197,7 +197,11 @@
         }
       }
     ],
-    "names": null
+    "names": {
+      "en": "Saint Basil the Great, Bishop and Doctor of the Church",
+      "es": "San Basilio Magno, obispo y doctor de la Iglesia",
+      "la": "Sanctus Basilius Magnus, episcopus et doctor Ecclesiae"
+    }
   },
   {
     "id": "SAINT.GREGORY_NAZIANZEN",
@@ -207,7 +211,11 @@
     "died": 390,
     "image_id": "gregory-of-nazianzus",
     "works": [],
-    "names": null
+    "names": {
+      "en": "Saint Gregory Nazianzen, Bishop and Doctor of the Church",
+      "es": "San Gregorio Nacianceno, obispo y doctor de la Iglesia",
+      "la": "Sanctus Gregorius Nazianzenus, episcopus et doctor Ecclesiae"
+    }
   },
   {
     "id": "SAINT.ATHANASIUS",

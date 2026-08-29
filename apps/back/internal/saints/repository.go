@@ -58,23 +58,28 @@ func (r *PostgresRepository) imageURL(raw []byte, width string) string {
 	return r.imageBase + "/" + key
 }
 
-// nameAndTitle resolves the display name and, for romcal saints, splits off the
-// office/rank that follows the first comma ("San Agustín de Hipona, obispo y
-// doctor de la Iglesia" → "San Agustín de Hipona" + "obispo y doctor de la
-// Iglesia"). Authored names (the non-romcal saints) carry no title.
+// nameAndTitle resolves the display name and splits off the office/rank that
+// follows the first comma ("San Agustín de Hipona, obispo y doctor de la
+// Iglesia" → name + "obispo y doctor de la Iglesia"). An authored name wins
+// over romcal — used both for saints romcal doesn't cover and for the two who
+// share a combined feast (Basil, Gregory Nazianzen), so each gets its own
+// entry instead of the shared feast name.
 func (r *PostgresRepository) nameAndTitle(id string, romcalID, authored *string, lang string) (string, string) {
+	raw := ""
 	if authored != nil && *authored != "" {
-		return *authored, ""
-	}
-	if romcalID != nil && *romcalID != "" {
+		raw = *authored
+	} else if romcalID != nil && *romcalID != "" {
 		if n, ok := r.names.NameByID(lang, *romcalID); ok {
-			if i := strings.Index(n, ", "); i >= 0 {
-				return n[:i], n[i+2:]
-			}
-			return n, ""
+			raw = n
 		}
 	}
-	return id, ""
+	if raw == "" {
+		return id, ""
+	}
+	if i := strings.Index(raw, ", "); i >= 0 {
+		return raw[:i], raw[i+2:]
+	}
+	return raw, ""
 }
 
 func (r *PostgresRepository) List(ctx context.Context, lang string) ([]ListItem, error) {

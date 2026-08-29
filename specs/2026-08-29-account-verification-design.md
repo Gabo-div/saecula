@@ -31,10 +31,11 @@ password reset, with a shared code-delivery mechanism for both.
 
 ## Data model
 
-New migration `apps/back/migrations/013_email_verification.sql` (idempotent,
-plain numbered SQL, no migration tool — matches existing migrations):
+New migration `libs/db/migrations/013_email_verification.sql` (goose-style
+numbered SQL, applied by `schemadb.Migrate` — matches existing migrations):
 
 ```sql
+-- +goose Up
 ALTER TABLE users
   ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT false,
   ADD COLUMN IF NOT EXISTS password_changed_at timestamptz NOT NULL DEFAULT now();
@@ -201,11 +202,13 @@ export interface PasswordResetRequest {
   code, cooldown blocks a resend within 60s.
 - Go unit tests for the middleware's password-change check: token issued
   before `password_changed_at` is rejected, token issued after is accepted.
-- `integration_test.go`: the shared `authToken(t)` helper changes to
-  register, read the plaintext code directly from `auth_codes` via the
-  test's own `pool` (no mailer involved in tests — inject a no-op `Mailer` in
-  the test server setup), call `verify/confirm`, and return that token. Every
-  other test file that calls `authToken(t)` needs no changes.
+- `integration_test.go`: `TestMain` wires a `CapturingMailer` test double
+  (records the last `(to, body)` it was asked to send; the code is never
+  persisted in plaintext, only its hash, so the test recovers it from the
+  outgoing email body via a regexp) in place of `ResendMailer`. The shared
+  `authToken(t)` helper changes to register, pull the code out of the
+  captured email, call `verify/confirm`, and return that token. Every other
+  test file that calls `authToken(t)` needs no changes.
 - New integration cases: register → login before verifying → `403`; register
   → verify → login → `200`; forgot → reset → old token rejected, new login
   works.

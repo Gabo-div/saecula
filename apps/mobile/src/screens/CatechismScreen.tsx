@@ -4,11 +4,11 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, LayoutAnimation, ScrollView } from 'react-native';
+import { FlatList, Image, LayoutAnimation, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
 
-import { fetchCatechism, searchCatechism } from '@/api/client';
+import { fetchCatechism, fetchCatechismCitations, searchCatechism } from '@/api/client';
 import {
   ReaderMiniBar,
   ReaderSearchSheet,
@@ -30,7 +30,7 @@ import { useReaderPrefs } from '@/store/readerPrefsStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
-import type { CatechismParagraph } from '@/types/api';
+import type { CatechismParagraph, SaintCitations } from '@/types/api';
 
 const PAGE = 50;
 const LANGS = ['en', 'es', 'la'] as const;
@@ -335,6 +335,45 @@ export function CatechismScreen({ navigation }: Props) {
   const [items, setItems] = useState<CatechismParagraph[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Cited saints/works per paragraph number ({} means fetched, none found).
+  const [citations, setCitations] = useState<Record<number, SaintCitations>>({});
+
+  // Names/titles are localized, so drop cached citations when the language changes.
+  useEffect(() => {
+    setCitations({});
+  }, [lang]);
+
+  // Annotate loaded paragraphs with their citations, one batched call per set of
+  // newly loaded numbers.
+  useEffect(() => {
+    const missing = items.map((p) => p.number).filter((n) => citations[n] === undefined);
+    if (missing.length === 0) return;
+    let cancelled = false;
+    fetchCatechismCitations(missing)
+      .then((res) => {
+        if (cancelled) return;
+        setCitations((prev) => {
+          const next = { ...prev };
+          for (const n of missing) next[n] = res[String(n)] ?? { saints: [], works: [] };
+          return next;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [items, citations, lang]);
+
+  // Saint profiles live on the Explore stack; jump there cross-tab.
+  const openSaint = useCallback(
+    (id: string) => {
+      (navigation.navigate as (name: string, params: unknown) => void)('Explore', {
+        screen: 'SaintDetail',
+        params: { key: id },
+      });
+    },
+    [navigation],
+  );
   const hasMore = useRef(true);
   const nextFrom = useRef(section.from);
   const inFlight = useRef(false);
@@ -602,6 +641,51 @@ export function CatechismScreen({ navigation }: Props) {
                     {item.text}
                   </Text>
                 </Text>
+                {(() => {
+                  const cit = citations[item.number];
+                  if (!cit || (cit.saints.length === 0 && cit.works.length === 0)) return null;
+                  return (
+                    <XStack flexWrap="wrap" gap="$2" mt="$2.5" items="center">
+                      <MaterialCommunityIcons name="format-quote-close" size={14} color={c.accentDim} />
+                      {cit.saints.map((s) => (
+                        <XStack
+                          key={s.id}
+                          items="center"
+                          gap="$1.5"
+                          pl="$1"
+                          pr="$2.5"
+                          py="$1"
+                          rounded="$10"
+                          bg={c.bgElevated}
+                          borderWidth={1}
+                          borderColor={c.border}
+                          onPress={(e) => {
+                            (e as { stopPropagation?: () => void }).stopPropagation?.();
+                            openSaint(s.id);
+                          }}
+                          pressStyle={{ opacity: 0.7 }}
+                        >
+                          {s.image_url ? (
+                            <Image
+                              source={{ uri: s.image_url }}
+                              style={{ width: 20, height: 20, borderRadius: 10 }}
+                            />
+                          ) : (
+                            <MaterialCommunityIcons name="account" size={16} color={c.accentDim} />
+                          )}
+                          <Text color={c.strong} fontSize={12}>
+                            {s.name}
+                          </Text>
+                        </XStack>
+                      ))}
+                      {cit.works.map((w) => (
+                        <Text key={w.id} color={c.muted} fontSize={12} fontStyle="italic">
+                          {w.title}
+                        </Text>
+                      ))}
+                    </XStack>
+                  );
+                })()}
               </View>
             );
           }}

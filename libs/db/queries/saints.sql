@@ -25,6 +25,17 @@ WHERE s.id = sqlc.arg(key)::text OR s.romcal_id = sqlc.arg(key)::text
 ORDER BY s.id
 LIMIT 1;
 
+-- name: SaintsByIDs :many
+-- Resolve a set of saints (for the citations of a catechism page).
+SELECT s.id, s.romcal_id, s.role, s.image_id,
+       ia.variants AS image_variants,
+       td.raw_content AS authored_name
+FROM saints s
+LEFT JOIN image_assets ia ON ia.id = s.image_id
+LEFT JOIN text_documents td ON td.entity_id = s.id
+     AND td.translation_id = 'saecula' AND td.language_code = sqlc.arg(lang)::text
+WHERE s.id = ANY(sqlc.arg(ids)::text[]);
+
 -- name: SaintRomcalIDs :many
 -- The romcal day ids that map to a saint, so the santoral can make only those
 -- rows tappable (feasts of the Lord/Mary have none).

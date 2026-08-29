@@ -4,7 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -190,6 +192,131 @@ func (r *PostgresRepository) RomcalIDs(ctx context.Context) ([]string, error) {
 		}
 	}
 	return out, nil
+}
+
+// CitationsFor returns, per catechism paragraph number, the saints and works it
+// cites — resolved to names/titles/images. One graph query for the whole page,
+// then a batch resolve of the distinct saints and work titles.
+func (r *PostgresRepository) CitationsFor(ctx context.Context, cccNums []int, lang string) (map[int]Citations, error) {
+	out := map[int]Citations{}
+	if len(cccNums) == 0 {
+		return out, nil
+	}
+	ids := make([]string, len(cccNums))
+	for i, n := range cccNums {
+		ids[i] = fmt.Sprintf("CCC.%d", n)
+	}
+
+	const cypher = `
+		UNWIND $ids AS cid
+		MATCH (p:CatechismParagraph {id: cid})-[:CITES]->(x)
+		WHERE x:Saint OR x:Work
+		RETURN p.id AS pid, x.id AS xid, labels(x)[0] AS kind`
+	res, err := neo4j.ExecuteQuery(ctx, r.driver, cypher,
+		map[string]any{"ids": ids},
+		neo4j.EagerResultTransformer,
+		neo4j.ExecuteQueryWithReadersRouting(),
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	saintIDsByPara := map[int][]string{}
+	workIDsByPara := map[int][]string{}
+	saintIDSet := map[string]bool{}
+	workIDSet := map[string]bool{}
+	for _, rec := range res.Records {
+		pid, _ := rec.Get("pid")
+		xid, _ := rec.Get("xid")
+		kind, _ := rec.Get("kind")
+		ps, _ := pid.(string)
+		xs, _ := xid.(string)
+		ks, _ := kind.(string)
+		n, err := strconv.Atoi(strings.TrimPrefix(ps, "CCC."))
+		if err != nil || xs == "" {
+			continue
+		}
+		switch ks {
+		case "Saint":
+			saintIDsByPara[n] = append(saintIDsByPara[n], xs)
+			saintIDSet[xs] = true
+		case "Work":
+			workIDsByPara[n] = append(workIDsByPara[n], xs)
+			workIDSet[xs] = true
+		}
+	}
+
+	saintByID, err := r.resolveSaints(ctx, keys(saintIDSet), lang)
+	if err != nil {
+		return nil, err
+	}
+	titleByID, err := r.titles(ctx, keys(workIDSet), lang)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, n := range cccNums {
+		var c Citations
+		for _, id := range saintIDsByPara[n] {
+			if s, ok := saintByID[id]; ok {
+				c.Saints = append(c.Saints, s)
+			}
+		}
+		for _, id := range workIDsByPara[n] {
+			title := titleByID[id]
+			if title == "" {
+				title = id
+			}
+			c.Works = append(c.Works, Work{ID: id, Title: title})
+		}
+		sort.Slice(c.Saints, func(i, j int) bool { return fold(c.Saints[i].Name) < fold(c.Saints[j].Name) })
+		sort.Slice(c.Works, func(i, j int) bool { return fold(c.Works[i].Title) < fold(c.Works[j].Title) })
+		if len(c.Saints) > 0 || len(c.Works) > 0 {
+			out[n] = c
+		}
+	}
+	return out, nil
+}
+
+// resolveSaints resolves a set of saint ids to compact list items (id, name, image).
+func (r *PostgresRepository) resolveSaints(ctx context.Context, ids []string, lang string) (map[string]ListItem, error) {
+	byID := map[string]ListItem{}
+	if len(ids) == 0 {
+		return byID, nil
+	}
+	rows, err := r.q.SaintsByIDs(ctx, gen.SaintsByIDsParams{Ids: ids, Lang: lang})
+	if err != nil {
+		return nil, err
+	}
+	for _, row := range rows {
+		name, _ := r.nameAndTitle(row.ID, row.RomcalID, row.AuthoredName, lang)
+		byID[row.ID] = ListItem{ID: row.ID, Name: name, Role: row.Role, ImageURL: r.imageURL(row.ImageVariants, "600")}
+	}
+	return byID, nil
+}
+
+// titles resolves authored localized titles for a set of entity ids.
+func (r *PostgresRepository) titles(ctx context.Context, ids []string, lang string) (map[string]string, error) {
+	byID := map[string]string{}
+	if len(ids) == 0 {
+		return byID, nil
+	}
+	rows, err := r.q.TextTitles(ctx, gen.TextTitlesParams{Ids: ids, Lang: lang})
+	if err != nil {
+		return nil, err
+	}
+	for _, row := range rows {
+		byID[row.EntityID] = row.RawContent
+	}
+	return byID, nil
+}
+
+func keys(m map[string]bool) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	return out
 }
 
 func (r *PostgresRepository) Get(ctx context.Context, key, lang string) (*Detail, error) {

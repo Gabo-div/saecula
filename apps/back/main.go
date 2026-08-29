@@ -131,7 +131,8 @@ func run() error {
 	imagesAPI := images.NewAPI(images.NewPostgresRepository(pool, cfg.ImageBaseURL))
 	saintsRepo := saints.NewPostgresRepository(pool, driver, cfg.ImageBaseURL, calendarAPI)
 	saintsAPI := saints.NewAPI(saintsRepo)
-	relatedAPI := related.NewAPI(driver, saintsRepo)
+	relatedSvc := related.NewService(driver, saintsRepo)
+	relatedAPI := related.NewAPI(relatedSvc)
 
 	// AI assistant ("Ask"): Genkit runs the agent; the tools read the app's
 	// own content and graph. Disabled (503) when no Gemini key is set.
@@ -139,7 +140,7 @@ func run() error {
 	tools := mcptools.Register(genkitApp, mcptools.Deps{
 		Scripture: bibleTextRepo,
 		Pool:      pool,
-		Neo4j:     driver,
+		Related:   relatedSvc,
 	})
 
 	// The tools are pure reads over our own stores, so they serve external MCP

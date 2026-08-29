@@ -23,6 +23,12 @@ type Config struct {
 	JWTSecret     []byte
 	JWTExpiration time.Duration
 
+	// Email (Resend). Empty ResendAPIKey means dev mode: the mailer logs
+	// instead of sending, so verify/reset flows still work locally without a
+	// real account. Both are required when APP_ENV=production.
+	ResendAPIKey string
+	EmailFrom    string
+
 	// AI chat (Ask). Chat is enabled only when GeminiAPIKey is set; otherwise
 	// the endpoint is mounted but returns 503.
 	GeminiAPIKey        string
@@ -56,6 +62,9 @@ func Load() (*Config, error) {
 		JWTSecret:     []byte(getEnv("JWT_SECRET", "")),
 		JWTExpiration: 24 * time.Hour,
 
+		ResendAPIKey: getEnv("RESEND_API_KEY", ""),
+		EmailFrom:    getEnv("EMAIL_FROM", "Saecula <onboarding@saecula.app>"),
+
 		GeminiAPIKey:        getEnv("GEMINI_API_KEY", ""),
 		ChatModel:           getEnv("CHAT_MODEL", "googleai/gemini-flash-latest"),
 		ChatMaxToolIters:    getEnvInt("CHAT_MAX_TOOL_ITERS", 5),
@@ -73,6 +82,10 @@ func Load() (*Config, error) {
 			return nil, fmt.Errorf("JWT_SECRET must be set in production")
 		}
 		cfg.JWTSecret = []byte("saecula-insecure-dev-secret-change-me")
+	}
+
+	if cfg.ResendAPIKey == "" && os.Getenv("APP_ENV") == "production" {
+		return nil, fmt.Errorf("RESEND_API_KEY must be set in production")
 	}
 
 	if v := os.Getenv("JWT_EXPIRATION"); v != "" {

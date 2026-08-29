@@ -73,7 +73,8 @@ export function SaintDetailScreen({ navigation, route }: Props) {
   }
 
   const dates = lifespan(saint.born, saint.died);
-  const office = saint.title || (saint.role === 'father' ? t('saints.roleFather') : '');
+  const office =
+    saint.title || (saint.role === 'father' ? t('saints.roleFather') : t('saints.roleSaint'));
   const heroH = Math.min(Math.round(width * 1.08), 460);
 
   return (

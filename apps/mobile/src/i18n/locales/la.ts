@@ -115,6 +115,7 @@ const la: typeof en = {
     title: 'Sancti',
     exploreCardBody: 'Patres et Doctores Ecclesiae',
     roleFather: 'Pater Ecclesiae',
+    roleSaint: 'Sanctus',
     works: 'Opera',
     loadError: 'Sancti onerari non potuerunt',
     noDetail: 'Nullae adhuc notitiae de hoc sancto.',

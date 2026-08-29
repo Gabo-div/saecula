@@ -90,7 +90,8 @@ export function SaintsIndexScreen({ navigation }: Props) {
 
   const renderItem = useCallback(
     ({ item: s }: { item: SaintListItem }) => {
-      const subtitle = s.role === 'father' ? t('saints.roleFather') : s.title;
+      const subtitle =
+        s.role === 'father' ? t('saints.roleFather') : s.title || t('saints.roleSaint');
       return (
         <XStack
           items="center"

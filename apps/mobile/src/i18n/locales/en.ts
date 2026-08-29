@@ -114,6 +114,7 @@ const en: Translations = {
     title: 'Saints',
     exploreCardBody: 'Fathers and Doctors of the Church',
     roleFather: 'Church Father',
+    roleSaint: 'Saint',
     works: 'Works',
     loadError: 'Could not load the saints',
     noDetail: 'No details for this saint yet.',
@@ -351,6 +352,7 @@ export interface Translations {
     title: string;
     exploreCardBody: string;
     roleFather: string;
+    roleSaint: string;
     works: string;
     loadError: string;
     noDetail: string;

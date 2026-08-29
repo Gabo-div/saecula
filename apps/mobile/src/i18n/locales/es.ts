@@ -114,6 +114,7 @@ const es: typeof en = {
     title: 'Santos',
     exploreCardBody: 'Padres y Doctores de la Iglesia',
     roleFather: 'Padre de la Iglesia',
+    roleSaint: 'Santo',
     works: 'Obras',
     loadError: 'No se pudieron cargar los santos',
     noDetail: 'Aún no hay detalles de este santo.',

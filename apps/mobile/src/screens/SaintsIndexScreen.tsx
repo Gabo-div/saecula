@@ -113,7 +113,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}
-        style={{ flexGrow: 0 }}
+        style={{ flexGrow: 0, flexShrink: 0 }}
       >
         {[t('saints.monthAll'), ...monthLabels].map((label, i) => {
           const selected = month === i;
@@ -152,7 +152,10 @@ export function SaintsIndexScreen({ navigation }: Props) {
         </View>
       )}
       {saints && (
-        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 4, paddingBottom: 40, gap: 8 }}>
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ padding: 16, paddingTop: 4, paddingBottom: 40, gap: 8 }}
+        >
           {filtered.length === 0 && (
             <Text color={c.muted} text="center" mt="$6">
               {t('saints.noResults')}

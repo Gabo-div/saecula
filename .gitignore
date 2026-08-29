@@ -26,6 +26,9 @@ docs/__pycache__/
 # playwright-mcp session artifacts
 .playwright-mcp/
 
+# codegraph index (local, regenerable via `codegraph init`)
+.codegraph/
+
 # editors / os
 .idea/
 .vscode/

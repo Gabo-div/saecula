@@ -168,6 +168,20 @@ export interface SaintListItem {
 
 export interface SaintsListResponse {
   saints: SaintListItem[];
+  total: number;
+  offset: number;
+  limit: number;
+  has_more: boolean;
+}
+
+export type SaintSort = 'name' | 'feast';
+
+export interface SaintsListParams {
+  q?: string;
+  month?: number; // 1-12; 0/undefined = any
+  sort?: SaintSort;
+  limit?: number;
+  offset?: number;
 }
 
 export interface SaintWork {

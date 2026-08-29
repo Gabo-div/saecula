@@ -8,6 +8,8 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strconv"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 
@@ -48,9 +50,28 @@ type Detail struct {
 	Works    []Work `json:"works"`
 }
 
+// ListParams are the query controls for the saints index.
+type ListParams struct {
+	Lang   string
+	Query  string // name search; when set, month is ignored
+	Month  int    // 1-12 feast filter; 0 = any
+	Sort   string // "name" (default) | "feast"
+	Limit  int
+	Offset int
+}
+
+// Page is one slice of the index plus the totals the client needs to paginate.
+type Page struct {
+	Saints  []ListItem `json:"saints"`
+	Total   int        `json:"total"`
+	Offset  int        `json:"offset"`
+	Limit   int        `json:"limit"`
+	HasMore bool       `json:"has_more"`
+}
+
 // Repository is the saints data source.
 type Repository interface {
-	List(ctx context.Context, lang string) ([]ListItem, error)
+	List(ctx context.Context, p ListParams) ([]ListItem, int, error)
 	Get(ctx context.Context, key, lang string) (*Detail, error)
 }
 
@@ -77,12 +98,41 @@ func lang(r *http.Request) string {
 }
 
 func (a *API) List(w http.ResponseWriter, r *http.Request) {
-	items, err := a.repo.List(r.Context(), lang(r))
+	p := ListParams{
+		Lang:   lang(r),
+		Query:  strings.TrimSpace(r.URL.Query().Get("q")),
+		Month:  atoiClamp(r.URL.Query().Get("month"), 0, 0, 12),
+		Sort:   r.URL.Query().Get("sort"),
+		Limit:  atoiClamp(r.URL.Query().Get("limit"), 20, 1, 50),
+		Offset: atoiClamp(r.URL.Query().Get("offset"), 0, 0, 1<<30),
+	}
+	items, total, err := a.repo.List(r.Context(), p)
 	if err != nil {
 		httpx.WriteError(w, http.StatusInternalServerError, "load saints")
 		return
 	}
-	httpx.WriteJSON(w, http.StatusOK, map[string]any{"saints": items})
+	httpx.WriteJSON(w, http.StatusOK, Page{
+		Saints:  items,
+		Total:   total,
+		Offset:  p.Offset,
+		Limit:   p.Limit,
+		HasMore: p.Offset+len(items) < total,
+	})
+}
+
+// atoiClamp parses s, falling back to def, then clamps to [min, max].
+func atoiClamp(s string, def, min, max int) int {
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		n = def
+	}
+	if n < min {
+		n = min
+	}
+	if n > max {
+		n = max
+	}
+	return n
 }
 
 func (a *API) Get(w http.ResponseWriter, r *http.Request) {

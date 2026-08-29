@@ -21,6 +21,7 @@ import type {
   SavedVersesResponse,
   SavedVerse,
   SaintsListResponse,
+  SaintsListParams,
   SaintDetail,
   CreatedApiKey,
   CreateBookmarkGroupRequest,
@@ -218,10 +219,13 @@ export async function fetchCalendarYear(year: number): Promise<CalendarYearRespo
   return data;
 }
 
-// fetchSaints loads the curated saints index (Doctors + Fathers), localized.
-export async function fetchSaints(): Promise<SaintsListResponse> {
+// fetchSaints loads one page of the curated saints index (Doctors + Fathers).
+// Search, month filter, sort and pagination all run on the backend.
+export async function fetchSaints(params: SaintsListParams = {}): Promise<SaintsListResponse> {
   const lang = useLanguageStore.getState().language;
-  const { data } = await api.get<SaintsListResponse>('/api/saints', { params: { lang } });
+  const { data } = await api.get<SaintsListResponse>('/api/saints', {
+    params: { lang, ...params },
+  });
   return data;
 }
 

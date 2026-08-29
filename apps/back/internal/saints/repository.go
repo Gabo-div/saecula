@@ -6,10 +6,12 @@ import (
 	"errors"
 	"sort"
 	"strings"
+	"unicode"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
+	"golang.org/x/text/unicode/norm"
 
 	"saecula/db/gen"
 )
@@ -82,21 +84,24 @@ func (r *PostgresRepository) nameAndTitle(id string, romcalID, authored *string,
 	return raw, ""
 }
 
-func (r *PostgresRepository) List(ctx context.Context, lang string) ([]ListItem, error) {
-	rows, err := r.q.ListSaints(ctx, lang)
+// List resolves the whole curated catalog (names come from romcal / authored
+// text, not a single column), then filters, sorts, and paginates in memory —
+// the set is small and fixed, so a page is served without a per-name SQL search.
+func (r *PostgresRepository) List(ctx context.Context, p ListParams) ([]ListItem, int, error) {
+	rows, err := r.q.ListSaints(ctx, p.Lang)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
-	out := make([]ListItem, 0, len(rows))
+	all := make([]ListItem, 0, len(rows))
 	for _, row := range rows {
-		name, title := r.nameAndTitle(row.ID, row.RomcalID, row.AuthoredName, lang)
+		name, title := r.nameAndTitle(row.ID, row.RomcalID, row.AuthoredName, p.Lang)
 		month := 0
 		if row.RomcalID != nil {
 			if m, ok := r.names.FeastMonthByID(*row.RomcalID); ok {
 				month = m
 			}
 		}
-		out = append(out, ListItem{
+		all = append(all, ListItem{
 			ID:         row.ID,
 			Name:       name,
 			Title:      title,
@@ -105,7 +110,64 @@ func (r *PostgresRepository) List(ctx context.Context, lang string) ([]ListItem,
 			ImageURL:   r.imageURL(row.ImageVariants, "600"),
 		})
 	}
-	return out, nil
+
+	// Filter: a search spans the whole catalog; otherwise the month narrows it.
+	filtered := all[:0:0]
+	q := fold(p.Query)
+	for _, it := range all {
+		if q != "" {
+			if strings.Contains(fold(it.Name), q) {
+				filtered = append(filtered, it)
+			}
+			continue
+		}
+		if p.Month == 0 || it.FeastMonth == p.Month {
+			filtered = append(filtered, it)
+		}
+	}
+
+	// Sort: calendar order when asked, else alphabetical. Non-romcal saints
+	// (month 0) sort after the twelve months.
+	sort.SliceStable(filtered, func(i, j int) bool {
+		if p.Sort == "feast" {
+			mi, mj := monthKey(filtered[i].FeastMonth), monthKey(filtered[j].FeastMonth)
+			if mi != mj {
+				return mi < mj
+			}
+		}
+		return fold(filtered[i].Name) < fold(filtered[j].Name)
+	})
+
+	total := len(filtered)
+	lo := p.Offset
+	if lo > total {
+		lo = total
+	}
+	hi := lo + p.Limit
+	if hi > total {
+		hi = total
+	}
+	return filtered[lo:hi], total, nil
+}
+
+// monthKey sorts months 1-12 in order and pushes the feast-less saints (0) last.
+func monthKey(m int) int {
+	if m == 0 {
+		return 13
+	}
+	return m
+}
+
+// fold lowercases and strips accents so "agustin" matches "Agustín".
+func fold(s string) string {
+	var b strings.Builder
+	for _, ru := range norm.NFD.String(strings.ToLower(s)) {
+		if unicode.Is(unicode.Mn, ru) {
+			continue
+		}
+		b.WriteRune(ru)
+	}
+	return b.String()
 }
 
 func (r *PostgresRepository) Get(ctx context.Context, key, lang string) (*Detail, error) {

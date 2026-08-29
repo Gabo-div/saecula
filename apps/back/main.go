@@ -20,6 +20,7 @@ import (
 	"saecula/back/internal/config"
 	"saecula/back/internal/db"
 	"saecula/back/internal/images"
+	"saecula/back/internal/mailer"
 	"saecula/back/internal/mcpapi"
 	"saecula/back/internal/mcptools"
 	"saecula/back/internal/readings"
@@ -115,8 +116,16 @@ func run() error {
 	bookmarksRepo := bookmarks.NewPostgresRepository(pool)
 	apiKeyRepo := apikeys.NewPostgresRepository(pool)
 
+	var mail mailer.Mailer
+	if cfg.ResendAPIKey == "" {
+		mail = mailer.NewLoggingMailer()
+		slog.Warn("no RESEND_API_KEY: verification/reset emails are logged, not sent")
+	} else {
+		mail = mailer.NewResendMailer(cfg.ResendAPIKey, cfg.EmailFrom)
+	}
+
 	// --- APIs ---------------------------------------------------------------
-	authAPI := auth.NewAPI(userRepo, tokens)
+	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), mail)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleGraphRepo, bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
@@ -169,7 +178,7 @@ func run() error {
 	// --- HTTP server --------------------------------------------------------
 	srv := server.New(server.Config{
 		Addr:           cfg.HTTPAddr,
-		AuthMiddleware: auth.Middleware(tokens),
+		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     publicAPIs,
 		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI},
 	})

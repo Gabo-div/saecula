@@ -12,6 +12,16 @@ import (
 	"saecula/back/internal/httpx"
 )
 
+func init() {
+	// password_changed_at is a Postgres timestamptz (microsecond precision).
+	// jwt's default TimePrecision truncates iat/exp to whole seconds, which
+	// would make any token issued in the same wall-clock second as a users
+	// row write (registration, password reset) impossible to order correctly
+	// against that row's timestamp. Matching precision keeps the ordering
+	// exact instead of racy.
+	jwt.TimePrecision = time.Microsecond
+}
+
 type contextKey string
 
 const (
@@ -35,6 +45,13 @@ type TokenIssuer interface {
 // this interface only.
 type TokenValidator interface {
 	Validate(tokenString string) (*Claims, error)
+}
+
+// PasswordChangeChecker looks up when a user's password last changed, so the
+// middleware can reject tokens issued before that moment (password reset
+// invalidates every outstanding session).
+type PasswordChangeChecker interface {
+	PasswordChangedAt(ctx context.Context, userID string) (time.Time, error)
 }
 
 // TokenService combines both sides for components that need the full
@@ -96,7 +113,7 @@ func (tm *TokenManager) Validate(tokenString string) (*Claims, error) {
 // without a valid Bearer token and injects the authenticated user's ID and
 // email into the request context. It only needs a TokenValidator, so tests
 // can inject a stub.
-func Middleware(validator TokenValidator) func(http.Handler) http.Handler {
+func Middleware(validator TokenValidator, checker PasswordChangeChecker) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			header := r.Header.Get("Authorization")
@@ -112,6 +129,12 @@ func Middleware(validator TokenValidator) func(http.Handler) http.Handler {
 
 			claims, err := validator.Validate(parts[1])
 			if err != nil {
+				httpx.WriteError(w, http.StatusUnauthorized, "invalid or expired token")
+				return
+			}
+
+			changedAt, err := checker.PasswordChangedAt(r.Context(), claims.Subject)
+			if err != nil || claims.IssuedAt == nil || claims.IssuedAt.Before(changedAt) {
 				httpx.WriteError(w, http.StatusUnauthorized, "invalid or expired token")
 				return
 			}

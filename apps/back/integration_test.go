@@ -17,6 +17,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"regexp"
+	"sync"
 	"testing"
 	"time"
 
@@ -34,6 +36,43 @@ import (
 )
 
 var testServer *httptest.Server
+var testMailer = newCapturingMailer()
+
+// CapturingMailer is a test double: it records the last email sent to each
+// address so tests can recover the plaintext code (never persisted anywhere
+// — only its hash is stored).
+type CapturingMailer struct {
+	mu   sync.Mutex
+	last map[string]string // email -> body
+}
+
+func newCapturingMailer() *CapturingMailer {
+	return &CapturingMailer{last: map[string]string{}}
+}
+
+func (m *CapturingMailer) Send(_ context.Context, to, _ string, body string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.last[to] = body
+	return nil
+}
+
+func (m *CapturingMailer) codeFor(t *testing.T, email string) string {
+	t.Helper()
+	m.mu.Lock()
+	body, ok := m.last[email]
+	m.mu.Unlock()
+	if !ok {
+		t.Fatalf("no email captured for %s", email)
+	}
+	match := codeRegexp.FindStringSubmatch(body)
+	if match == nil {
+		t.Fatalf("no 6-digit code found in captured body: %q", body)
+	}
+	return match[1]
+}
+
+var codeRegexp = regexp.MustCompile(`\b(\d{6})\b`)
 
 func TestMain(m *testing.M) {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
@@ -69,7 +108,7 @@ func TestMain(m *testing.M) {
 	readingsGraphRepo := readings.NewNeo4jGraphRepository(driver)
 	readingsTextRepo := readings.NewPostgresTextRepository(pool)
 
-	authAPI := auth.NewAPI(userRepo, tokens)
+	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), testMailer)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleGraphRepo, bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
@@ -84,7 +123,7 @@ func TestMain(m *testing.M) {
 
 	srv := server.New(server.Config{
 		Addr:           "127.0.0.1:0",
-		AuthMiddleware: auth.Middleware(tokens),
+		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     []server.API{authAPI},
 		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI},
 	})
@@ -139,9 +178,9 @@ func decode[T any](t *testing.T, raw []byte) T {
 	return v
 }
 
-// authToken registers a throwaway user and returns a Bearer token for the
-// protected endpoints. A fresh email keeps re-runs green against a
-// persistent database.
+// authToken registers a throwaway user, verifies it via the captured email
+// code, and returns a Bearer token for the protected endpoints. A fresh
+// email keeps re-runs green against a persistent database.
 func authToken(t *testing.T) string {
 	t.Helper()
 	email := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
@@ -151,11 +190,19 @@ func authToken(t *testing.T) string {
 	if resp.StatusCode != http.StatusCreated {
 		t.Fatalf("authToken register = %d (%s)", resp.StatusCode, raw)
 	}
-	created := decode[authResponse](t, raw)
-	if created.Token == "" {
-		t.Fatalf("authToken got empty token: %+v", created)
+
+	code := testMailer.codeFor(t, email)
+	resp, raw = do(t, http.MethodPost, "/auth/verify/confirm", map[string]string{
+		"email": email, "code": code,
+	}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("authToken verify/confirm = %d (%s)", resp.StatusCode, raw)
 	}
-	return created.Token
+	confirmed := decode[authResponse](t, raw)
+	if confirmed.Token == "" {
+		t.Fatalf("authToken got empty token: %+v", confirmed)
+	}
+	return confirmed.Token
 }
 
 // ---------------------------------------------------------------------------
@@ -165,6 +212,14 @@ func authToken(t *testing.T) string {
 type authResponse struct {
 	Token string `json:"token"`
 	User  struct {
+		ID            string `json:"id"`
+		Email         string `json:"email"`
+		EmailVerified bool   `json:"email_verified"`
+	} `json:"user"`
+}
+
+type registerResponse struct {
+	User struct {
 		ID    string `json:"id"`
 		Email string `json:"email"`
 	} `json:"user"`
@@ -181,18 +236,18 @@ func TestHealth(t *testing.T) {
 	}
 }
 
-func TestAuthRegisterLogin(t *testing.T) {
+func TestAuthRegisterVerifyLogin(t *testing.T) {
 	email := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
 
-	// Register succeeds and returns a token.
+	// Register succeeds but returns no token — the account is unverified.
 	resp, raw := do(t, http.MethodPost, "/auth/register", map[string]string{
 		"email": email, "password": "correct-horse",
 	}, "")
 	if resp.StatusCode != http.StatusCreated {
 		t.Fatalf("register = %d, want 201 (%s)", resp.StatusCode, raw)
 	}
-	created := decode[authResponse](t, raw)
-	if created.Token == "" || created.User.ID == "" || created.User.Email != email {
+	created := decode[registerResponse](t, raw)
+	if created.User.ID == "" || created.User.Email != email {
 		t.Fatalf("register payload malformed: %+v", created)
 	}
 
@@ -204,7 +259,36 @@ func TestAuthRegisterLogin(t *testing.T) {
 		t.Fatalf("duplicate register = %d, want 409 (%s)", resp.StatusCode, raw)
 	}
 
-	// Login with the right password works.
+	// Login before verifying is blocked.
+	resp, raw = do(t, http.MethodPost, "/auth/login", map[string]string{
+		"email": email, "password": "correct-horse",
+	}, "")
+	if resp.StatusCode != http.StatusForbidden {
+		t.Fatalf("login before verify = %d, want 403 (%s)", resp.StatusCode, raw)
+	}
+
+	// Confirming the emailed code verifies and logs in.
+	code := testMailer.codeFor(t, email)
+	resp, raw = do(t, http.MethodPost, "/auth/verify/confirm", map[string]string{
+		"email": email, "code": code,
+	}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("verify/confirm = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+	confirmed := decode[authResponse](t, raw)
+	if confirmed.Token == "" || !confirmed.User.EmailVerified {
+		t.Fatalf("verify/confirm payload malformed: %+v", confirmed)
+	}
+
+	// A wrong code is rejected without leaking why.
+	resp, raw = do(t, http.MethodPost, "/auth/verify/confirm", map[string]string{
+		"email": email, "code": "000000",
+	}, "")
+	if resp.StatusCode != http.StatusBadRequest {
+		t.Fatalf("wrong code = %d, want 400 (%s)", resp.StatusCode, raw)
+	}
+
+	// Login now works.
 	resp, raw = do(t, http.MethodPost, "/auth/login", map[string]string{
 		"email": email, "password": "correct-horse",
 	}, "")
@@ -239,6 +323,62 @@ func TestAuthRegisterLogin(t *testing.T) {
 				t.Fatalf("register %s = %d, want 400 (%s)", tc.name, resp.StatusCode, raw)
 			}
 		})
+	}
+}
+
+func TestPasswordResetInvalidatesOldTokens(t *testing.T) {
+	email := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
+	do(t, http.MethodPost, "/auth/register", map[string]string{"email": email, "password": "correct-horse"}, "")
+	code := testMailer.codeFor(t, email)
+	resp, raw := do(t, http.MethodPost, "/auth/verify/confirm", map[string]string{"email": email, "code": code}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("verify/confirm = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+	oldToken := decode[authResponse](t, raw).Token
+
+	resp, raw = do(t, http.MethodPost, "/auth/password/forgot", map[string]string{"email": email}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("password/forgot = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+	resetCode := testMailer.codeFor(t, email)
+
+	resp, raw = do(t, http.MethodPost, "/auth/password/reset", map[string]string{
+		"email": email, "code": resetCode, "new_password": "new-correct-horse",
+	}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("password/reset = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+
+	// The pre-reset token is now rejected by any protected endpoint.
+	resp, _ = do(t, http.MethodGet, "/api/timeline?start_year=0&end_year=100", nil, oldToken)
+	if resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("old token after reset = %d, want 401", resp.StatusCode)
+	}
+
+	// Old password no longer works; new one does.
+	resp, _ = do(t, http.MethodPost, "/auth/login", map[string]string{"email": email, "password": "correct-horse"}, "")
+	if resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("login with old password = %d, want 401", resp.StatusCode)
+	}
+	resp, raw = do(t, http.MethodPost, "/auth/login", map[string]string{"email": email, "password": "new-correct-horse"}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("login with new password = %d, want 200 (%s)", resp.StatusCode, raw)
+	}
+}
+
+func TestVerifyRequestCooldown(t *testing.T) {
+	email := fmt.Sprintf("itest-%d@example.com", time.Now().UnixNano())
+	do(t, http.MethodPost, "/auth/register", map[string]string{"email": email, "password": "correct-horse"}, "")
+
+	resp, raw := do(t, http.MethodPost, "/auth/verify/request", map[string]string{"email": email}, "")
+	if resp.StatusCode != http.StatusTooManyRequests {
+		t.Fatalf("immediate resend = %d, want 429 (%s)", resp.StatusCode, raw)
+	}
+
+	// An unknown email is still a generic 200 (no enumeration).
+	resp, raw = do(t, http.MethodPost, "/auth/verify/request", map[string]string{"email": "nobody@example.com"}, "")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("verify/request unknown email = %d, want 200 (%s)", resp.StatusCode, raw)
 	}
 }
 

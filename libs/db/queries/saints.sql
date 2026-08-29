@@ -25,6 +25,11 @@ WHERE s.id = sqlc.arg(key)::text OR s.romcal_id = sqlc.arg(key)::text
 ORDER BY s.id
 LIMIT 1;
 
+-- name: SaintRomcalIDs :many
+-- The romcal day ids that map to a saint, so the santoral can make only those
+-- rows tappable (feasts of the Lord/Mary have none).
+SELECT DISTINCT romcal_id FROM saints WHERE romcal_id IS NOT NULL ORDER BY romcal_id;
+
 -- name: TextTitles :many
 -- Authored localized titles/names for a set of entity ids (works or saints).
 SELECT entity_id, raw_content

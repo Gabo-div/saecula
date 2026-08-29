@@ -35,6 +35,17 @@ type ApiKeyUsage struct {
 	Errors int32
 }
 
+type AuthCode struct {
+	ID         string
+	UserID     string
+	Purpose    string
+	CodeHash   string
+	ExpiresAt  time.Time
+	ConsumedAt pgtype.Timestamptz
+	Attempts   int32
+	CreatedAt  time.Time
+}
+
 type ChatConversation struct {
 	ID        string
 	UserID    string
@@ -94,10 +105,12 @@ type TextDocument struct {
 }
 
 type User struct {
-	ID           string
-	Email        string
-	PasswordHash string
-	CreatedAt    pgtype.Timestamp
+	ID                string
+	Email             string
+	PasswordHash      string
+	CreatedAt         pgtype.Timestamp
+	EmailVerified     bool
+	PasswordChangedAt time.Time
 }
 
 type UserSavedVerse struct {

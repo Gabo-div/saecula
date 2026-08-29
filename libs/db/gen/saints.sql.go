@@ -108,6 +108,32 @@ func (q *Queries) SaintByKey(ctx context.Context, arg SaintByKeyParams) (SaintBy
 	return i, err
 }
 
+const saintRomcalIDs = `-- name: SaintRomcalIDs :many
+SELECT DISTINCT romcal_id FROM saints WHERE romcal_id IS NOT NULL ORDER BY romcal_id
+`
+
+// The romcal day ids that map to a saint, so the santoral can make only those
+// rows tappable (feasts of the Lord/Mary have none).
+func (q *Queries) SaintRomcalIDs(ctx context.Context) ([]*string, error) {
+	rows, err := q.db.Query(ctx, saintRomcalIDs)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []*string
+	for rows.Next() {
+		var romcal_id *string
+		if err := rows.Scan(&romcal_id); err != nil {
+			return nil, err
+		}
+		items = append(items, romcal_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const textTitles = `-- name: TextTitles :many
 SELECT entity_id, raw_content
 FROM text_documents

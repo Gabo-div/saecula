@@ -170,6 +170,21 @@ func fold(s string) string {
 	return b.String()
 }
 
+// RomcalIDs lists the distinct romcal day ids that have a saint profile.
+func (r *PostgresRepository) RomcalIDs(ctx context.Context) ([]string, error) {
+	rows, err := r.q.SaintRomcalIDs(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]string, 0, len(rows))
+	for _, p := range rows {
+		if p != nil {
+			out = append(out, *p)
+		}
+	}
+	return out, nil
+}
+
 func (r *PostgresRepository) Get(ctx context.Context, key, lang string) (*Detail, error) {
 	row, err := r.q.SaintByKey(ctx, gen.SaintByKeyParams{Key: key, Lang: lang})
 	if errors.Is(err, pgx.ErrNoRows) {

@@ -6,7 +6,7 @@ import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Spinner, Text, View, XStack, YStack } from 'tamagui';
 
-import { fetchCalendarYear } from '@/api/client';
+import { fetchCalendarYear, fetchSaintRomcalIds } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
@@ -52,6 +52,14 @@ export function SaintsScreen({ navigation }: Props) {
   const [days, setDays] = useState<Record<string, Celebration[]> | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Calendar day ids that have a saint profile — only those rows link to detail.
+  const [saintIds, setSaintIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    fetchSaintRomcalIds()
+      .then((ids) => setSaintIds(new Set(ids)))
+      .catch(() => setSaintIds(new Set()));
+  }, []);
 
   const year = viewMonth.getUTCFullYear();
 
@@ -177,39 +185,44 @@ export function SaintsScreen({ navigation }: Props) {
 
               {/* Celebrations that day */}
               <YStack flex={1} gap="$2">
-                {e.cels.map((cel, i) => (
-                  <XStack
-                    key={`${cel.id}-${i}`}
-                    gap="$2"
-                    items="flex-start"
-                    onPress={() => navigation.navigate('SaintDetail', { key: cel.id })}
-                    pressStyle={{ opacity: 0.6 }}
-                  >
-                    <View
-                      width={8}
-                      height={8}
-                      rounded={4}
-                      mt={7}
-                      bg={liturgicalColor(cel.colors[0])}
-                    />
-                    <YStack flex={1}>
-                      <Text color={c.text} fontFamily={serif} fontSize={15} lineHeight={20}>
-                        {cel.name}
-                      </Text>
-                      <XStack gap="$2" items="center">
-                        <Text color={c.muted} fontSize={11}>
-                          {cel.rank_name}
+                {e.cels.map((cel, i) => {
+                  const hasSaint = saintIds.has(cel.id);
+                  return (
+                    <XStack
+                      key={`${cel.id}-${i}`}
+                      gap="$2"
+                      items="flex-start"
+                      onPress={hasSaint ? () => navigation.navigate('SaintDetail', { key: cel.id }) : undefined}
+                      pressStyle={hasSaint ? { opacity: 0.6 } : undefined}
+                    >
+                      <View
+                        width={8}
+                        height={8}
+                        rounded={4}
+                        mt={7}
+                        bg={liturgicalColor(cel.colors[0])}
+                      />
+                      <YStack flex={1}>
+                        <Text color={c.text} fontFamily={serif} fontSize={15} lineHeight={20}>
+                          {cel.name}
                         </Text>
-                        {cel.optional && (
-                          <Text color={c.muted} fontSize={11} fontStyle="italic">
-                            · {t('calendar.optional')}
+                        <XStack gap="$2" items="center">
+                          <Text color={c.muted} fontSize={11}>
+                            {cel.rank_name}
                           </Text>
-                        )}
-                      </XStack>
-                    </YStack>
-                    <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} style={{ marginTop: 2 }} />
-                  </XStack>
-                ))}
+                          {cel.optional && (
+                            <Text color={c.muted} fontSize={11} fontStyle="italic">
+                              · {t('calendar.optional')}
+                            </Text>
+                          )}
+                        </XStack>
+                      </YStack>
+                      {hasSaint && (
+                        <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} style={{ marginTop: 2 }} />
+                      )}
+                    </XStack>
+                  );
+                })}
               </YStack>
             </XStack>
           ))}

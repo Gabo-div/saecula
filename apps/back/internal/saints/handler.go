@@ -73,6 +73,7 @@ type Page struct {
 type Repository interface {
 	List(ctx context.Context, p ListParams) ([]ListItem, int, error)
 	Get(ctx context.Context, key, lang string) (*Detail, error)
+	RomcalIDs(ctx context.Context) ([]string, error)
 }
 
 type API struct {
@@ -86,8 +87,20 @@ func (a *API) Pattern() string { return "/saints" }
 func (a *API) Routes() chi.Router {
 	r := chi.NewRouter()
 	r.Get("/", a.List)
+	r.Get("/romcal-ids", a.RomcalIDs)
 	r.Get("/{key}", a.Get)
 	return r
+}
+
+// RomcalIDs returns the calendar day ids that have a saint profile, so the
+// santoral can link only real saints (not feasts of the Lord/Mary).
+func (a *API) RomcalIDs(w http.ResponseWriter, r *http.Request) {
+	ids, err := a.repo.RomcalIDs(r.Context())
+	if err != nil {
+		httpx.WriteError(w, http.StatusInternalServerError, "load saint ids")
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"romcal_ids": ids})
 }
 
 func lang(r *http.Request) string {

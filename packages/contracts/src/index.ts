@@ -174,6 +174,10 @@ export interface SaintsListResponse {
   has_more: boolean;
 }
 
+export interface SaintRomcalIdsResponse {
+  romcal_ids: string[];
+}
+
 export type SaintSort = 'name' | 'feast';
 
 export interface SaintsListParams {

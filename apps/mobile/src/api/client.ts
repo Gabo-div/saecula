@@ -22,6 +22,7 @@ import type {
   SavedVerse,
   SaintsListResponse,
   SaintsListParams,
+  SaintRomcalIdsResponse,
   SaintDetail,
   CreatedApiKey,
   CreateBookmarkGroupRequest,
@@ -227,6 +228,13 @@ export async function fetchSaints(params: SaintsListParams = {}): Promise<Saints
     params: { lang, ...params },
   });
   return data;
+}
+
+// fetchSaintRomcalIds returns the calendar day ids that have a saint profile,
+// so the santoral can make only those rows tappable.
+export async function fetchSaintRomcalIds(): Promise<string[]> {
+  const { data } = await api.get<SaintRomcalIdsResponse>('/api/saints/romcal-ids');
+  return data.romcal_ids;
 }
 
 // fetchSaint loads one saint's profile by our id (SAINT.*) or a romcal day id

@@ -94,7 +94,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
               {saint.name}
             </Text>
             {!!saint.title && (
-              <Text color={c.muted} fontSize={14} text="center">
+              <Text color={c.muted} fontSize={12} text="center" textTransform="uppercase" letterSpacing={0.6}>
                 {saint.title}
               </Text>
             )}
@@ -105,7 +105,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
             )}
             {saint.role === 'father' && (
               <View px="$3" py="$1" rounded="$10" bg={c.chip}>
-                <Text color={c.accent} fontSize={12}>
+                <Text color={c.accent} fontSize={11} textTransform="uppercase" letterSpacing={0.5}>
                   {t('saints.roleFather')}
                 </Text>
               </View>

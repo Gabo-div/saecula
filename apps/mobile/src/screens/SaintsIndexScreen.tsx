@@ -89,7 +89,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
                   {s.name}
                 </Text>
                 {(s.role === 'father' ? t('saints.roleFather') : s.title) ? (
-                  <Text color={c.muted} fontSize={12}>
+                  <Text color={c.muted} fontSize={11} textTransform="uppercase" letterSpacing={0.5}>
                     {s.role === 'father' ? t('saints.roleFather') : s.title}
                   </Text>
                 ) : null}

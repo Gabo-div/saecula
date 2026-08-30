@@ -81,130 +81,130 @@ function BookPicker({
   return (
     <Sheet visible={visible} onClose={close} grabber={false} maxHeight="85%" padBottom={8}>
       <XStack items="center" px="$4" py="$3" gap="$3">
-            {step === 'chapter' && (
-              <MaterialCommunityIcons
-                name="chevron-left"
-                size={26}
-                color={c.accent}
-                onPress={() => setStep('book')}
-              />
-            )}
-            <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
-              {step === 'book'
-                ? t('bible.bookAndVersion')
-                : (pickedBook ? `${pickedBook.name} — ` : '') + t('bible.chapter')}
-            </Text>
-            <View ml="auto">
-              <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={close} />
-            </View>
-          </XStack>
-          <Separator borderColor={c.border} />
+        {step === 'chapter' && (
+          <MaterialCommunityIcons
+            name="chevron-left"
+            size={26}
+            color={c.accent}
+            onPress={() => setStep('book')}
+          />
+        )}
+        <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
+          {step === 'book'
+            ? t('bible.bookAndVersion')
+            : (pickedBook ? `${pickedBook.name} — ` : '') + t('bible.chapter')}
+        </Text>
+        <View ml="auto">
+          <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={close} />
+        </View>
+      </XStack>
+      <Separator borderColor={c.border} />
 
-          {step === 'book' ? (
-            <>
-              {/* Version selector */}
-              {translations.length > 0 && (
-                <YStack px="$4" py="$3" gap="$2">
-                  <Text color={c.muted} fontSize={11} letterSpacing={2}>
-                    {t('bible.version').toUpperCase()}
-                  </Text>
-                  <XStack gap="$2" flexWrap="wrap">
-                    {translations.map((t) => {
-                      const active =
-                        translationId === t.id || (translationId === '' && translations.length === 1);
-                      return (
-                        <XStack
-                          key={`${t.id}-${t.language_code}`}
-                          px="$3"
-                          py="$2"
-                          rounded={18}
-                          bg={active ? c.accent : 'transparent'}
-                          borderWidth={1}
-                          borderColor={active ? c.accent : c.border}
-                          onPress={() => setTranslation(t.id)}
-                          pressStyle={{ opacity: 0.7 }}
-                        >
-                          <Text color={active ? c.bg : c.strong} fontSize={12}>
-                            {t.id.replace(/_/g, ' ').toUpperCase()} · {t.language_code.toUpperCase()}
-                          </Text>
-                        </XStack>
-                      );
-                    })}
-                  </XStack>
-                </YStack>
-              )}
-              <Separator borderColor={c.border} />
-
-              <FlatList
-                data={rows}
-                keyExtractor={(row, i) => (row.type === 'book' ? row.book.code : `h-${i}`)}
-                renderItem={({ item }) =>
-                  item.type === 'header' ? (
-                    <Text
-                      px="$4"
-                      pt="$4"
-                      pb="$2"
-                      color={c.accent}
-                      fontSize={11}
-                      letterSpacing={2}
-                      fontWeight="700"
-                    >
-                      {item.title.toUpperCase()}
-                    </Text>
-                  ) : (
+      {step === 'book' ? (
+        <>
+          {/* Version selector */}
+          {translations.length > 0 && (
+            <YStack px="$4" py="$3" gap="$2">
+              <Text color={c.muted} fontSize={11} letterSpacing={2}>
+                {t('bible.version').toUpperCase()}
+              </Text>
+              <XStack gap="$2" flexWrap="wrap">
+                {translations.map((t) => {
+                  const active =
+                    translationId === t.id || (translationId === '' && translations.length === 1);
+                  return (
                     <XStack
-                      testID={`book-${item.book.code}`}
-                      px="$4"
-                      py="$3"
-                      items="center"
-                      onPress={() => {
-                        setPickedBook(item.book);
-                        setStep('chapter');
-                      }}
-                      pressStyle={{ bg: c.bg }}
+                      key={`${t.id}-${t.language_code}`}
+                      px="$3"
+                      py="$2"
+                      rounded={18}
+                      bg={active ? c.accent : 'transparent'}
+                      borderWidth={1}
+                      borderColor={active ? c.accent : c.border}
+                      onPress={() => setTranslation(t.id)}
+                      pressStyle={{ opacity: 0.7 }}
                     >
-                      <Text color={c.strong} fontSize={15}>
-                        {item.book.name}
-                      </Text>
-                      <Text ml="auto" color={c.muted} fontSize={12}>
-                        {item.book.chapters} {t('bible.chaptersAbbr')}
+                      <Text color={active ? c.bg : c.strong} fontSize={12}>
+                        {t.id.replace(/_/g, ' ').toUpperCase()} · {t.language_code.toUpperCase()}
                       </Text>
                     </XStack>
-                  )
-                }
-              />
-            </>
-          ) : (
-            pickedBook && (
-              <ScrollView contentContainerStyle={{ padding: 16 }}>
-                <XStack flexWrap="wrap" gap="$2">
-                  {Array.from({ length: pickedBook.chapters }, (_, i) => i + 1).map((n) => (
-                    <View
-                      testID={`chapter-${n}`}
-                      key={n}
-                      width={52}
-                      height={52}
-                      rounded={10}
-                      bg={c.bg}
-                      borderWidth={1}
-                      borderColor={c.border}
-                      items="center"
-                      justify="center"
-                      onPress={() => {
-                        setLocation(pickedBook.code, n);
-                        close();
-                      }}
-                      pressStyle={{ borderColor: c.accent }}
-                    >
-                      <Text color={c.strong} fontSize={15}>
-                        {n}
-                      </Text>
-                    </View>
-                  ))}
-                </XStack>
-              </ScrollView>
-            )
+                  );
+                })}
+              </XStack>
+            </YStack>
           )}
+          <Separator borderColor={c.border} />
+
+          <FlatList
+            data={rows}
+            keyExtractor={(row, i) => (row.type === 'book' ? row.book.code : `h-${i}`)}
+            renderItem={({ item }) =>
+              item.type === 'header' ? (
+                <Text
+                  px="$4"
+                  pt="$4"
+                  pb="$2"
+                  color={c.accent}
+                  fontSize={11}
+                  letterSpacing={2}
+                  fontWeight="700"
+                >
+                  {item.title.toUpperCase()}
+                </Text>
+              ) : (
+                <XStack
+                  testID={`book-${item.book.code}`}
+                  px="$4"
+                  py="$3"
+                  items="center"
+                  onPress={() => {
+                    setPickedBook(item.book);
+                    setStep('chapter');
+                  }}
+                  pressStyle={{ bg: c.bg }}
+                >
+                  <Text color={c.strong} fontSize={15}>
+                    {item.book.name}
+                  </Text>
+                  <Text ml="auto" color={c.muted} fontSize={12}>
+                    {item.book.chapters} {t('bible.chaptersAbbr')}
+                  </Text>
+                </XStack>
+              )
+            }
+          />
+        </>
+      ) : (
+        pickedBook && (
+          <ScrollView contentContainerStyle={{ padding: 16 }}>
+            <XStack flexWrap="wrap" gap="$2">
+              {Array.from({ length: pickedBook.chapters }, (_, i) => i + 1).map((n) => (
+                <View
+                  testID={`chapter-${n}`}
+                  key={n}
+                  width={52}
+                  height={52}
+                  rounded={10}
+                  bg={c.bg}
+                  borderWidth={1}
+                  borderColor={c.border}
+                  items="center"
+                  justify="center"
+                  onPress={() => {
+                    setLocation(pickedBook.code, n);
+                    close();
+                  }}
+                  pressStyle={{ borderColor: c.accent }}
+                >
+                  <Text color={c.strong} fontSize={15}>
+                    {n}
+                  </Text>
+                </View>
+              ))}
+            </XStack>
+          </ScrollView>
+        )
+      )}
     </Sheet>
   );
 }
@@ -473,6 +473,7 @@ export function BibleScreen({ navigation }: Props) {
               </View>
             );
           })}
+          <YStack items="center" pt="$14"></YStack>
         </ScrollView>
       )}
 

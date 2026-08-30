@@ -161,140 +161,140 @@ function SectionPicker({
   return (
     <Sheet visible={visible} onClose={onClose} grabber={false} maxHeight="85%" padBottom={8}>
       <XStack items="center" px="$4" py="$3" gap="$3">
-            <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
-              {t('catechism.title')}
-            </Text>
-            <View ml="auto">
-              <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={onClose} />
-            </View>
-          </XStack>
-          <Separator borderColor={c.border} />
+        <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
+          {t('catechism.title')}
+        </Text>
+        <View ml="auto">
+          <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={onClose} />
+        </View>
+      </XStack>
+      <Separator borderColor={c.border} />
 
-          {/* Translation selector */}
-          <YStack px="$4" py="$3" gap="$2">
-            <Text color={c.muted} fontSize={11} letterSpacing={2}>
-              {t('catechism.translation').toUpperCase()}
-            </Text>
-            <XStack gap="$2">
-              {LANGS.map((l) => {
-                const active = l === lang;
-                return (
-                  <View
-                    key={l}
-                    px="$3"
-                    py="$2"
-                    rounded={18}
-                    bg={active ? c.accent : 'transparent'}
-                    borderWidth={1}
-                    borderColor={active ? c.accent : c.border}
-                    onPress={() => onPickLang(l)}
-                    pressStyle={{ opacity: 0.7 }}
-                  >
-                    <Text color={active ? c.bg : c.strong} fontSize={12}>
-                      {LANG_LABELS[l]}
-                    </Text>
-                  </View>
-                );
-              })}
-            </XStack>
-          </YStack>
-          <Separator borderColor={c.border} />
+      {/* Translation selector */}
+      <YStack px="$4" py="$3" gap="$2">
+        <Text color={c.muted} fontSize={11} letterSpacing={2}>
+          {t('catechism.translation').toUpperCase()}
+        </Text>
+        <XStack gap="$2">
+          {LANGS.map((l) => {
+            const active = l === lang;
+            return (
+              <View
+                key={l}
+                px="$3"
+                py="$2"
+                rounded={18}
+                bg={active ? c.accent : 'transparent'}
+                borderWidth={1}
+                borderColor={active ? c.accent : c.border}
+                onPress={() => onPickLang(l)}
+                pressStyle={{ opacity: 0.7 }}
+              >
+                <Text color={active ? c.bg : c.strong} fontSize={12}>
+                  {LANG_LABELS[l]}
+                </Text>
+              </View>
+            );
+          })}
+        </XStack>
+      </YStack>
+      <Separator borderColor={c.border} />
 
-          <ScrollView contentContainerStyle={{ paddingBottom: 8 }}>
-            {/* Prologue — a leaf section */}
-            <XStack
-              px="$4"
-              py="$3"
-              items="center"
-              gap="$2"
-              onPress={() =>
-                onPickSection({
-                  from: CATECHISM_PROLOGUE.from,
-                  to: CATECHISM_PROLOGUE.to,
-                  label: CATECHISM_PROLOGUE.label[lang],
-                })
-              }
-              pressStyle={{ bg: c.bg }}
-            >
-              <Text color={c.strong} fontSize={15} flex={1}>
-                {CATECHISM_PROLOGUE.label[lang]}
-              </Text>
-              <Text color={c.muted} fontSize={11}>
-                {CATECHISM_PROLOGUE.from}–{CATECHISM_PROLOGUE.to}
-              </Text>
-            </XStack>
+      <ScrollView contentContainerStyle={{ paddingBottom: 8 }}>
+        {/* Prologue — a leaf section */}
+        <XStack
+          px="$4"
+          py="$3"
+          items="center"
+          gap="$2"
+          onPress={() =>
+            onPickSection({
+              from: CATECHISM_PROLOGUE.from,
+              to: CATECHISM_PROLOGUE.to,
+              label: CATECHISM_PROLOGUE.label[lang],
+            })
+          }
+          pressStyle={{ bg: c.bg }}
+        >
+          <Text color={c.strong} fontSize={15} flex={1}>
+            {CATECHISM_PROLOGUE.label[lang]}
+          </Text>
+          <Text color={c.muted} fontSize={11}>
+            {CATECHISM_PROLOGUE.from}–{CATECHISM_PROLOGUE.to}
+          </Text>
+        </XStack>
 
-            {/* The four pillars — collapsible, then collapsible chapters. */}
-            {CATECHISM_PARTS.map((part) => {
-              const expanded = openPart === part.key;
-              return (
-                <YStack key={part.key}>
-                  <XStack
-                    px="$4"
-                    py="$3"
-                    items="center"
-                    gap="$2"
-                    bg={expanded ? c.bg : 'transparent'}
-                    onPress={() => togglePart(part.key)}
-                    pressStyle={{ bg: c.bg }}
-                  >
-                    <Text color={c.accent} fontFamily={serif} fontSize={13} width={22}>
-                      {part.roman}
-                    </Text>
-                    <Text color={c.strong} fontSize={15} fontWeight="600" flex={1}>
-                      {part.name[lang]}
-                    </Text>
-                    <Text color={c.muted} fontSize={11}>
-                      {part.from}–{part.to}
-                    </Text>
-                    <MaterialCommunityIcons
-                      name={expanded ? 'chevron-up' : 'chevron-down'}
-                      size={20}
-                      color={c.muted}
-                    />
-                  </XStack>
+        {/* The four pillars — collapsible, then collapsible chapters. */}
+        {CATECHISM_PARTS.map((part) => {
+          const expanded = openPart === part.key;
+          return (
+            <YStack key={part.key}>
+              <XStack
+                px="$4"
+                py="$3"
+                items="center"
+                gap="$2"
+                bg={expanded ? c.bg : 'transparent'}
+                onPress={() => togglePart(part.key)}
+                pressStyle={{ bg: c.bg }}
+              >
+                <Text color={c.accent} fontFamily={serif} fontSize={13} width={22}>
+                  {part.roman}
+                </Text>
+                <Text color={c.strong} fontSize={15} fontWeight="600" flex={1}>
+                  {part.name[lang]}
+                </Text>
+                <Text color={c.muted} fontSize={11}>
+                  {part.from}–{part.to}
+                </Text>
+                <MaterialCommunityIcons
+                  name={expanded ? 'chevron-up' : 'chevron-down'}
+                  size={20}
+                  color={c.muted}
+                />
+              </XStack>
 
-                  {expanded &&
-                    groupEntries(part.entries).map((g, gi) => {
-                      if (!g.header) {
-                        return g.articles.map((e, ai) =>
-                          articleRow(e, `${part.key}-b-${gi}-${ai}`, '$6'),
-                        );
-                      }
-                      const gkey = `${part.key}-${gi}`;
-                      const gopen = openGroups.has(gkey);
-                      return (
-                        <YStack key={gkey}>
-                          <XStack
-                            pl="$6"
-                            pr="$4"
-                            py="$2.5"
-                            items="center"
-                            gap="$2"
-                            onPress={() => toggleGroup(gkey)}
-                            pressStyle={{ bg: c.bg }}
-                          >
-                            <Text color={c.muted} fontSize={13} fontStyle="italic" flex={1}>
-                              {g.header.label[lang]}
-                            </Text>
-                            <Text color={c.muted} fontSize={11}>
-                              {g.from}–{g.to}
-                            </Text>
-                            <MaterialCommunityIcons
-                              name={gopen ? 'chevron-up' : 'chevron-down'}
-                              size={18}
-                              color={c.muted}
-                            />
-                          </XStack>
-                          {gopen && g.articles.map((e, ai) => articleRow(e, `${gkey}-${ai}`, '$8'))}
-                        </YStack>
-                      );
-                    })}
-                  <Separator borderColor={c.border} opacity={0.5} />
-                </YStack>
-              );
-            })}
-          </ScrollView>
+              {expanded &&
+                groupEntries(part.entries).map((g, gi) => {
+                  if (!g.header) {
+                    return g.articles.map((e, ai) =>
+                      articleRow(e, `${part.key}-b-${gi}-${ai}`, '$6'),
+                    );
+                  }
+                  const gkey = `${part.key}-${gi}`;
+                  const gopen = openGroups.has(gkey);
+                  return (
+                    <YStack key={gkey}>
+                      <XStack
+                        pl="$6"
+                        pr="$4"
+                        py="$2.5"
+                        items="center"
+                        gap="$2"
+                        onPress={() => toggleGroup(gkey)}
+                        pressStyle={{ bg: c.bg }}
+                      >
+                        <Text color={c.muted} fontSize={13} fontStyle="italic" flex={1}>
+                          {g.header.label[lang]}
+                        </Text>
+                        <Text color={c.muted} fontSize={11}>
+                          {g.from}–{g.to}
+                        </Text>
+                        <MaterialCommunityIcons
+                          name={gopen ? 'chevron-up' : 'chevron-down'}
+                          size={18}
+                          color={c.muted}
+                        />
+                      </XStack>
+                      {gopen && g.articles.map((e, ai) => articleRow(e, `${gkey}-${ai}`, '$8'))}
+                    </YStack>
+                  );
+                })}
+              <Separator borderColor={c.border} opacity={0.5} />
+            </YStack>
+          );
+        })}
+      </ScrollView>
     </Sheet>
   );
 }
@@ -361,7 +361,7 @@ export function CatechismScreen({ navigation }: Props) {
           return next;
         });
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -695,7 +695,7 @@ export function CatechismScreen({ navigation }: Props) {
             );
           }}
           ListFooterComponent={
-            loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <YStack height={8} />
+            loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <YStack items="center" pt="$14"></YStack>
           }
         />
       )}

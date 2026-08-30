@@ -2,6 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { updatePreferences } from '@/api/client';
+import { useReaderPrefs } from '@/store/readerPrefsStore';
+
 interface ReaderState {
   // Where the Bible reader is currently open, persisted across launches.
   bookCode: string;
@@ -26,7 +29,14 @@ export const useReaderStore = create<ReaderState>()(
 
       setLocation: (bookCode, chapter, verse) =>
         set({ bookCode, chapter, targetVerse: verse ?? null }),
-      setTranslation: (translationId) => set({ translationId }),
+      // See readerPrefsStore.setFontScale for why this reads the sibling
+      // store — the "reader" server namespace bundles both fields.
+      setTranslation: (translationId) => {
+        set({ translationId });
+        updatePreferences({
+          reader: { fontScale: useReaderPrefs.getState().fontScale, translationId },
+        }).catch(() => {});
+      },
       clearTarget: () => set({ targetVerse: null }),
     }),
     {

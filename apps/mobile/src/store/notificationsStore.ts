@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { fetchPreferences, updatePreferences } from '@/api/client';
+import { updatePreferences } from '@/api/client';
 import type { NotificationPrefs, NotificationTypePref } from '@/types/api';
 
 export type NotificationType = 'streakReminder' | 'dailyVerse' | 'prayerPrompt';
@@ -17,8 +17,6 @@ interface NotificationsState extends NotificationPrefs {
   // Optimistic local update, then a best-effort server sync (fire-and-forget,
   // same style as streakStore.checkin — errors leave local state authoritative).
   setTypePref: (type: NotificationType, patch: Partial<NotificationTypePref>) => void;
-  // Pulls the server's copy on login/launch; server wins.
-  hydrate: () => Promise<void>;
 }
 
 export const useNotificationsStore = create<NotificationsState>()(
@@ -42,15 +40,6 @@ export const useNotificationsStore = create<NotificationsState>()(
         updatePreferences({ notifications: updated }).catch(() => {
           // best-effort; local state stays authoritative until the next sync
         });
-      },
-
-      hydrate: async () => {
-        try {
-          const prefs = await fetchPreferences();
-          if (prefs.notifications) set(prefs.notifications);
-        } catch {
-          // best-effort; keep cached values
-        }
       },
     }),
     {

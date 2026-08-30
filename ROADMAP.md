@@ -5,17 +5,7 @@ promote it to a dated design doc in `specs/` before implementing.
 
 ---
 
-## 1. Notifications
-
-Daily reminders and prompts (streak, readings, prayer, liturgical calendar,
-app news). Local scheduling first (`expo-notifications`), remote push later for
-server-initiated content.
-
-Detailed roadmap: [`specs/2026-08-18-notifications-roadmap.md`](specs/2026-08-18-notifications-roadmap.md).
-
----
-
-## 2. Friends & shared streaks
+## 1. Friends & shared streaks
 
 **Problem.** Streaks are solo. A social layer (friends, seeing each other's
 streaks) is a strong retention driver.
@@ -36,12 +26,12 @@ streaks) is a strong retention driver.
 support block/remove. Decide what a friend can see (counts only vs which days).
 
 **Open questions.** Invite mechanism (email vs link/code); group-streak rules;
-notification hooks (ties into item 1) for friend requests and "a friend kept
-their streak".
+notification hooks (the shipped notifications feature) for friend requests
+and "a friend kept their streak".
 
 ---
 
-## 3. Concept graph, Timeline & public MCP
+## 2. Concept graph, Timeline & public MCP
 
 **Problem.** The Neo4j concept graph is thin, so graph-backed features are
 stubbed: the `graph_related` tool and cross-reference queries have little to
@@ -83,7 +73,7 @@ Remaining in this area:
 
 ---
 
-## 4. Original-language texts (Hebrew, Aramaic, Greek)
+## 3. Original-language texts (Hebrew, Aramaic, Greek)
 
 **Goal.** Add the source-language text alongside the modern translations, so a
 verse can be read in its original — Hebrew (OT), Aramaic (the Aramaic portions
@@ -127,10 +117,8 @@ whether to show morphology/interlinear or plain text first; storage size.
 
 ## Dependencies
 
-- Item 2 (Friends) wants **email/notifications** (item 1) for its best UX
-  (friend-request alerts) — the mailer already exists (built for account
-  verification); build the notification plumbing early.
-- Item 2's friend-request and streak-nudge alerts layer directly on item 1.
+- Item 1 (Friends)'s friend-request and streak-nudge alerts layer directly
+  on the shipped notifications feature and mailer — both already exist.
 - The **Feast art** backlog item depends on the shipped image storage/CDN.
 
 ---
@@ -150,9 +138,20 @@ whether to show morphology/interlinear or plain text first; storage size.
   `saecula-cli images` (seed/publish); the daily response carries attribution.
   A dev-only `/img` proxy (`IMAGE_PUBLIC_BASE`) fronts R2 for clients without
   direct internet. No runtime Wikimedia dependency remains.
-- **Saints slice of the concept graph** (see item 3 and
+- **Saints slice of the concept graph** (see item 2 and
   [`specs/2026-08-27-saints-graph-design.md`](specs/2026-08-27-saints-graph-design.md)) —
   `Saint`/`Work` nodes + `CITES`/`WROTE`/scripture edges, a romcal-compatible
   `saints` table, 49 curated portraits, the generic `/api/related` (shared with
   the `graph_related` MCP tool), catechism-reader citations, the santoral
   detail + Explore saints index, and the verse Related tab.
+- **Notifications (local).** Streak-reminder, daily-verse, and prayer-prompt
+  local notifications (`expo-notifications`), a declarative scheduler that
+  reconciles the desired set against what's scheduled, a permission flow, and
+  Settings toggles. Backed by a general per-user `user_preferences` store
+  (EAV, `GET`/`PATCH /api/preferences`) and a `device_tokens` table + Expo
+  push sender built but not yet wired to any trigger (no server-initiated
+  content source — liturgical calendar changes, app news — exists yet; that's
+  the deferred remote-push half of this item). The same preferences store
+  now also carries theme/language/reader-accessibility settings, synced
+  across devices/reinstalls. See
+  [`specs/2026-08-29-notifications-design.md`](specs/2026-08-29-notifications-design.md).

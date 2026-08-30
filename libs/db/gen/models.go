@@ -71,6 +71,14 @@ type DailyFeature struct {
 	ImageAssetID     *string
 }
 
+type DeviceToken struct {
+	ID        string
+	UserID    string
+	Token     string
+	Platform  string
+	CreatedAt time.Time
+}
+
 type ImageAsset struct {
 	ID           string
 	Title        string
@@ -111,6 +119,13 @@ type User struct {
 	CreatedAt         pgtype.Timestamp
 	EmailVerified     bool
 	PasswordChangedAt time.Time
+}
+
+type UserPreference struct {
+	UserID    string
+	Key       string
+	Value     string
+	UpdatedAt time.Time
 }
 
 type UserSavedVerse struct {

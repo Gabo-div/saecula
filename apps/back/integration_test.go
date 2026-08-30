@@ -30,6 +30,7 @@ import (
 	"saecula/back/internal/catechism"
 	"saecula/back/internal/config"
 	"saecula/back/internal/db"
+	"saecula/back/internal/preferences"
 	"saecula/back/internal/readings"
 	"saecula/back/internal/server"
 	"saecula/back/internal/streak"
@@ -121,12 +122,13 @@ func TestMain(m *testing.M) {
 	catechismAPI := catechism.NewAPI(pool)
 	streakAPI := streak.NewAPI(streak.NewPostgresRepository(pool))
 	bookmarksAPI := bookmarks.NewAPI(bookmarks.NewPostgresRepository(pool))
+	preferencesAPI := preferences.NewAPI(preferences.NewPostgresRepository(pool))
 
 	srv := server.New(server.Config{
 		Addr:           "127.0.0.1:0",
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     []server.API{authAPI},
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI},
 	})
 	testServer = httptest.NewServer(srv.Handler())
 	defer testServer.Close()
@@ -829,5 +831,60 @@ func TestBookmarkGroups(t *testing.T) {
 		if v.GroupID != nil && *v.GroupID == groupID {
 			t.Fatalf("group rows still present after delete")
 		}
+	}
+}
+
+func TestPreferencesGetDefaultsWhenUnset(t *testing.T) {
+	token := authToken(t)
+	resp, raw := do(t, http.MethodGet, "/api/preferences", nil, token)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, body %s", resp.StatusCode, raw)
+	}
+	got := decode[struct {
+		Notifications struct {
+			StreakReminder struct {
+				Enabled bool `json:"enabled"`
+			} `json:"streakReminder"`
+		} `json:"notifications"`
+	}](t, raw)
+	if got.Notifications.StreakReminder.Enabled {
+		t.Errorf("StreakReminder.Enabled = true, want false (default)")
+	}
+}
+
+func TestPreferencesPatchRoundTrips(t *testing.T) {
+	token := authToken(t)
+	body := map[string]any{
+		"notifications": map[string]any{
+			"streakReminder": map[string]any{"enabled": true, "time": "20:00"},
+			"dailyVerse":     map[string]any{"enabled": false},
+			"prayerPrompt":   map[string]any{"enabled": true, "time": "07:30"},
+		},
+	}
+	resp, raw := do(t, http.MethodPatch, "/api/preferences", body, token)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("PATCH status = %d, body %s", resp.StatusCode, raw)
+	}
+
+	resp2, raw2 := do(t, http.MethodGet, "/api/preferences", nil, token)
+	if resp2.StatusCode != http.StatusOK {
+		t.Fatalf("GET status = %d, body %s", resp2.StatusCode, raw2)
+	}
+	got := decode[struct {
+		Notifications struct {
+			StreakReminder struct {
+				Enabled bool   `json:"enabled"`
+				Time    string `json:"time"`
+			} `json:"streakReminder"`
+			DailyVerse struct {
+				Enabled bool `json:"enabled"`
+			} `json:"dailyVerse"`
+		} `json:"notifications"`
+	}](t, raw2)
+	if !got.Notifications.StreakReminder.Enabled || got.Notifications.StreakReminder.Time != "20:00" {
+		t.Errorf("StreakReminder = %+v, want enabled=true time=20:00", got.Notifications.StreakReminder)
+	}
+	if got.Notifications.DailyVerse.Enabled {
+		t.Errorf("DailyVerse.Enabled = true, want false")
 	}
 }

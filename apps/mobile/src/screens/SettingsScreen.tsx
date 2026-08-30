@@ -47,11 +47,13 @@ export function SettingsScreen({ navigation }: Props) {
   const setPermissionGranted = useNotificationsStore((s) => s.setPermissionGranted);
 
   const [translations, setTranslations] = useState<Translation[]>([]);
+  const [permissionDenied, setPermissionDenied] = useState(false);
 
   const toggleType = async (type: 'streakReminder' | 'dailyVerse' | 'prayerPrompt', enabled: boolean, defaultTime: string) => {
     if (enabled) {
       const granted = await ensureNotificationPermission();
       setPermissionGranted(granted);
+      setPermissionDenied(!granted);
       if (!granted) return;
       setTypePref(type, { enabled: true, time: defaultTime });
     } else {
@@ -282,6 +284,12 @@ export function SettingsScreen({ navigation }: Props) {
               )}
             </XStack>
           ))}
+
+          {permissionDenied && (
+            <Text color={c.muted} fontSize={12}>
+              {t('settings.notificationsDenied')}
+            </Text>
+          )}
         </YStack>
       </ScrollView>
     </View>

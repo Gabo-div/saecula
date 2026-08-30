@@ -23,6 +23,7 @@ import (
 	"saecula/back/internal/mailer"
 	"saecula/back/internal/mcpapi"
 	"saecula/back/internal/mcptools"
+	"saecula/back/internal/notifications"
 	"saecula/back/internal/preferences"
 	"saecula/back/internal/readings"
 	"saecula/back/internal/related"
@@ -116,6 +117,7 @@ func run() error {
 	readingsTextRepo := readings.NewPostgresTextRepository(pool)
 	bookmarksRepo := bookmarks.NewPostgresRepository(pool)
 	preferencesAPI := preferences.NewAPI(preferences.NewPostgresRepository(pool))
+	notificationsAPI := notifications.NewAPI(notifications.NewPostgresRepository(pool))
 	apiKeyRepo := apikeys.NewPostgresRepository(pool)
 
 	var mail mailer.Mailer
@@ -182,7 +184,7 @@ func run() error {
 		Addr:           cfg.HTTPAddr,
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     publicAPIs,
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI},
 	})
 
 	return srv.Run(ctx)

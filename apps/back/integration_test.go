@@ -30,6 +30,7 @@ import (
 	"saecula/back/internal/catechism"
 	"saecula/back/internal/config"
 	"saecula/back/internal/db"
+	"saecula/back/internal/notifications"
 	"saecula/back/internal/preferences"
 	"saecula/back/internal/readings"
 	"saecula/back/internal/server"
@@ -123,12 +124,13 @@ func TestMain(m *testing.M) {
 	streakAPI := streak.NewAPI(streak.NewPostgresRepository(pool))
 	bookmarksAPI := bookmarks.NewAPI(bookmarks.NewPostgresRepository(pool))
 	preferencesAPI := preferences.NewAPI(preferences.NewPostgresRepository(pool))
+	notificationsAPI := notifications.NewAPI(notifications.NewPostgresRepository(pool))
 
 	srv := server.New(server.Config{
 		Addr:           "127.0.0.1:0",
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     []server.API{authAPI},
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI},
 	})
 	testServer = httptest.NewServer(srv.Handler())
 	defer testServer.Close()
@@ -886,5 +888,38 @@ func TestPreferencesPatchRoundTrips(t *testing.T) {
 	}
 	if got.Notifications.DailyVerse.Enabled {
 		t.Errorf("DailyVerse.Enabled = true, want false")
+	}
+}
+
+func TestDeviceTokenRegisterAndUnregister(t *testing.T) {
+	token := authToken(t)
+	resp, raw := do(t, http.MethodPost, "/api/notifications/token", map[string]string{
+		"token": "ExponentPushToken[test-1]", "platform": "ios",
+	}, token)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("register status = %d, body %s", resp.StatusCode, raw)
+	}
+
+	// Re-registering the same token is a no-op, not a conflict.
+	resp2, raw2 := do(t, http.MethodPost, "/api/notifications/token", map[string]string{
+		"token": "ExponentPushToken[test-1]", "platform": "ios",
+	}, token)
+	if resp2.StatusCode != http.StatusOK {
+		t.Fatalf("re-register status = %d, body %s", resp2.StatusCode, raw2)
+	}
+
+	resp3, raw3 := do(t, http.MethodDelete, "/api/notifications/token/"+"ExponentPushToken%5Btest-1%5D", nil, token)
+	if resp3.StatusCode != http.StatusOK {
+		t.Fatalf("unregister status = %d, body %s", resp3.StatusCode, raw3)
+	}
+}
+
+func TestDeviceTokenRegisterRejectsBadPlatform(t *testing.T) {
+	token := authToken(t)
+	resp, _ := do(t, http.MethodPost, "/api/notifications/token", map[string]string{
+		"token": "x", "platform": "windows-phone",
+	}, token)
+	if resp.StatusCode != http.StatusBadRequest {
+		t.Fatalf("status = %d, want 400", resp.StatusCode)
 	}
 }

@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { checkinStreak, fetchStreak } from '@/api/client';
+import { syncScheduledNotifications } from '@/lib/notifications';
 import type { ActivityType } from '@/types/api';
 
 interface StreakState {
@@ -62,6 +63,7 @@ export const useStreakStore = create<StreakState>()(
               checkingIn: false,
               celebrate: firstToday ? s.current : get().celebrate,
             });
+            if (firstToday) void syncScheduledNotifications();
           })
           .catch(() => {
             // best-effort; the next check-in or Home refresh reconciles

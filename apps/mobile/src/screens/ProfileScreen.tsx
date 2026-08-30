@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Separator, Text, View, XStack, YStack } from 'tamagui';
 
+import { unregisterDeviceToken } from '@/api/client';
 import { HeaderIconButton, ScreenHeader } from '@/components/ScreenHeader';
+import { getExpoPushToken } from '@/lib/notifications';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
 import { useAuthStore } from '@/store/authStore';
 import { useAppTheme } from '@/store/themeStore';
@@ -20,6 +22,18 @@ export function ProfileScreen({ navigation }: Props) {
   const logout = useAuthStore((s) => s.logout);
 
   const initial = (user?.email ?? 'S').charAt(0).toUpperCase();
+
+  const signOut = async () => {
+    const token = await getExpoPushToken();
+    if (token) {
+      try {
+        await unregisterDeviceToken(token);
+      } catch {
+        // best-effort; a stale token just stops being useful, not harmful
+      }
+    }
+    logout();
+  };
 
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
@@ -108,7 +122,7 @@ export function ProfileScreen({ navigation }: Props) {
           </View>
         </XStack>
 
-        <XStack items="center" gap="$3" py="$3" onPress={logout} pressStyle={{ opacity: 0.7 }}>
+        <XStack items="center" gap="$3" py="$3" onPress={signOut} pressStyle={{ opacity: 0.7 }}>
           <MaterialCommunityIcons name="logout" size={22} color={c.error} />
           <Text color={c.error} fontSize={15}>
             {t('profile.signOut')}

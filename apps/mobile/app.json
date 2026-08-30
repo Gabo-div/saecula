@@ -27,7 +27,8 @@
     },
     "plugins": [
       "expo-localization",
-      "expo-media-library"
+      "expo-media-library",
+      "expo-notifications"
     ],
     "extra": {
       "eas": {

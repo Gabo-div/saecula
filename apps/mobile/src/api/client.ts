@@ -32,6 +32,7 @@ import type {
   StreakResponse,
   TimelineResponse,
   TranslationsResponse,
+  UserPreferences,
 } from '@/types/api';
 
 // Backend URL comes from .env (EXPO_PUBLIC_API_URL — Expo loads .env files
@@ -349,6 +350,28 @@ export async function fetchStreakHistory(
     params: { from, to },
   });
   return data;
+}
+
+// --- Preferences --------------------------------------------------------
+
+export async function fetchPreferences(): Promise<UserPreferences> {
+  const { data } = await api.get<UserPreferences>('/api/preferences');
+  return data;
+}
+
+export async function updatePreferences(patch: UserPreferences): Promise<UserPreferences> {
+  const { data } = await api.patch<UserPreferences>('/api/preferences', patch);
+  return data;
+}
+
+// --- Push notifications ---------------------------------------------------
+
+export async function registerDeviceToken(token: string, platform: 'ios' | 'android'): Promise<void> {
+  await api.post('/api/notifications/token', { token, platform });
+}
+
+export async function unregisterDeviceToken(token: string): Promise<void> {
+  await api.delete(`/api/notifications/token/${encodeURIComponent(token)}`);
 }
 
 // --- Bookmarks / Saved Verses ------------------------------------------------

@@ -1,6 +1,22 @@
 package preferences
 
-import "strconv"
+import (
+	"fmt"
+	"regexp"
+	"strconv"
+)
+
+var timeFormat = regexp.MustCompile(`^([01]\d|2[0-3]):[0-5]\d$`)
+
+// validateNotificationPrefs rejects any set Time that isn't "HH:MM".
+func validateNotificationPrefs(p NotificationPrefs) error {
+	for _, tp := range []NotificationTypePref{p.StreakReminder, p.DailyVerse, p.PrayerPrompt} {
+		if tp.Time != nil && !timeFormat.MatchString(*tp.Time) {
+			return fmt.Errorf("invalid time format: %q", *tp.Time)
+		}
+	}
+	return nil
+}
 
 // flattenNotifications converts prefs into EAV rows to upsert, plus the
 // time keys to delete (Time == nil means "unset", not "empty string").

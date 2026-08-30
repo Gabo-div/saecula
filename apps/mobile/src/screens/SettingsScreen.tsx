@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
+import { Linking, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Separator, Text, View, XStack, YStack } from 'tamagui';
 
@@ -12,6 +12,7 @@ import { ensureNotificationPermission, syncScheduledNotifications } from '@/lib/
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useNotificationsStore } from '@/store/notificationsStore';
+import type { NotificationType } from '@/store/notificationsStore';
 import { useReaderStore } from '@/store/readerStore';
 import { useAppTheme, useThemeStore } from '@/store/themeStore';
 import type { ThemeColor, ThemeMode } from '@/theme/colors';
@@ -49,7 +50,7 @@ export function SettingsScreen({ navigation }: Props) {
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [permissionDenied, setPermissionDenied] = useState(false);
 
-  const toggleType = async (type: 'streakReminder' | 'dailyVerse' | 'prayerPrompt', enabled: boolean, defaultTime: string) => {
+  const toggleType = async (type: NotificationType, enabled: boolean, defaultTime: string) => {
     if (enabled) {
       const granted = await ensureNotificationPermission();
       setPermissionGranted(granted);
@@ -59,7 +60,7 @@ export function SettingsScreen({ navigation }: Props) {
     } else {
       setTypePref(type, { enabled: false });
     }
-    void syncScheduledNotifications();
+    void syncScheduledNotifications().catch(() => {});
   };
 
   useEffect(() => {
@@ -286,9 +287,11 @@ export function SettingsScreen({ navigation }: Props) {
           ))}
 
           {permissionDenied && (
-            <Text color={c.muted} fontSize={12}>
-              {t('settings.notificationsDenied')}
-            </Text>
+            <XStack py="$2" onPress={() => Linking.openSettings()} pressStyle={{ opacity: 0.7 }}>
+              <Text color={c.muted} fontSize={12} textDecorationLine="underline">
+                {t('settings.notificationsDenied')}
+              </Text>
+            </XStack>
           )}
         </YStack>
       </ScrollView>

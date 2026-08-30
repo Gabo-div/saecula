@@ -1,5 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import * as Notifications from 'expo-notifications';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Separator, Text, View, XStack, YStack } from 'tamagui';
@@ -31,6 +32,12 @@ export function ProfileScreen({ navigation }: Props) {
       } catch {
         // best-effort; a stale token just stops being useful, not harmful
       }
+    }
+    try {
+      await Notifications.cancelAllScheduledNotificationsAsync();
+    } catch {
+      // best-effort; a shared device's next user would otherwise inherit
+      // the previous user's scheduled reminders
     }
     logout();
   };

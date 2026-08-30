@@ -43,12 +43,14 @@ export default function App() {
   // made while backgrounded.
   useEffect(() => {
     if (!(token && isAuthenticated())) return;
-    void useNotificationsStore.getState().hydrate();
-    void syncScheduledNotifications();
+    void useNotificationsStore
+      .getState()
+      .hydrate()
+      .then(() => syncScheduledNotifications().catch(() => {}));
     void registerForPushNotifications();
 
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void syncScheduledNotifications();
+      if (state === 'active') void syncScheduledNotifications().catch(() => {});
     });
     return () => sub.remove();
   }, [token, isAuthenticated]);

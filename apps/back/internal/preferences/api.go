@@ -58,6 +58,10 @@ func (a *API) Patch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if req.Notifications != nil {
+		if err := validateNotificationPrefs(*req.Notifications); err != nil {
+			httpx.WriteError(w, http.StatusBadRequest, "invalid time format")
+			return
+		}
 		upserts, deletes := flattenNotifications(*req.Notifications)
 		if err := a.repo.UpsertMany(r.Context(), userID, upserts); err != nil {
 			httpx.WriteError(w, http.StatusInternalServerError, "save preferences failed")

@@ -1,5 +1,19 @@
-import { computeDesired } from './notifications';
+import * as Notifications from 'expo-notifications';
+
+import { computeDesired, reconcileScheduledNotifications } from './notifications';
 import type { NotificationPrefs } from '@/types/api';
+
+// The jest-expo preset doesn't auto-mock expo-notifications with
+// controllable return values (the real JS module loads, which only warns
+// about Expo Go push support unless a function that touches native code is
+// actually called) — so reconcile's own scheduling calls need an explicit
+// mock here.
+jest.mock('expo-notifications', () => ({
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
+  getAllScheduledNotificationsAsync: jest.fn(),
+  cancelScheduledNotificationAsync: jest.fn(),
+  scheduleNotificationAsync: jest.fn(),
+}));
 
 const OFF = { enabled: false };
 
@@ -34,5 +48,45 @@ describe('computeDesired', () => {
     });
     const keys = computeDesired(p, false, null).map((d) => d.key);
     expect(keys).toEqual(['streakReminder', 'prayerPrompt']);
+  });
+});
+
+describe('reconcileScheduledNotifications', () => {
+  const getAllScheduled = Notifications.getAllScheduledNotificationsAsync as jest.Mock;
+  const cancel = Notifications.cancelScheduledNotificationAsync as jest.Mock;
+  const schedule = Notifications.scheduleNotificationAsync as jest.Mock;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('cancels every stale scheduled notification sharing a key, not just the last one', async () => {
+    getAllScheduled.mockResolvedValue([
+      { identifier: 'a', content: { data: { key: 'streakReminder' } } },
+      { identifier: 'b', content: { data: { key: 'streakReminder' } } },
+    ]);
+
+    await reconcileScheduledNotifications([]);
+
+    expect(cancel).toHaveBeenCalledTimes(2);
+    expect(cancel).toHaveBeenCalledWith('a');
+    expect(cancel).toHaveBeenCalledWith('b');
+    expect(schedule).not.toHaveBeenCalled();
+  });
+
+  it('keeps a still-desired key but cancels every existing duplicate before rescheduling', async () => {
+    getAllScheduled.mockResolvedValue([
+      { identifier: 'a', content: { data: { key: 'prayerPrompt' } } },
+      { identifier: 'b', content: { data: { key: 'prayerPrompt' } } },
+    ]);
+
+    await reconcileScheduledNotifications([
+      { key: 'prayerPrompt', title: 'Time to pray', body: 'Take a moment for prayer.', hour: 7, minute: 30 },
+    ]);
+
+    expect(cancel).toHaveBeenCalledTimes(2);
+    expect(cancel).toHaveBeenCalledWith('a');
+    expect(cancel).toHaveBeenCalledWith('b');
+    expect(schedule).toHaveBeenCalledTimes(1);
   });
 });

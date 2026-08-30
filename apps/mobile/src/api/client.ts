@@ -193,9 +193,11 @@ export async function fetchTranslations(): Promise<TranslationsResponse> {
   return data;
 }
 
-export async function fetchDailyVerse(): Promise<DailyVerseResponse> {
+// fetchDailyVerse loads the verse of the day for a date (ISO YYYY-MM-DD),
+// defaulting to today when omitted — mirrors fetchDailyReadings's shape.
+export async function fetchDailyVerse(date?: string): Promise<DailyVerseResponse> {
   const { data } = await api.get<DailyVerseResponse>('/api/bible/daily', {
-    params: { ...bibleParams(), date: todayLocalISO() },
+    params: { ...bibleParams(), date: date ?? todayLocalISO() },
   });
   return data;
 }

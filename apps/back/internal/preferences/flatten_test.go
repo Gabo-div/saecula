@@ -49,3 +49,23 @@ func TestUnflattenNotificationsDefaultsMissingKeys(t *testing.T) {
 		t.Errorf("PrayerPrompt = %+v, want zero value (disabled, no time)", got.PrayerPrompt)
 	}
 }
+
+func TestValidateNotificationPrefsAcceptsValidTime(t *testing.T) {
+	p := NotificationPrefs{
+		StreakReminder: NotificationTypePref{Enabled: true, Time: strPtr("20:00")},
+		DailyVerse:     NotificationTypePref{Enabled: true, Time: strPtr("08:00")},
+		PrayerPrompt:   NotificationTypePref{Enabled: true, Time: strPtr("23:59")},
+	}
+	if err := validateNotificationPrefs(p); err != nil {
+		t.Errorf("validateNotificationPrefs(%+v) = %v, want nil", p, err)
+	}
+}
+
+func TestValidateNotificationPrefsRejectsMalformedTime(t *testing.T) {
+	p := NotificationPrefs{
+		StreakReminder: NotificationTypePref{Enabled: true, Time: strPtr("8:00")},
+	}
+	if err := validateNotificationPrefs(p); err == nil {
+		t.Errorf("validateNotificationPrefs(%+v) = nil, want error", p)
+	}
+}

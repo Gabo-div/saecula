@@ -4,11 +4,12 @@ import Constants from 'expo-constants';
 
 import { fetchDailyVerse, registerDeviceToken } from '@/api/client';
 import { useNotificationsStore } from '@/store/notificationsStore';
+import type { NotificationType } from '@/store/notificationsStore';
 import { useStreakStore } from '@/store/streakStore';
 import type { NotificationPrefs } from '@/types/api';
 
 export interface DesiredNotification {
-  key: 'streakReminder' | 'dailyVerse' | 'prayerPrompt';
+  key: NotificationType;
   title: string;
   body: string;
   hour: number;
@@ -52,41 +53,79 @@ function nextOccurrence(hour: number, minute: number): Date {
   return d;
 }
 
+// Local YYYY-MM-DD for an arbitrary Date, same formatting as client.ts's
+// todayLocalISO but for a date that isn't necessarily today (e.g. the
+// daily verse notification's target day, which may be tomorrow).
+function localISODate(d: Date): string {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
 // Diffs desired notifications against what's already scheduled (matched by
 // `content.data.key`), cancels stale ones, (re)schedules the rest. Always
 // cancels-then-reschedules a kept key rather than diffing its content too —
 // three fixed notification types don't need finer-grained change detection.
-async function reconcileScheduledNotifications(desired: DesiredNotification[]): Promise<void> {
+// Exported for testing: covers the dedup/leak case where two scheduled
+// notifications share a key (see notifications.test.ts).
+export async function reconcileScheduledNotifications(desired: DesiredNotification[]): Promise<void> {
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-  const scheduledByKey = new Map(scheduled.map((n) => [n.content.data?.key as string | undefined, n]));
+  const scheduledByKey = new Map<string | undefined, typeof scheduled>();
+  for (const n of scheduled) {
+    const key = n.content.data?.key as string | undefined;
+    scheduledByKey.set(key, [...(scheduledByKey.get(key) ?? []), n]);
+  }
 
-  for (const [key, n] of scheduledByKey) {
+  for (const [key, group] of scheduledByKey) {
     if (!key || !desired.find((d) => d.key === key)) {
-      await Notifications.cancelScheduledNotificationAsync(n.identifier);
+      for (const n of group) await Notifications.cancelScheduledNotificationAsync(n.identifier);
     }
   }
   for (const d of desired) {
     const existing = scheduledByKey.get(d.key);
     if (existing) {
-      await Notifications.cancelScheduledNotificationAsync(existing.identifier);
+      for (const n of existing) await Notifications.cancelScheduledNotificationAsync(n.identifier);
     }
+    // prayerPrompt repeats daily (static content, so a repeating trigger
+    // needs no rescheduling to stay fresh); streakReminder/dailyVerse stay
+    // one-shot DATE triggers — dailyVerse needs fresh content each day, and
+    // streakReminder's trigger design is out of scope for this pass.
+    const trigger: Notifications.NotificationTriggerInput =
+      d.key === 'prayerPrompt'
+        ? { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: d.hour, minute: d.minute }
+        : { type: Notifications.SchedulableTriggerInputTypes.DATE, date: nextOccurrence(d.hour, d.minute) };
     await Notifications.scheduleNotificationAsync({
       content: { title: d.title, body: d.body, data: { key: d.key } },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: nextOccurrence(d.hour, d.minute) },
+      trigger,
     });
   }
 }
 
+let inFlight: Promise<void> | null = null;
+
 // Recomputes and reconciles the full desired set from live state. Call this
 // on app foreground, on auth, and right after a streak check-in succeeds.
-export async function syncScheduledNotifications(): Promise<void> {
+// Concurrent calls (foreground + check-in + a Settings toggle can all fire
+// near-simultaneously) coalesce onto the same in-flight run instead of
+// overlapping, since this awaits a network call before reconciling.
+export function syncScheduledNotifications(): Promise<void> {
+  if (inFlight) return inFlight;
+  inFlight = doSync().finally(() => {
+    inFlight = null;
+  });
+  return inFlight;
+}
+
+async function doSync(): Promise<void> {
   const { streakReminder, dailyVerse, prayerPrompt } = useNotificationsStore.getState();
   const todayDone = useStreakStore.getState().todayDone;
 
   let dailyVerseBody: string | null = null;
-  if (dailyVerse.enabled) {
+  if (dailyVerse.enabled && dailyVerse.time) {
+    const [hour, minute] = parseTime(dailyVerse.time);
+    const targetDate = nextOccurrence(hour, minute);
     try {
-      const daily = await fetchDailyVerse();
+      const daily = await fetchDailyVerse(localISODate(targetDate));
       dailyVerseBody = `${daily.verses.map((v) => v.text).join(' ')} — ${daily.reference}`;
     } catch {
       dailyVerseBody = null;

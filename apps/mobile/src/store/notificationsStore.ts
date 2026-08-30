@@ -5,7 +5,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { fetchPreferences, updatePreferences } from '@/api/client';
 import type { NotificationPrefs, NotificationTypePref } from '@/types/api';
 
-type NotificationType = 'streakReminder' | 'dailyVerse' | 'prayerPrompt';
+export type NotificationType = 'streakReminder' | 'dailyVerse' | 'prayerPrompt';
 
 const OFF: NotificationTypePref = { enabled: false };
 

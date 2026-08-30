@@ -206,6 +206,48 @@ time picker where applicable.
 - Migrating existing local-only stores (theme, language, reader prefs) onto
   `user_preferences` — the table is general-purpose but this pass only
   writes `notifications.*` keys.
-- Quiet hours / max-frequency caps, deep-linking from a tapped notification
-  to its relevant screen — open questions carried over from the
+- Quiet hours / max-frequency caps — open question carried over from the
   sub-roadmap, resolved when a concrete need arises.
+- Deep-linking from a tapped notification to a specific screen — decided
+  against; the OS default (tapping opens the app) is enough, no per-type
+  routing needed.
+
+## Known follow-ups (post-implementation, v1 shipped 2026-08-30)
+
+Left over from the final review's fix wave, none blocking, none scheduled:
+
+- `notificationsStore.ts`'s `permissionGranted` field is written
+  (`setPermissionGranted`, called from `SettingsScreen`'s toggle handler)
+  but never read anywhere — `SettingsScreen` tracks its own local
+  `permissionDenied` flag instead. Either wire the store field into that
+  check or delete the field and setter.
+- `SettingsScreen`'s `toggleType` always sets `time` to the type's fixed
+  default when enabling, even if a different time was already saved
+  (e.g. from another device). Harmless while no time-picker exists — every
+  enable uses the same default regardless — but once a picker or
+  multi-device editing lands, a toggle off→on will silently discard a
+  previously-chosen time.
+- `streakStore.ts` and `lib/notifications.ts` import each other
+  (`streakStore.checkin`/`refresh` call `syncScheduledNotifications`;
+  `syncScheduledNotifications` reads `useStreakStore.getState().todayDone`).
+  Verified safe (neither side touches the other's exports at module-load
+  time, only inside later async callbacks), but architecturally backwards —
+  a store depending on a lib that depends back on the store. Not urgent,
+  worth not extending further.
+- `lib/notifications.ts`'s in-flight guard for `syncScheduledNotifications`
+  coalesces concurrent calls onto whichever run started first (leading-edge),
+  so a caller whose trigger fired *during* an in-flight run can be served a
+  result computed before that trigger's state change landed (e.g. app
+  launch's `hydrate()`-chained sync and `streakStore.refresh()`'s sync
+  racing at cold start). Self-heals at the next foreground or check-in.
+  Fix, if ever needed: swap the coalesce for a serialized queue —
+  ```ts
+  let queue: Promise<void> = Promise.resolve();
+  export function syncScheduledNotifications(): Promise<void> {
+    queue = queue.catch(() => {}).then(doSync);
+    return queue;
+  }
+  ```
+  (costs an extra sequential `/api/bible/daily` fetch on overlapping calls
+  instead of coalescing to one, in exchange for every caller seeing
+  up-to-date state).

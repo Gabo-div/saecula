@@ -157,6 +157,11 @@ const es: typeof en = {
     language: 'Idioma',
     translation: 'Traducción de la Biblia',
     defaultTranslation: 'Por defecto (según idioma)',
+    notifications: 'Notificaciones',
+    streakReminder: 'Recordatorio de racha',
+    dailyVerse: 'Versículo de hoy',
+    prayerPrompt: 'Aviso de oración',
+    notificationsDenied: 'Las notificaciones están desactivadas en ajustes del sistema.',
   },
   login: {
     email: 'Email',

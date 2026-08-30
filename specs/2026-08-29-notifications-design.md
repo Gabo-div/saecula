@@ -97,8 +97,8 @@ EAV rows — callers (mobile, contracts) never see dot-namespaced keys.
 - `API` (`server.API`, mounted `/notifications` under `ProtectedAPIs`):
   - `POST /api/notifications/token` — body `{token, platform}`, upserts
     (unique on `user_id, token`, so re-registering the same token is a no-op).
-  - `DELETE /api/notifications/token` — body `{token}`; called on logout so
-    a stale device stops being a push target.
+  - `DELETE /api/notifications/token/{token}` — path param; called on
+    logout so a stale device stops being a push target.
 - `ExpoPushSender` — plain `net/http` POST to `https://exp.host/--/api/v2/push/send`
   (same minimal-client shape as `internal/mailer`'s `ResendMailer`, no SDK).
   Exposed for a future trigger to call; nothing in this pass calls it —

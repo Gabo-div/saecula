@@ -338,6 +338,30 @@ export interface StreakHistoryResponse {
   entries: StreakHistoryEntry[];
 }
 
+// --- Notifications / Preferences --------------------------------------------
+export interface NotificationTypePref {
+  enabled: boolean;
+  time?: string; // "HH:MM", local; absent = not yet set
+}
+
+export interface NotificationPrefs {
+  streakReminder: NotificationTypePref;
+  dailyVerse: NotificationTypePref;
+  prayerPrompt: NotificationTypePref;
+}
+
+// Open to more namespaces as other local-only stores (theme, language,
+// reader prefs) adopt the same backing store — only `notifications` exists
+// today.
+export interface UserPreferences {
+  notifications?: NotificationPrefs;
+}
+
+export interface RegisterDeviceTokenRequest {
+  token: string;
+  platform: 'ios' | 'android';
+}
+
 // --- API keys ---------------------------------------------------------------
 // Credentials for the public MCP endpoint, distinct from the app's session
 // token: a key never expires, is revoked rather than deleted, and cannot be

@@ -157,6 +157,11 @@ const en: Translations = {
     language: 'Language',
     translation: 'Bible translation',
     defaultTranslation: 'Default (per language)',
+    notifications: 'Notifications',
+    streakReminder: 'Streak reminder',
+    dailyVerse: "Today's verse",
+    prayerPrompt: 'Prayer prompt',
+    notificationsDenied: 'Notifications are off in system settings.',
   },
   login: {
     email: 'Email',
@@ -406,6 +411,11 @@ export interface Translations {
     language: string;
     translation: string;
     defaultTranslation: string;
+    notifications: string;
+    streakReminder: string;
+    dailyVerse: string;
+    prayerPrompt: string;
+    notificationsDenied: string;
   };
   chat: {
     title: string;

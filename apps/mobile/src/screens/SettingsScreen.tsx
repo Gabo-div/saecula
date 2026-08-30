@@ -2,14 +2,17 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
+import { Linking, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Separator, Text, View, XStack, YStack } from 'tamagui';
 
 import { fetchTranslations } from '@/api/client';
 import { SUPPORTED_LANGUAGES } from '@/i18n';
+import { ensureNotificationPermission, syncScheduledNotifications } from '@/lib/notifications';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
+import { useNotificationsStore } from '@/store/notificationsStore';
+import type { NotificationType } from '@/store/notificationsStore';
 import { useReaderStore } from '@/store/readerStore';
 import { useAppTheme, useThemeStore } from '@/store/themeStore';
 import type { ThemeColor, ThemeMode } from '@/theme/colors';
@@ -38,8 +41,27 @@ export function SettingsScreen({ navigation }: Props) {
   const setMode = useThemeStore((s) => s.setMode);
   const accent = useThemeStore((s) => s.accent);
   const setAccent = useThemeStore((s) => s.setAccent);
+  const streakReminder = useNotificationsStore((s) => s.streakReminder);
+  const dailyVerse = useNotificationsStore((s) => s.dailyVerse);
+  const prayerPrompt = useNotificationsStore((s) => s.prayerPrompt);
+  const setTypePref = useNotificationsStore((s) => s.setTypePref);
+  const setPermissionGranted = useNotificationsStore((s) => s.setPermissionGranted);
 
   const [translations, setTranslations] = useState<Translation[]>([]);
+  const [permissionDenied, setPermissionDenied] = useState(false);
+
+  const toggleType = async (type: NotificationType, enabled: boolean, defaultTime: string) => {
+    if (enabled) {
+      const granted = await ensureNotificationPermission();
+      setPermissionGranted(granted);
+      setPermissionDenied(!granted);
+      if (!granted) return;
+      setTypePref(type, { enabled: true, time: defaultTime });
+    } else {
+      setTypePref(type, { enabled: false });
+    }
+    void syncScheduledNotifications().catch(() => {});
+  };
 
   useEffect(() => {
     void (async () => {
@@ -235,6 +257,42 @@ export function SettingsScreen({ navigation }: Props) {
               </XStack>
             );
           })}
+        </YStack>
+
+        {/* Notifications */}
+        <YStack px="$4" pt="$6" gap="$3">
+          <Text color={c.muted} fontSize={11} letterSpacing={2}>
+            {t('settings.notifications').toUpperCase()}
+          </Text>
+          <Separator borderColor={c.border} />
+
+          {(
+            [
+              { key: 'streakReminder' as const, label: t('settings.streakReminder'), pref: streakReminder, defaultTime: '20:00' },
+              { key: 'dailyVerse' as const, label: t('settings.dailyVerse'), pref: dailyVerse, defaultTime: '08:00' },
+              { key: 'prayerPrompt' as const, label: t('settings.prayerPrompt'), pref: prayerPrompt, defaultTime: '07:30' },
+            ]
+          ).map(({ key, label, pref, defaultTime }) => (
+            <XStack key={key} items="center" gap="$3" py="$3" onPress={() => toggleType(key, !pref.enabled, defaultTime)} pressStyle={{ opacity: 0.7 }}>
+              <MaterialCommunityIcons name={pref.enabled ? 'bell' : 'bell-off-outline'} size={20} color={pref.enabled ? c.accent : c.muted} />
+              <Text color={pref.enabled ? c.accent : c.strong} fontSize={15}>
+                {label}
+              </Text>
+              {pref.enabled && pref.time && (
+                <Text color={c.muted} fontSize={13} ml="auto">
+                  {pref.time}
+                </Text>
+              )}
+            </XStack>
+          ))}
+
+          {permissionDenied && (
+            <XStack py="$2" onPress={() => Linking.openSettings()} pressStyle={{ opacity: 0.7 }}>
+              <Text color={c.muted} fontSize={12} textDecorationLine="underline">
+                {t('settings.notificationsDenied')}
+              </Text>
+            </XStack>
+          )}
         </YStack>
       </ScrollView>
     </View>

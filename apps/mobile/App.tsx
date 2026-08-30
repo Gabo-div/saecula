@@ -3,16 +3,19 @@ import '@tamagui/sheet/setup-gesture-handler';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
 import i18n from '@/i18n';
+import { registerForPushNotifications, syncScheduledNotifications } from '@/lib/notifications';
 import { navigationRef } from '@/navigation/ref';
 import { RootTabs } from '@/navigation/RootTabs';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { useAuthStore } from '@/store/authStore';
 import { useLanguageStore } from '@/store/languageStore';
+import { useNotificationsStore } from '@/store/notificationsStore';
 import { useAppTheme } from '@/store/themeStore';
 import { tamaguiConfig } from './tamagui.config';
 
@@ -34,6 +37,23 @@ export default function App() {
       void i18n.changeLanguage(language);
     }
   }, [language]);
+
+  // Sync the notification schedule on login and whenever the app comes back
+  // to the foreground, so reminders stay in step with streak/prefs changes
+  // made while backgrounded.
+  useEffect(() => {
+    if (!(token && isAuthenticated())) return;
+    void useNotificationsStore
+      .getState()
+      .hydrate()
+      .then(() => syncScheduledNotifications().catch(() => {}));
+    void registerForPushNotifications();
+
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void syncScheduledNotifications().catch(() => {});
+    });
+    return () => sub.remove();
+  }, [token, isAuthenticated]);
 
   const isDark = c.mode !== 'light';
   const navigationTheme = {

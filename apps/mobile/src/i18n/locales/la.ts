@@ -158,6 +158,11 @@ const la: typeof en = {
     language: 'Lingua',
     translation: 'Versio Bibliae',
     defaultTranslation: 'Praedefinita (secundum linguam)',
+    notifications: 'Nuntiationes',
+    streakReminder: 'Monitio seriei',
+    dailyVerse: 'Versus hodiernus',
+    prayerPrompt: 'Monitio orationis',
+    notificationsDenied: 'Nuntiationes in configuratione systematis inactivae sunt.',
   },
   login: {
     email: 'Email',

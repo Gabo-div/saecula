@@ -891,6 +891,72 @@ func TestPreferencesPatchRoundTrips(t *testing.T) {
 	}
 }
 
+func TestPreferencesGetOmitsUnsetNamespaces(t *testing.T) {
+	token := authToken(t)
+	resp, raw := do(t, http.MethodGet, "/api/preferences", nil, token)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, body %s", resp.StatusCode, raw)
+	}
+	got := decode[struct {
+		Theme    *struct{} `json:"theme"`
+		Language *struct{} `json:"language"`
+		Reader   *struct{} `json:"reader"`
+	}](t, raw)
+	if got.Theme != nil || got.Language != nil || got.Reader != nil {
+		t.Errorf("got %+v, want theme/language/reader all omitted (nil) before any PATCH", got)
+	}
+}
+
+func TestPreferencesPatchThemeLanguageReaderRoundTrip(t *testing.T) {
+	token := authToken(t)
+	body := map[string]any{
+		"theme":    map[string]any{"mode": "amoled", "accent": "marian"},
+		"language": map[string]any{"code": "es"},
+		"reader":   map[string]any{"fontScale": 1.14, "translationId": "kjv"},
+	}
+	resp, raw := do(t, http.MethodPatch, "/api/preferences", body, token)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("PATCH status = %d, body %s", resp.StatusCode, raw)
+	}
+
+	resp2, raw2 := do(t, http.MethodGet, "/api/preferences", nil, token)
+	if resp2.StatusCode != http.StatusOK {
+		t.Fatalf("GET status = %d, body %s", resp2.StatusCode, raw2)
+	}
+	got := decode[struct {
+		Theme struct {
+			Mode   string `json:"mode"`
+			Accent string `json:"accent"`
+		} `json:"theme"`
+		Language struct {
+			Code string `json:"code"`
+		} `json:"language"`
+		Reader struct {
+			FontScale     float64 `json:"fontScale"`
+			TranslationID string  `json:"translationId"`
+		} `json:"reader"`
+	}](t, raw2)
+	if got.Theme.Mode != "amoled" || got.Theme.Accent != "marian" {
+		t.Errorf("Theme = %+v, want mode=amoled accent=marian", got.Theme)
+	}
+	if got.Language.Code != "es" {
+		t.Errorf("Language.Code = %q, want es", got.Language.Code)
+	}
+	if got.Reader.FontScale != 1.14 || got.Reader.TranslationID != "kjv" {
+		t.Errorf("Reader = %+v, want fontScale=1.14 translationId=kjv", got.Reader)
+	}
+}
+
+func TestPreferencesPatchRejectsInvalidTheme(t *testing.T) {
+	token := authToken(t)
+	resp, _ := do(t, http.MethodPatch, "/api/preferences", map[string]any{
+		"theme": map[string]any{"mode": "neon", "accent": "gold"},
+	}, token)
+	if resp.StatusCode != http.StatusBadRequest {
+		t.Fatalf("status = %d, want 400", resp.StatusCode)
+	}
+}
+
 func TestDeviceTokenRegisterAndUnregister(t *testing.T) {
 	token := authToken(t)
 	resp, raw := do(t, http.MethodPost, "/api/notifications/token", map[string]string{

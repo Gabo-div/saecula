@@ -10,12 +10,12 @@ import { TamaguiProvider } from 'tamagui';
 
 import i18n from '@/i18n';
 import { registerForPushNotifications, syncScheduledNotifications } from '@/lib/notifications';
+import { hydrateAllPreferences } from '@/lib/preferences';
 import { navigationRef } from '@/navigation/ref';
 import { RootTabs } from '@/navigation/RootTabs';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { useAuthStore } from '@/store/authStore';
 import { useLanguageStore } from '@/store/languageStore';
-import { useNotificationsStore } from '@/store/notificationsStore';
 import { useAppTheme } from '@/store/themeStore';
 import { tamaguiConfig } from './tamagui.config';
 
@@ -38,15 +38,14 @@ export default function App() {
     }
   }, [language]);
 
-  // Sync the notification schedule on login and whenever the app comes back
-  // to the foreground, so reminders stay in step with streak/prefs changes
-  // made while backgrounded.
+  // Pull every synced preference (theme/language/reader/notifications) on
+  // login, then sync the notification schedule now that it reflects the
+  // server's copy. Also re-sync whenever the app comes back to the
+  // foreground, so reminders stay in step with streak/prefs changes made
+  // while backgrounded.
   useEffect(() => {
     if (!(token && isAuthenticated())) return;
-    void useNotificationsStore
-      .getState()
-      .hydrate()
-      .then(() => syncScheduledNotifications().catch(() => {}));
+    void hydrateAllPreferences().then(() => syncScheduledNotifications().catch(() => {}));
     void registerForPushNotifications();
 
     const sub = AppState.addEventListener('change', (state) => {

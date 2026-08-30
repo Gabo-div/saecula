@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { updatePreferences } from '@/api/client';
 import { deviceLanguage } from '@/i18n';
 import type { LanguageCode } from '@/types/api';
 
@@ -19,7 +20,12 @@ export const useLanguageStore = create<LanguageState>()(
       // choice wins (rehydrated over this default).
       language: deviceLanguage(),
 
-      setLanguage: (language) => set({ language }),
+      // Optimistic local update, then a best-effort server sync
+      // (fire-and-forget, same style as streakStore.checkin).
+      setLanguage: (language) => {
+        set({ language });
+        updatePreferences({ language: { code: language } }).catch(() => {});
+      },
     }),
     {
       name: 'saecula-language',

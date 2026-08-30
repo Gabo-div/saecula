@@ -350,11 +350,27 @@ export interface NotificationPrefs {
   prayerPrompt: NotificationTypePref;
 }
 
-// Open to more namespaces as other local-only stores (theme, language,
-// reader prefs) adopt the same backing store — only `notifications` exists
-// today.
+export interface ThemePrefs {
+  mode: 'dark' | 'amoled' | 'light';
+  accent: 'gold' | 'crimson' | 'marian' | 'olive' | 'violet';
+}
+
+export interface LanguagePrefs {
+  code: LanguageCode;
+}
+
+// Reading position (book/chapter) is not a preference and stays local-only —
+// only the pinned translation and the accessibility font scale sync here.
+export interface ReaderPrefs {
+  fontScale: number;
+  translationId: string; // empty = let the backend pick a default
+}
+
 export interface UserPreferences {
   notifications?: NotificationPrefs;
+  theme?: ThemePrefs;
+  language?: LanguagePrefs;
+  reader?: ReaderPrefs;
 }
 
 export interface RegisterDeviceTokenRequest {

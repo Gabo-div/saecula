@@ -69,3 +69,95 @@ func TestValidateNotificationPrefsRejectsMalformedTime(t *testing.T) {
 		t.Errorf("validateNotificationPrefs(%+v) = nil, want error", p)
 	}
 }
+
+func TestFlattenThemeAndUnflattenRoundTrip(t *testing.T) {
+	p := ThemePrefs{Mode: "amoled", Accent: "marian"}
+	upserts := flattenTheme(p)
+	want := map[string]string{"theme.mode": "amoled", "theme.accent": "marian"}
+	if len(upserts) != len(want) {
+		t.Fatalf("upserts = %v, want %v", upserts, want)
+	}
+	for k, v := range want {
+		if upserts[k] != v {
+			t.Errorf("upserts[%q] = %q, want %q", k, upserts[k], v)
+		}
+	}
+
+	got := unflattenTheme(upserts)
+	if got != p {
+		t.Errorf("unflattenTheme(flattenTheme(p)) = %+v, want %+v", got, p)
+	}
+}
+
+func TestUnflattenThemeDefaultsMissingKeys(t *testing.T) {
+	got := unflattenTheme(map[string]string{})
+	if got.Mode != "" || got.Accent != "" {
+		t.Errorf("unflattenTheme({}) = %+v, want zero value", got)
+	}
+}
+
+func TestValidateThemePrefsRejectsUnknownModeOrAccent(t *testing.T) {
+	if err := validateThemePrefs(ThemePrefs{Mode: "dark", Accent: "gold"}); err != nil {
+		t.Errorf("validateThemePrefs(valid) = %v, want nil", err)
+	}
+	if err := validateThemePrefs(ThemePrefs{Mode: "neon", Accent: "gold"}); err == nil {
+		t.Error("validateThemePrefs(bad mode) = nil, want error")
+	}
+	if err := validateThemePrefs(ThemePrefs{Mode: "dark", Accent: "rainbow"}); err == nil {
+		t.Error("validateThemePrefs(bad accent) = nil, want error")
+	}
+}
+
+func TestFlattenLanguageAndUnflattenRoundTrip(t *testing.T) {
+	p := LanguagePrefs{Code: "es"}
+	upserts := flattenLanguage(p)
+	want := map[string]string{"language.code": "es"}
+	if len(upserts) != len(want) || upserts["language.code"] != "es" {
+		t.Fatalf("upserts = %v, want %v", upserts, want)
+	}
+	if got := unflattenLanguage(upserts); got != p {
+		t.Errorf("unflattenLanguage(flattenLanguage(p)) = %+v, want %+v", got, p)
+	}
+}
+
+func TestValidateLanguagePrefsRejectsUnknownCode(t *testing.T) {
+	if err := validateLanguagePrefs(LanguagePrefs{Code: "en"}); err != nil {
+		t.Errorf("validateLanguagePrefs(en) = %v, want nil", err)
+	}
+	if err := validateLanguagePrefs(LanguagePrefs{Code: "fr"}); err == nil {
+		t.Error("validateLanguagePrefs(fr) = nil, want error")
+	}
+}
+
+func TestFlattenReaderAndUnflattenRoundTrip(t *testing.T) {
+	p := ReaderPrefs{FontScale: 1.14, TranslationID: "kjv"}
+	upserts := flattenReader(p)
+	want := map[string]string{"reader.fontScale": "1.14", "reader.translationId": "kjv"}
+	if len(upserts) != len(want) {
+		t.Fatalf("upserts = %v, want %v", upserts, want)
+	}
+	for k, v := range want {
+		if upserts[k] != v {
+			t.Errorf("upserts[%q] = %q, want %q", k, upserts[k], v)
+		}
+	}
+	if got := unflattenReader(upserts); got != p {
+		t.Errorf("unflattenReader(flattenReader(p)) = %+v, want %+v", got, p)
+	}
+}
+
+func TestUnflattenReaderDefaultsMissingFontScale(t *testing.T) {
+	got := unflattenReader(map[string]string{})
+	if got.FontScale != 0 || got.TranslationID != "" {
+		t.Errorf("unflattenReader({}) = %+v, want zero value", got)
+	}
+}
+
+func TestValidateReaderPrefsRejectsUnknownFontScale(t *testing.T) {
+	if err := validateReaderPrefs(ReaderPrefs{FontScale: 1, TranslationID: ""}); err != nil {
+		t.Errorf("validateReaderPrefs(1) = %v, want nil", err)
+	}
+	if err := validateReaderPrefs(ReaderPrefs{FontScale: 2.5}); err == nil {
+		t.Error("validateReaderPrefs(2.5) = nil, want error")
+	}
+}

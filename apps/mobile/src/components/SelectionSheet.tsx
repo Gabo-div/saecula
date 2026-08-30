@@ -82,22 +82,21 @@ export function SelectionSheet() {
 
   // A related neighbor opens its own reader: saints → SaintDetail, verses →
   // the Bible at that verse, paragraphs → the Catechism at that paragraph.
-  const nav = navigationRef.navigate as (name: string, params?: unknown) => void;
   const openNeighbor = (n: RelatedNeighbor) => {
     onCancel();
     if (n.kind === 'Saint') {
-      nav('Explore', { screen: 'SaintDetail', params: { key: n.id } });
+      navigationRef.navigate('Explore', { screen: 'SaintDetail', params: { key: n.id } });
     } else if (n.kind === 'Verse') {
       const [book, ch, v] = n.id.split('.');
       if (book && ch && v) {
         useReaderStore.getState().setLocation(book, Number(ch), Number(v));
-        nav('Bible');
+        navigationRef.navigate('Bible');
       }
     } else if (n.kind === 'CatechismParagraph') {
       const num = Number(n.id.replace('CCC.', ''));
       if (num > 0) {
         useCatechismStore.getState().focus(num);
-        nav('Catechism');
+        navigationRef.navigate('Catechism');
       }
     }
   };

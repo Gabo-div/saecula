@@ -46,23 +46,21 @@ function Sidebar() {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
-  const token = useAuth((s) => s.token)
-  const [checked, setChecked] = useState(false)
+  const onLogin = usePathname() === '/admin/login'
+  const isAdmin = useAuth((s) => Boolean(s.token) && s.role === 'admin')
+  // The stored session is only readable in the browser, so the first render
+  // must match the server's before deciding anything.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
-  // Gate the whole section: without a token only /admin/login is reachable.
+  // The backend enforces the role; this only keeps the panel out of the way of
+  // whoever cannot use it.
   useEffect(() => {
-    if (!token && typeof window !== 'undefined') {
-      if (!window.location.pathname.startsWith('/admin/login')) {
-        router.replace('/admin/login')
-      }
-    }
-    setChecked(true)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token])
+    if (mounted && !isAdmin && !onLogin) router.replace('/admin/login')
+  }, [mounted, isAdmin, onLogin, router])
 
-  if (!token) {
-    return <>{children}</> // the login page renders itself
-  }
+  if (onLogin) return <>{children}</>
+  if (!mounted || !isAdmin) return null
 
   return (
     <div className="admin-shell">

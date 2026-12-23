@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { adminApi, apiErrorMessage } from '@/lib/api'
 import type { AdminMeta, GraphNode, NodeDetail } from '@/lib/types'
 import NodeDetailPanel from '@/components/admin/NodeDetailPanel'
@@ -26,16 +26,20 @@ export default function NodesPage() {
     }
   }, [])
 
+  // Every keystroke searches, and responses can arrive out of order.
+  const lastSearch = useRef(0)
   const loadNodes = useCallback(async () => {
+    const search = ++lastSearch.current
+    const isLatest = () => search === lastSearch.current
     setLoading(true)
     setError(null)
     try {
       const res = await adminApi.listNodes(label, q, limit)
-      setNodes(res.nodes)
+      if (isLatest()) setNodes(res.nodes)
     } catch (err) {
-      setError(apiErrorMessage(err))
+      if (isLatest()) setError(apiErrorMessage(err))
     } finally {
-      setLoading(false)
+      if (isLatest()) setLoading(false)
     }
   }, [label, q, limit])
 
@@ -143,6 +147,7 @@ export default function NodesPage() {
         <div className="detail-col">
           {detail ? (
             <NodeDetailPanel
+              key={JSON.stringify([detail.id, detail.props])}
               detail={detail}
               relTypes={meta?.rel_types ?? []}
               onChanged={reloadDetail}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
+import { authHeader, endSession } from '@/lib/api'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -43,7 +44,7 @@ export default function ChatPage() {
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeader() },
         body: JSON.stringify({
           conversation_id: convId.current,
           message,
@@ -53,6 +54,7 @@ export default function ChatPage() {
       })
 
       if (!res.ok) {
+        if (res.status === 401) endSession()
         setError(true)
         setStreaming(false)
         return
@@ -88,6 +90,8 @@ export default function ChatPage() {
             })
           } else if (event === 'done') {
             result = payload
+          } else if (event === 'error') {
+            setError(true)
           }
         }
       }

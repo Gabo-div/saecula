@@ -13,7 +13,7 @@ import (
 
 // Load finds the nearest .env by walking up from the working directory to the
 // filesystem root and applies its KEY=VALUE lines. A missing file is not an
-// error. ponytail: no interpolation or multi-line values — plain KEY=VALUE.
+// error. No interpolation or multi-line values — plain KEY=VALUE only.
 func Load() {
 	path, ok := findUp(".env")
 	if !ok {
@@ -23,7 +23,7 @@ func Load() {
 	if err != nil {
 		return
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	sc := bufio.NewScanner(f)
 	for sc.Scan() {

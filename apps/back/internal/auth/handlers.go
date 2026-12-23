@@ -6,10 +6,12 @@ import (
 	"log/slog"
 	"net/http"
 	"net/mail"
+	"net/netip"
 	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 	"golang.org/x/crypto/bcrypt"
 
 	"saecula/back/internal/httpx"
@@ -27,8 +29,8 @@ type API struct {
 	limiter *ratelimit.Window
 }
 
-func NewAPI(users UserRepository, tokens TokenIssuer, codes CodeRepository, mail mailer.Mailer, emailRatePerMin int) *API {
-	return &API{users: users, tokens: tokens, codes: codes, mail: mail, limiter: ratelimit.New(emailRatePerMin)}
+func NewAPI(users UserRepository, tokens TokenIssuer, codes CodeRepository, mail mailer.Mailer, ratePerMin int) *API {
+	return &API{users: users, tokens: tokens, codes: codes, mail: mail, limiter: ratelimit.New(ratePerMin)}
 }
 
 // dummyPasswordHash is a real bcrypt hash of an arbitrary password, compared
@@ -55,6 +57,7 @@ func (a *API) Pattern() string { return "/auth" }
 
 func (a *API) Routes() chi.Router {
 	r := chi.NewRouter()
+	r.Use(a.throttle)
 	r.Post("/register", a.Register)
 	r.Post("/login", a.Login)
 	r.Post("/verify/request", a.VerifyRequest)
@@ -62,6 +65,28 @@ func (a *API) Routes() chi.Router {
 	r.Post("/password/forgot", a.PasswordForgot)
 	r.Post("/password/reset", a.PasswordReset)
 	return r
+}
+
+// throttle caps requests per client across every auth endpoint. All of them
+// either check a secret someone could guess or send an email.
+func (a *API) throttle(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !a.limiter.Allow(clientKey(r.Context())) {
+			httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+// clientKey identifies the caller for rate limiting. An IPv6 subscriber holds a
+// whole /64, so counting single addresses would hand out unlimited budgets.
+func clientKey(ctx context.Context) string {
+	addr := middleware.GetClientIPAddr(ctx)
+	if addr.Is6() {
+		return netip.PrefixFrom(addr, 64).Masked().String()
+	}
+	return addr.String()
 }
 
 type credentialsRequest struct {
@@ -104,10 +129,6 @@ func (a *API) Register(w http.ResponseWriter, r *http.Request) {
 	var req credentialsRequest
 	if err := httpx.DecodeJSON(r, &req); err != nil {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
-		return
-	}
-	if !a.limiter.Allow(r.RemoteAddr) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
 		return
 	}
 	req.Email = normalizeEmail(req.Email)
@@ -184,10 +205,6 @@ func (a *API) VerifyRequest(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
 		return
 	}
-	if !a.limiter.Allow(r.RemoteAddr) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
-		return
-	}
 	req.Email = normalizeEmail(req.Email)
 
 	user, err := a.users.ByEmail(r.Context(), req.Email)
@@ -250,10 +267,6 @@ func (a *API) PasswordForgot(w http.ResponseWriter, r *http.Request) {
 	var req emailRequest
 	if err := httpx.DecodeJSON(r, &req); err != nil {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid JSON body")
-		return
-	}
-	if !a.limiter.Allow(r.RemoteAddr) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "too many requests, slow down")
 		return
 	}
 	req.Email = normalizeEmail(req.Email)
@@ -324,7 +337,14 @@ func (a *API) sendCode(ctx context.Context, user *User, purpose CodePurpose, sub
 	if err != nil {
 		return err
 	}
-	if err := a.codes.Create(ctx, user.ID, purpose, code); err != nil {
+	err = a.codes.Create(ctx, user.ID, purpose, code)
+	if errors.Is(err, ErrTooManyCodes) {
+		// Not an error to the caller: a distinct response would reveal that the
+		// account exists.
+		slog.Warn("daily code cap reached, not sending", "user_id", user.ID, "purpose", purpose)
+		return nil
+	}
+	if err != nil {
 		return err
 	}
 	return a.mail.Send(ctx, user.Email, subject, "Your Saecula code: "+code)

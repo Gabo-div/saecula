@@ -129,7 +129,7 @@ func run() error {
 	}
 
 	// --- APIs ---------------------------------------------------------------
-	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), mail, cfg.AuthEmailRatePerMin)
+	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), mail, cfg.AuthRatePerMin)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleGraphRepo, bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
@@ -182,6 +182,7 @@ func run() error {
 	// --- HTTP server --------------------------------------------------------
 	srv := server.New(server.Config{
 		Addr:           cfg.HTTPAddr,
+		TrustedProxies: cfg.TrustedProxies,
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     publicAPIs,
 		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI},

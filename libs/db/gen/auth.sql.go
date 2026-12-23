@@ -63,9 +63,15 @@ func (q *Queries) ConsumeAuthCode(ctx context.Context, arg ConsumeAuthCodeParams
 	return result.RowsAffected(), nil
 }
 
-const createAuthCode = `-- name: CreateAuthCode :exec
+const createAuthCode = `-- name: CreateAuthCode :execrows
 INSERT INTO auth_codes (user_id, purpose, code_hash, expires_at)
-VALUES ($1, $2, $3, $4)
+SELECT $1::uuid, $2::text, $3::text, $4::timestamptz
+WHERE (
+  SELECT count(*) FROM auth_codes recent
+  WHERE recent.user_id = $1::uuid
+    AND recent.purpose = $2::text
+    AND recent.created_at > now() - interval '24 hours'
+) < $5::int
 `
 
 type CreateAuthCodeParams struct {
@@ -73,16 +79,22 @@ type CreateAuthCodeParams struct {
 	Purpose   string
 	CodeHash  string
 	ExpiresAt time.Time
+	MaxPerDay int32
 }
 
-func (q *Queries) CreateAuthCode(ctx context.Context, arg CreateAuthCodeParams) error {
-	_, err := q.db.Exec(ctx, createAuthCode,
+// Inserts nothing once the account has max_per_day codes in the last 24 hours.
+func (q *Queries) CreateAuthCode(ctx context.Context, arg CreateAuthCodeParams) (int64, error) {
+	result, err := q.db.Exec(ctx, createAuthCode,
 		arg.UserID,
 		arg.Purpose,
 		arg.CodeHash,
 		arg.ExpiresAt,
+		arg.MaxPerDay,
 	)
-	return err
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const createUser = `-- name: CreateUser :one

@@ -20,6 +20,9 @@ const (
 	codeTTL            = 15 * time.Minute
 	codeResendCooldown = 60 * time.Second
 	maxCodeAttempts    = 5
+	// maxCodesPerDay bounds how many guesses an account can receive in a day
+	// (times maxCodeAttempts), and how much mail it can be sent.
+	maxCodesPerDay = 10
 )
 
 // CodePurpose distinguishes what an auth_codes row is for; matches the
@@ -59,7 +62,8 @@ type Code struct {
 
 // CodeRepository stores and validates verification/reset codes.
 type CodeRepository interface {
-	// Create inserts a new code for userID/purpose, valid for codeTTL.
+	// Create inserts a new code for userID/purpose, valid for codeTTL. Returns
+	// ErrTooManyCodes past maxCodesPerDay in a rolling 24 hours.
 	Create(ctx context.Context, userID string, purpose CodePurpose, code string) error
 	// Active returns the most recent unconsumed code for userID/purpose, or
 	// ErrNoActiveCode if there is none.
@@ -74,6 +78,7 @@ var (
 	ErrNoActiveCode    = errors.New("no active code")
 	ErrInvalidCode     = errors.New("invalid code")
 	ErrTooManyAttempts = errors.New("too many attempts")
+	ErrTooManyCodes    = errors.New("too many codes requested")
 )
 
 type PostgresCodeRepository struct {
@@ -87,14 +92,18 @@ func NewPostgresCodeRepository(pool *pgxpool.Pool) *PostgresCodeRepository {
 }
 
 func (r *PostgresCodeRepository) Create(ctx context.Context, userID string, purpose CodePurpose, code string) error {
-	err := r.q.CreateAuthCode(ctx, gen.CreateAuthCodeParams{
+	rows, err := r.q.CreateAuthCode(ctx, gen.CreateAuthCodeParams{
 		UserID:    userID,
 		Purpose:   string(purpose),
 		CodeHash:  hashCode(code),
 		ExpiresAt: time.Now().Add(codeTTL),
+		MaxPerDay: maxCodesPerDay,
 	})
 	if err != nil {
 		return fmt.Errorf("insert auth code: %w", err)
+	}
+	if rows == 0 {
+		return ErrTooManyCodes
 	}
 	return nil
 }

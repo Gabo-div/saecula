@@ -27,6 +27,10 @@ type API interface {
 // Config wires the server from injected dependencies.
 type Config struct {
 	Addr string
+	// TrustedProxies are the CIDRs of the reverse proxies in front of the
+	// server. X-Forwarded-For is believed only when this is set; empty means
+	// clients connect directly and the socket address is the client.
+	TrustedProxies []string
 	// AuthMiddleware guards everything mounted under /api.
 	AuthMiddleware func(http.Handler) http.Handler
 	// PublicAPIs mount at their own pattern with no auth (e.g. /auth).
@@ -45,7 +49,11 @@ type Server struct {
 func New(cfg Config) *Server {
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
-	r.Use(middleware.RealIP)
+	if len(cfg.TrustedProxies) > 0 {
+		r.Use(middleware.ClientIPFromXFF(cfg.TrustedProxies...))
+	} else {
+		r.Use(middleware.ClientIPFromRemoteAddr)
+	}
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 	r.Use(conditionalTimeout(30 * time.Second))

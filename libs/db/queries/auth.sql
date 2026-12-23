@@ -17,9 +17,16 @@ WHERE id = $1;
 -- name: PasswordChangedAt :one
 SELECT password_changed_at FROM users WHERE id = $1;
 
--- name: CreateAuthCode :exec
+-- name: CreateAuthCode :execrows
+-- Inserts nothing once the account has max_per_day codes in the last 24 hours.
 INSERT INTO auth_codes (user_id, purpose, code_hash, expires_at)
-VALUES ($1, $2, $3, $4);
+SELECT sqlc.arg(user_id)::uuid, sqlc.arg(purpose)::text, sqlc.arg(code_hash)::text, sqlc.arg(expires_at)::timestamptz
+WHERE (
+  SELECT count(*) FROM auth_codes recent
+  WHERE recent.user_id = sqlc.arg(user_id)::uuid
+    AND recent.purpose = sqlc.arg(purpose)::text
+    AND recent.created_at > now() - interval '24 hours'
+) < sqlc.arg(max_per_day)::int;
 
 -- name: ActiveAuthCode :one
 SELECT id, code_hash, expires_at, attempts, created_at

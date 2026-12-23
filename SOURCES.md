@@ -17,7 +17,7 @@ across languages).
 | Lang | Edition (`translation_id`) | Source | Versification | License | Status |
 |---|---|---|---|---|---|
 | ES | CEE 2011 (`cee_2011`) | conferenciaepiscopal.es (`--source cee`) | modern (Hebrew) | © **Conferencia Episcopal Española / BAC** — all rights reserved | Scraped + seeded |
-| EN | World English Bible, Catholic Edition (`web_ce`) | ebible.org USFM zip (`--source web`) | modern (Hebrew) → aligns with CEE | **Public domain** (PD dedication) | Scraper ready (not seeded) |
+| EN | World English Bible, Catholic Edition (`web_ce`) | ebible.org USFM zip (`--source web`) | modern (Hebrew) → aligns with CEE | **Public domain** (PD dedication) | Scraped + seeded |
 | LA | Nova Vulgata (`nova_vulgata`) | vatican.va/archive/bible/nova_vulgata (`--source nova`) | modern (Hebrew) → aligns with CEE | © **Libreria Editrice Vaticana** — no open license | Scraper ready (not seeded) |
 
 **Book names** are scraped from each edition and persisted per translation
@@ -55,8 +55,12 @@ align with the Spanish, or accept the Spanish sitting in its own numbering.
 
 | Lang | Edition (`translation_id`) | Source | License | Status |
 |---|---|---|---|---|
-| EN | USCCB lectionary (`usccb_lectionary`), 351 days | bible.usccb.org | © **USCCB** (lectionary + NABRE text) | Have |
-| ES | Vatican News / CEM (`vaticannews_cem`), 316 days | vaticannews.va | © **Vatican News / CEM** | Have |
+| EN | USCCB lectionary (`usccb_lectionary`), 351 days: 2025-11-30 → 2026-11-28 | bible.usccb.org | © **USCCB** (lectionary + NABRE text) | Have; the site now refuses automated access |
+| ES | Vatican News / CEM (`vaticannews_cem`), 490 days: 2025-11-30 → 2027-04-03 | vaticannews.va | © **Vatican News / CEM** | Have; no psalm |
+
+Only the citations are stored; the verses come from the seeded Bibles. Vatican
+News publishes about three months ahead, so this file has to be extended a few
+times a year (see the README).
 
 ## Other
 
@@ -66,7 +70,7 @@ align with the Spanish, or accept the Spanish sitting in its own numbering.
 
 ## Summary
 
-Everything currently seeded is **copyrighted** (CEE, LEV, USCCB, Vatican News).
-The only public-domain text in the pipeline is the **planned WEB-CE** English
+Almost everything seeded is **copyrighted** (CEE, LEV, USCCB, Vatican News).
+The only public-domain text is the **WEB-CE** English
 Bible. Latin (Nova Vulgata) and all Catechism/readings texts would need
 permission — or a PD substitute — to redistribute publicly.

@@ -36,7 +36,7 @@ and "a friend kept their streak".
 **Problem.** The Neo4j concept graph is thin, so graph-backed features are
 stubbed: the `graph_related` tool and cross-reference queries have little to
 return, and the **Timeline (Explore)** screen — the app's namesake
-chronological view over the graph — is still a placeholder (its `/timeline`
+chronological view over the graph — is not built yet (its `/timeline`
 endpoint and `fetchTimeline` client already exist).
 
 **Approach.**
@@ -65,7 +65,7 @@ Remaining in this area:
 - **Other citation types as edges + labels** — councils, papal documents,
   Denzinger, liturgical are in the catalog but not yet seeded as `CITES` edges;
   `/api/related` labels them by id until they have resolution (and detail pages).
-- **Timeline (Explore)** — still a placeholder; saints now carry `born`/`died`,
+- **Timeline (Explore)** — Explore only hosts the saints index so far; saints now carry `born`/`died`,
   so `Saint` nodes can populate it.
 - **"Cited in the Catechism" on SaintDetail** — the endpoint already answers it
   (`ids=SAINT.X&kinds=CatechismParagraph`); surface it on the profile.

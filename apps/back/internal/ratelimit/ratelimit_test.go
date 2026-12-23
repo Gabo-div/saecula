@@ -1,6 +1,10 @@
 package ratelimit
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+	"time"
+)
 
 func TestWindowLimitsPerKey(t *testing.T) {
 	w := New(2)
@@ -23,5 +27,21 @@ func TestWindowDisabled(t *testing.T) {
 		if !w.Allow("a") {
 			t.Fatalf("perMin=0 must disable limiting, blocked at hit %d", i)
 		}
+	}
+}
+
+func TestWindowForgetsIdleKeys(t *testing.T) {
+	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	w := New(5)
+	w.now = func() time.Time { return now }
+	for i := range 100 {
+		w.Allow(fmt.Sprintf("client-%d", i))
+	}
+
+	now = now.Add(2 * time.Minute)
+	w.Allow("someone-new")
+
+	if len(w.hits) != 1 {
+		t.Fatalf("tracked keys = %d, want only the active one", len(w.hits))
 	}
 }

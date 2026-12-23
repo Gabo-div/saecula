@@ -63,7 +63,7 @@ build nativa + Jest) y **Appium** (genérico/WebDriver, más setup).
 - [x] Script **independiente** de Maestro: `apps/mobile/scripts/maestro.sh` (`bun run maestro [--expo]` / `bun run maestro:expo`)
 - [x] `scripts/e2e.sh` orquesta infra y **delega** la fase Maestro en `maestro.sh`
 - [x] Scripts raíz con bun: `bun run typecheck|lint|test|e2e`
-- [x] `scripts/go-test.sh` — tests Go de back + cli bajo `bun run test`
+- [x] Tests Go de back + cli bajo `bun run test` (scripts `test` de cada paquete)
 - [x] Migrar la tesis a `apps/thesis` (workspace bun): `generate_word.py` → `scripts/generate-word.mjs` (paquete `docx`), fuentes en `src/`, `bun run generate:word`
 
 ## Pendiente / roadmap — E2E con Expo Go (`E2E_RUNNER=expo`)
@@ -95,11 +95,11 @@ build nativa + Jest) y **Appium** (genérico/WebDriver, más setup).
 ## Alcance
 - [x] Decisión de stack: **Next.js 15** (App Router, `@/*` paths) en lugar de Vite (landing + web + admin en una sola app; SEO server-side).
 - [x] Decisión de escritura: se **extiende la API Go** con endpoints admin (no escritura directa a BDs desde la web).
-- [x] Auth: **rol de usuario** (`admin`) en el modelo, JWT con claim de rol y guard `RequireAdmin()` en `/api/admin/*`.
+- [x] Auth: **rol de usuario** (`admin`) en el modelo y guard `RequireAdmin()` en `/api/admin/*`, que lee el rol de la BD en cada petición (revocarlo es inmediato).
 
 ### Backend (API Go)
-- [x] Migración `007_admin_role.sql` + runner de migraciones idempotente al arranque (`internal/db/migrate.go`, tabla `schema_migrations`)
-- [x] Módulo `apps/back/internal/admin`: grafo Neo4j (CRUD nodos + relaciones + `meta`) y textos Postgres (búsqueda de entidades + CRUD de traducciones)
+- [x] Migración `015_admin_role.sql` (goose, `bun run migrate`)
+- [x] Módulo `apps/back/internal/admin`: grafo (CRUD nodos + relaciones + `meta`) y textos Postgres (búsqueda de entidades + CRUD de traducciones)
 - [x] Guard de rol admin + tests de integración (admin CRUD grafo/textos, 403 sin rol)
 - [x] Seed con `--test-admin` (`admin@saecula.app` / `saecula123`)
 
@@ -113,7 +113,7 @@ build nativa + Jest) y **Appium** (genérico/WebDriver, más setup).
 - [x] Verificación: `tsc --noEmit` y `next build` en verde
 
 ## Siguiente módulo (no incluido en esta iteración)
-- [x] **App web pública** del lector: rutas `/biblia`, `/catecismo`, `/lecturas`, `/prayers` y `/chat` (Ask) consumiendo la API existente, sin escribir datos.
+- [x] **App web pública** del lector: rutas `/biblia`, `/catecismo`, `/lecturas`, `/prayers` y `/chat` (Ask) consumiendo la API existente, sin escribir datos. Pide iniciar sesión en `/login`: los textos tienen copyright (ver `SOURCES.md`).
 - [x] **E2E Expo Go** — modo sin build nativa para desarrollo rápido (Metro + Expo Go + deep-link + Maestro con appId patched)
 - [ ] E2E web (opcional): reusar la suite Go de integración + flujo Maestro web o Playwright.
 

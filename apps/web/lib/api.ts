@@ -2,6 +2,7 @@
 
 import axios from 'axios'
 import { useAuth } from './auth-store'
+import { loginPathFor } from './login'
 import type {
   AdminMeta,
   AuthResponse,
@@ -26,11 +27,20 @@ import type {
 
 export const api = axios.create({ baseURL: '' })
 
-api.interceptors.request.use((config) => {
+export function authHeader(): { Authorization?: string } {
   const token = useAuth.getState().token
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
-  }
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
+// endSession drops a session the backend no longer accepts and asks for a new one.
+export function endSession() {
+  useAuth.getState().clear()
+  const login = loginPathFor(window.location.pathname)
+  if (login) window.location.href = login
+}
+
+api.interceptors.request.use((config) => {
+  config.headers.set(authHeader())
   return config
 })
 
@@ -38,10 +48,7 @@ api.interceptors.response.use(
   (res) => res,
   (error) => {
     if (error?.response?.status === 401 && typeof window !== 'undefined') {
-      useAuth.getState().clear()
-      if (!window.location.pathname.startsWith('/admin/login')) {
-        window.location.href = '/admin/login'
-      }
+      endSession()
     }
     return Promise.reject(error)
   },
@@ -173,15 +180,13 @@ export const publicApi = {
     return data
   },
 
-  async fetchDailyReadings(date?: string): Promise<DailyReadingsResponse> {
-    const url = date ? `/api/readings/${date}` : '/api/readings'
-    const { data } = await api.get<DailyReadingsResponse>(url)
+  async fetchDailyReadings(date: string): Promise<DailyReadingsResponse> {
+    const { data } = await api.get<DailyReadingsResponse>(`/api/readings/${date}`)
     return data
   },
 
-  async fetchCalendarDay(date?: string): Promise<CalendarDayResponse> {
-    const url = date ? `/api/calendar/${date}` : '/api/calendar/today'
-    const { data } = await api.get<CalendarDayResponse>(url)
+  async fetchCalendarDay(date: string): Promise<CalendarDayResponse> {
+    const { data } = await api.get<CalendarDayResponse>(`/api/calendar/${date}`)
     return data
   },
 }

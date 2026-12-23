@@ -109,7 +109,9 @@ export default function GraphPage() {
           </button>
           <button
             className={`btn ${linkFrom ? 'btn-primary' : ''}`}
-            onClick={() => setLinkFrom(linkFrom ? null : '')}
+            onClick={() => setLinkFrom(linkFrom ? null : (detail?.id ?? null))}
+            disabled={!linkFrom && !detail}
+            title="Selecciona primero el nodo de origen"
           >
             {linkFrom ? 'Cancelar enlace' : 'Enlazar nodos'}
           </button>
@@ -148,6 +150,7 @@ export default function GraphPage() {
           <div className="detail-col">
             {detail ? (
               <NodeDetailPanel
+                key={JSON.stringify([detail.id, detail.props])}
                 detail={detail}
                 relTypes={meta?.rel_types ?? []}
                 onChanged={reloadDetail}

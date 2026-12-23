@@ -160,6 +160,37 @@ func Middleware(validator TokenValidator, checker PasswordChangeChecker) func(ht
 	}
 }
 
+// RoleLookup reads a user's current role.
+type RoleLookup interface {
+	Role(ctx context.Context, userID string) (string, error)
+}
+
+// RequireAdmin guards a sub-router mounted behind Middleware. The role is read
+// from the database rather than carried in the token, so revoking it takes
+// effect on the next request instead of when the token expires.
+func RequireAdmin(roles RoleLookup) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			userID, ok := UserIDFromContext(r.Context())
+			if !ok {
+				httpx.WriteError(w, http.StatusUnauthorized, "unauthenticated")
+				return
+			}
+			role, err := roles.Role(r.Context(), userID)
+			if err != nil {
+				slog.Error("role lookup", "error", err)
+				httpx.WriteError(w, http.StatusInternalServerError, "internal error")
+				return
+			}
+			if role != RoleAdmin {
+				httpx.WriteError(w, http.StatusForbidden, "admin role required")
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
 // UserIDFromContext returns the authenticated user's ID set by Middleware.
 func UserIDFromContext(ctx context.Context) (string, bool) {
 	id, ok := ctx.Value(ctxKeyUserID).(string)

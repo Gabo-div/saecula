@@ -1,6 +1,5 @@
-// Minimal jest-expo setup — this project has no other unit tests today
-// (only Maestro e2e, see test:e2e). Scoped to cover the notification
-// scheduler's diff logic; not a general test buildout.
+// Unit tests cover logic (stores, API client, helpers). Screens are covered by
+// the Maestro flows, see test:e2e.
 module.exports = {
   preset: 'jest-expo',
   testPathIgnorePatterns: ['/node_modules/', '/android/', '/ios/'],

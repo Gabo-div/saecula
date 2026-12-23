@@ -23,6 +23,7 @@ import (
 	"testing"
 	"time"
 
+	"saecula/back/internal/admin"
 	"saecula/back/internal/auth"
 	"saecula/back/internal/bible"
 	"saecula/back/internal/bookmarks"
@@ -126,11 +127,13 @@ func TestMain(m *testing.M) {
 	preferencesAPI := preferences.NewAPI(preferences.NewPostgresRepository(pool))
 	notificationsAPI := notifications.NewAPI(notifications.NewPostgresRepository(pool))
 
+	adminAPI := admin.NewAPI(admin.NewNeo4jGraphStore(driver), admin.NewPostgresTextStore(pool), auth.RequireAdmin(userRepo))
+
 	srv := server.New(server.Config{
 		Addr:           "127.0.0.1:0",
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     []server.API{authAPI},
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI, adminAPI},
 	})
 	testServer = httptest.NewServer(srv.Handler())
 	defer testServer.Close()

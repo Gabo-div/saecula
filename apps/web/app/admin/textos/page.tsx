@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { adminApi, apiErrorMessage } from '@/lib/api'
 import type { LocalizedText } from '@/lib/types'
 import TextEditor from '@/components/admin/TextEditor'
@@ -28,22 +28,29 @@ export default function TextsPage() {
     }
   }, [])
 
+  // Texts arriving after another entity was opened must be dropped: the editor
+  // would save them under the wrong one.
+  const lastLoad = useRef(0)
   const loadTexts = useCallback(async (entityId: string) => {
+    const load = ++lastLoad.current
+    const isLatest = () => load === lastLoad.current
     setLoading(true)
     setError(null)
     try {
       const res = await adminApi.textsForEntity(entityId)
-      setTexts(res.texts)
+      if (isLatest()) setTexts(res.texts)
     } catch (err) {
+      if (!isLatest()) return
       setError(apiErrorMessage(err))
       setTexts([])
     } finally {
-      setLoading(false)
+      if (isLatest()) setLoading(false)
     }
   }, [])
 
   async function openEntity(entityId: string) {
     setSelected(entityId)
+    setTexts([])
     await loadTexts(entityId)
   }
 
@@ -63,7 +70,7 @@ export default function TextsPage() {
             type="text"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Buscar entidades (ej. juan 3, catecismo 2015)"
+            placeholder="ID o contenido (ej. JHN.3, CCC.2015, gracia)"
           />
           <button className="btn btn-primary" type="submit" disabled={loading}>
             {loading ? 'Buscando…' : 'Buscar'}
@@ -98,7 +105,7 @@ export default function TextsPage() {
           {selected ? (
             <div>
               <h3 className="entity-title">Traducciones de “{selected}”</h3>
-              <TextEditor entityId={selected} texts={texts} onChanged={() => loadTexts(selected)} />
+              <TextEditor key={selected} entityId={selected} texts={texts} onChanged={() => loadTexts(selected)} />
             </div>
           ) : (
             <div className="card">

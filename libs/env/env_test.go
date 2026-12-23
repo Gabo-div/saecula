@@ -13,11 +13,11 @@ func TestLoad(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	os.Setenv("SHELL_WINS", "fromshell")
+	_ = os.Setenv("SHELL_WINS", "fromshell")
 	t.Cleanup(func() {
-		os.Unsetenv("SHELL_WINS")
-		os.Unsetenv("FOO")
-		os.Unsetenv("QUOTED")
+		_ = os.Unsetenv("SHELL_WINS")
+		_ = os.Unsetenv("FOO")
+		_ = os.Unsetenv("QUOTED")
 	})
 
 	old, _ := os.Getwd()

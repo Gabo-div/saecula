@@ -26,7 +26,11 @@ type User struct {
 	Email         string
 	PasswordHash  string
 	EmailVerified bool
+	Role          string
 }
+
+// RoleAdmin grants access to /api/admin; matches the database CHECK constraint.
+const RoleAdmin = "admin"
 
 // UserRepository abstracts credential storage so handlers never touch a
 // concrete database. Swap the implementation freely in tests.
@@ -44,6 +48,8 @@ type UserRepository interface {
 	// PasswordChangedAt is used by the auth middleware to reject tokens
 	// issued before the account's last password change.
 	PasswordChangedAt(ctx context.Context, userID string) (time.Time, error)
+	// Role returns the user's current role.
+	Role(ctx context.Context, userID string) (string, error)
 }
 
 const uniqueViolationCode = "23505"
@@ -61,7 +67,7 @@ func NewPostgresUserRepository(pool *pgxpool.Pool) *PostgresUserRepository {
 }
 
 func (r *PostgresUserRepository) Create(ctx context.Context, email, passwordHash string) (*User, error) {
-	id, err := r.q.CreateUser(ctx, gen.CreateUserParams{Email: email, PasswordHash: passwordHash})
+	row, err := r.q.CreateUser(ctx, gen.CreateUserParams{Email: email, PasswordHash: passwordHash})
 	if err != nil {
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) && pgErr.Code == uniqueViolationCode {
@@ -69,7 +75,7 @@ func (r *PostgresUserRepository) Create(ctx context.Context, email, passwordHash
 		}
 		return nil, fmt.Errorf("insert user: %w", err)
 	}
-	return &User{ID: id, Email: email, PasswordHash: passwordHash}, nil
+	return &User{ID: row.ID, Email: email, PasswordHash: passwordHash, Role: row.Role}, nil
 }
 
 func (r *PostgresUserRepository) ByEmail(ctx context.Context, email string) (*User, error) {
@@ -80,7 +86,7 @@ func (r *PostgresUserRepository) ByEmail(ctx context.Context, email string) (*Us
 	if err != nil {
 		return nil, fmt.Errorf("select user: %w", err)
 	}
-	return &User{ID: row.ID, Email: email, PasswordHash: row.PasswordHash, EmailVerified: row.EmailVerified}, nil
+	return &User{ID: row.ID, Email: email, PasswordHash: row.PasswordHash, EmailVerified: row.EmailVerified, Role: row.Role}, nil
 }
 
 func (r *PostgresUserRepository) MarkEmailVerified(ctx context.Context, userID string) error {
@@ -103,4 +109,12 @@ func (r *PostgresUserRepository) PasswordChangedAt(ctx context.Context, userID s
 		return time.Time{}, fmt.Errorf("select password_changed_at: %w", err)
 	}
 	return t, nil
+}
+
+func (r *PostgresUserRepository) Role(ctx context.Context, userID string) (string, error) {
+	role, err := r.q.UserRole(ctx, userID)
+	if err != nil {
+		return "", fmt.Errorf("select role: %w", err)
+	}
+	return role, nil
 }

@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"net/netip"
 	"os"
 	"strconv"
 	"strings"
@@ -13,6 +14,12 @@ import (
 // docker-compose.yml.
 type Config struct {
 	HTTPAddr string
+
+	// TrustedProxies are the CIDRs of the reverse proxies in front of the
+	// backend. Rate limits key on the client IP, so behind a proxy this must be
+	// set or every user shares the proxy's budget; without one it must stay
+	// empty or clients could forge X-Forwarded-For.
+	TrustedProxies []string
 
 	PostgresDSN string
 
@@ -29,11 +36,10 @@ type Config struct {
 	ResendAPIKey string
 	EmailFrom    string
 
-	// Rate limit (per remote address) on the three endpoints that send
-	// email — Register, VerifyRequest, PasswordForgot — to bound outbound
-	// mail volume and Resend cost/deliverability risk, independent of the
-	// per-account 60s resend cooldown.
-	AuthEmailRatePerMin int
+	// AuthRatePerMin caps requests per client IP across all of /auth: it bounds
+	// password and code guessing, and outbound mail volume, independent of the
+	// per-account resend cooldown and daily code cap.
+	AuthRatePerMin int
 
 	// AI chat (Ask). Chat is enabled only when GeminiAPIKey is set; otherwise
 	// the endpoint is mounted but returns 503.
@@ -71,7 +77,7 @@ func Load() (*Config, error) {
 		ResendAPIKey: getEnv("RESEND_API_KEY", ""),
 		EmailFrom:    getEnv("EMAIL_FROM", "Saecula <onboarding@saecula.app>"),
 
-		AuthEmailRatePerMin: getEnvInt("AUTH_EMAIL_RATE_PER_MIN", 10),
+		AuthRatePerMin: getEnvInt("AUTH_RATE_PER_MIN", 10),
 
 		GeminiAPIKey:        getEnv("GEMINI_API_KEY", ""),
 		ChatModel:           getEnv("CHAT_MODEL", "googleai/gemini-flash-latest"),
@@ -94,6 +100,17 @@ func Load() (*Config, error) {
 
 	if cfg.ResendAPIKey == "" && os.Getenv("APP_ENV") == "production" {
 		return nil, fmt.Errorf("RESEND_API_KEY must be set in production")
+	}
+
+	for _, cidr := range strings.Split(os.Getenv("TRUSTED_PROXIES"), ",") {
+		cidr = strings.TrimSpace(cidr)
+		if cidr == "" {
+			continue
+		}
+		if _, err := netip.ParsePrefix(cidr); err != nil {
+			return nil, fmt.Errorf("invalid TRUSTED_PROXIES entry %q (want a CIDR such as 10.0.0.0/8): %w", cidr, err)
+		}
+		cfg.TrustedProxies = append(cfg.TrustedProxies, cidr)
 	}
 
 	if v := os.Getenv("JWT_EXPIRATION"); v != "" {

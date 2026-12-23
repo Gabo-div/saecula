@@ -119,6 +119,7 @@ type User struct {
 	CreatedAt         pgtype.Timestamp
 	EmailVerified     bool
 	PasswordChangedAt time.Time
+	Role              string
 }
 
 type UserPreference struct {

@@ -3,10 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { publicApi, apiErrorMessage } from '@/lib/api'
 import type { DailyReadingsResponse } from '@/lib/public-types'
-
-function formatDate(d: Date): string {
-  return d.toISOString().slice(0, 10)
-}
+import { localISODate, shiftISODate } from '@/lib/dates'
 
 function formatDisplayDate(d: Date): string {
   return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
@@ -17,10 +14,7 @@ function capitalize(s: string): string {
 }
 
 export default function LecturasPage() {
-  const [date, setDate] = useState(() => {
-    const now = new Date()
-    return formatDate(now)
-  })
+  const [date, setDate] = useState(() => localISODate(new Date()))
   const [readings, setReadings] = useState<DailyReadingsResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -42,11 +36,7 @@ export default function LecturasPage() {
     void load(date)
   }, [date, load])
 
-  const shiftDate = (delta: number) => {
-    const d = new Date(date + 'T00:00:00')
-    d.setUTCDate(d.getUTCDate() + delta)
-    setDate(formatDate(d))
-  }
+  const shiftDate = (delta: number) => setDate(shiftISODate(date, delta))
 
   const displayDate = capitalize(formatDisplayDate(new Date(date + 'T00:00:00')))
 

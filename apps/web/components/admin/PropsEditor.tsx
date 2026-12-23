@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 interface PropsEditorProps {
   value: Record<string, unknown>
@@ -10,13 +10,11 @@ interface PropsEditorProps {
 
 // JSON textarea for editing a node's properties. The value round-trips through
 // JSON so devs edit the exact payload; null values delete a Neo4j property.
+// The text belongs to this component once mounted, or half-typed JSON would be
+// overwritten on every keystroke: give it a new key to load another value.
 export default function PropsEditor({ value, onChange, disabled }: PropsEditorProps) {
   const [text, setText] = useState(() => JSON.stringify(value, null, 2))
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    setText(JSON.stringify(value, null, 2))
-  }, [value])
 
   function handleChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const t = e.target.value

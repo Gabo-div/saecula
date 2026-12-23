@@ -24,6 +24,7 @@ export default function TextEditor({ entityId, texts, onChanged }: TextEditorPro
   const [newContent, setNewContent] = useState('')
   const [newMeta, setNewMeta] = useState<Record<string, unknown>>({})
   const [newMetaValid, setNewMetaValid] = useState(true)
+  const [added, setAdded] = useState(0)
 
   function keyOf(t: LocalizedText) {
     return `${t.language_code}\u0000${t.translation_id}`
@@ -88,6 +89,7 @@ export default function TextEditor({ entityId, texts, onChanged }: TextEditorPro
       setNewTrans('')
       setNewContent('')
       setNewMeta({})
+      setAdded((n) => n + 1)
       onChanged()
     })
   }
@@ -180,7 +182,7 @@ export default function TextEditor({ entityId, texts, onChanged }: TextEditorPro
             <textarea value={newContent} onChange={(e) => setNewContent(e.target.value)} rows={6} />
           </label>
           <div className="span-2">
-            <PropsEditor value={newMeta} onChange={(p, v) => {
+            <PropsEditor key={added} value={newMeta} onChange={(p, v) => {
               setNewMeta(p)
               setNewMetaValid(v)
             }} />

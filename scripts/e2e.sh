@@ -47,7 +47,10 @@ done
 [ "$(docker inspect -f '{{.State.Health.Status}}' saecula-postgres)" = healthy ] || fail "postgres not healthy"
 [ "$(docker inspect -f '{{.State.Health.Status}}' saecula-memgraph)" = healthy ] || fail "memgraph not healthy"
 
-# --- 2. Seed -------------------------------------------------------------------
+# --- 2. Schema + seed ----------------------------------------------------------
+log "Applying migrations"
+(cd "$ROOT/apps/back" && go run . migrate)
+
 log "Seeding bible + catechism (EN/ES/LA) + readings + test user"
 (
   cd "$ROOT/apps/cli"

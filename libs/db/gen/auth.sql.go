@@ -100,7 +100,7 @@ func (q *Queries) CreateAuthCode(ctx context.Context, arg CreateAuthCodeParams) 
 const createUser = `-- name: CreateUser :one
 INSERT INTO users (email, password_hash)
 VALUES ($1, $2)
-RETURNING id
+RETURNING id, role
 `
 
 type CreateUserParams struct {
@@ -108,27 +108,38 @@ type CreateUserParams struct {
 	PasswordHash string
 }
 
-func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (string, error) {
+type CreateUserRow struct {
+	ID   string
+	Role string
+}
+
+func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (CreateUserRow, error) {
 	row := q.db.QueryRow(ctx, createUser, arg.Email, arg.PasswordHash)
-	var id string
-	err := row.Scan(&id)
-	return id, err
+	var i CreateUserRow
+	err := row.Scan(&i.ID, &i.Role)
+	return i, err
 }
 
 const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, password_hash, email_verified FROM users WHERE email = $1
+SELECT id, password_hash, email_verified, role FROM users WHERE email = $1
 `
 
 type GetUserByEmailRow struct {
 	ID            string
 	PasswordHash  string
 	EmailVerified bool
+	Role          string
 }
 
 func (q *Queries) GetUserByEmail(ctx context.Context, email string) (GetUserByEmailRow, error) {
 	row := q.db.QueryRow(ctx, getUserByEmail, email)
 	var i GetUserByEmailRow
-	err := row.Scan(&i.ID, &i.PasswordHash, &i.EmailVerified)
+	err := row.Scan(
+		&i.ID,
+		&i.PasswordHash,
+		&i.EmailVerified,
+		&i.Role,
+	)
 	return i, err
 }
 
@@ -199,4 +210,15 @@ type UpdatePasswordParams struct {
 func (q *Queries) UpdatePassword(ctx context.Context, arg UpdatePasswordParams) error {
 	_, err := q.db.Exec(ctx, updatePassword, arg.ID, arg.PasswordHash)
 	return err
+}
+
+const userRole = `-- name: UserRole :one
+SELECT role FROM users WHERE id = $1
+`
+
+func (q *Queries) UserRole(ctx context.Context, id string) (string, error) {
+	row := q.db.QueryRow(ctx, userRole, id)
+	var role string
+	err := row.Scan(&role)
+	return role, err
 }

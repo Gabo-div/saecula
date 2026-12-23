@@ -19,17 +19,19 @@ var seedOpts struct {
 	citations     []string
 	saints        []string
 	testUser      bool
+	testAdmin     bool
 	postgresDSN   string
 	neo4jURI      string
 	neo4jUser     string
 	neo4jPassword string
 }
 
-// Dev login seeded by --test-user: test@saecula.app / saecula123
-// (bcrypt hash, cost 10). Dev only.
+// Dev logins seeded by --test-user and --test-admin. Both use the password
+// saecula123 (bcrypt hash, cost 10). Dev only.
 const (
-	testUserEmail = "test@saecula.app"
-	testUserHash  = "$2a$10$S4adxo1h8ME7JvrWSSIEbOmdA6yyAKoDV8xdVAGs.mtFx5GXYs2ki"
+	testUserEmail   = "test@saecula.app"
+	testAdminEmail  = "admin@saecula.app"
+	devPasswordHash = "$2a$10$S4adxo1h8ME7JvrWSSIEbOmdA6yyAKoDV8xdVAGs.mtFx5GXYs2ki"
 	// devMCPKey is the API key in the repo's .mcp.json, so an agent can call
 	// the local MCP endpoint straight after seeding. Like the password above it
 	// is worthless off a hand-seeded dev database, and --test-user refuses to
@@ -58,11 +60,11 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 	ctx, cancel := context.WithTimeout(cmd.Context(), 5*time.Minute)
 	defer cancel()
 
-	if len(seedOpts.files) == 0 && len(seedOpts.citations) == 0 && len(seedOpts.saints) == 0 && !seedOpts.testUser {
-		return fmt.Errorf("nothing to do: pass --file, --citations, --saints and/or --test-user")
+	if len(seedOpts.files) == 0 && len(seedOpts.citations) == 0 && len(seedOpts.saints) == 0 && !seedOpts.testUser && !seedOpts.testAdmin {
+		return fmt.Errorf("nothing to do: pass --file, --citations, --saints, --test-user and/or --test-admin")
 	}
 
-	// Postgres is needed for both the test user and text documents.
+	// Postgres is needed for both the dev logins and text documents.
 	pool, err := pgxpool.New(ctx, seedOpts.postgresDSN)
 	if err != nil {
 		return fmt.Errorf("postgres pool: %w", err)
@@ -72,19 +74,22 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("postgres ping: %w", err)
 	}
 
+	// Every credential below is published in the repo, so none may ever reach a
+	// real deployment.
+	if (seedOpts.testUser || seedOpts.testAdmin) && os.Getenv("APP_ENV") == "production" {
+		return fmt.Errorf("refusing to seed dev credentials with APP_ENV=production")
+	}
+
+	if seedOpts.testAdmin {
+		if err := seedDevLogin(ctx, pool, testAdminEmail, "admin"); err != nil {
+			return err
+		}
+	}
+
 	if seedOpts.testUser {
-		// Both credentials below are published in the repo, so neither may ever
-		// reach a real deployment.
-		if os.Getenv("APP_ENV") == "production" {
-			return fmt.Errorf("refusing to seed dev credentials with APP_ENV=production")
+		if err := seedDevLogin(ctx, pool, testUserEmail, "user"); err != nil {
+			return err
 		}
-		if _, err := pool.Exec(ctx,
-			`INSERT INTO users (email, password_hash) VALUES ($1, $2)
-			 ON CONFLICT (email) DO NOTHING`,
-			testUserEmail, testUserHash); err != nil {
-			return fmt.Errorf("seed test user: %w", err)
-		}
-		fmt.Printf("test user ready: %s / saecula123\n", testUserEmail)
 
 		if _, err := pool.Exec(ctx,
 			`INSERT INTO api_keys (user_id, key_hash, prefix, name)
@@ -148,6 +153,19 @@ func runSeed(cmd *cobra.Command, _ []string) error {
 	return nil
 }
 
+// seedDevLogin creates the account already verified: login refuses unverified
+// ones, and nobody receives the code a seeded address would be sent.
+func seedDevLogin(ctx context.Context, pool *pgxpool.Pool, email, role string) error {
+	if _, err := pool.Exec(ctx,
+		`INSERT INTO users (email, password_hash, email_verified, role) VALUES ($1, $2, true, $3)
+		 ON CONFLICT (email) DO UPDATE SET email_verified = true, role = EXCLUDED.role`,
+		email, devPasswordHash, role); err != nil {
+		return fmt.Errorf("seed dev login %s: %w", email, err)
+	}
+	fmt.Printf("dev login ready: %s / saecula123 (%s)\n", email, role)
+	return nil
+}
+
 func init() {
 	seedCmd.Flags().StringArrayVar(&seedOpts.files, "file", nil, "generic JSON document to seed (repeatable)")
 	seedCmd.Flags().StringArrayVar(&seedOpts.citations, "citations", nil,
@@ -156,6 +174,8 @@ func init() {
 		"saints basic-data file (data/saints.json) → saints table, node props, WROTE edges, authored names (repeatable)")
 	seedCmd.Flags().BoolVar(&seedOpts.testUser, "test-user", false,
 		"seed the dev login test@saecula.app / saecula123 (Postgres only)")
+	seedCmd.Flags().BoolVar(&seedOpts.testAdmin, "test-admin", false,
+		"seed the dev admin login admin@saecula.app / saecula123 (Postgres only)")
 
 	// Database flags live on seed only — scrape never touches a database.
 	seedCmd.Flags().StringVar(&seedOpts.postgresDSN, "pg-dsn",

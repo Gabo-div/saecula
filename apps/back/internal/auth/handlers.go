@@ -123,6 +123,7 @@ type userDTO struct {
 	ID            string `json:"id"`
 	Email         string `json:"email"`
 	EmailVerified bool   `json:"email_verified"`
+	Role          string `json:"role"`
 }
 
 func (a *API) Register(w http.ResponseWriter, r *http.Request) {
@@ -379,5 +380,5 @@ func (a *API) respondWithToken(w http.ResponseWriter, user *User, status int) {
 }
 
 func toUserDTO(user *User) userDTO {
-	return userDTO{ID: user.ID, Email: user.Email, EmailVerified: user.EmailVerified}
+	return userDTO{ID: user.ID, Email: user.Email, EmailVerified: user.EmailVerified, Role: user.Role}
 }

@@ -1,10 +1,10 @@
 -- name: CreateUser :one
 INSERT INTO users (email, password_hash)
 VALUES ($1, $2)
-RETURNING id;
+RETURNING id, role;
 
 -- name: GetUserByEmail :one
-SELECT id, password_hash, email_verified FROM users WHERE email = $1;
+SELECT id, password_hash, email_verified, role FROM users WHERE email = $1;
 
 -- name: MarkEmailVerified :exec
 UPDATE users SET email_verified = true WHERE id = $1;
@@ -13,6 +13,9 @@ UPDATE users SET email_verified = true WHERE id = $1;
 UPDATE users
 SET password_hash = $2, password_changed_at = now()
 WHERE id = $1;
+
+-- name: UserRole :one
+SELECT role FROM users WHERE id = $1;
 
 -- name: PasswordChangedAt :one
 SELECT password_changed_at FROM users WHERE id = $1;

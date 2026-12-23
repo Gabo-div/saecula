@@ -10,6 +10,7 @@ import (
 
 	"github.com/firebase/genkit/go/ai"
 
+	"saecula/back/internal/admin"
 	"saecula/back/internal/apikeys"
 	"saecula/back/internal/auth"
 	"saecula/back/internal/bible"
@@ -146,6 +147,7 @@ func run() error {
 	saintsAPI := saints.NewAPI(saintsRepo)
 	relatedSvc := related.NewService(driver, saintsRepo)
 	relatedAPI := related.NewAPI(relatedSvc)
+	adminAPI := admin.NewAPI(admin.NewNeo4jGraphStore(driver), admin.NewPostgresTextStore(pool), auth.RequireAdmin(userRepo))
 
 	// AI assistant ("Ask"): Genkit runs the agent; the tools read the app's
 	// own content and graph. Disabled (503) when no Gemini key is set.
@@ -185,7 +187,7 @@ func run() error {
 		TrustedProxies: cfg.TrustedProxies,
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     publicAPIs,
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI, adminAPI},
 	})
 
 	return srv.Run(ctx)

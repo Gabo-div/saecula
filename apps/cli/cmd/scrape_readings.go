@@ -85,17 +85,18 @@ func runScrapeReadings(cmd *cobra.Command, _ []string) error {
 		// nil fetcher → ObolusFetcher, which clears the site's PoW bot wall.
 		scraper = scrape.NewUSCCBScraper(nil, lengths)
 	default:
-		return fmt.Errorf("unknown --source %q (vaticannews | usccb)", readingsOpts.source)
+		return fmt.Errorf("no scraper for --source %q", readingsOpts.source)
 	}
-	if readingsOpts.out == "" {
-		readingsOpts.out = fmt.Sprintf("data/readings_%s.json", readingsOpts.source)
+	out := readingsOpts.out
+	if out == "" {
+		out = fmt.Sprintf("data/readings_%s.json", readingsOpts.source)
 	}
 
 	// Resume support: days already in the output file are not re-fetched,
 	// so re-running after failures only retries what is missing.
-	existing, skip := loadExistingDays(readingsOpts.out)
+	existing, skip := loadExistingDays(out)
 	if len(skip) > 0 {
-		fmt.Printf("%s already holds %d days — they will be kept, not re-fetched\n", readingsOpts.out, len(skip))
+		fmt.Printf("%s already holds %d days — they will be kept, not re-fetched\n", out, len(skip))
 	}
 
 	days := int(to.Sub(from).Hours()/24) + 1
@@ -110,8 +111,8 @@ func runScrapeReadings(cmd *cobra.Command, _ []string) error {
 	}
 
 	doc.Days = mergeDays(existing, doc.Days)
-	if err := doc.SaveJSON(readingsOpts.out); err != nil {
-		return fmt.Errorf("write %s: %w", readingsOpts.out, err)
+	if err := doc.SaveJSON(out); err != nil {
+		return fmt.Errorf("write %s: %w", out, err)
 	}
 
 	readings, unresolved := 0, 0
@@ -124,8 +125,8 @@ func runScrapeReadings(cmd *cobra.Command, _ []string) error {
 		}
 	}
 	fmt.Printf("\nDone: %d days, %d readings (%d unresolved references) → %s\n",
-		len(doc.Days), readings, unresolved, readingsOpts.out)
-	fmt.Printf("Seed it with: saecula-cli seed --file %s\n", readingsOpts.out)
+		len(doc.Days), readings, unresolved, out)
+	fmt.Printf("Seed it with: saecula-cli seed --file %s\n", out)
 	return nil
 }
 
@@ -224,12 +225,16 @@ func loadChapterLengths(path string) scrape.ChapterLengths {
 
 func init() {
 	flags := scrapeReadingsCmd.Flags()
-	flags.StringVar(&readingsOpts.source, "source", "vaticannews", "readings source: vaticannews | usccb")
+	choiceVar(flags, &readingsOpts.source, "source", "vaticannews", "readings source", []choiceOption{
+		{"vaticannews", "Vatican News — Spanish, no psalm, ~2018 to ~3 months ahead"},
+		{"usccb", "USCCB — English, with the psalm, any date"},
+	})
 	flags.StringVar(&readingsOpts.out, "out", "", "output JSON file (default data/readings_<source>.json)")
 	flags.IntVar(&readingsOpts.year, "year", 0, "civil year to scrape (default: current year)")
 	flags.IntVar(&readingsOpts.liturgicalYear, "liturgical-year", 0, "liturgical year to scrape (Advent to Advent)")
 	flags.StringVar(&readingsOpts.from, "from", "", "range start, ISO date (requires --to)")
 	flags.StringVar(&readingsOpts.to, "to", "", "range end, ISO date (requires --from)")
 	flags.StringVar(&readingsOpts.bible, "bible", "data/bible_cee.json", "scraped bible document used to expand cross-chapter citations")
+	markJSONFile(flags, "bible")
 	scrapeCmd.AddCommand(scrapeReadingsCmd)
 }

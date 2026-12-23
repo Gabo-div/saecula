@@ -38,16 +38,9 @@ and merges them. The Spanish edition carries the richest inline citations.`,
 }
 
 func runScrapeCitations(cmd *cobra.Command, _ []string) error {
-	var langs []string
+	langs := []string{"es", "en", "la"}
 	if !citationsOpts.all && citationsOpts.lang != "" {
-		switch citationsOpts.lang {
-		case "en", "es", "la":
-			langs = []string{citationsOpts.lang}
-		default:
-			return fmt.Errorf("unsupported --lang %q (want en, es or la)", citationsOpts.lang)
-		}
-	} else {
-		langs = []string{"es", "en", "la"}
+		langs = []string{citationsOpts.lang}
 	}
 
 	var editions []*scrape.CatechismCitations
@@ -111,8 +104,8 @@ func printTop(title string, rows [][]string) {
 }
 
 func init() {
-	scrapeCitationsCmd.Flags().StringVar(&citationsOpts.lang, "lang", "",
-		"language edition to scrape: en, es or la (default: all three)")
+	choiceVar(scrapeCitationsCmd.Flags(), &citationsOpts.lang, "lang", "", "language edition to scrape (default: all three)",
+		append([]choiceOption{{"", "All three, merged"}}, languageOptions...))
 	scrapeCitationsCmd.Flags().BoolVar(&citationsOpts.all, "all", false,
 		"scrape and merge all three editions (default)")
 	scrapeCitationsCmd.Flags().StringVar(&citationsOpts.out, "out", "data/citations_catechism.json",

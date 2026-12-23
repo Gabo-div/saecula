@@ -166,10 +166,12 @@ Every scraped text, its edition, and its copyright status is inventoried in
 [`SOURCES.md`](SOURCES.md).
 
 **Interactive mode** — running `saecula-cli` with no arguments in a
-terminal (or `saecula-cli interactive`) starts a guided wizard (scrape or
-seed, multiselect of files, connection prompts). It uses the terminal's
-own color scheme and drives the same code paths as the flag-based
-commands below.
+terminal (or `saecula-cli interactive`) starts a guided wizard. Its menus are
+built from the commands and flags below, so everything they can do is there:
+pick a command, change the flags you need, choose "▶ Run". It then prints the
+equivalent command line and executes exactly that. A new command or flag needs
+no wizard code; register it with `choiceVar`, `markJSONFile` or `markSecret`
+(`apps/cli/cmd/flags.go`) to get a select, file suggestions or a hidden value.
 
 The CLI is a two-stage pipeline with a strict separation:
 

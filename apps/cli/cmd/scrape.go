@@ -19,9 +19,10 @@ var scrapeCmd = &cobra.Command{
 	Long: `Scrapers download a remote source and write ONE generic JSON document
 that the seed command can load. Pick the source as a subcommand:
 
-  bible     : the complete CEE Bible (books → chapters → verses)
-  readings  : USCCB daily Mass readings (verse references only)
+  bible     : a complete Bible (books → chapters → verses)
+  readings  : daily Mass readings (verse references only)
   catechism : the Catechism of the Catholic Church (numbered paragraphs)
+  citations : everything the Catechism cites
 
 Running scrape with no subcommand scrapes the Bible (historical default).`,
 	Example: `  saecula-cli scrape bible
@@ -37,8 +38,12 @@ var bibleOpts struct {
 }
 
 func registerBibleFlags(flags *pflag.FlagSet) {
+	choiceVar(flags, &bibleOpts.source, "source", "cee", "bible source", []choiceOption{
+		{"cee", "CEE — Sagrada Biblia 2011, Spanish (conferenciaepiscopal.es)"},
+		{"nova", "Nova Vulgata — official Latin (vatican.va)"},
+		{"web", "WEB-CE — World English Bible, Catholic Edition (ebible.org)"},
+	})
 	flags.StringVar(&bibleOpts.out, "out", "", "output JSON file (default depends on --source)")
-	flags.StringVar(&bibleOpts.source, "source", "cee", "bible source: cee (Spanish), nova (Latin Nova Vulgata), web (English WEB-CE)")
 }
 
 // bibleSource describes one selectable Bible source.
@@ -94,7 +99,7 @@ Temporal metadata (composition years, era) also comes from the catalog.`,
 func runScrapeBible(cmd *cobra.Command, _ []string) error {
 	src, ok := bibleSources[bibleOpts.source]
 	if !ok {
-		return fmt.Errorf("unknown --source %q (want cee, nova or web)", bibleOpts.source)
+		return fmt.Errorf("no scraper for --source %q", bibleOpts.source)
 	}
 	out := bibleOpts.out
 	if out == "" {

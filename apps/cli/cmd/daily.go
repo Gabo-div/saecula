@@ -279,6 +279,7 @@ func expandVerseArg(s string) ([]string, error) {
 
 func init() {
 	dailyCmd.Flags().StringVar(&dailyOpts.file, "file", "", "JSON feast list (MM-DD or YYYY-MM-DD entries)")
+	markJSONFile(dailyCmd.Flags(), "file")
 	dailyCmd.Flags().IntVar(&dailyOpts.year, "year", 0, "year for MM-DD entries (default: current)")
 	dailyCmd.Flags().BoolVar(&dailyOpts.fill, "fill", false, "seed every day of --year (feasts from --file, rest from the rotation pool)")
 	dailyCmd.Flags().StringVar(&dailyOpts.date, "date", "", "single date YYYY-MM-DD")

@@ -180,3 +180,38 @@ func TestExpandReferenceErrors(t *testing.T) {
 		})
 	}
 }
+
+// Forms Vatican News prints now and then instead of the plain "Libro 1, 2-3".
+func TestExpandReferenceESVariants(t *testing.T) {
+	for raw, want := range map[string]struct {
+		first, last string
+		count       int
+	}{
+		"Lectura del santo evangelio según san Juan 1, 35-42":        {"JHN.1.35", "JHN.1.42", 8},
+		"Lectura de la primera carta del apóstol san Juan 3,11-21:":  {"1JN.3.11", "1JN.3.21", 11},
+		"Lectura de la segunda carta de san Pablo a Timoteo 2, 8-15": {"2TI.2.8", "2TI.2.15", 8},
+		"Lectura del primer libro de los Reyes 8, 1-7. 9-13":         {"1KI.8.1", "1KI.8.13", 12},
+		"Lectura del segundo libro de Samuel 7,1-5.8b-12.14a.16":     {"2SA.7.1", "2SA.7.16", 12},
+		"Lectura del libro del Eclesiástico 24, 1-2. 8-12":           {"SIR.24.1", "SIR.24.12", 7},
+		"Lectura de los Hechos de los Apóstoles 2, 1-11":             {"ACT.2.1", "ACT.2.11", 11},
+		"Sirácida 3, 3-7. 14-17a":                                    {"SIR.3.3", "SIR.3.17", 9},
+		"Sirácides 47, 2-11":                                         {"SIR.47.2", "SIR.47.11", 10},
+		"Cantar 3, 1-4":                                              {"SNG.3.1", "SNG.3.4", 4},
+		// The second group is verses of the same chapter, not chapter 3.
+		"Hebreos 9, 2-3, 11-14": {"HEB.9.2", "HEB.9.14", 6},
+	} {
+		ids, err := ExpandReferenceES(raw, nil)
+		if err != nil {
+			t.Errorf("%q: %v", raw, err)
+			continue
+		}
+		if len(ids) != want.count || ids[0] != want.first || ids[len(ids)-1] != want.last {
+			t.Errorf("%q = %v, want %d verses %s … %s", raw, ids, want.count, want.first, want.last)
+		}
+	}
+	for _, raw := range []string{"Lectura de algo 1, 2", "Lectura 1, 2"} {
+		if ids, err := ExpandReferenceES(raw, nil); err == nil {
+			t.Errorf("%q resolved to %v, want an error", raw, ids)
+		}
+	}
+}

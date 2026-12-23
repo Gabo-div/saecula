@@ -51,9 +51,10 @@ type verseResponse struct {
 }
 
 type readingResponse struct {
-	Type      string          `json:"type"`
-	Reference string          `json:"reference"`
-	Verses    []verseResponse `json:"verses"`
+	Type        string          `json:"type"`
+	Reference   string          `json:"reference"`
+	Alternative bool            `json:"alternative,omitempty"` // an option for the reading before it
+	Verses      []verseResponse `json:"verses"`
 }
 
 type dayResponse struct {
@@ -78,7 +79,7 @@ func (a *API) ByDate(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	translation := r.URL.Query().Get("translation")
 
 	day, err := a.graph.DayReadings(r.Context(), date)
@@ -104,6 +105,7 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 		return
 	}
 
+	numbered := false
 	readings := make([]readingResponse, 0, len(day.Readings))
 	for _, rd := range day.Readings {
 		if isAcclamation(rd.Type) {
@@ -111,7 +113,7 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 		}
 		verses := make([]verseResponse, 0, len(rd.VerseIDs))
 		for _, id := range rd.VerseIDs {
-			book, chapter, number := splitEntity(id)
+			book, chapter, number, _ := canon.ParseVerseID(id)
 			v := verseResponse{EntityID: id, BookCode: book, Chapter: chapter, Number: number}
 			if t, ok := texts[id]; ok {
 				v.Text = t.Text
@@ -119,12 +121,16 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 			verses = append(verses, v)
 		}
 		readings = append(readings, readingResponse{
-			Type:      rd.Type,
-			Reference: buildReference(rd.VerseIDs, lang),
-			Verses:    verses,
+			Type:        rd.Type,
+			Reference:   buildReference(rd.VerseIDs, lang),
+			Alternative: rd.Alternative,
+			Verses:      verses,
 		})
+		numbered = numbered || rd.Position > 0
 	}
-	sortReadings(readings)
+	if !numbered {
+		sortReadings(readings)
+	}
 
 	httpx.WriteJSON(w, http.StatusOK, dayResponse{
 		Date:       day.Date,
@@ -139,34 +145,6 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 // helpers
 // ---------------------------------------------------------------------------
 
-func langParam(r *http.Request) string {
-	if lang := r.URL.Query().Get("lang"); lang != "" {
-		return lang
-	}
-	return "en"
-}
-
-func splitEntity(entityID string) (book string, chapter, verse int) {
-	parts := strings.Split(entityID, ".")
-	if len(parts) != 3 {
-		return "", 0, 0
-	}
-	chapter = atoiSafe(parts[1])
-	verse = atoiSafe(parts[2])
-	return parts[0], chapter, verse
-}
-
-func atoiSafe(s string) int {
-	n := 0
-	for _, r := range s {
-		if r < '0' || r > '9' {
-			return 0
-		}
-		n = n*10 + int(r-'0')
-	}
-	return n
-}
-
 // buildReference reconstructs a human citation from ordered verse IDs,
 // collapsing consecutive verses into ranges: [WIS.12.13, WIS.12.16,
 // WIS.12.17, WIS.12.18, WIS.12.19] → "Wisdom 12:13, 16-19". Verses are
@@ -175,10 +153,10 @@ func buildReference(ids []string, lang string) string {
 	if len(ids) == 0 {
 		return ""
 	}
-	bookCode, _, _ := splitEntity(ids[0])
+	bookCode, _, _, _ := canon.ParseVerseID(ids[0])
 	name := bookCode
 	if b, ok := canon.ByCode(bookCode); ok {
-		name = bookName(*b, lang)
+		name = b.Name(lang)
 	}
 
 	var chapters []string // "12:13, 16-19" per chapter, in order
@@ -206,7 +184,7 @@ func buildReference(ids []string, lang string) string {
 	}
 
 	for _, id := range ids {
-		_, ch, v := splitEntity(id)
+		_, ch, v, _ := canon.ParseVerseID(id)
 		if ch != curChapter {
 			flushChapter()
 			curChapter = ch
@@ -226,14 +204,8 @@ func buildReference(ids []string, lang string) string {
 	return strings.TrimSpace(name + " " + strings.Join(chapters, "; "))
 }
 
-func bookName(b canon.Book, lang string) string {
-	if lang == "es" {
-		return b.NameES
-	}
-	return b.NameEN
-}
-
-// readingOrder ranks reading types into the sequence a Mass proclaims them;
+// readingOrder ranks reading types into the sequence a Mass proclaims them, for
+// days seeded without positions;
 // unknown types sort last, alphabetically.
 var readingOrder = map[string]int{
 	"reading_1":          0,

@@ -156,6 +156,46 @@ func (q *Queries) CatechismParagraphsByNumbers(ctx context.Context, arg Catechis
 	return items, nil
 }
 
+const chapterCounts = `-- name: ChapterCounts :many
+SELECT split_part(entity_id, '.', 1)::text AS code,
+       max(split_part(entity_id, '.', 2)::int)::int AS chapters
+FROM text_documents
+WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+  AND (($1::text <> '' AND translation_id = $1::text)
+       OR ($1::text = '' AND language_code = $2::text))
+GROUP BY 1
+`
+
+type ChapterCountsParams struct {
+	TranslationID string
+	Lang          string
+}
+
+type ChapterCountsRow struct {
+	Code     string
+	Chapters int32
+}
+
+func (q *Queries) ChapterCounts(ctx context.Context, arg ChapterCountsParams) ([]ChapterCountsRow, error) {
+	rows, err := q.db.Query(ctx, chapterCounts, arg.TranslationID, arg.Lang)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ChapterCountsRow
+	for rows.Next() {
+		var i ChapterCountsRow
+		if err := rows.Scan(&i.Code, &i.Chapters); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const chapterVerses = `-- name: ChapterVerses :many
 SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content
 FROM text_documents
@@ -238,14 +278,18 @@ const searchVerses = `-- name: SearchVerses :many
 SELECT entity_id, raw_content
 FROM text_documents
 WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
-  AND ($1::text = '' OR translation_id = $1::text)
-  AND to_tsvector('simple_unaccent', raw_content) @@ plainto_tsquery('simple_unaccent', $2::text)
-ORDER BY ts_rank(to_tsvector('simple_unaccent', raw_content), plainto_tsquery('simple_unaccent', $2::text)) DESC, entity_id
-LIMIT $3
+  AND CASE
+        WHEN $1::text <> '' THEN translation_id = $1::text
+        ELSE $2::text = '' OR language_code = $2::text
+      END
+  AND to_tsvector('simple_unaccent', raw_content) @@ plainto_tsquery('simple_unaccent', $3::text)
+ORDER BY ts_rank(to_tsvector('simple_unaccent', raw_content), plainto_tsquery('simple_unaccent', $3::text)) DESC, entity_id
+LIMIT $4
 `
 
 type SearchVersesParams struct {
 	TranslationID string
+	Lang          string
 	Query         string
 	Lim           int32
 }
@@ -256,7 +300,12 @@ type SearchVersesRow struct {
 }
 
 func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]SearchVersesRow, error) {
-	rows, err := q.db.Query(ctx, searchVerses, arg.TranslationID, arg.Query, arg.Lim)
+	rows, err := q.db.Query(ctx, searchVerses,
+		arg.TranslationID,
+		arg.Lang,
+		arg.Query,
+		arg.Lim,
+	)
 	if err != nil {
 		return nil, err
 	}

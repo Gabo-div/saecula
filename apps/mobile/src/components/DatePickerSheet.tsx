@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View, XStack, YStack } from 'tamagui';
 
 import { Sheet } from '@/components/Sheet';
+import { todayLocalISO } from '@/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
@@ -67,7 +68,7 @@ export function DatePickerSheet({
     if (visible) setViewMonth(startOfMonth(parseISO(value)));
   }, [visible, value]);
 
-  const todayISO = isoDate(new Date());
+  const todayISO = todayLocalISO();
   const year = viewMonth.getUTCFullYear();
   const month = viewMonth.getUTCMonth();
 

@@ -3,9 +3,9 @@
   "language_code": "es",
   "translation_id": "vaticannews_cem",
   "start_year": 2025,
-  "end_year": 2026,
+  "end_year": 2027,
   "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/",
-  "scraped_at": "2026-07-19T21:22:11Z",
+  "scraped_at": "2026-12-23T13:58:57Z",
   "days": [
     {
       "date": "2025-11-30",
@@ -265,10 +265,6 @@
         },
         {
           "type": "reading_2",
-          "reference": "Lectura de la carta del apóstol san Pablo a los Romanos 1"
-        },
-        {
-          "type": "reading_3",
           "reference": "Romanos 15, 4-9",
           "verse_ids": [
             "ROM.15.4",
@@ -947,6 +943,30 @@
             "HEB.1.5",
             "HEB.1.6"
           ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 1, 1-18",
+          "verse_ids": [
+            "JHN.1.1",
+            "JHN.1.2",
+            "JHN.1.3",
+            "JHN.1.4",
+            "JHN.1.5",
+            "JHN.1.6",
+            "JHN.1.7",
+            "JHN.1.8",
+            "JHN.1.9",
+            "JHN.1.10",
+            "JHN.1.11",
+            "JHN.1.12",
+            "JHN.1.13",
+            "JHN.1.14",
+            "JHN.1.15",
+            "JHN.1.16",
+            "JHN.1.17",
+            "JHN.1.18"
+          ]
         }
       ]
     },
@@ -1023,7 +1043,18 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Sirácida 3, 3-7. 14-17a"
+          "reference": "Sirácida 3, 3-7. 14-17a",
+          "verse_ids": [
+            "SIR.3.3",
+            "SIR.3.4",
+            "SIR.3.5",
+            "SIR.3.6",
+            "SIR.3.7",
+            "SIR.3.14",
+            "SIR.3.15",
+            "SIR.3.16",
+            "SIR.3.17"
+          ]
         },
         {
           "type": "reading_2",
@@ -2582,7 +2613,19 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Sirácides 47, 2-11"
+          "reference": "Sirácides 47, 2-11",
+          "verse_ids": [
+            "SIR.47.2",
+            "SIR.47.3",
+            "SIR.47.4",
+            "SIR.47.5",
+            "SIR.47.6",
+            "SIR.47.7",
+            "SIR.47.8",
+            "SIR.47.9",
+            "SIR.47.10",
+            "SIR.47.11"
+          ]
         },
         {
           "type": "gospel",
@@ -2687,10 +2730,6 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Lectura del primer libro de los Reyes 8, 1-7. 9-13"
-        },
-        {
-          "type": "reading_2",
           "reference": "1 Reyes 8, 1-7. 9-13",
           "verse_ids": [
             "1KI.8.1",
@@ -2902,11 +2941,15 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Lectura del libro del Eclesiástico 15, 15-20"
-        },
-        {
-          "type": "reading_2",
-          "reference": "Sirácides 15, 16-21"
+          "reference": "Sirácides 15, 16-21",
+          "verse_ids": [
+            "SIR.15.16",
+            "SIR.15.17",
+            "SIR.15.18",
+            "SIR.15.19",
+            "SIR.15.20",
+            "SIR.15.21"
+          ]
         },
         {
           "type": "reading_2",
@@ -3465,10 +3508,6 @@
             "ISA.1.19",
             "ISA.1.20"
           ]
-        },
-        {
-          "type": "gospel",
-          "reference": "Lectura del santo evangelio según san Mateo 2"
         },
         {
           "type": "gospel",
@@ -7263,7 +7302,17 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Lectura de la segunda carta de san Pablo a Timoteo 2, 8-15"
+          "reference": "Lectura de la segunda carta de san Pablo a Timoteo 2, 8-15",
+          "verse_ids": [
+            "2TI.2.8",
+            "2TI.2.9",
+            "2TI.2.10",
+            "2TI.2.11",
+            "2TI.2.12",
+            "2TI.2.13",
+            "2TI.2.14",
+            "2TI.2.15"
+          ]
         },
         {
           "type": "gospel",
@@ -7371,7 +7420,16 @@
         },
         {
           "type": "gospel",
-          "reference": "Lectura del santo evangelio según san Marcos 12, 28b-34"
+          "reference": "Lectura del santo evangelio según san Marcos 12, 28b-34",
+          "verse_ids": [
+            "MRK.12.28",
+            "MRK.12.29",
+            "MRK.12.30",
+            "MRK.12.31",
+            "MRK.12.32",
+            "MRK.12.33",
+            "MRK.12.34"
+          ]
         }
       ]
     },
@@ -7763,7 +7821,24 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Sirácides 48, 1-15"
+          "reference": "Sirácides 48, 1-15",
+          "verse_ids": [
+            "SIR.48.1",
+            "SIR.48.2",
+            "SIR.48.3",
+            "SIR.48.4",
+            "SIR.48.5",
+            "SIR.48.6",
+            "SIR.48.7",
+            "SIR.48.8",
+            "SIR.48.9",
+            "SIR.48.10",
+            "SIR.48.11",
+            "SIR.48.12",
+            "SIR.48.13",
+            "SIR.48.14",
+            "SIR.48.15"
+          ]
         },
         {
           "type": "gospel",
@@ -8407,16 +8482,6 @@
           ]
         },
         {
-          "type": "reading_2",
-          "reference": "Romanos 8, 9. 11-13",
-          "verse_ids": [
-            "ROM.8.9",
-            "ROM.8.11",
-            "ROM.8.12",
-            "ROM.8.13"
-          ]
-        },
-        {
           "type": "gospel",
           "reference": "Mateo 11, 25-30",
           "verse_ids": [
@@ -9002,7 +9067,13 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Cantar 3, 1-4"
+          "reference": "Cantar 3, 1-4",
+          "verse_ids": [
+            "SNG.3.1",
+            "SNG.3.2",
+            "SNG.3.3",
+            "SNG.3.4"
+          ]
         },
         {
           "type": "gospel",
@@ -9486,7 +9557,16 @@
         },
         {
           "type": "gospel",
-          "reference": "Lectura del santo evangelio según san Mateo 15,1-2.10-14"
+          "reference": "Lectura del santo evangelio según san Mateo 15,1-2.10-14",
+          "verse_ids": [
+            "MAT.15.1",
+            "MAT.15.2",
+            "MAT.15.10",
+            "MAT.15.11",
+            "MAT.15.12",
+            "MAT.15.13",
+            "MAT.15.14"
+          ]
         }
       ]
     },
@@ -10955,7 +11035,18 @@
       "readings": [
         {
           "type": "reading_1",
-          "reference": "Eclesiastés 27, 33–28, 9"
+          "reference": "Eclesiástico 27, 33–28, 9",
+          "verse_ids": [
+            "SIR.28.1",
+            "SIR.28.2",
+            "SIR.28.3",
+            "SIR.28.4",
+            "SIR.28.5",
+            "SIR.28.6",
+            "SIR.28.7",
+            "SIR.28.8",
+            "SIR.28.9"
+          ]
         },
         {
           "type": "reading_2",
@@ -11792,7 +11883,7 @@
           ]
         },
         {
-          "type": "reading_2",
+          "type": "gospel",
           "reference": "Lucas 1, 26-38",
           "verse_ids": [
             "LUK.1.26",
@@ -11955,6 +12046,6817 @@
             "MAT.22.8",
             "MAT.22.9",
             "MAT.22.10"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "title": "Lunes de la XXVIII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/12.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Gálatas 4, 22-24. 26-27. 31–5, 1",
+          "verse_ids": [
+            "GAL.4.22",
+            "GAL.4.23",
+            "GAL.4.24",
+            "GAL.4.26",
+            "GAL.4.27",
+            "GAL.4.31",
+            "GAL.5.1"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 11, 29-32",
+          "verse_ids": [
+            "LUK.11.29",
+            "LUK.11.30",
+            "LUK.11.31",
+            "LUK.11.32"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Martes de la XXVIII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/13.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Gálatas 5, 1-6",
+          "verse_ids": [
+            "GAL.5.1",
+            "GAL.5.2",
+            "GAL.5.3",
+            "GAL.5.4",
+            "GAL.5.5",
+            "GAL.5.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 11, 37-41",
+          "verse_ids": [
+            "LUK.11.37",
+            "LUK.11.38",
+            "LUK.11.39",
+            "LUK.11.40",
+            "LUK.11.41"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Miércoles de la XXVIII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/14.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Gálatas 5, 18-25",
+          "verse_ids": [
+            "GAL.5.18",
+            "GAL.5.19",
+            "GAL.5.20",
+            "GAL.5.21",
+            "GAL.5.22",
+            "GAL.5.23",
+            "GAL.5.24",
+            "GAL.5.25"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 11, 42-46",
+          "verse_ids": [
+            "LUK.11.42",
+            "LUK.11.43",
+            "LUK.11.44",
+            "LUK.11.45",
+            "LUK.11.46"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Memoria de Santa Teresa de Jesús, virgen y doctora de la Iglesia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/15.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 1, 1-10",
+          "verse_ids": [
+            "EPH.1.1",
+            "EPH.1.2",
+            "EPH.1.3",
+            "EPH.1.4",
+            "EPH.1.5",
+            "EPH.1.6",
+            "EPH.1.7",
+            "EPH.1.8",
+            "EPH.1.9",
+            "EPH.1.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 11, 47-54",
+          "verse_ids": [
+            "LUK.11.47",
+            "LUK.11.48",
+            "LUK.11.49",
+            "LUK.11.50",
+            "LUK.11.51",
+            "LUK.11.52",
+            "LUK.11.53",
+            "LUK.11.54"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Viernes de la XXVIII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/16.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 1, 11-14",
+          "verse_ids": [
+            "EPH.1.11",
+            "EPH.1.12",
+            "EPH.1.13",
+            "EPH.1.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 1-7",
+          "verse_ids": [
+            "LUK.12.1",
+            "LUK.12.2",
+            "LUK.12.3",
+            "LUK.12.4",
+            "LUK.12.5",
+            "LUK.12.6",
+            "LUK.12.7"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "title": "Memoria de San Ignacio de Antioquía, obispo y mártir",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/17.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 1, 15-23",
+          "verse_ids": [
+            "EPH.1.15",
+            "EPH.1.16",
+            "EPH.1.17",
+            "EPH.1.18",
+            "EPH.1.19",
+            "EPH.1.20",
+            "EPH.1.21",
+            "EPH.1.22",
+            "EPH.1.23"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 8-12",
+          "verse_ids": [
+            "LUK.12.8",
+            "LUK.12.9",
+            "LUK.12.10",
+            "LUK.12.11",
+            "LUK.12.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "title": "XXIX Domingo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/18.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 45, 1. 4-6",
+          "verse_ids": [
+            "ISA.45.1",
+            "ISA.45.4",
+            "ISA.45.5",
+            "ISA.45.6"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Tesalonicenses 1, 1-5",
+          "verse_ids": [
+            "1TH.1.1",
+            "1TH.1.2",
+            "1TH.1.3",
+            "1TH.1.4",
+            "1TH.1.5"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 22, 15-21",
+          "verse_ids": [
+            "MAT.22.15",
+            "MAT.22.16",
+            "MAT.22.17",
+            "MAT.22.18",
+            "MAT.22.19",
+            "MAT.22.20",
+            "MAT.22.21"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "title": "Memoria de Santos Juan de Brébeuf e Isaac Jogues, presbíteros, y compañeros, mártires",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/19.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 2, 1-10",
+          "verse_ids": [
+            "EPH.2.1",
+            "EPH.2.2",
+            "EPH.2.3",
+            "EPH.2.4",
+            "EPH.2.5",
+            "EPH.2.6",
+            "EPH.2.7",
+            "EPH.2.8",
+            "EPH.2.9",
+            "EPH.2.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 13-21",
+          "verse_ids": [
+            "LUK.12.13",
+            "LUK.12.14",
+            "LUK.12.15",
+            "LUK.12.16",
+            "LUK.12.17",
+            "LUK.12.18",
+            "LUK.12.19",
+            "LUK.12.20",
+            "LUK.12.21"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Martes de la XXIX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/20.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 2, 12-22",
+          "verse_ids": [
+            "EPH.2.12",
+            "EPH.2.13",
+            "EPH.2.14",
+            "EPH.2.15",
+            "EPH.2.16",
+            "EPH.2.17",
+            "EPH.2.18",
+            "EPH.2.19",
+            "EPH.2.20",
+            "EPH.2.21",
+            "EPH.2.22"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 35-38",
+          "verse_ids": [
+            "LUK.12.35",
+            "LUK.12.36",
+            "LUK.12.37",
+            "LUK.12.38"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Miércoles de la XXIX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/21.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 3, 2-12",
+          "verse_ids": [
+            "EPH.3.2",
+            "EPH.3.3",
+            "EPH.3.4",
+            "EPH.3.5",
+            "EPH.3.6",
+            "EPH.3.7",
+            "EPH.3.8",
+            "EPH.3.9",
+            "EPH.3.10",
+            "EPH.3.11",
+            "EPH.3.12"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 39-48",
+          "verse_ids": [
+            "LUK.12.39",
+            "LUK.12.40",
+            "LUK.12.41",
+            "LUK.12.42",
+            "LUK.12.43",
+            "LUK.12.44",
+            "LUK.12.45",
+            "LUK.12.46",
+            "LUK.12.47",
+            "LUK.12.48"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Jueves de la XXIX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/22.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 3, 14-21",
+          "verse_ids": [
+            "EPH.3.14",
+            "EPH.3.15",
+            "EPH.3.16",
+            "EPH.3.17",
+            "EPH.3.18",
+            "EPH.3.19",
+            "EPH.3.20",
+            "EPH.3.21"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 49-53",
+          "verse_ids": [
+            "LUK.12.49",
+            "LUK.12.50",
+            "LUK.12.51",
+            "LUK.12.52",
+            "LUK.12.53"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Viernes de la XXIX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/23.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 4, 1-6",
+          "verse_ids": [
+            "EPH.4.1",
+            "EPH.4.2",
+            "EPH.4.3",
+            "EPH.4.4",
+            "EPH.4.5",
+            "EPH.4.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 12, 54-59",
+          "verse_ids": [
+            "LUK.12.54",
+            "LUK.12.55",
+            "LUK.12.56",
+            "LUK.12.57",
+            "LUK.12.58",
+            "LUK.12.59"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "title": "Sábado de la XXIX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/24.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 4, 7. 11-16",
+          "verse_ids": [
+            "EPH.4.7",
+            "EPH.4.11",
+            "EPH.4.12",
+            "EPH.4.13",
+            "EPH.4.14",
+            "EPH.4.15",
+            "EPH.4.16"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 13, 1-9",
+          "verse_ids": [
+            "LUK.13.1",
+            "LUK.13.2",
+            "LUK.13.3",
+            "LUK.13.4",
+            "LUK.13.5",
+            "LUK.13.6",
+            "LUK.13.7",
+            "LUK.13.8",
+            "LUK.13.9"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-25",
+      "title": "XXX Domingo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/25.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Éxodo 22, 20-26",
+          "verse_ids": [
+            "EXO.22.20",
+            "EXO.22.21",
+            "EXO.22.22",
+            "EXO.22.23",
+            "EXO.22.24",
+            "EXO.22.25",
+            "EXO.22.26"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Tesalonicenses 1, 5-10",
+          "verse_ids": [
+            "1TH.1.5",
+            "1TH.1.6",
+            "1TH.1.7",
+            "1TH.1.8",
+            "1TH.1.9",
+            "1TH.1.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 22, 34-40",
+          "verse_ids": [
+            "MAT.22.34",
+            "MAT.22.35",
+            "MAT.22.36",
+            "MAT.22.37",
+            "MAT.22.38",
+            "MAT.22.39",
+            "MAT.22.40"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "title": "Lunes de la XXX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/26.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 4, 32–5, 8",
+          "verse_ids": [
+            "EPH.4.32",
+            "EPH.5.1",
+            "EPH.5.2",
+            "EPH.5.3",
+            "EPH.5.4",
+            "EPH.5.5",
+            "EPH.5.6",
+            "EPH.5.7",
+            "EPH.5.8"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 13, 10-17",
+          "verse_ids": [
+            "LUK.13.10",
+            "LUK.13.11",
+            "LUK.13.12",
+            "LUK.13.13",
+            "LUK.13.14",
+            "LUK.13.15",
+            "LUK.13.16",
+            "LUK.13.17"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "title": "Martes de la XXX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/27.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 5, 21-33",
+          "verse_ids": [
+            "EPH.5.21",
+            "EPH.5.22",
+            "EPH.5.23",
+            "EPH.5.24",
+            "EPH.5.25",
+            "EPH.5.26",
+            "EPH.5.27",
+            "EPH.5.28",
+            "EPH.5.29",
+            "EPH.5.30",
+            "EPH.5.31",
+            "EPH.5.32",
+            "EPH.5.33"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 13, 18-21",
+          "verse_ids": [
+            "LUK.13.18",
+            "LUK.13.19",
+            "LUK.13.20",
+            "LUK.13.21"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Fiesta de los Santos Simón y Judas, Apóstoles",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/28.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 2, 19-22",
+          "verse_ids": [
+            "EPH.2.19",
+            "EPH.2.20",
+            "EPH.2.21",
+            "EPH.2.22"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 6, 12-16",
+          "verse_ids": [
+            "LUK.6.12",
+            "LUK.6.13",
+            "LUK.6.14",
+            "LUK.6.15",
+            "LUK.6.16"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Jueves de la XXX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/29.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Efesios 6, 10-20",
+          "verse_ids": [
+            "EPH.6.10",
+            "EPH.6.11",
+            "EPH.6.12",
+            "EPH.6.13",
+            "EPH.6.14",
+            "EPH.6.15",
+            "EPH.6.16",
+            "EPH.6.17",
+            "EPH.6.18",
+            "EPH.6.19",
+            "EPH.6.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 13, 31-35",
+          "verse_ids": [
+            "LUK.13.31",
+            "LUK.13.32",
+            "LUK.13.33",
+            "LUK.13.34",
+            "LUK.13.35"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "title": "Viernes de la XXX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/30.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 1, 1-11",
+          "verse_ids": [
+            "PHP.1.1",
+            "PHP.1.2",
+            "PHP.1.3",
+            "PHP.1.4",
+            "PHP.1.5",
+            "PHP.1.6",
+            "PHP.1.7",
+            "PHP.1.8",
+            "PHP.1.9",
+            "PHP.1.10",
+            "PHP.1.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 14, 1-6",
+          "verse_ids": [
+            "LUK.14.1",
+            "LUK.14.2",
+            "LUK.14.3",
+            "LUK.14.4",
+            "LUK.14.5",
+            "LUK.14.6"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Sábado de la XXX semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/10/31.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 1, 18-26",
+          "verse_ids": [
+            "PHP.1.18",
+            "PHP.1.19",
+            "PHP.1.20",
+            "PHP.1.21",
+            "PHP.1.22",
+            "PHP.1.23",
+            "PHP.1.24",
+            "PHP.1.25",
+            "PHP.1.26"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 14, 1. 7-11",
+          "verse_ids": [
+            "LUK.14.1",
+            "LUK.14.7",
+            "LUK.14.8",
+            "LUK.14.9",
+            "LUK.14.10",
+            "LUK.14.11"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "title": "Solemnidad de Todos los Santos",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/01.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 7, 2-4. 9-14",
+          "verse_ids": [
+            "REV.7.2",
+            "REV.7.3",
+            "REV.7.4",
+            "REV.7.9",
+            "REV.7.10",
+            "REV.7.11",
+            "REV.7.12",
+            "REV.7.13",
+            "REV.7.14"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Juan 3, 1-3",
+          "verse_ids": [
+            "1JN.3.1",
+            "1JN.3.2",
+            "1JN.3.3"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 5, 1-12",
+          "verse_ids": [
+            "MAT.5.1",
+            "MAT.5.2",
+            "MAT.5.3",
+            "MAT.5.4",
+            "MAT.5.5",
+            "MAT.5.6",
+            "MAT.5.7",
+            "MAT.5.8",
+            "MAT.5.9",
+            "MAT.5.10",
+            "MAT.5.11",
+            "MAT.5.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "title": "Conmemoración de Todos los Fieles Difuntos",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/02.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Sabidurίa 3, 1-9",
+          "verse_ids": [
+            "WIS.3.1",
+            "WIS.3.2",
+            "WIS.3.3",
+            "WIS.3.4",
+            "WIS.3.5",
+            "WIS.3.6",
+            "WIS.3.7",
+            "WIS.3.8",
+            "WIS.3.9"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Romanos 5, 5-11",
+          "verse_ids": [
+            "ROM.5.5",
+            "ROM.5.6",
+            "ROM.5.7",
+            "ROM.5.8",
+            "ROM.5.9",
+            "ROM.5.10",
+            "ROM.5.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 6, 37-40",
+          "verse_ids": [
+            "JHN.6.37",
+            "JHN.6.38",
+            "JHN.6.39",
+            "JHN.6.40"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Martes de la XXXI semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/03.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 2, 5-11",
+          "verse_ids": [
+            "PHP.2.5",
+            "PHP.2.6",
+            "PHP.2.7",
+            "PHP.2.8",
+            "PHP.2.9",
+            "PHP.2.10",
+            "PHP.2.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 14, 15-24",
+          "verse_ids": [
+            "LUK.14.15",
+            "LUK.14.16",
+            "LUK.14.17",
+            "LUK.14.18",
+            "LUK.14.19",
+            "LUK.14.20",
+            "LUK.14.21",
+            "LUK.14.22",
+            "LUK.14.23",
+            "LUK.14.24"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Memoria de San Carlos Borromeo, obispo",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/04.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 2, 12-18",
+          "verse_ids": [
+            "PHP.2.12",
+            "PHP.2.13",
+            "PHP.2.14",
+            "PHP.2.15",
+            "PHP.2.16",
+            "PHP.2.17",
+            "PHP.2.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 14, 25-33",
+          "verse_ids": [
+            "LUK.14.25",
+            "LUK.14.26",
+            "LUK.14.27",
+            "LUK.14.28",
+            "LUK.14.29",
+            "LUK.14.30",
+            "LUK.14.31",
+            "LUK.14.32",
+            "LUK.14.33"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Jueves de la XXXI semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/05.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 3, 3-8",
+          "verse_ids": [
+            "PHP.3.3",
+            "PHP.3.4",
+            "PHP.3.5",
+            "PHP.3.6",
+            "PHP.3.7",
+            "PHP.3.8"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 15, 1-10",
+          "verse_ids": [
+            "LUK.15.1",
+            "LUK.15.2",
+            "LUK.15.3",
+            "LUK.15.4",
+            "LUK.15.5",
+            "LUK.15.6",
+            "LUK.15.7",
+            "LUK.15.8",
+            "LUK.15.9",
+            "LUK.15.10"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Viernes de la XXXI Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/06.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 3, 17–4, 1",
+          "verse_ids": [
+            "PHP.3.17",
+            "PHP.3.18",
+            "PHP.3.19",
+            "PHP.3.20",
+            "PHP.3.21",
+            "PHP.4.1"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 16, 1-8",
+          "verse_ids": [
+            "LUK.16.1",
+            "LUK.16.2",
+            "LUK.16.3",
+            "LUK.16.4",
+            "LUK.16.5",
+            "LUK.16.6",
+            "LUK.16.7",
+            "LUK.16.8"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Sábado del XXXI semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/07.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filipenses 4, 10-19",
+          "verse_ids": [
+            "PHP.4.10",
+            "PHP.4.11",
+            "PHP.4.12",
+            "PHP.4.13",
+            "PHP.4.14",
+            "PHP.4.15",
+            "PHP.4.16",
+            "PHP.4.17",
+            "PHP.4.18",
+            "PHP.4.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 16, 9-15",
+          "verse_ids": [
+            "LUK.16.9",
+            "LUK.16.10",
+            "LUK.16.11",
+            "LUK.16.12",
+            "LUK.16.13",
+            "LUK.16.14",
+            "LUK.16.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "title": "XXXII Domingo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/08.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Sabidurίa 6, 12-16",
+          "verse_ids": [
+            "WIS.6.12",
+            "WIS.6.13",
+            "WIS.6.14",
+            "WIS.6.15",
+            "WIS.6.16"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Tesalonicenses 4, 13-18",
+          "verse_ids": [
+            "1TH.4.13",
+            "1TH.4.14",
+            "1TH.4.15",
+            "1TH.4.16",
+            "1TH.4.17",
+            "1TH.4.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 25, 1-13",
+          "verse_ids": [
+            "MAT.25.1",
+            "MAT.25.2",
+            "MAT.25.3",
+            "MAT.25.4",
+            "MAT.25.5",
+            "MAT.25.6",
+            "MAT.25.7",
+            "MAT.25.8",
+            "MAT.25.9",
+            "MAT.25.10",
+            "MAT.25.11",
+            "MAT.25.12",
+            "MAT.25.13"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "title": "Fiesta de la Dedicación de la Basílica de Letrán",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/09.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Ezequiel 47, 1-2. 8-9. 12",
+          "verse_ids": [
+            "EZK.47.1",
+            "EZK.47.2",
+            "EZK.47.8",
+            "EZK.47.9",
+            "EZK.47.12"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 3, 9-11. 16-17",
+          "verse_ids": [
+            "1CO.3.9",
+            "1CO.3.10",
+            "1CO.3.11",
+            "1CO.3.16",
+            "1CO.3.17"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 2, 13-22",
+          "verse_ids": [
+            "JHN.2.13",
+            "JHN.2.14",
+            "JHN.2.15",
+            "JHN.2.16",
+            "JHN.2.17",
+            "JHN.2.18",
+            "JHN.2.19",
+            "JHN.2.20",
+            "JHN.2.21",
+            "JHN.2.22"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Memoria de San León Magno, Papa y doctor de la Iglesia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/10.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Tito 2, 1-8. 11-14",
+          "verse_ids": [
+            "TIT.2.1",
+            "TIT.2.2",
+            "TIT.2.3",
+            "TIT.2.4",
+            "TIT.2.5",
+            "TIT.2.6",
+            "TIT.2.7",
+            "TIT.2.8",
+            "TIT.2.11",
+            "TIT.2.12",
+            "TIT.2.13",
+            "TIT.2.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 17, 7-10",
+          "verse_ids": [
+            "LUK.17.7",
+            "LUK.17.8",
+            "LUK.17.9",
+            "LUK.17.10"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Memoria de San Martín de Tours, obispo",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/11.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Tito 3, 1.7",
+          "verse_ids": [
+            "TIT.3.1",
+            "TIT.3.7"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 17, 11-19",
+          "verse_ids": [
+            "LUK.17.11",
+            "LUK.17.12",
+            "LUK.17.13",
+            "LUK.17.14",
+            "LUK.17.15",
+            "LUK.17.16",
+            "LUK.17.17",
+            "LUK.17.18",
+            "LUK.17.19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Memoria de San Josafat, obispo y mártir",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/12.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Filemón 7-20",
+          "verse_ids": [
+            "PHM.1.7",
+            "PHM.1.8",
+            "PHM.1.9",
+            "PHM.1.10",
+            "PHM.1.11",
+            "PHM.1.12",
+            "PHM.1.13",
+            "PHM.1.14",
+            "PHM.1.15",
+            "PHM.1.16",
+            "PHM.1.17",
+            "PHM.1.18",
+            "PHM.1.19",
+            "PHM.1.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 17, 20-25",
+          "verse_ids": [
+            "LUK.17.20",
+            "LUK.17.21",
+            "LUK.17.22",
+            "LUK.17.23",
+            "LUK.17.24",
+            "LUK.17.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Memoria de Santa Francisca Javier Cabrini, virgen",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/13.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Juan 4-9",
+          "verse_ids": [
+            "2JN.1.4",
+            "2JN.1.5",
+            "2JN.1.6",
+            "2JN.1.7",
+            "2JN.1.8",
+            "2JN.1.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 17, 26-37",
+          "verse_ids": [
+            "LUK.17.26",
+            "LUK.17.27",
+            "LUK.17.28",
+            "LUK.17.29",
+            "LUK.17.30",
+            "LUK.17.31",
+            "LUK.17.32",
+            "LUK.17.33",
+            "LUK.17.34",
+            "LUK.17.35",
+            "LUK.17.36",
+            "LUK.17.37"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Sábado de la XXXII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/14.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "3 Juan 5-8",
+          "verse_ids": [
+            "3JN.1.5",
+            "3JN.1.6",
+            "3JN.1.7",
+            "3JN.1.8"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 18, 1-8",
+          "verse_ids": [
+            "LUK.18.1",
+            "LUK.18.2",
+            "LUK.18.3",
+            "LUK.18.4",
+            "LUK.18.5",
+            "LUK.18.6",
+            "LUK.18.7",
+            "LUK.18.8"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "title": "XXXIII Domingo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/15.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Proverbios 31, 10-13. 19-20. 30-31",
+          "verse_ids": [
+            "PRO.31.10",
+            "PRO.31.11",
+            "PRO.31.12",
+            "PRO.31.13",
+            "PRO.31.19",
+            "PRO.31.20",
+            "PRO.31.30",
+            "PRO.31.31"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Tesalonicenses 5, 1-6",
+          "verse_ids": [
+            "1TH.5.1",
+            "1TH.5.2",
+            "1TH.5.3",
+            "1TH.5.4",
+            "1TH.5.5",
+            "1TH.5.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 25, 14-30",
+          "verse_ids": [
+            "MAT.25.14",
+            "MAT.25.15",
+            "MAT.25.16",
+            "MAT.25.17",
+            "MAT.25.18",
+            "MAT.25.19",
+            "MAT.25.20",
+            "MAT.25.21",
+            "MAT.25.22",
+            "MAT.25.23",
+            "MAT.25.24",
+            "MAT.25.25",
+            "MAT.25.26",
+            "MAT.25.27",
+            "MAT.25.28",
+            "MAT.25.29",
+            "MAT.25.30"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Lunes de la XXXIII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/16.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 1, 1-4; 2, 1-5",
+          "verse_ids": [
+            "REV.1.1",
+            "REV.1.2",
+            "REV.1.3",
+            "REV.1.4",
+            "REV.2.1",
+            "REV.2.2",
+            "REV.2.3",
+            "REV.2.4",
+            "REV.2.5"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 18, 35-43",
+          "verse_ids": [
+            "LUK.18.35",
+            "LUK.18.36",
+            "LUK.18.37",
+            "LUK.18.38",
+            "LUK.18.39",
+            "LUK.18.40",
+            "LUK.18.41",
+            "LUK.18.42",
+            "LUK.18.43"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Memoria de Santa Isabel de Hungría, religiosa",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/17.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 3, 1-6. 14-22",
+          "verse_ids": [
+            "REV.3.1",
+            "REV.3.2",
+            "REV.3.3",
+            "REV.3.4",
+            "REV.3.5",
+            "REV.3.6",
+            "REV.3.14",
+            "REV.3.15",
+            "REV.3.16",
+            "REV.3.17",
+            "REV.3.18",
+            "REV.3.19",
+            "REV.3.20",
+            "REV.3.21",
+            "REV.3.22"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 19, 1-10",
+          "verse_ids": [
+            "LUK.19.1",
+            "LUK.19.2",
+            "LUK.19.3",
+            "LUK.19.4",
+            "LUK.19.5",
+            "LUK.19.6",
+            "LUK.19.7",
+            "LUK.19.8",
+            "LUK.19.9",
+            "LUK.19.10"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Miércoles de la XXXIII semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/18.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 4, 1-11",
+          "verse_ids": [
+            "REV.4.1",
+            "REV.4.2",
+            "REV.4.3",
+            "REV.4.4",
+            "REV.4.5",
+            "REV.4.6",
+            "REV.4.7",
+            "REV.4.8",
+            "REV.4.9",
+            "REV.4.10",
+            "REV.4.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 19, 11-28",
+          "verse_ids": [
+            "LUK.19.11",
+            "LUK.19.12",
+            "LUK.19.13",
+            "LUK.19.14",
+            "LUK.19.15",
+            "LUK.19.16",
+            "LUK.19.17",
+            "LUK.19.18",
+            "LUK.19.19",
+            "LUK.19.20",
+            "LUK.19.21",
+            "LUK.19.22",
+            "LUK.19.23",
+            "LUK.19.24",
+            "LUK.19.25",
+            "LUK.19.26",
+            "LUK.19.27",
+            "LUK.19.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Jueves de la XXXIII Semana del Tiempo Ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/19.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 5, 1-10",
+          "verse_ids": [
+            "REV.5.1",
+            "REV.5.2",
+            "REV.5.3",
+            "REV.5.4",
+            "REV.5.5",
+            "REV.5.6",
+            "REV.5.7",
+            "REV.5.8",
+            "REV.5.9",
+            "REV.5.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 19, 41-44",
+          "verse_ids": [
+            "LUK.19.41",
+            "LUK.19.42",
+            "LUK.19.43",
+            "LUK.19.44"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Viernes de la XXXIII Semana del Tiempo Ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/20.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 10, 8-11",
+          "verse_ids": [
+            "REV.10.8",
+            "REV.10.9",
+            "REV.10.10",
+            "REV.10.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 19, 45-48",
+          "verse_ids": [
+            "LUK.19.45",
+            "LUK.19.46",
+            "LUK.19.47",
+            "LUK.19.48"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Memoria de la Presentación de la Santísima Virgen María",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/21.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Zacarίas 2, 14-17",
+          "verse_ids": [
+            "ZEC.2.14",
+            "ZEC.2.15",
+            "ZEC.2.16",
+            "ZEC.2.17"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 12, 46-50",
+          "verse_ids": [
+            "MAT.12.46",
+            "MAT.12.47",
+            "MAT.12.48",
+            "MAT.12.49",
+            "MAT.12.50"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "title": "Solemnidad de Nuestro Señor Jesucristo, Rey del Universo Último domingo del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/22.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Ezequiel 34, 11-12. 15-17",
+          "verse_ids": [
+            "EZK.34.11",
+            "EZK.34.12",
+            "EZK.34.15",
+            "EZK.34.16",
+            "EZK.34.17"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 15, 20-26. 28",
+          "verse_ids": [
+            "1CO.15.20",
+            "1CO.15.21",
+            "1CO.15.22",
+            "1CO.15.23",
+            "1CO.15.24",
+            "1CO.15.25",
+            "1CO.15.26",
+            "1CO.15.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 25, 31-46",
+          "verse_ids": [
+            "MAT.25.31",
+            "MAT.25.32",
+            "MAT.25.33",
+            "MAT.25.34",
+            "MAT.25.35",
+            "MAT.25.36",
+            "MAT.25.37",
+            "MAT.25.38",
+            "MAT.25.39",
+            "MAT.25.40",
+            "MAT.25.41",
+            "MAT.25.42",
+            "MAT.25.43",
+            "MAT.25.44",
+            "MAT.25.45",
+            "MAT.25.46"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Lunes de la XXXIV Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/23.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 14,1-3. 4b-5",
+          "verse_ids": [
+            "REV.14.1",
+            "REV.14.2",
+            "REV.14.3",
+            "REV.14.4",
+            "REV.14.5"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 21,1-4",
+          "verse_ids": [
+            "LUK.21.1",
+            "LUK.21.2",
+            "LUK.21.3",
+            "LUK.21.4"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Memoria de Santos Andrés Dũng-Lạc, presbítero, y compañeros, mártires",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/24.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 14, 14-19",
+          "verse_ids": [
+            "REV.14.14",
+            "REV.14.15",
+            "REV.14.16",
+            "REV.14.17",
+            "REV.14.18",
+            "REV.14.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 21, 5-11",
+          "verse_ids": [
+            "LUK.21.5",
+            "LUK.21.6",
+            "LUK.21.7",
+            "LUK.21.8",
+            "LUK.21.9",
+            "LUK.21.10",
+            "LUK.21.11"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Miércoles de la XXXIV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/25.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 15, 1-4",
+          "verse_ids": [
+            "REV.15.1",
+            "REV.15.2",
+            "REV.15.3",
+            "REV.15.4"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 21, 12-19",
+          "verse_ids": [
+            "LUK.21.12",
+            "LUK.21.13",
+            "LUK.21.14",
+            "LUK.21.15",
+            "LUK.21.16",
+            "LUK.21.17",
+            "LUK.21.18",
+            "LUK.21.19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Jueves de la XXXIV Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/26.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 18,1-2. 21-23; 19,1-3. 9a",
+          "verse_ids": [
+            "REV.18.1",
+            "REV.18.2",
+            "REV.18.21",
+            "REV.18.22",
+            "REV.18.23",
+            "REV.19.1",
+            "REV.19.2",
+            "REV.19.3",
+            "REV.19.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 21, 20-28",
+          "verse_ids": [
+            "LUK.21.20",
+            "LUK.21.21",
+            "LUK.21.22",
+            "LUK.21.23",
+            "LUK.21.24",
+            "LUK.21.25",
+            "LUK.21.26",
+            "LUK.21.27",
+            "LUK.21.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Viernes de la XXXIV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/27.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 20, 1-4. 11–21, 2",
+          "verse_ids": [
+            "REV.20.1",
+            "REV.20.2",
+            "REV.20.3",
+            "REV.20.4",
+            "REV.20.11",
+            "REV.20.12",
+            "REV.20.13",
+            "REV.20.14",
+            "REV.20.15",
+            "REV.21.1",
+            "REV.21.2"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 21, 29-33",
+          "verse_ids": [
+            "LUK.21.29",
+            "LUK.21.30",
+            "LUK.21.31",
+            "LUK.21.32",
+            "LUK.21.33"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Sábado de la XXXIV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/28.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Apocalipsis 22, 1-7",
+          "verse_ids": [
+            "REV.22.1",
+            "REV.22.2",
+            "REV.22.3",
+            "REV.22.4",
+            "REV.22.5",
+            "REV.22.6",
+            "REV.22.7"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 21, 34-36",
+          "verse_ids": [
+            "LUK.21.34",
+            "LUK.21.35",
+            "LUK.21.36"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Primer Domingo de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/29.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 63, 16b-17. 19b; 64, 2b-7",
+          "verse_ids": [
+            "ISA.63.16",
+            "ISA.63.17",
+            "ISA.63.19",
+            "ISA.64.2",
+            "ISA.64.3",
+            "ISA.64.4",
+            "ISA.64.5",
+            "ISA.64.6",
+            "ISA.64.7"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 1, 3-9",
+          "verse_ids": [
+            "1CO.1.3",
+            "1CO.1.4",
+            "1CO.1.5",
+            "1CO.1.6",
+            "1CO.1.7",
+            "1CO.1.8",
+            "1CO.1.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 13, 33-37",
+          "verse_ids": [
+            "MRK.13.33",
+            "MRK.13.34",
+            "MRK.13.35",
+            "MRK.13.36",
+            "MRK.13.37"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Fiesta de San Andrés, Apóstol",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/11/30.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Romanos 10, 9-18",
+          "verse_ids": [
+            "ROM.10.9",
+            "ROM.10.10",
+            "ROM.10.11",
+            "ROM.10.12",
+            "ROM.10.13",
+            "ROM.10.14",
+            "ROM.10.15",
+            "ROM.10.16",
+            "ROM.10.17",
+            "ROM.10.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 4, 18-22",
+          "verse_ids": [
+            "MAT.4.18",
+            "MAT.4.19",
+            "MAT.4.20",
+            "MAT.4.21",
+            "MAT.4.22"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Martes de la primera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/01.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 11, 1-10",
+          "verse_ids": [
+            "ISA.11.1",
+            "ISA.11.2",
+            "ISA.11.3",
+            "ISA.11.4",
+            "ISA.11.5",
+            "ISA.11.6",
+            "ISA.11.7",
+            "ISA.11.8",
+            "ISA.11.9",
+            "ISA.11.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 10, 21-24",
+          "verse_ids": [
+            "LUK.10.21",
+            "LUK.10.22",
+            "LUK.10.23",
+            "LUK.10.24"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Miércoles de la primera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/02.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 25, 6-10",
+          "verse_ids": [
+            "ISA.25.6",
+            "ISA.25.7",
+            "ISA.25.8",
+            "ISA.25.9",
+            "ISA.25.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 15, 29-37",
+          "verse_ids": [
+            "MAT.15.29",
+            "MAT.15.30",
+            "MAT.15.31",
+            "MAT.15.32",
+            "MAT.15.33",
+            "MAT.15.34",
+            "MAT.15.35",
+            "MAT.15.36",
+            "MAT.15.37"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Memoria de San Francisco Javier, presbítero",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/03.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 26, 1-6",
+          "verse_ids": [
+            "ISA.26.1",
+            "ISA.26.2",
+            "ISA.26.3",
+            "ISA.26.4",
+            "ISA.26.5",
+            "ISA.26.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 7, 21. 24-27",
+          "verse_ids": [
+            "MAT.7.21",
+            "MAT.7.24",
+            "MAT.7.25",
+            "MAT.7.26",
+            "MAT.7.27"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Viernes de la primera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/04.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 29, 17-24",
+          "verse_ids": [
+            "ISA.29.17",
+            "ISA.29.18",
+            "ISA.29.19",
+            "ISA.29.20",
+            "ISA.29.21",
+            "ISA.29.22",
+            "ISA.29.23",
+            "ISA.29.24"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 9, 27-31",
+          "verse_ids": [
+            "MAT.9.27",
+            "MAT.9.28",
+            "MAT.9.29",
+            "MAT.9.30",
+            "MAT.9.31"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Sábado de la primera semana del Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/05.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 30, 19-21. 23-26",
+          "verse_ids": [
+            "ISA.30.19",
+            "ISA.30.20",
+            "ISA.30.21",
+            "ISA.30.23",
+            "ISA.30.24",
+            "ISA.30.25",
+            "ISA.30.26"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 9, 35–10, 1. 6-8",
+          "verse_ids": [
+            "MAT.9.35",
+            "MAT.9.36",
+            "MAT.9.37",
+            "MAT.9.38",
+            "MAT.10.1",
+            "MAT.10.6",
+            "MAT.10.7",
+            "MAT.10.8"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Segundo Domingo de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/06.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 40, 1-5. 9-11",
+          "verse_ids": [
+            "ISA.40.1",
+            "ISA.40.2",
+            "ISA.40.3",
+            "ISA.40.4",
+            "ISA.40.5",
+            "ISA.40.9",
+            "ISA.40.10",
+            "ISA.40.11"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "2 Pedro 3, 8-14",
+          "verse_ids": [
+            "2PE.3.8",
+            "2PE.3.9",
+            "2PE.3.10",
+            "2PE.3.11",
+            "2PE.3.12",
+            "2PE.3.13",
+            "2PE.3.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 1-8",
+          "verse_ids": [
+            "MRK.1.1",
+            "MRK.1.2",
+            "MRK.1.3",
+            "MRK.1.4",
+            "MRK.1.5",
+            "MRK.1.6",
+            "MRK.1.7",
+            "MRK.1.8"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Memoria de San Ambrosio, obispo y doctor de la Iglesia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/07.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 35, 1-10",
+          "verse_ids": [
+            "ISA.35.1",
+            "ISA.35.2",
+            "ISA.35.3",
+            "ISA.35.4",
+            "ISA.35.5",
+            "ISA.35.6",
+            "ISA.35.7",
+            "ISA.35.8",
+            "ISA.35.9",
+            "ISA.35.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 5, 17-26",
+          "verse_ids": [
+            "LUK.5.17",
+            "LUK.5.18",
+            "LUK.5.19",
+            "LUK.5.20",
+            "LUK.5.21",
+            "LUK.5.22",
+            "LUK.5.23",
+            "LUK.5.24",
+            "LUK.5.25",
+            "LUK.5.26"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Solemnidad de la Inmaculada Concepción de la Santísima Virgen María",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/08.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 3, 9-15. 20",
+          "verse_ids": [
+            "GEN.3.9",
+            "GEN.3.10",
+            "GEN.3.11",
+            "GEN.3.12",
+            "GEN.3.13",
+            "GEN.3.14",
+            "GEN.3.15",
+            "GEN.3.20"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Efesios 1, 3-6. 11-12",
+          "verse_ids": [
+            "EPH.1.3",
+            "EPH.1.4",
+            "EPH.1.5",
+            "EPH.1.6",
+            "EPH.1.11",
+            "EPH.1.12"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 26-38",
+          "verse_ids": [
+            "LUK.1.26",
+            "LUK.1.27",
+            "LUK.1.28",
+            "LUK.1.29",
+            "LUK.1.30",
+            "LUK.1.31",
+            "LUK.1.32",
+            "LUK.1.33",
+            "LUK.1.34",
+            "LUK.1.35",
+            "LUK.1.36",
+            "LUK.1.37",
+            "LUK.1.38"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Miércoles de la segunda semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/09.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 40, 25-31",
+          "verse_ids": [
+            "ISA.40.25",
+            "ISA.40.26",
+            "ISA.40.27",
+            "ISA.40.28",
+            "ISA.40.29",
+            "ISA.40.30",
+            "ISA.40.31"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 11, 28-30",
+          "verse_ids": [
+            "MAT.11.28",
+            "MAT.11.29",
+            "MAT.11.30"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Jueves de la segunda semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/10.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 41, 13-20",
+          "verse_ids": [
+            "ISA.41.13",
+            "ISA.41.14",
+            "ISA.41.15",
+            "ISA.41.16",
+            "ISA.41.17",
+            "ISA.41.18",
+            "ISA.41.19",
+            "ISA.41.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 11, 11-15",
+          "verse_ids": [
+            "MAT.11.11",
+            "MAT.11.12",
+            "MAT.11.13",
+            "MAT.11.14",
+            "MAT.11.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Viernes de la segunda semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/11.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 48, 17-19",
+          "verse_ids": [
+            "ISA.48.17",
+            "ISA.48.18",
+            "ISA.48.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 11, 16-19",
+          "verse_ids": [
+            "MAT.11.16",
+            "MAT.11.17",
+            "MAT.11.18",
+            "MAT.11.19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Sábado de la segunda semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/12.print.html",
+      "readings": [
+        {
+          "type": "gospel",
+          "reference": "Mateo 17, 10-13",
+          "verse_ids": [
+            "MAT.17.10",
+            "MAT.17.11",
+            "MAT.17.12",
+            "MAT.17.13"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Tercer Domingo de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/13.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 61, 1-2. 10-11",
+          "verse_ids": [
+            "ISA.61.1",
+            "ISA.61.2",
+            "ISA.61.10",
+            "ISA.61.11"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Tesalonicenses 5, 16-24",
+          "verse_ids": [
+            "1TH.5.16",
+            "1TH.5.17",
+            "1TH.5.18",
+            "1TH.5.19",
+            "1TH.5.20",
+            "1TH.5.21",
+            "1TH.5.22",
+            "1TH.5.23",
+            "1TH.5.24"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 1, 6-8. 19-28",
+          "verse_ids": [
+            "JHN.1.6",
+            "JHN.1.7",
+            "JHN.1.8",
+            "JHN.1.19",
+            "JHN.1.20",
+            "JHN.1.21",
+            "JHN.1.22",
+            "JHN.1.23",
+            "JHN.1.24",
+            "JHN.1.25",
+            "JHN.1.26",
+            "JHN.1.27",
+            "JHN.1.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Memoria de San Juan de la Cruz, presbítero y doctor de la Iglesia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/14.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Números 24, 2-7. 15-17",
+          "verse_ids": [
+            "NUM.24.2",
+            "NUM.24.3",
+            "NUM.24.4",
+            "NUM.24.5",
+            "NUM.24.6",
+            "NUM.24.7",
+            "NUM.24.15",
+            "NUM.24.16",
+            "NUM.24.17"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 21, 23-27",
+          "verse_ids": [
+            "MAT.21.23",
+            "MAT.21.24",
+            "MAT.21.25",
+            "MAT.21.26",
+            "MAT.21.27"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Martes de la tercera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/15.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Sofonίas 3, 1-2. 9-13",
+          "verse_ids": [
+            "ZEP.3.1",
+            "ZEP.3.2",
+            "ZEP.3.9",
+            "ZEP.3.10",
+            "ZEP.3.11",
+            "ZEP.3.12",
+            "ZEP.3.13"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 21, 28-32",
+          "verse_ids": [
+            "MAT.21.28",
+            "MAT.21.29",
+            "MAT.21.30",
+            "MAT.21.31",
+            "MAT.21.32"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Miércoles de la tercera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/16.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 45, 6-8. 18. 21-25",
+          "verse_ids": [
+            "ISA.45.6",
+            "ISA.45.7",
+            "ISA.45.8",
+            "ISA.45.18",
+            "ISA.45.21",
+            "ISA.45.22",
+            "ISA.45.23",
+            "ISA.45.24",
+            "ISA.45.25"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 7, 19-23",
+          "verse_ids": [
+            "LUK.7.19",
+            "LUK.7.20",
+            "LUK.7.21",
+            "LUK.7.22",
+            "LUK.7.23"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Jueves de la tercera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/17.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 49, 2. 8-10",
+          "verse_ids": [
+            "GEN.49.2",
+            "GEN.49.8",
+            "GEN.49.9",
+            "GEN.49.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 1, 1-17",
+          "verse_ids": [
+            "MAT.1.1",
+            "MAT.1.2",
+            "MAT.1.3",
+            "MAT.1.4",
+            "MAT.1.5",
+            "MAT.1.6",
+            "MAT.1.7",
+            "MAT.1.8",
+            "MAT.1.9",
+            "MAT.1.10",
+            "MAT.1.11",
+            "MAT.1.12",
+            "MAT.1.13",
+            "MAT.1.14",
+            "MAT.1.15",
+            "MAT.1.16",
+            "MAT.1.17"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Viernes de la tercera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/18.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jeremίas 23, 5-8",
+          "verse_ids": [
+            "JER.23.5",
+            "JER.23.6",
+            "JER.23.7",
+            "JER.23.8"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 1, 18-24",
+          "verse_ids": [
+            "MAT.1.18",
+            "MAT.1.19",
+            "MAT.1.20",
+            "MAT.1.21",
+            "MAT.1.22",
+            "MAT.1.23",
+            "MAT.1.24"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Sábado de la tercera semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/19.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jueces 13, 2-7. 24-25",
+          "verse_ids": [
+            "JDG.13.2",
+            "JDG.13.3",
+            "JDG.13.4",
+            "JDG.13.5",
+            "JDG.13.6",
+            "JDG.13.7",
+            "JDG.13.24",
+            "JDG.13.25"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 5-25",
+          "verse_ids": [
+            "LUK.1.5",
+            "LUK.1.6",
+            "LUK.1.7",
+            "LUK.1.8",
+            "LUK.1.9",
+            "LUK.1.10",
+            "LUK.1.11",
+            "LUK.1.12",
+            "LUK.1.13",
+            "LUK.1.14",
+            "LUK.1.15",
+            "LUK.1.16",
+            "LUK.1.17",
+            "LUK.1.18",
+            "LUK.1.19",
+            "LUK.1.20",
+            "LUK.1.21",
+            "LUK.1.22",
+            "LUK.1.23",
+            "LUK.1.24",
+            "LUK.1.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Cuarto Domingo de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/20.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Samuel 7, 1-5. 8b-12. 14a. 16",
+          "verse_ids": [
+            "2SA.7.1",
+            "2SA.7.2",
+            "2SA.7.3",
+            "2SA.7.4",
+            "2SA.7.5",
+            "2SA.7.8",
+            "2SA.7.9",
+            "2SA.7.10",
+            "2SA.7.11",
+            "2SA.7.12",
+            "2SA.7.14",
+            "2SA.7.16"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Romanos 16, 25-27",
+          "verse_ids": [
+            "ROM.16.25",
+            "ROM.16.26",
+            "ROM.16.27"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 26-38",
+          "verse_ids": [
+            "LUK.1.26",
+            "LUK.1.27",
+            "LUK.1.28",
+            "LUK.1.29",
+            "LUK.1.30",
+            "LUK.1.31",
+            "LUK.1.32",
+            "LUK.1.33",
+            "LUK.1.34",
+            "LUK.1.35",
+            "LUK.1.36",
+            "LUK.1.37",
+            "LUK.1.38"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Lunes de la cuarta semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/21.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Cantar de los Cantares 2, 8-14",
+          "verse_ids": [
+            "SNG.2.8",
+            "SNG.2.9",
+            "SNG.2.10",
+            "SNG.2.11",
+            "SNG.2.12",
+            "SNG.2.13",
+            "SNG.2.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 39-45",
+          "verse_ids": [
+            "LUK.1.39",
+            "LUK.1.40",
+            "LUK.1.41",
+            "LUK.1.42",
+            "LUK.1.43",
+            "LUK.1.44",
+            "LUK.1.45"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Martes de la cuarta semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/22.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Samuel 1, 24-28",
+          "verse_ids": [
+            "1SA.1.24",
+            "1SA.1.25",
+            "1SA.1.26",
+            "1SA.1.27",
+            "1SA.1.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 46-56",
+          "verse_ids": [
+            "LUK.1.46",
+            "LUK.1.47",
+            "LUK.1.48",
+            "LUK.1.49",
+            "LUK.1.50",
+            "LUK.1.51",
+            "LUK.1.52",
+            "LUK.1.53",
+            "LUK.1.54",
+            "LUK.1.55",
+            "LUK.1.56"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Miércoles de la cuarta semana de Adviento",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/23.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Malaquίas 3, 1-4. 23-24",
+          "verse_ids": [
+            "MAL.3.1",
+            "MAL.3.2",
+            "MAL.3.3",
+            "MAL.3.4",
+            "MAL.3.23",
+            "MAL.3.24"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 57-66",
+          "verse_ids": [
+            "LUK.1.57",
+            "LUK.1.58",
+            "LUK.1.59",
+            "LUK.1.60",
+            "LUK.1.61",
+            "LUK.1.62",
+            "LUK.1.63",
+            "LUK.1.64",
+            "LUK.1.65",
+            "LUK.1.66"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Jueves de la cuarta semana de Adviento En la Misa matutina",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/24.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Samuel 7, 1-5. 8-12. 14. 16",
+          "verse_ids": [
+            "2SA.7.1",
+            "2SA.7.2",
+            "2SA.7.3",
+            "2SA.7.4",
+            "2SA.7.5",
+            "2SA.7.8",
+            "2SA.7.9",
+            "2SA.7.10",
+            "2SA.7.11",
+            "2SA.7.12",
+            "2SA.7.14",
+            "2SA.7.16"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 1, 67-79",
+          "verse_ids": [
+            "LUK.1.67",
+            "LUK.1.68",
+            "LUK.1.69",
+            "LUK.1.70",
+            "LUK.1.71",
+            "LUK.1.72",
+            "LUK.1.73",
+            "LUK.1.74",
+            "LUK.1.75",
+            "LUK.1.76",
+            "LUK.1.77",
+            "LUK.1.78",
+            "LUK.1.79"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "La Natividad del Señor (Navidad) Misa de medianoche",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/25.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 9, 1-3. 5-6",
+          "verse_ids": [
+            "ISA.9.1",
+            "ISA.9.2",
+            "ISA.9.3",
+            "ISA.9.5",
+            "ISA.9.6"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Tito 2, 11-14",
+          "verse_ids": [
+            "TIT.2.11",
+            "TIT.2.12",
+            "TIT.2.13",
+            "TIT.2.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 2, 1-14",
+          "verse_ids": [
+            "LUK.2.1",
+            "LUK.2.2",
+            "LUK.2.3",
+            "LUK.2.4",
+            "LUK.2.5",
+            "LUK.2.6",
+            "LUK.2.7",
+            "LUK.2.8",
+            "LUK.2.9",
+            "LUK.2.10",
+            "LUK.2.11",
+            "LUK.2.12",
+            "LUK.2.13",
+            "LUK.2.14"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Fiesta de san Esteban, protomártir",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/26.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 6, 8-10; 7, 54-60",
+          "verse_ids": [
+            "ACT.6.8",
+            "ACT.6.9",
+            "ACT.6.10",
+            "ACT.7.54",
+            "ACT.7.55",
+            "ACT.7.56",
+            "ACT.7.57",
+            "ACT.7.58",
+            "ACT.7.59",
+            "ACT.7.60"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 10, 17-22",
+          "verse_ids": [
+            "MAT.10.17",
+            "MAT.10.18",
+            "MAT.10.19",
+            "MAT.10.20",
+            "MAT.10.21",
+            "MAT.10.22"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Domingo dentro de la octava de Navidad La Sagrada Familia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/27.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 15, 1-6; 21, 1-3",
+          "verse_ids": [
+            "GEN.15.1",
+            "GEN.15.2",
+            "GEN.15.3",
+            "GEN.15.4",
+            "GEN.15.5",
+            "GEN.15.6",
+            "GEN.21.1",
+            "GEN.21.2",
+            "GEN.21.3"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Hebreos 11, 8. 11-12. 17-19",
+          "verse_ids": [
+            "HEB.11.8",
+            "HEB.11.11",
+            "HEB.11.12",
+            "HEB.11.17",
+            "HEB.11.18",
+            "HEB.11.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 2, 22. 39-40",
+          "verse_ids": [
+            "LUK.2.22",
+            "LUK.2.39",
+            "LUK.2.40"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Fiesta de los Santo Inocentes, mártires",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/28.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 1, 5–2, 2",
+          "verse_ids": [
+            "1JN.1.5",
+            "1JN.1.6",
+            "1JN.1.7",
+            "1JN.1.8",
+            "1JN.1.9",
+            "1JN.1.10",
+            "1JN.2.1",
+            "1JN.2.2"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 2, 13-18",
+          "verse_ids": [
+            "MAT.2.13",
+            "MAT.2.14",
+            "MAT.2.15",
+            "MAT.2.16",
+            "MAT.2.17",
+            "MAT.2.18"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Quinto día dentro de la octava de Navidad",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/29.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 2, 3-11",
+          "verse_ids": [
+            "1JN.2.3",
+            "1JN.2.4",
+            "1JN.2.5",
+            "1JN.2.6",
+            "1JN.2.7",
+            "1JN.2.8",
+            "1JN.2.9",
+            "1JN.2.10",
+            "1JN.2.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 2, 22-35",
+          "verse_ids": [
+            "LUK.2.22",
+            "LUK.2.23",
+            "LUK.2.24",
+            "LUK.2.25",
+            "LUK.2.26",
+            "LUK.2.27",
+            "LUK.2.28",
+            "LUK.2.29",
+            "LUK.2.30",
+            "LUK.2.31",
+            "LUK.2.32",
+            "LUK.2.33",
+            "LUK.2.34",
+            "LUK.2.35"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Sexto día dentro de la octava de Navidad",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/30.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 2, 12-17",
+          "verse_ids": [
+            "1JN.2.12",
+            "1JN.2.13",
+            "1JN.2.14",
+            "1JN.2.15",
+            "1JN.2.16",
+            "1JN.2.17"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 2, 36-40",
+          "verse_ids": [
+            "LUK.2.36",
+            "LUK.2.37",
+            "LUK.2.38",
+            "LUK.2.39",
+            "LUK.2.40"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Séptimo día dentro de la octava de Navidad",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/31.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 2, 18-21",
+          "verse_ids": [
+            "1JN.2.18",
+            "1JN.2.19",
+            "1JN.2.20",
+            "1JN.2.21"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 1, 1-18",
+          "verse_ids": [
+            "JHN.1.1",
+            "JHN.1.2",
+            "JHN.1.3",
+            "JHN.1.4",
+            "JHN.1.5",
+            "JHN.1.6",
+            "JHN.1.7",
+            "JHN.1.8",
+            "JHN.1.9",
+            "JHN.1.10",
+            "JHN.1.11",
+            "JHN.1.12",
+            "JHN.1.13",
+            "JHN.1.14",
+            "JHN.1.15",
+            "JHN.1.16",
+            "JHN.1.17",
+            "JHN.1.18"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Solemnidad de María Santísima, Madre de Dios",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/01.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Números 6, 22-27",
+          "verse_ids": [
+            "NUM.6.22",
+            "NUM.6.23",
+            "NUM.6.24",
+            "NUM.6.25",
+            "NUM.6.26",
+            "NUM.6.27"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Gálatas 4, 4-7",
+          "verse_ids": [
+            "GAL.4.4",
+            "GAL.4.5",
+            "GAL.4.6",
+            "GAL.4.7"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 2, 16-21",
+          "verse_ids": [
+            "LUK.2.16",
+            "LUK.2.17",
+            "LUK.2.18",
+            "LUK.2.19",
+            "LUK.2.20",
+            "LUK.2.21"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Memoria de San Basilio Magno y san Gregorio Nacianzeno, Obispos y doctores de la Iglesia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/02.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 2, 22-28",
+          "verse_ids": [
+            "1JN.2.22",
+            "1JN.2.23",
+            "1JN.2.24",
+            "1JN.2.25",
+            "1JN.2.26",
+            "1JN.2.27",
+            "1JN.2.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 1, 19-28",
+          "verse_ids": [
+            "JHN.1.19",
+            "JHN.1.20",
+            "JHN.1.21",
+            "JHN.1.22",
+            "JHN.1.23",
+            "JHN.1.24",
+            "JHN.1.25",
+            "JHN.1.26",
+            "JHN.1.27",
+            "JHN.1.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "title": "II Domingo de Navidad",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/03.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Lectura del libro del Eclesiástico 24, 1-2. 8-12",
+          "verse_ids": [
+            "SIR.24.1",
+            "SIR.24.2",
+            "SIR.24.8",
+            "SIR.24.9",
+            "SIR.24.10",
+            "SIR.24.11",
+            "SIR.24.12"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lectura del santo evangelio según san Juan 1, 1-18",
+          "verse_ids": [
+            "JHN.1.1",
+            "JHN.1.2",
+            "JHN.1.3",
+            "JHN.1.4",
+            "JHN.1.5",
+            "JHN.1.6",
+            "JHN.1.7",
+            "JHN.1.8",
+            "JHN.1.9",
+            "JHN.1.10",
+            "JHN.1.11",
+            "JHN.1.12",
+            "JHN.1.13",
+            "JHN.1.14",
+            "JHN.1.15",
+            "JHN.1.16",
+            "JHN.1.17",
+            "JHN.1.18"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "title": "Lunes de Navidad",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/04.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Lectura de la primera carta del apóstol san Juan 3, 7-10",
+          "verse_ids": [
+            "1JN.3.7",
+            "1JN.3.8",
+            "1JN.3.9",
+            "1JN.3.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lectura del santo evangelio según san Juan 1, 35-42",
+          "verse_ids": [
+            "JHN.1.35",
+            "JHN.1.36",
+            "JHN.1.37",
+            "JHN.1.38",
+            "JHN.1.39",
+            "JHN.1.40",
+            "JHN.1.41",
+            "JHN.1.42"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "title": "Martes de Navidad",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/05.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Lectura de la primera carta del apóstol san Juan 3,11-21:",
+          "verse_ids": [
+            "1JN.3.11",
+            "1JN.3.12",
+            "1JN.3.13",
+            "1JN.3.14",
+            "1JN.3.15",
+            "1JN.3.16",
+            "1JN.3.17",
+            "1JN.3.18",
+            "1JN.3.19",
+            "1JN.3.20",
+            "1JN.3.21"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lectura del santo evangelio según san Juan 1,43-51",
+          "verse_ids": [
+            "JHN.1.43",
+            "JHN.1.44",
+            "JHN.1.45",
+            "JHN.1.46",
+            "JHN.1.47",
+            "JHN.1.48",
+            "JHN.1.49",
+            "JHN.1.50",
+            "JHN.1.51"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "title": "Solemnidad de la Epifanía del Señor",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/06.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 60, 1-6",
+          "verse_ids": [
+            "ISA.60.1",
+            "ISA.60.2",
+            "ISA.60.3",
+            "ISA.60.4",
+            "ISA.60.5",
+            "ISA.60.6"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Efesios 3, 2-3a. 5-6",
+          "verse_ids": [
+            "EPH.3.2",
+            "EPH.3.3",
+            "EPH.3.5",
+            "EPH.3.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 2, 1-12",
+          "verse_ids": [
+            "MAT.2.1",
+            "MAT.2.2",
+            "MAT.2.3",
+            "MAT.2.4",
+            "MAT.2.5",
+            "MAT.2.6",
+            "MAT.2.7",
+            "MAT.2.8",
+            "MAT.2.9",
+            "MAT.2.10",
+            "MAT.2.11",
+            "MAT.2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "title": "Jueves después de Epifanía",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/07.print.html",
+      "readings": [
+        {
+          "type": "gospel",
+          "reference": "Lectura del santo evangelio según san Mateo 4, 12-17. 23-25",
+          "verse_ids": [
+            "MAT.4.12",
+            "MAT.4.13",
+            "MAT.4.14",
+            "MAT.4.15",
+            "MAT.4.16",
+            "MAT.4.17",
+            "MAT.4.23",
+            "MAT.4.24",
+            "MAT.4.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "title": "Viernes después de Epifanía",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/08.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 4, 7-10",
+          "verse_ids": [
+            "1JN.4.7",
+            "1JN.4.8",
+            "1JN.4.9",
+            "1JN.4.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 34-44",
+          "verse_ids": [
+            "MRK.6.34",
+            "MRK.6.35",
+            "MRK.6.36",
+            "MRK.6.37",
+            "MRK.6.38",
+            "MRK.6.39",
+            "MRK.6.40",
+            "MRK.6.41",
+            "MRK.6.42",
+            "MRK.6.43",
+            "MRK.6.44"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "title": "Sabado después de Epifanía",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/09.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Juan 4, 11-18",
+          "verse_ids": [
+            "1JN.4.11",
+            "1JN.4.12",
+            "1JN.4.13",
+            "1JN.4.14",
+            "1JN.4.15",
+            "1JN.4.16",
+            "1JN.4.17",
+            "1JN.4.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 45-52",
+          "verse_ids": [
+            "MRK.6.45",
+            "MRK.6.46",
+            "MRK.6.47",
+            "MRK.6.48",
+            "MRK.6.49",
+            "MRK.6.50",
+            "MRK.6.51",
+            "MRK.6.52"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "title": "Fiesta del Bautismo del Señor",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/10.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 55, 1-11",
+          "verse_ids": [
+            "ISA.55.1",
+            "ISA.55.2",
+            "ISA.55.3",
+            "ISA.55.4",
+            "ISA.55.5",
+            "ISA.55.6",
+            "ISA.55.7",
+            "ISA.55.8",
+            "ISA.55.9",
+            "ISA.55.10",
+            "ISA.55.11"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Juan 5, 1-9",
+          "verse_ids": [
+            "1JN.5.1",
+            "1JN.5.2",
+            "1JN.5.3",
+            "1JN.5.4",
+            "1JN.5.5",
+            "1JN.5.6",
+            "1JN.5.7",
+            "1JN.5.8",
+            "1JN.5.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 7-11",
+          "verse_ids": [
+            "MRK.1.7",
+            "MRK.1.8",
+            "MRK.1.9",
+            "MRK.1.10",
+            "MRK.1.11"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "title": "Lunes de la I semana del tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/11.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 1, 1-6",
+          "verse_ids": [
+            "HEB.1.1",
+            "HEB.1.2",
+            "HEB.1.3",
+            "HEB.1.4",
+            "HEB.1.5",
+            "HEB.1.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 14-20",
+          "verse_ids": [
+            "MRK.1.14",
+            "MRK.1.15",
+            "MRK.1.16",
+            "MRK.1.17",
+            "MRK.1.18",
+            "MRK.1.19",
+            "MRK.1.20"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "title": "Martes de la I semana del tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/12.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 2, 5-12",
+          "verse_ids": [
+            "HEB.2.5",
+            "HEB.2.6",
+            "HEB.2.7",
+            "HEB.2.8",
+            "HEB.2.9",
+            "HEB.2.10",
+            "HEB.2.11",
+            "HEB.2.12"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 21-28",
+          "verse_ids": [
+            "MRK.1.21",
+            "MRK.1.22",
+            "MRK.1.23",
+            "MRK.1.24",
+            "MRK.1.25",
+            "MRK.1.26",
+            "MRK.1.27",
+            "MRK.1.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "title": "Miércoles de la I semana del tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/13.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 2, 14-18",
+          "verse_ids": [
+            "HEB.2.14",
+            "HEB.2.15",
+            "HEB.2.16",
+            "HEB.2.17",
+            "HEB.2.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 29-39",
+          "verse_ids": [
+            "MRK.1.29",
+            "MRK.1.30",
+            "MRK.1.31",
+            "MRK.1.32",
+            "MRK.1.33",
+            "MRK.1.34",
+            "MRK.1.35",
+            "MRK.1.36",
+            "MRK.1.37",
+            "MRK.1.38",
+            "MRK.1.39"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "title": "Jueves de la I semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/14.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 3, 7-14",
+          "verse_ids": [
+            "HEB.3.7",
+            "HEB.3.8",
+            "HEB.3.9",
+            "HEB.3.10",
+            "HEB.3.11",
+            "HEB.3.12",
+            "HEB.3.13",
+            "HEB.3.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 40-45",
+          "verse_ids": [
+            "MRK.1.40",
+            "MRK.1.41",
+            "MRK.1.42",
+            "MRK.1.43",
+            "MRK.1.44",
+            "MRK.1.45"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "title": "Viernes de la I Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/15.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 4, 1-5. 11",
+          "verse_ids": [
+            "HEB.4.1",
+            "HEB.4.2",
+            "HEB.4.3",
+            "HEB.4.4",
+            "HEB.4.5",
+            "HEB.4.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 2,1-12",
+          "verse_ids": [
+            "MRK.2.1",
+            "MRK.2.2",
+            "MRK.2.3",
+            "MRK.2.4",
+            "MRK.2.5",
+            "MRK.2.6",
+            "MRK.2.7",
+            "MRK.2.8",
+            "MRK.2.9",
+            "MRK.2.10",
+            "MRK.2.11",
+            "MRK.2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "title": "Sábado de la I semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/16.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 4, 12-16",
+          "verse_ids": [
+            "HEB.4.12",
+            "HEB.4.13",
+            "HEB.4.14",
+            "HEB.4.15",
+            "HEB.4.16"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 2, 13-17",
+          "verse_ids": [
+            "MRK.2.13",
+            "MRK.2.14",
+            "MRK.2.15",
+            "MRK.2.16",
+            "MRK.2.17"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "title": "Segundo Domingo Ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/17.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Samuel 3, 3b-10. 19",
+          "verse_ids": [
+            "1SA.3.3",
+            "1SA.3.4",
+            "1SA.3.5",
+            "1SA.3.6",
+            "1SA.3.7",
+            "1SA.3.8",
+            "1SA.3.9",
+            "1SA.3.10",
+            "1SA.3.19"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 6, 13c-15a. 17-20",
+          "verse_ids": [
+            "1CO.6.13",
+            "1CO.6.14",
+            "1CO.6.15",
+            "1CO.6.17",
+            "1CO.6.18",
+            "1CO.6.19",
+            "1CO.6.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 1, 35-42",
+          "verse_ids": [
+            "JHN.1.35",
+            "JHN.1.36",
+            "JHN.1.37",
+            "JHN.1.38",
+            "JHN.1.39",
+            "JHN.1.40",
+            "JHN.1.41",
+            "JHN.1.42"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "title": "Lunes de la II semana del tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/18.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 5,1-10",
+          "verse_ids": [
+            "HEB.5.1",
+            "HEB.5.2",
+            "HEB.5.3",
+            "HEB.5.4",
+            "HEB.5.5",
+            "HEB.5.6",
+            "HEB.5.7",
+            "HEB.5.8",
+            "HEB.5.9",
+            "HEB.5.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 2,18-22",
+          "verse_ids": [
+            "MRK.2.18",
+            "MRK.2.19",
+            "MRK.2.20",
+            "MRK.2.21",
+            "MRK.2.22"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "title": "Martes de la II Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/19.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 6, 10-20",
+          "verse_ids": [
+            "HEB.6.10",
+            "HEB.6.11",
+            "HEB.6.12",
+            "HEB.6.13",
+            "HEB.6.14",
+            "HEB.6.15",
+            "HEB.6.16",
+            "HEB.6.17",
+            "HEB.6.18",
+            "HEB.6.19",
+            "HEB.6.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 2,23-28",
+          "verse_ids": [
+            "MRK.2.23",
+            "MRK.2.24",
+            "MRK.2.25",
+            "MRK.2.26",
+            "MRK.2.27",
+            "MRK.2.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "title": "Miércoles de la II semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/20.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 7, 1-3. 15-17",
+          "verse_ids": [
+            "HEB.7.1",
+            "HEB.7.2",
+            "HEB.7.3",
+            "HEB.7.15",
+            "HEB.7.16",
+            "HEB.7.17"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 3, 1-6",
+          "verse_ids": [
+            "MRK.3.1",
+            "MRK.3.2",
+            "MRK.3.3",
+            "MRK.3.4",
+            "MRK.3.5",
+            "MRK.3.6"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "title": "Memoria de Santa Ines, virgen y mártir",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/21.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 7, 23–8, 6",
+          "verse_ids": [
+            "HEB.7.23",
+            "HEB.7.24",
+            "HEB.7.25",
+            "HEB.7.26",
+            "HEB.7.27",
+            "HEB.7.28",
+            "HEB.8.1",
+            "HEB.8.2",
+            "HEB.8.3",
+            "HEB.8.4",
+            "HEB.8.5",
+            "HEB.8.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 3, 7-12",
+          "verse_ids": [
+            "MRK.3.7",
+            "MRK.3.8",
+            "MRK.3.9",
+            "MRK.3.10",
+            "MRK.3.11",
+            "MRK.3.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "title": "Viernes de la II Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/22.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 8, 6-13",
+          "verse_ids": [
+            "HEB.8.6",
+            "HEB.8.7",
+            "HEB.8.8",
+            "HEB.8.9",
+            "HEB.8.10",
+            "HEB.8.11",
+            "HEB.8.12",
+            "HEB.8.13"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 3, 13-19",
+          "verse_ids": [
+            "MRK.3.13",
+            "MRK.3.14",
+            "MRK.3.15",
+            "MRK.3.16",
+            "MRK.3.17",
+            "MRK.3.18",
+            "MRK.3.19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "title": "Sábado de la II semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/23.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 9, 2-3, 11-14",
+          "verse_ids": [
+            "HEB.9.2",
+            "HEB.9.3",
+            "HEB.9.11",
+            "HEB.9.12",
+            "HEB.9.13",
+            "HEB.9.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 3, 20-21",
+          "verse_ids": [
+            "MRK.3.20",
+            "MRK.3.21"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "title": "III Domingo Ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/24.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jonás 3, 1-5. 10",
+          "verse_ids": [
+            "JON.3.1",
+            "JON.3.2",
+            "JON.3.3",
+            "JON.3.4",
+            "JON.3.5",
+            "JON.3.10"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 7, 29-31",
+          "verse_ids": [
+            "1CO.7.29",
+            "1CO.7.30",
+            "1CO.7.31"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 14-20",
+          "verse_ids": [
+            "MRK.1.14",
+            "MRK.1.15",
+            "MRK.1.16",
+            "MRK.1.17",
+            "MRK.1.18",
+            "MRK.1.19",
+            "MRK.1.20"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "title": "Fiesta de la Conversión de San Pablo, Apóstol",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/25.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 22, 3-16",
+          "verse_ids": [
+            "ACT.22.3",
+            "ACT.22.4",
+            "ACT.22.5",
+            "ACT.22.6",
+            "ACT.22.7",
+            "ACT.22.8",
+            "ACT.22.9",
+            "ACT.22.10",
+            "ACT.22.11",
+            "ACT.22.12",
+            "ACT.22.13",
+            "ACT.22.14",
+            "ACT.22.15",
+            "ACT.22.16"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 16, 15-18",
+          "verse_ids": [
+            "MRK.16.15",
+            "MRK.16.16",
+            "MRK.16.17",
+            "MRK.16.18"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-26",
+      "title": "Memoria de Santos Timoteo y Tito, obispos",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/26.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Timoteo 1, 1-8",
+          "verse_ids": [
+            "2TI.1.1",
+            "2TI.1.2",
+            "2TI.1.3",
+            "2TI.1.4",
+            "2TI.1.5",
+            "2TI.1.6",
+            "2TI.1.7",
+            "2TI.1.8"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 3, 31-35",
+          "verse_ids": [
+            "MRK.3.31",
+            "MRK.3.32",
+            "MRK.3.33",
+            "MRK.3.34",
+            "MRK.3.35"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-27",
+      "title": "Miércoles de la III Semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/27.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 10, 11-18",
+          "verse_ids": [
+            "HEB.10.11",
+            "HEB.10.12",
+            "HEB.10.13",
+            "HEB.10.14",
+            "HEB.10.15",
+            "HEB.10.16",
+            "HEB.10.17",
+            "HEB.10.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 4, 1-20",
+          "verse_ids": [
+            "MRK.4.1",
+            "MRK.4.2",
+            "MRK.4.3",
+            "MRK.4.4",
+            "MRK.4.5",
+            "MRK.4.6",
+            "MRK.4.7",
+            "MRK.4.8",
+            "MRK.4.9",
+            "MRK.4.10",
+            "MRK.4.11",
+            "MRK.4.12",
+            "MRK.4.13",
+            "MRK.4.14",
+            "MRK.4.15",
+            "MRK.4.16",
+            "MRK.4.17",
+            "MRK.4.18",
+            "MRK.4.19",
+            "MRK.4.20"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "title": "Memoria de Santo Tomás de Aquino, presbítero y doctor de la Iglesia",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/28.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 10, 19-25",
+          "verse_ids": [
+            "HEB.10.19",
+            "HEB.10.20",
+            "HEB.10.21",
+            "HEB.10.22",
+            "HEB.10.23",
+            "HEB.10.24",
+            "HEB.10.25"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 4, 21-25",
+          "verse_ids": [
+            "MRK.4.21",
+            "MRK.4.22",
+            "MRK.4.23",
+            "MRK.4.24",
+            "MRK.4.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-29",
+      "title": "Viernes de la III semana del tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/29.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 10, 32-39",
+          "verse_ids": [
+            "HEB.10.32",
+            "HEB.10.33",
+            "HEB.10.34",
+            "HEB.10.35",
+            "HEB.10.36",
+            "HEB.10.37",
+            "HEB.10.38",
+            "HEB.10.39"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 4, 26-34",
+          "verse_ids": [
+            "MRK.4.26",
+            "MRK.4.27",
+            "MRK.4.28",
+            "MRK.4.29",
+            "MRK.4.30",
+            "MRK.4.31",
+            "MRK.4.32",
+            "MRK.4.33",
+            "MRK.4.34"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-30",
+      "title": "Sábado de la III semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/30.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 11, 1-2, 8-19",
+          "verse_ids": [
+            "HEB.11.1",
+            "HEB.11.2",
+            "HEB.11.8",
+            "HEB.11.9",
+            "HEB.11.10",
+            "HEB.11.11",
+            "HEB.11.12",
+            "HEB.11.13",
+            "HEB.11.14",
+            "HEB.11.15",
+            "HEB.11.16",
+            "HEB.11.17",
+            "HEB.11.18",
+            "HEB.11.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 4, 35-41",
+          "verse_ids": [
+            "MRK.4.35",
+            "MRK.4.36",
+            "MRK.4.37",
+            "MRK.4.38",
+            "MRK.4.39",
+            "MRK.4.40",
+            "MRK.4.41"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "title": "IV Domingo Ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/01/31.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Deuteronomio 18, 15-20",
+          "verse_ids": [
+            "DEU.18.15",
+            "DEU.18.16",
+            "DEU.18.17",
+            "DEU.18.18",
+            "DEU.18.19",
+            "DEU.18.20"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 7, 32-35",
+          "verse_ids": [
+            "1CO.7.32",
+            "1CO.7.33",
+            "1CO.7.34",
+            "1CO.7.35"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 21-28",
+          "verse_ids": [
+            "MRK.1.21",
+            "MRK.1.22",
+            "MRK.1.23",
+            "MRK.1.24",
+            "MRK.1.25",
+            "MRK.1.26",
+            "MRK.1.27",
+            "MRK.1.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-01",
+      "title": "Lunes de la IV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/01.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 11, 32-40",
+          "verse_ids": [
+            "HEB.11.32",
+            "HEB.11.33",
+            "HEB.11.34",
+            "HEB.11.35",
+            "HEB.11.36",
+            "HEB.11.37",
+            "HEB.11.38",
+            "HEB.11.39",
+            "HEB.11.40"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 5, 1-20",
+          "verse_ids": [
+            "MRK.5.1",
+            "MRK.5.2",
+            "MRK.5.3",
+            "MRK.5.4",
+            "MRK.5.5",
+            "MRK.5.6",
+            "MRK.5.7",
+            "MRK.5.8",
+            "MRK.5.9",
+            "MRK.5.10",
+            "MRK.5.11",
+            "MRK.5.12",
+            "MRK.5.13",
+            "MRK.5.14",
+            "MRK.5.15",
+            "MRK.5.16",
+            "MRK.5.17",
+            "MRK.5.18",
+            "MRK.5.19",
+            "MRK.5.20"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-02",
+      "title": "Fiesta de la Presentación del Señor",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/02.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Malaquίas 3, 1-4",
+          "verse_ids": [
+            "MAL.3.1",
+            "MAL.3.2",
+            "MAL.3.3",
+            "MAL.3.4"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Hebreos 2, 14-18",
+          "verse_ids": [
+            "HEB.2.14",
+            "HEB.2.15",
+            "HEB.2.16",
+            "HEB.2.17",
+            "HEB.2.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 2, 22-40",
+          "verse_ids": [
+            "LUK.2.22",
+            "LUK.2.23",
+            "LUK.2.24",
+            "LUK.2.25",
+            "LUK.2.26",
+            "LUK.2.27",
+            "LUK.2.28",
+            "LUK.2.29",
+            "LUK.2.30",
+            "LUK.2.31",
+            "LUK.2.32",
+            "LUK.2.33",
+            "LUK.2.34",
+            "LUK.2.35",
+            "LUK.2.36",
+            "LUK.2.37",
+            "LUK.2.38",
+            "LUK.2.39",
+            "LUK.2.40"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-03",
+      "title": "Miércoles de la IV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/03.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 12, 4-7. 11-15",
+          "verse_ids": [
+            "HEB.12.4",
+            "HEB.12.5",
+            "HEB.12.6",
+            "HEB.12.7",
+            "HEB.12.11",
+            "HEB.12.12",
+            "HEB.12.13",
+            "HEB.12.14",
+            "HEB.12.15"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 1-6",
+          "verse_ids": [
+            "MRK.6.1",
+            "MRK.6.2",
+            "MRK.6.3",
+            "MRK.6.4",
+            "MRK.6.5",
+            "MRK.6.6"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-04",
+      "title": "Jueves de la IV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/04.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 12, 18-19. 21-24",
+          "verse_ids": [
+            "HEB.12.18",
+            "HEB.12.19",
+            "HEB.12.21",
+            "HEB.12.22",
+            "HEB.12.23",
+            "HEB.12.24"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 7-13",
+          "verse_ids": [
+            "MRK.6.7",
+            "MRK.6.8",
+            "MRK.6.9",
+            "MRK.6.10",
+            "MRK.6.11",
+            "MRK.6.12",
+            "MRK.6.13"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-05",
+      "title": "Viernes de la IV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/05.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 13, 1-8",
+          "verse_ids": [
+            "HEB.13.1",
+            "HEB.13.2",
+            "HEB.13.3",
+            "HEB.13.4",
+            "HEB.13.5",
+            "HEB.13.6",
+            "HEB.13.7",
+            "HEB.13.8"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 7-13",
+          "verse_ids": [
+            "MRK.6.7",
+            "MRK.6.8",
+            "MRK.6.9",
+            "MRK.6.10",
+            "MRK.6.11",
+            "MRK.6.12",
+            "MRK.6.13"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-06",
+      "title": "Sabado de la IV semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/06.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hebreos 13, 15-17. 20-21",
+          "verse_ids": [
+            "HEB.13.15",
+            "HEB.13.16",
+            "HEB.13.17",
+            "HEB.13.20",
+            "HEB.13.21"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 30-34",
+          "verse_ids": [
+            "MRK.6.30",
+            "MRK.6.31",
+            "MRK.6.32",
+            "MRK.6.33",
+            "MRK.6.34"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-07",
+      "title": "V Domingo Ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/07.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Job 7, 1-4. 6-7",
+          "verse_ids": [
+            "JOB.7.1",
+            "JOB.7.2",
+            "JOB.7.3",
+            "JOB.7.4",
+            "JOB.7.6",
+            "JOB.7.7"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 9, 16-19. 22-23",
+          "verse_ids": [
+            "1CO.9.16",
+            "1CO.9.17",
+            "1CO.9.18",
+            "1CO.9.19",
+            "1CO.9.22",
+            "1CO.9.23"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 29-39",
+          "verse_ids": [
+            "MRK.1.29",
+            "MRK.1.30",
+            "MRK.1.31",
+            "MRK.1.32",
+            "MRK.1.33",
+            "MRK.1.34",
+            "MRK.1.35",
+            "MRK.1.36",
+            "MRK.1.37",
+            "MRK.1.38",
+            "MRK.1.39"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-08",
+      "title": "Lunes de la V semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/08.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 1, 1-19",
+          "verse_ids": [
+            "GEN.1.1",
+            "GEN.1.2",
+            "GEN.1.3",
+            "GEN.1.4",
+            "GEN.1.5",
+            "GEN.1.6",
+            "GEN.1.7",
+            "GEN.1.8",
+            "GEN.1.9",
+            "GEN.1.10",
+            "GEN.1.11",
+            "GEN.1.12",
+            "GEN.1.13",
+            "GEN.1.14",
+            "GEN.1.15",
+            "GEN.1.16",
+            "GEN.1.17",
+            "GEN.1.18",
+            "GEN.1.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 6, 53-56",
+          "verse_ids": [
+            "MRK.6.53",
+            "MRK.6.54",
+            "MRK.6.55",
+            "MRK.6.56"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-09",
+      "title": "Martes de la V semana del Tiempo ordinario",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/09.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 1, 20–2, 4",
+          "verse_ids": [
+            "GEN.1.20",
+            "GEN.1.21",
+            "GEN.1.22",
+            "GEN.1.23",
+            "GEN.1.24",
+            "GEN.1.25",
+            "GEN.1.26",
+            "GEN.1.27",
+            "GEN.1.28",
+            "GEN.1.29",
+            "GEN.1.30",
+            "GEN.1.31",
+            "GEN.2.1",
+            "GEN.2.2",
+            "GEN.2.3",
+            "GEN.2.4"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 7, 1-13",
+          "verse_ids": [
+            "MRK.7.1",
+            "MRK.7.2",
+            "MRK.7.3",
+            "MRK.7.4",
+            "MRK.7.5",
+            "MRK.7.6",
+            "MRK.7.7",
+            "MRK.7.8",
+            "MRK.7.9",
+            "MRK.7.10",
+            "MRK.7.11",
+            "MRK.7.12",
+            "MRK.7.13"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-10",
+      "title": "Miércoles de Ceniza",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/10.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Joel 2, 12-18",
+          "verse_ids": [
+            "JOL.2.12",
+            "JOL.2.13",
+            "JOL.2.14",
+            "JOL.2.15",
+            "JOL.2.16",
+            "JOL.2.17",
+            "JOL.2.18"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Mateo 6, 1-6. 16-18",
+          "verse_ids": [
+            "MAT.6.1",
+            "MAT.6.2",
+            "MAT.6.3",
+            "MAT.6.4",
+            "MAT.6.5",
+            "MAT.6.6",
+            "MAT.6.16",
+            "MAT.6.17",
+            "MAT.6.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 6, 1-6. 16-18",
+          "verse_ids": [
+            "MAT.6.1",
+            "MAT.6.2",
+            "MAT.6.3",
+            "MAT.6.4",
+            "MAT.6.5",
+            "MAT.6.6",
+            "MAT.6.16",
+            "MAT.6.17",
+            "MAT.6.18"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-11",
+      "title": "Jueves después de ceniza",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/11.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Deuteronomio 30, 15-20",
+          "verse_ids": [
+            "DEU.30.15",
+            "DEU.30.16",
+            "DEU.30.17",
+            "DEU.30.18",
+            "DEU.30.19",
+            "DEU.30.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 9, 22-25",
+          "verse_ids": [
+            "LUK.9.22",
+            "LUK.9.23",
+            "LUK.9.24",
+            "LUK.9.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-12",
+      "title": "Viernes después de ceniza",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/12.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 58, 1-9",
+          "verse_ids": [
+            "ISA.58.1",
+            "ISA.58.2",
+            "ISA.58.3",
+            "ISA.58.4",
+            "ISA.58.5",
+            "ISA.58.6",
+            "ISA.58.7",
+            "ISA.58.8",
+            "ISA.58.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 9, 14-15",
+          "verse_ids": [
+            "MAT.9.14",
+            "MAT.9.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-13",
+      "title": "Sábado después de ceniza",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/13.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 58, 9-14",
+          "verse_ids": [
+            "ISA.58.9",
+            "ISA.58.10",
+            "ISA.58.11",
+            "ISA.58.12",
+            "ISA.58.13",
+            "ISA.58.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 5, 27-32",
+          "verse_ids": [
+            "LUK.5.27",
+            "LUK.5.28",
+            "LUK.5.29",
+            "LUK.5.30",
+            "LUK.5.31",
+            "LUK.5.32"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-14",
+      "title": "I Domingo de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/14.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 9, 8-15",
+          "verse_ids": [
+            "GEN.9.8",
+            "GEN.9.9",
+            "GEN.9.10",
+            "GEN.9.11",
+            "GEN.9.12",
+            "GEN.9.13",
+            "GEN.9.14",
+            "GEN.9.15"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Pedro 3, 18-22",
+          "verse_ids": [
+            "1PE.3.18",
+            "1PE.3.19",
+            "1PE.3.20",
+            "1PE.3.21",
+            "1PE.3.22"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 1, 12-15",
+          "verse_ids": [
+            "MRK.1.12",
+            "MRK.1.13",
+            "MRK.1.14",
+            "MRK.1.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "title": "Lunes de la I semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/15.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Levítico 19, 1-2. 11-18",
+          "verse_ids": [
+            "LEV.19.1",
+            "LEV.19.2",
+            "LEV.19.11",
+            "LEV.19.12",
+            "LEV.19.13",
+            "LEV.19.14",
+            "LEV.19.15",
+            "LEV.19.16",
+            "LEV.19.17",
+            "LEV.19.18"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 25, 31-46",
+          "verse_ids": [
+            "MAT.25.31",
+            "MAT.25.32",
+            "MAT.25.33",
+            "MAT.25.34",
+            "MAT.25.35",
+            "MAT.25.36",
+            "MAT.25.37",
+            "MAT.25.38",
+            "MAT.25.39",
+            "MAT.25.40",
+            "MAT.25.41",
+            "MAT.25.42",
+            "MAT.25.43",
+            "MAT.25.44",
+            "MAT.25.45",
+            "MAT.25.46"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-16",
+      "title": "Martes de la I semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/16.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 55, 10-11",
+          "verse_ids": [
+            "ISA.55.10",
+            "ISA.55.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 6, 7-15",
+          "verse_ids": [
+            "MAT.6.7",
+            "MAT.6.8",
+            "MAT.6.9",
+            "MAT.6.10",
+            "MAT.6.11",
+            "MAT.6.12",
+            "MAT.6.13",
+            "MAT.6.14",
+            "MAT.6.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-17",
+      "title": "Miércoles de la I semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/17.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jonás 3, 1-10",
+          "verse_ids": [
+            "JON.3.1",
+            "JON.3.2",
+            "JON.3.3",
+            "JON.3.4",
+            "JON.3.5",
+            "JON.3.6",
+            "JON.3.7",
+            "JON.3.8",
+            "JON.3.9",
+            "JON.3.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 11, 29-32",
+          "verse_ids": [
+            "LUK.11.29",
+            "LUK.11.30",
+            "LUK.11.31",
+            "LUK.11.32"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-18",
+      "title": "Jueves de la I semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/18.print.html",
+      "readings": [
+        {
+          "type": "gospel",
+          "reference": "Mateo 7, 7-12",
+          "verse_ids": [
+            "MAT.7.7",
+            "MAT.7.8",
+            "MAT.7.9",
+            "MAT.7.10",
+            "MAT.7.11",
+            "MAT.7.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-19",
+      "title": "Viernes de la I semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/19.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Ezequiel 18, 21-28",
+          "verse_ids": [
+            "EZK.18.21",
+            "EZK.18.22",
+            "EZK.18.23",
+            "EZK.18.24",
+            "EZK.18.25",
+            "EZK.18.26",
+            "EZK.18.27",
+            "EZK.18.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 5, 20-26",
+          "verse_ids": [
+            "MAT.5.20",
+            "MAT.5.21",
+            "MAT.5.22",
+            "MAT.5.23",
+            "MAT.5.24",
+            "MAT.5.25",
+            "MAT.5.26"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-20",
+      "title": "Sábado de la I semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/20.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Deuteronomio 26, 16-19",
+          "verse_ids": [
+            "DEU.26.16",
+            "DEU.26.17",
+            "DEU.26.18",
+            "DEU.26.19"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 5, 43-48",
+          "verse_ids": [
+            "MAT.5.43",
+            "MAT.5.44",
+            "MAT.5.45",
+            "MAT.5.46",
+            "MAT.5.47",
+            "MAT.5.48"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-21",
+      "title": "II Domingo de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/21.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 22, 1-2. 9-13. 15-18",
+          "verse_ids": [
+            "GEN.22.1",
+            "GEN.22.2",
+            "GEN.22.9",
+            "GEN.22.10",
+            "GEN.22.11",
+            "GEN.22.12",
+            "GEN.22.13",
+            "GEN.22.15",
+            "GEN.22.16",
+            "GEN.22.17",
+            "GEN.22.18"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Romanos 8, 31b-34",
+          "verse_ids": [
+            "ROM.8.31",
+            "ROM.8.32",
+            "ROM.8.33",
+            "ROM.8.34"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 9, 2-10",
+          "verse_ids": [
+            "MRK.9.2",
+            "MRK.9.3",
+            "MRK.9.4",
+            "MRK.9.5",
+            "MRK.9.6",
+            "MRK.9.7",
+            "MRK.9.8",
+            "MRK.9.9",
+            "MRK.9.10"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-22",
+      "title": "Fiesta de la Cátedra de San Pedro, Apóstol",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/22.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "1 Pedro 5, 1-4",
+          "verse_ids": [
+            "1PE.5.1",
+            "1PE.5.2",
+            "1PE.5.3",
+            "1PE.5.4"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 16, 13-19",
+          "verse_ids": [
+            "MAT.16.13",
+            "MAT.16.14",
+            "MAT.16.15",
+            "MAT.16.16",
+            "MAT.16.17",
+            "MAT.16.18",
+            "MAT.16.19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-23",
+      "title": "Martes de la II semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/23.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 1, 10. 16-20",
+          "verse_ids": [
+            "ISA.1.10",
+            "ISA.1.16",
+            "ISA.1.17",
+            "ISA.1.18",
+            "ISA.1.19",
+            "ISA.1.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 23, 1-12",
+          "verse_ids": [
+            "MAT.23.1",
+            "MAT.23.2",
+            "MAT.23.3",
+            "MAT.23.4",
+            "MAT.23.5",
+            "MAT.23.6",
+            "MAT.23.7",
+            "MAT.23.8",
+            "MAT.23.9",
+            "MAT.23.10",
+            "MAT.23.11",
+            "MAT.23.12"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-24",
+      "title": "Miércoles de la II semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/24.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jeremías 18, 18-20",
+          "verse_ids": [
+            "JER.18.18",
+            "JER.18.19",
+            "JER.18.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 20, 17-28",
+          "verse_ids": [
+            "MAT.20.17",
+            "MAT.20.18",
+            "MAT.20.19",
+            "MAT.20.20",
+            "MAT.20.21",
+            "MAT.20.22",
+            "MAT.20.23",
+            "MAT.20.24",
+            "MAT.20.25",
+            "MAT.20.26",
+            "MAT.20.27",
+            "MAT.20.28"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-25",
+      "title": "Jueves de la II semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/25.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jeremías 17, 5-10",
+          "verse_ids": [
+            "JER.17.5",
+            "JER.17.6",
+            "JER.17.7",
+            "JER.17.8",
+            "JER.17.9",
+            "JER.17.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 16, 19-31",
+          "verse_ids": [
+            "LUK.16.19",
+            "LUK.16.20",
+            "LUK.16.21",
+            "LUK.16.22",
+            "LUK.16.23",
+            "LUK.16.24",
+            "LUK.16.25",
+            "LUK.16.26",
+            "LUK.16.27",
+            "LUK.16.28",
+            "LUK.16.29",
+            "LUK.16.30",
+            "LUK.16.31"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-26",
+      "title": "Viernes de la II semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/26.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 37, 3-4. 12-13. 17-28",
+          "verse_ids": [
+            "GEN.37.3",
+            "GEN.37.4",
+            "GEN.37.12",
+            "GEN.37.13",
+            "GEN.37.17",
+            "GEN.37.18",
+            "GEN.37.19",
+            "GEN.37.20",
+            "GEN.37.21",
+            "GEN.37.22",
+            "GEN.37.23",
+            "GEN.37.24",
+            "GEN.37.25",
+            "GEN.37.26",
+            "GEN.37.27",
+            "GEN.37.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 21, 33-43. 45-46",
+          "verse_ids": [
+            "MAT.21.33",
+            "MAT.21.34",
+            "MAT.21.35",
+            "MAT.21.36",
+            "MAT.21.37",
+            "MAT.21.38",
+            "MAT.21.39",
+            "MAT.21.40",
+            "MAT.21.41",
+            "MAT.21.42",
+            "MAT.21.43",
+            "MAT.21.45",
+            "MAT.21.46"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-27",
+      "title": "Sábado de la II semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/27.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Miqueas 7, 14-15. 18-20",
+          "verse_ids": [
+            "MIC.7.14",
+            "MIC.7.15",
+            "MIC.7.18",
+            "MIC.7.19",
+            "MIC.7.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 15, 1-3. 11-32",
+          "verse_ids": [
+            "LUK.15.1",
+            "LUK.15.2",
+            "LUK.15.3",
+            "LUK.15.11",
+            "LUK.15.12",
+            "LUK.15.13",
+            "LUK.15.14",
+            "LUK.15.15",
+            "LUK.15.16",
+            "LUK.15.17",
+            "LUK.15.18",
+            "LUK.15.19",
+            "LUK.15.20",
+            "LUK.15.21",
+            "LUK.15.22",
+            "LUK.15.23",
+            "LUK.15.24",
+            "LUK.15.25",
+            "LUK.15.26",
+            "LUK.15.27",
+            "LUK.15.28",
+            "LUK.15.29",
+            "LUK.15.30",
+            "LUK.15.31",
+            "LUK.15.32"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "title": "III Domingo de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/02/28.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Exodo 20, 1-17",
+          "verse_ids": [
+            "EXO.20.1",
+            "EXO.20.2",
+            "EXO.20.3",
+            "EXO.20.4",
+            "EXO.20.5",
+            "EXO.20.6",
+            "EXO.20.7",
+            "EXO.20.8",
+            "EXO.20.9",
+            "EXO.20.10",
+            "EXO.20.11",
+            "EXO.20.12",
+            "EXO.20.13",
+            "EXO.20.14",
+            "EXO.20.15",
+            "EXO.20.16",
+            "EXO.20.17"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 1, 22-25",
+          "verse_ids": [
+            "1CO.1.22",
+            "1CO.1.23",
+            "1CO.1.24",
+            "1CO.1.25"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 2, 13-25",
+          "verse_ids": [
+            "JHN.2.13",
+            "JHN.2.14",
+            "JHN.2.15",
+            "JHN.2.16",
+            "JHN.2.17",
+            "JHN.2.18",
+            "JHN.2.19",
+            "JHN.2.20",
+            "JHN.2.21",
+            "JHN.2.22",
+            "JHN.2.23",
+            "JHN.2.24",
+            "JHN.2.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-01",
+      "title": "Lunes de la III semana",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/01.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Reyes 5, 1-15",
+          "verse_ids": [
+            "2KI.5.1",
+            "2KI.5.2",
+            "2KI.5.3",
+            "2KI.5.4",
+            "2KI.5.5",
+            "2KI.5.6",
+            "2KI.5.7",
+            "2KI.5.8",
+            "2KI.5.9",
+            "2KI.5.10",
+            "2KI.5.11",
+            "2KI.5.12",
+            "2KI.5.13",
+            "2KI.5.14",
+            "2KI.5.15"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 4, 24-30",
+          "verse_ids": [
+            "LUK.4.24",
+            "LUK.4.25",
+            "LUK.4.26",
+            "LUK.4.27",
+            "LUK.4.28",
+            "LUK.4.29",
+            "LUK.4.30"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-02",
+      "title": "Martes de la III semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/02.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Daniel 3, 25. 34-43",
+          "verse_ids": [
+            "DAN.3.25",
+            "DAN.3.34",
+            "DAN.3.35",
+            "DAN.3.36",
+            "DAN.3.37",
+            "DAN.3.38",
+            "DAN.3.39",
+            "DAN.3.40",
+            "DAN.3.41",
+            "DAN.3.42",
+            "DAN.3.43"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 18, 21-35",
+          "verse_ids": [
+            "MAT.18.21",
+            "MAT.18.22",
+            "MAT.18.23",
+            "MAT.18.24",
+            "MAT.18.25",
+            "MAT.18.26",
+            "MAT.18.27",
+            "MAT.18.28",
+            "MAT.18.29",
+            "MAT.18.30",
+            "MAT.18.31",
+            "MAT.18.32",
+            "MAT.18.33",
+            "MAT.18.34",
+            "MAT.18.35"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-03",
+      "title": "Miércoles de la III semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/03.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Deuteronomio 4, 1. 5-9",
+          "verse_ids": [
+            "DEU.4.1",
+            "DEU.4.5",
+            "DEU.4.6",
+            "DEU.4.7",
+            "DEU.4.8",
+            "DEU.4.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 5, 17-19",
+          "verse_ids": [
+            "MAT.5.17",
+            "MAT.5.18",
+            "MAT.5.19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-04",
+      "title": "Jueves de la III semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/04.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jeremías 7, 23-28",
+          "verse_ids": [
+            "JER.7.23",
+            "JER.7.24",
+            "JER.7.25",
+            "JER.7.26",
+            "JER.7.27",
+            "JER.7.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 11, 14-23",
+          "verse_ids": [
+            "LUK.11.14",
+            "LUK.11.15",
+            "LUK.11.16",
+            "LUK.11.17",
+            "LUK.11.18",
+            "LUK.11.19",
+            "LUK.11.20",
+            "LUK.11.21",
+            "LUK.11.22",
+            "LUK.11.23"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-05",
+      "title": "Viernes de la III semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/05.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Oseas 14, 2-10",
+          "verse_ids": [
+            "HOS.14.2",
+            "HOS.14.3",
+            "HOS.14.4",
+            "HOS.14.5",
+            "HOS.14.6",
+            "HOS.14.7",
+            "HOS.14.8",
+            "HOS.14.9",
+            "HOS.14.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 12, 28-34",
+          "verse_ids": [
+            "MRK.12.28",
+            "MRK.12.29",
+            "MRK.12.30",
+            "MRK.12.31",
+            "MRK.12.32",
+            "MRK.12.33",
+            "MRK.12.34"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-06",
+      "title": "Sábado de la III semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/06.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Oseas 6, 1-6",
+          "verse_ids": [
+            "HOS.6.1",
+            "HOS.6.2",
+            "HOS.6.3",
+            "HOS.6.4",
+            "HOS.6.5",
+            "HOS.6.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 18, 9-14",
+          "verse_ids": [
+            "LUK.18.9",
+            "LUK.18.10",
+            "LUK.18.11",
+            "LUK.18.12",
+            "LUK.18.13",
+            "LUK.18.14"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-07",
+      "title": "IV Domingo de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/07.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Crónicas 36, 14-16. 19-23",
+          "verse_ids": [
+            "2CH.36.14",
+            "2CH.36.15",
+            "2CH.36.16",
+            "2CH.36.19",
+            "2CH.36.20",
+            "2CH.36.21",
+            "2CH.36.22",
+            "2CH.36.23"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Efesios 2, 4-10",
+          "verse_ids": [
+            "EPH.2.4",
+            "EPH.2.5",
+            "EPH.2.6",
+            "EPH.2.7",
+            "EPH.2.8",
+            "EPH.2.9",
+            "EPH.2.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 3, 14-21",
+          "verse_ids": [
+            "JHN.3.14",
+            "JHN.3.15",
+            "JHN.3.16",
+            "JHN.3.17",
+            "JHN.3.18",
+            "JHN.3.19",
+            "JHN.3.20",
+            "JHN.3.21"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "title": "Lunes de la IV semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/08.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 65, 17-21",
+          "verse_ids": [
+            "ISA.65.17",
+            "ISA.65.18",
+            "ISA.65.19",
+            "ISA.65.20",
+            "ISA.65.21"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 4, 43-54",
+          "verse_ids": [
+            "JHN.4.43",
+            "JHN.4.44",
+            "JHN.4.45",
+            "JHN.4.46",
+            "JHN.4.47",
+            "JHN.4.48",
+            "JHN.4.49",
+            "JHN.4.50",
+            "JHN.4.51",
+            "JHN.4.52",
+            "JHN.4.53",
+            "JHN.4.54"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "title": "Martes de la IV semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/09.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Ezequiel 47, 1-9. 12",
+          "verse_ids": [
+            "EZK.47.1",
+            "EZK.47.2",
+            "EZK.47.3",
+            "EZK.47.4",
+            "EZK.47.5",
+            "EZK.47.6",
+            "EZK.47.7",
+            "EZK.47.8",
+            "EZK.47.9",
+            "EZK.47.12"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 5, 1-16",
+          "verse_ids": [
+            "JHN.5.1",
+            "JHN.5.2",
+            "JHN.5.3",
+            "JHN.5.4",
+            "JHN.5.5",
+            "JHN.5.6",
+            "JHN.5.7",
+            "JHN.5.8",
+            "JHN.5.9",
+            "JHN.5.10",
+            "JHN.5.11",
+            "JHN.5.12",
+            "JHN.5.13",
+            "JHN.5.14",
+            "JHN.5.15",
+            "JHN.5.16"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "title": "Miércoles de la IV semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/10.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 49, 8-15",
+          "verse_ids": [
+            "ISA.49.8",
+            "ISA.49.9",
+            "ISA.49.10",
+            "ISA.49.11",
+            "ISA.49.12",
+            "ISA.49.13",
+            "ISA.49.14",
+            "ISA.49.15"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 5, 17-30",
+          "verse_ids": [
+            "JHN.5.17",
+            "JHN.5.18",
+            "JHN.5.19",
+            "JHN.5.20",
+            "JHN.5.21",
+            "JHN.5.22",
+            "JHN.5.23",
+            "JHN.5.24",
+            "JHN.5.25",
+            "JHN.5.26",
+            "JHN.5.27",
+            "JHN.5.28",
+            "JHN.5.29",
+            "JHN.5.30"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "title": "Jueves de la IV semana del Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/11.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Éxodo 32, 7-14",
+          "verse_ids": [
+            "EXO.32.7",
+            "EXO.32.8",
+            "EXO.32.9",
+            "EXO.32.10",
+            "EXO.32.11",
+            "EXO.32.12",
+            "EXO.32.13",
+            "EXO.32.14"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 5, 31-47",
+          "verse_ids": [
+            "JHN.5.31",
+            "JHN.5.32",
+            "JHN.5.33",
+            "JHN.5.34",
+            "JHN.5.35",
+            "JHN.5.36",
+            "JHN.5.37",
+            "JHN.5.38",
+            "JHN.5.39",
+            "JHN.5.40",
+            "JHN.5.41",
+            "JHN.5.42",
+            "JHN.5.43",
+            "JHN.5.44",
+            "JHN.5.45",
+            "JHN.5.46",
+            "JHN.5.47"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "title": "Viernes de la IV semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/12.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Sabiduría 2, 1. 12-22",
+          "verse_ids": [
+            "WIS.2.1",
+            "WIS.2.12",
+            "WIS.2.13",
+            "WIS.2.14",
+            "WIS.2.15",
+            "WIS.2.16",
+            "WIS.2.17",
+            "WIS.2.18",
+            "WIS.2.19",
+            "WIS.2.20",
+            "WIS.2.21",
+            "WIS.2.22"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 7, 1-2. 10. 25-30",
+          "verse_ids": [
+            "JHN.7.1",
+            "JHN.7.2",
+            "JHN.7.10",
+            "JHN.7.25",
+            "JHN.7.26",
+            "JHN.7.27",
+            "JHN.7.28",
+            "JHN.7.29",
+            "JHN.7.30"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "title": "Sábado de la IV semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/13.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jeremías 11, 18-20",
+          "verse_ids": [
+            "JER.11.18",
+            "JER.11.19",
+            "JER.11.20"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 7, 40-53",
+          "verse_ids": [
+            "JHN.7.40",
+            "JHN.7.41",
+            "JHN.7.42",
+            "JHN.7.43",
+            "JHN.7.44",
+            "JHN.7.45",
+            "JHN.7.46",
+            "JHN.7.47",
+            "JHN.7.48",
+            "JHN.7.49",
+            "JHN.7.50",
+            "JHN.7.51",
+            "JHN.7.52",
+            "JHN.7.53"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "title": "V Domingo de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/14.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Jeremías 31, 31-34",
+          "verse_ids": [
+            "JER.31.31",
+            "JER.31.32",
+            "JER.31.33",
+            "JER.31.34"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Hebreos 5, 7-9",
+          "verse_ids": [
+            "HEB.5.7",
+            "HEB.5.8",
+            "HEB.5.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 12, 20-33",
+          "verse_ids": [
+            "JHN.12.20",
+            "JHN.12.21",
+            "JHN.12.22",
+            "JHN.12.23",
+            "JHN.12.24",
+            "JHN.12.25",
+            "JHN.12.26",
+            "JHN.12.27",
+            "JHN.12.28",
+            "JHN.12.29",
+            "JHN.12.30",
+            "JHN.12.31",
+            "JHN.12.32",
+            "JHN.12.33"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "title": "Lunes de la V semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/15.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Daniel 13, 1-9. 15-17. 19-30. 33-62",
+          "verse_ids": [
+            "DAN.13.1",
+            "DAN.13.2",
+            "DAN.13.3",
+            "DAN.13.4",
+            "DAN.13.5",
+            "DAN.13.6",
+            "DAN.13.7",
+            "DAN.13.8",
+            "DAN.13.9",
+            "DAN.13.15",
+            "DAN.13.16",
+            "DAN.13.17",
+            "DAN.13.19",
+            "DAN.13.20",
+            "DAN.13.21",
+            "DAN.13.22",
+            "DAN.13.23",
+            "DAN.13.24",
+            "DAN.13.25",
+            "DAN.13.26",
+            "DAN.13.27",
+            "DAN.13.28",
+            "DAN.13.29",
+            "DAN.13.30",
+            "DAN.13.33",
+            "DAN.13.34",
+            "DAN.13.35",
+            "DAN.13.36",
+            "DAN.13.37",
+            "DAN.13.38",
+            "DAN.13.39",
+            "DAN.13.40",
+            "DAN.13.41",
+            "DAN.13.42",
+            "DAN.13.43",
+            "DAN.13.44",
+            "DAN.13.45",
+            "DAN.13.46",
+            "DAN.13.47",
+            "DAN.13.48",
+            "DAN.13.49",
+            "DAN.13.50",
+            "DAN.13.51",
+            "DAN.13.52",
+            "DAN.13.53",
+            "DAN.13.54",
+            "DAN.13.55",
+            "DAN.13.56",
+            "DAN.13.57",
+            "DAN.13.58",
+            "DAN.13.59",
+            "DAN.13.60",
+            "DAN.13.61",
+            "DAN.13.62"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 8, 1-11",
+          "verse_ids": [
+            "JHN.8.1",
+            "JHN.8.2",
+            "JHN.8.3",
+            "JHN.8.4",
+            "JHN.8.5",
+            "JHN.8.6",
+            "JHN.8.7",
+            "JHN.8.8",
+            "JHN.8.9",
+            "JHN.8.10",
+            "JHN.8.11"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-16",
+      "title": "Martes de la V semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/16.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Números 21, 4-9",
+          "verse_ids": [
+            "NUM.21.4",
+            "NUM.21.5",
+            "NUM.21.6",
+            "NUM.21.7",
+            "NUM.21.8",
+            "NUM.21.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 8, 21-30",
+          "verse_ids": [
+            "JHN.8.21",
+            "JHN.8.22",
+            "JHN.8.23",
+            "JHN.8.24",
+            "JHN.8.25",
+            "JHN.8.26",
+            "JHN.8.27",
+            "JHN.8.28",
+            "JHN.8.29",
+            "JHN.8.30"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-17",
+      "title": "Miércoles de la V semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/17.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Daniel 3, 14-20. 49-50. 91-92. 95",
+          "verse_ids": [
+            "DAN.3.14",
+            "DAN.3.15",
+            "DAN.3.16",
+            "DAN.3.17",
+            "DAN.3.18",
+            "DAN.3.19",
+            "DAN.3.20",
+            "DAN.3.49",
+            "DAN.3.50",
+            "DAN.3.91",
+            "DAN.3.92",
+            "DAN.3.95"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 8, 31-42",
+          "verse_ids": [
+            "JHN.8.31",
+            "JHN.8.32",
+            "JHN.8.33",
+            "JHN.8.34",
+            "JHN.8.35",
+            "JHN.8.36",
+            "JHN.8.37",
+            "JHN.8.38",
+            "JHN.8.39",
+            "JHN.8.40",
+            "JHN.8.41",
+            "JHN.8.42"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-18",
+      "title": "Jueves de la V semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/18.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Génesis 17, 3-9",
+          "verse_ids": [
+            "GEN.17.3",
+            "GEN.17.4",
+            "GEN.17.5",
+            "GEN.17.6",
+            "GEN.17.7",
+            "GEN.17.8",
+            "GEN.17.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 8, 51-59",
+          "verse_ids": [
+            "JHN.8.51",
+            "JHN.8.52",
+            "JHN.8.53",
+            "JHN.8.54",
+            "JHN.8.55",
+            "JHN.8.56",
+            "JHN.8.57",
+            "JHN.8.58",
+            "JHN.8.59"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-19",
+      "title": "Solemnidad de San José, esposo de la Bienaventurada Virgen María",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/19.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "2 Samuel 7, 4-5. 12-14. 16",
+          "verse_ids": [
+            "2SA.7.4",
+            "2SA.7.5",
+            "2SA.7.12",
+            "2SA.7.13",
+            "2SA.7.14",
+            "2SA.7.16"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Romanos 4, 13. 16-18. 22",
+          "verse_ids": [
+            "ROM.4.13",
+            "ROM.4.16",
+            "ROM.4.17",
+            "ROM.4.18",
+            "ROM.4.22"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 1, 16. 18-21. 24",
+          "verse_ids": [
+            "MAT.1.16",
+            "MAT.1.18",
+            "MAT.1.19",
+            "MAT.1.20",
+            "MAT.1.21",
+            "MAT.1.24"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-20",
+      "title": "Sábado de la V semana de Cuaresma",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/20.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Ezequiel 37, 21-28",
+          "verse_ids": [
+            "EZK.37.21",
+            "EZK.37.22",
+            "EZK.37.23",
+            "EZK.37.24",
+            "EZK.37.25",
+            "EZK.37.26",
+            "EZK.37.27",
+            "EZK.37.28"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 11, 45-56",
+          "verse_ids": [
+            "JHN.11.45",
+            "JHN.11.46",
+            "JHN.11.47",
+            "JHN.11.48",
+            "JHN.11.49",
+            "JHN.11.50",
+            "JHN.11.51",
+            "JHN.11.52",
+            "JHN.11.53",
+            "JHN.11.54",
+            "JHN.11.55",
+            "JHN.11.56"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-21",
+      "title": "Domingo de Ramos “De la pasión del Señor”",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/21.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 50, 4-7",
+          "verse_ids": [
+            "ISA.50.4",
+            "ISA.50.5",
+            "ISA.50.6",
+            "ISA.50.7"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Filipenses 2, 6-11",
+          "verse_ids": [
+            "PHP.2.6",
+            "PHP.2.7",
+            "PHP.2.8",
+            "PHP.2.9",
+            "PHP.2.10",
+            "PHP.2.11"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 14, 1–15, 47",
+          "verse_ids": [
+            "MRK.14.1",
+            "MRK.14.2",
+            "MRK.14.3",
+            "MRK.14.4",
+            "MRK.14.5",
+            "MRK.14.6",
+            "MRK.14.7",
+            "MRK.14.8",
+            "MRK.14.9",
+            "MRK.14.10",
+            "MRK.14.11",
+            "MRK.14.12",
+            "MRK.14.13",
+            "MRK.14.14",
+            "MRK.14.15",
+            "MRK.14.16",
+            "MRK.14.17",
+            "MRK.14.18",
+            "MRK.14.19",
+            "MRK.14.20",
+            "MRK.14.21",
+            "MRK.14.22",
+            "MRK.14.23",
+            "MRK.14.24",
+            "MRK.14.25",
+            "MRK.14.26",
+            "MRK.14.27",
+            "MRK.14.28",
+            "MRK.14.29",
+            "MRK.14.30",
+            "MRK.14.31",
+            "MRK.14.32",
+            "MRK.14.33",
+            "MRK.14.34",
+            "MRK.14.35",
+            "MRK.14.36",
+            "MRK.14.37",
+            "MRK.14.38",
+            "MRK.14.39",
+            "MRK.14.40",
+            "MRK.14.41",
+            "MRK.14.42",
+            "MRK.14.43",
+            "MRK.14.44",
+            "MRK.14.45",
+            "MRK.14.46",
+            "MRK.14.47",
+            "MRK.14.48",
+            "MRK.14.49",
+            "MRK.14.50",
+            "MRK.14.51",
+            "MRK.14.52",
+            "MRK.14.53",
+            "MRK.14.54",
+            "MRK.14.55",
+            "MRK.14.56",
+            "MRK.14.57",
+            "MRK.14.58",
+            "MRK.14.59",
+            "MRK.14.60",
+            "MRK.14.61",
+            "MRK.14.62",
+            "MRK.14.63",
+            "MRK.14.64",
+            "MRK.14.65",
+            "MRK.14.66",
+            "MRK.14.67",
+            "MRK.14.68",
+            "MRK.14.69",
+            "MRK.14.70",
+            "MRK.14.71",
+            "MRK.14.72",
+            "MRK.15.1",
+            "MRK.15.2",
+            "MRK.15.3",
+            "MRK.15.4",
+            "MRK.15.5",
+            "MRK.15.6",
+            "MRK.15.7",
+            "MRK.15.8",
+            "MRK.15.9",
+            "MRK.15.10",
+            "MRK.15.11",
+            "MRK.15.12",
+            "MRK.15.13",
+            "MRK.15.14",
+            "MRK.15.15",
+            "MRK.15.16",
+            "MRK.15.17",
+            "MRK.15.18",
+            "MRK.15.19",
+            "MRK.15.20",
+            "MRK.15.21",
+            "MRK.15.22",
+            "MRK.15.23",
+            "MRK.15.24",
+            "MRK.15.25",
+            "MRK.15.26",
+            "MRK.15.27",
+            "MRK.15.28",
+            "MRK.15.29",
+            "MRK.15.30",
+            "MRK.15.31",
+            "MRK.15.32",
+            "MRK.15.33",
+            "MRK.15.34",
+            "MRK.15.35",
+            "MRK.15.36",
+            "MRK.15.37",
+            "MRK.15.38",
+            "MRK.15.39",
+            "MRK.15.40",
+            "MRK.15.41",
+            "MRK.15.42",
+            "MRK.15.43",
+            "MRK.15.44",
+            "MRK.15.45",
+            "MRK.15.46",
+            "MRK.15.47"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "title": "Lunes de la semana santa",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/22.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 42, 1-7",
+          "verse_ids": [
+            "ISA.42.1",
+            "ISA.42.2",
+            "ISA.42.3",
+            "ISA.42.4",
+            "ISA.42.5",
+            "ISA.42.6",
+            "ISA.42.7"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 12, 1-11",
+          "verse_ids": [
+            "JHN.12.1",
+            "JHN.12.2",
+            "JHN.12.3",
+            "JHN.12.4",
+            "JHN.12.5",
+            "JHN.12.6",
+            "JHN.12.7",
+            "JHN.12.8",
+            "JHN.12.9",
+            "JHN.12.10",
+            "JHN.12.11"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "title": "Martes de la semana santa",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/23.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 49, 1-6",
+          "verse_ids": [
+            "ISA.49.1",
+            "ISA.49.2",
+            "ISA.49.3",
+            "ISA.49.4",
+            "ISA.49.5",
+            "ISA.49.6"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 13, 21-33. 36-38",
+          "verse_ids": [
+            "JHN.13.21",
+            "JHN.13.22",
+            "JHN.13.23",
+            "JHN.13.24",
+            "JHN.13.25",
+            "JHN.13.26",
+            "JHN.13.27",
+            "JHN.13.28",
+            "JHN.13.29",
+            "JHN.13.30",
+            "JHN.13.31",
+            "JHN.13.32",
+            "JHN.13.33",
+            "JHN.13.36",
+            "JHN.13.37",
+            "JHN.13.38"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "title": "Miércoles de la semana santa",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/24.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaías 50, 4-9",
+          "verse_ids": [
+            "ISA.50.4",
+            "ISA.50.5",
+            "ISA.50.6",
+            "ISA.50.7",
+            "ISA.50.8",
+            "ISA.50.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 26, 14-25",
+          "verse_ids": [
+            "MAT.26.14",
+            "MAT.26.15",
+            "MAT.26.16",
+            "MAT.26.17",
+            "MAT.26.18",
+            "MAT.26.19",
+            "MAT.26.20",
+            "MAT.26.21",
+            "MAT.26.22",
+            "MAT.26.23",
+            "MAT.26.24",
+            "MAT.26.25"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "title": "Jueves Santo",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/25.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Éxodo 12, 1-8. 11-14",
+          "verse_ids": [
+            "EXO.12.1",
+            "EXO.12.2",
+            "EXO.12.3",
+            "EXO.12.4",
+            "EXO.12.5",
+            "EXO.12.6",
+            "EXO.12.7",
+            "EXO.12.8",
+            "EXO.12.11",
+            "EXO.12.12",
+            "EXO.12.13",
+            "EXO.12.14"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "1 Corintios 11, 23-26",
+          "verse_ids": [
+            "1CO.11.23",
+            "1CO.11.24",
+            "1CO.11.25",
+            "1CO.11.26"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 13, 1-15",
+          "verse_ids": [
+            "JHN.13.1",
+            "JHN.13.2",
+            "JHN.13.3",
+            "JHN.13.4",
+            "JHN.13.5",
+            "JHN.13.6",
+            "JHN.13.7",
+            "JHN.13.8",
+            "JHN.13.9",
+            "JHN.13.10",
+            "JHN.13.11",
+            "JHN.13.12",
+            "JHN.13.13",
+            "JHN.13.14",
+            "JHN.13.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-26",
+      "title": "Viernes Santo de la Pasión del Señor",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/26.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Isaίas 52, 13–53, 12",
+          "verse_ids": [
+            "ISA.52.13",
+            "ISA.52.14",
+            "ISA.52.15",
+            "ISA.53.1",
+            "ISA.53.2",
+            "ISA.53.3",
+            "ISA.53.4",
+            "ISA.53.5",
+            "ISA.53.6",
+            "ISA.53.7",
+            "ISA.53.8",
+            "ISA.53.9",
+            "ISA.53.10",
+            "ISA.53.11",
+            "ISA.53.12"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Hebreos 4, 14-16; 5, 7-9",
+          "verse_ids": [
+            "HEB.4.14",
+            "HEB.4.15",
+            "HEB.4.16",
+            "HEB.5.7",
+            "HEB.5.8",
+            "HEB.5.9"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 18, 1–19, 42",
+          "verse_ids": [
+            "JHN.18.1",
+            "JHN.18.2",
+            "JHN.18.3",
+            "JHN.18.4",
+            "JHN.18.5",
+            "JHN.18.6",
+            "JHN.18.7",
+            "JHN.18.8",
+            "JHN.18.9",
+            "JHN.18.10",
+            "JHN.18.11",
+            "JHN.18.12",
+            "JHN.18.13",
+            "JHN.18.14",
+            "JHN.18.15",
+            "JHN.18.16",
+            "JHN.18.17",
+            "JHN.18.18",
+            "JHN.18.19",
+            "JHN.18.20",
+            "JHN.18.21",
+            "JHN.18.22",
+            "JHN.18.23",
+            "JHN.18.24",
+            "JHN.18.25",
+            "JHN.18.26",
+            "JHN.18.27",
+            "JHN.18.28",
+            "JHN.18.29",
+            "JHN.18.30",
+            "JHN.18.31",
+            "JHN.18.32",
+            "JHN.18.33",
+            "JHN.18.34",
+            "JHN.18.35",
+            "JHN.18.36",
+            "JHN.18.37",
+            "JHN.18.38",
+            "JHN.18.39",
+            "JHN.18.40",
+            "JHN.19.1",
+            "JHN.19.2",
+            "JHN.19.3",
+            "JHN.19.4",
+            "JHN.19.5",
+            "JHN.19.6",
+            "JHN.19.7",
+            "JHN.19.8",
+            "JHN.19.9",
+            "JHN.19.10",
+            "JHN.19.11",
+            "JHN.19.12",
+            "JHN.19.13",
+            "JHN.19.14",
+            "JHN.19.15",
+            "JHN.19.16",
+            "JHN.19.17",
+            "JHN.19.18",
+            "JHN.19.19",
+            "JHN.19.20",
+            "JHN.19.21",
+            "JHN.19.22",
+            "JHN.19.23",
+            "JHN.19.24",
+            "JHN.19.25",
+            "JHN.19.26",
+            "JHN.19.27",
+            "JHN.19.28",
+            "JHN.19.29",
+            "JHN.19.30",
+            "JHN.19.31",
+            "JHN.19.32",
+            "JHN.19.33",
+            "JHN.19.34",
+            "JHN.19.35",
+            "JHN.19.36",
+            "JHN.19.37",
+            "JHN.19.38",
+            "JHN.19.39",
+            "JHN.19.40",
+            "JHN.19.41",
+            "JHN.19.42"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-27",
+      "title": "Sábado Santo",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/27.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hb 4,1-16",
+          "verse_ids": [
+            "HEB.4.1",
+            "HEB.4.2",
+            "HEB.4.3",
+            "HEB.4.4",
+            "HEB.4.5",
+            "HEB.4.6",
+            "HEB.4.7",
+            "HEB.4.8",
+            "HEB.4.9",
+            "HEB.4.10",
+            "HEB.4.11",
+            "HEB.4.12",
+            "HEB.4.13",
+            "HEB.4.14",
+            "HEB.4.15",
+            "HEB.4.16"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mt 27, 62-66",
+          "verse_ids": [
+            "MAT.27.62",
+            "MAT.27.63",
+            "MAT.27.64",
+            "MAT.27.65",
+            "MAT.27.66"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-28",
+      "title": "Domingo de Pascua La Resurrección del Señor",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/28.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 10, 34a. 37-43",
+          "verse_ids": [
+            "ACT.10.34",
+            "ACT.10.37",
+            "ACT.10.38",
+            "ACT.10.39",
+            "ACT.10.40",
+            "ACT.10.41",
+            "ACT.10.42",
+            "ACT.10.43"
+          ]
+        },
+        {
+          "type": "reading_2",
+          "reference": "Colosenses 3, 1-4",
+          "verse_ids": [
+            "COL.3.1",
+            "COL.3.2",
+            "COL.3.3",
+            "COL.3.4"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 20, 1-9",
+          "verse_ids": [
+            "JHN.20.1",
+            "JHN.20.2",
+            "JHN.20.3",
+            "JHN.20.4",
+            "JHN.20.5",
+            "JHN.20.6",
+            "JHN.20.7",
+            "JHN.20.8",
+            "JHN.20.9"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-29",
+      "title": "Lunes de la octava de Pascua",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/29.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 2, 14. 22-33",
+          "verse_ids": [
+            "ACT.2.14",
+            "ACT.2.22",
+            "ACT.2.23",
+            "ACT.2.24",
+            "ACT.2.25",
+            "ACT.2.26",
+            "ACT.2.27",
+            "ACT.2.28",
+            "ACT.2.29",
+            "ACT.2.30",
+            "ACT.2.31",
+            "ACT.2.32",
+            "ACT.2.33"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Mateo 28, 8-15",
+          "verse_ids": [
+            "MAT.28.8",
+            "MAT.28.9",
+            "MAT.28.10",
+            "MAT.28.11",
+            "MAT.28.12",
+            "MAT.28.13",
+            "MAT.28.14",
+            "MAT.28.15"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-30",
+      "title": "Martes de la octava de Pascua",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/30.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 2, 36-41",
+          "verse_ids": [
+            "ACT.2.36",
+            "ACT.2.37",
+            "ACT.2.38",
+            "ACT.2.39",
+            "ACT.2.40",
+            "ACT.2.41"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 20, 11-18",
+          "verse_ids": [
+            "JHN.20.11",
+            "JHN.20.12",
+            "JHN.20.13",
+            "JHN.20.14",
+            "JHN.20.15",
+            "JHN.20.16",
+            "JHN.20.17",
+            "JHN.20.18"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-31",
+      "title": "Miércoles de la octava de Pascua",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/03/31.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 3, 1-10",
+          "verse_ids": [
+            "ACT.3.1",
+            "ACT.3.2",
+            "ACT.3.3",
+            "ACT.3.4",
+            "ACT.3.5",
+            "ACT.3.6",
+            "ACT.3.7",
+            "ACT.3.8",
+            "ACT.3.9",
+            "ACT.3.10"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 24, 13-35",
+          "verse_ids": [
+            "LUK.24.13",
+            "LUK.24.14",
+            "LUK.24.15",
+            "LUK.24.16",
+            "LUK.24.17",
+            "LUK.24.18",
+            "LUK.24.19",
+            "LUK.24.20",
+            "LUK.24.21",
+            "LUK.24.22",
+            "LUK.24.23",
+            "LUK.24.24",
+            "LUK.24.25",
+            "LUK.24.26",
+            "LUK.24.27",
+            "LUK.24.28",
+            "LUK.24.29",
+            "LUK.24.30",
+            "LUK.24.31",
+            "LUK.24.32",
+            "LUK.24.33",
+            "LUK.24.34",
+            "LUK.24.35"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-01",
+      "title": "Jueves de la octava de Pascua",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/04/01.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 3, 11-26",
+          "verse_ids": [
+            "ACT.3.11",
+            "ACT.3.12",
+            "ACT.3.13",
+            "ACT.3.14",
+            "ACT.3.15",
+            "ACT.3.16",
+            "ACT.3.17",
+            "ACT.3.18",
+            "ACT.3.19",
+            "ACT.3.20",
+            "ACT.3.21",
+            "ACT.3.22",
+            "ACT.3.23",
+            "ACT.3.24",
+            "ACT.3.25",
+            "ACT.3.26"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Lucas 24, 35-48",
+          "verse_ids": [
+            "LUK.24.35",
+            "LUK.24.36",
+            "LUK.24.37",
+            "LUK.24.38",
+            "LUK.24.39",
+            "LUK.24.40",
+            "LUK.24.41",
+            "LUK.24.42",
+            "LUK.24.43",
+            "LUK.24.44",
+            "LUK.24.45",
+            "LUK.24.46",
+            "LUK.24.47",
+            "LUK.24.48"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-02",
+      "title": "Viernes en la Octava de Pascua",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/04/02.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 4,1-12",
+          "verse_ids": [
+            "ACT.4.1",
+            "ACT.4.2",
+            "ACT.4.3",
+            "ACT.4.4",
+            "ACT.4.5",
+            "ACT.4.6",
+            "ACT.4.7",
+            "ACT.4.8",
+            "ACT.4.9",
+            "ACT.4.10",
+            "ACT.4.11",
+            "ACT.4.12"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Juan 21, 1-14",
+          "verse_ids": [
+            "JHN.21.1",
+            "JHN.21.2",
+            "JHN.21.3",
+            "JHN.21.4",
+            "JHN.21.5",
+            "JHN.21.6",
+            "JHN.21.7",
+            "JHN.21.8",
+            "JHN.21.9",
+            "JHN.21.10",
+            "JHN.21.11",
+            "JHN.21.12",
+            "JHN.21.13",
+            "JHN.21.14"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-03",
+      "title": "Sábado de la octava de Pascua",
+      "source_url": "https://www.vaticannews.va/es/evangelio-de-hoy/2027/04/03.print.html",
+      "readings": [
+        {
+          "type": "reading_1",
+          "reference": "Hechos 4, 13-21",
+          "verse_ids": [
+            "ACT.4.13",
+            "ACT.4.14",
+            "ACT.4.15",
+            "ACT.4.16",
+            "ACT.4.17",
+            "ACT.4.18",
+            "ACT.4.19",
+            "ACT.4.20",
+            "ACT.4.21"
+          ]
+        },
+        {
+          "type": "gospel",
+          "reference": "Marcos 16, 9-15",
+          "verse_ids": [
+            "MRK.16.9",
+            "MRK.16.10",
+            "MRK.16.11",
+            "MRK.16.12",
+            "MRK.16.13",
+            "MRK.16.14",
+            "MRK.16.15"
           ]
         }
       ]

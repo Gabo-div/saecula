@@ -8,6 +8,7 @@ import { Spinner, Text, View, XStack, YStack } from 'tamagui';
 
 import { fetchCalendarYear, fetchSaintRomcalIds } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { todayAsUTC } from '@/lib/dates';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
@@ -48,7 +49,7 @@ export function SaintsScreen({ navigation }: Props) {
   const language = useLanguageStore((s) => s.language);
   const locale = LOCALES[language] ?? 'en-US';
 
-  const [viewMonth, setViewMonth] = useState(() => startOfMonth(new Date()));
+  const [viewMonth, setViewMonth] = useState(() => startOfMonth(todayAsUTC()));
   const [days, setDays] = useState<Record<string, Celebration[]> | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

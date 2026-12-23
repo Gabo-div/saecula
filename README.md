@@ -32,7 +32,7 @@ saecula/
 │   └── thesis/     # Thesis proposal sources + JS tool to render them to Word
 ├── packages/
 │   ├── config/     # Shared TS/ESLint/Prettier configs (@saecula/config)
-│   └── contracts/  # Shared API contract types (@saecula/contracts) — single source of truth
+│   └── contracts/  # Shared API contract types + prayer texts (@saecula/contracts) — single source of truth
 ├── libs/
 │   ├── apikey/     # Shared Go module: API key minting + hashing (back & cli)
 │   ├── canon/      # Shared Go module: canonical catalog of the 73 books
@@ -166,10 +166,12 @@ Every scraped text, its edition, and its copyright status is inventoried in
 [`SOURCES.md`](SOURCES.md).
 
 **Interactive mode** — running `saecula-cli` with no arguments in a
-terminal (or `saecula-cli interactive`) starts a guided wizard (scrape or
-seed, multiselect of files, connection prompts). It uses the terminal's
-own color scheme and drives the same code paths as the flag-based
-commands below.
+terminal (or `saecula-cli interactive`) starts a guided wizard. Its menus are
+built from the commands and flags below, so everything they can do is there:
+pick a command, change the flags you need, choose "▶ Run". It then prints the
+equivalent command line and executes exactly that. A new command or flag needs
+no wizard code; register it with `choiceVar`, `markJSONFile` or `markSecret`
+(`apps/cli/cmd/flags.go`) to get a select, file suggestions or a hidden value.
 
 The CLI is a two-stage pipeline with a strict separation:
 
@@ -205,9 +207,24 @@ new Bible source = one scraper that maps its pages to the same catalog.
 (scraped or handwritten — see `data/` samples) into both stores:
 
 ```bash
-go run . seed --file data/bible_cee.json
-go run . seed --file data/sample_john_3.json --file data/sample_catechism.json
+go run . seed --file data/bible_cee.json --file data/bible_web_ce.json
+go run . seed --file data/catechism_ccc_es.json --file data/catechism_ccc_en.json --file data/catechism_ccc_la.json
+go run . seed --file data/readings_vaticannews.json --file data/readings_usccb.json
 ```
+
+The English Bible (`bible_web_ce.json`) is what the app reads in English, and
+where the assistant looks when a tool call names no language.
+
+**The Mass readings run out.** The files hold a fixed range of dates (see
+[`SOURCES.md`](SOURCES.md)); extend it before the last one, then seed again:
+
+```bash
+go run . scrape readings --from 2027-04-04 --to 2027-07-31   # published ~3 months ahead
+```
+
+Seeding a day replaces its readings, so when two files cover the same date the
+last one wins. Load `readings_usccb.json` last: it carries the psalm, which
+Vatican News does not publish.
 
 Seeding is idempotent: PostgreSQL texts upsert via `ON CONFLICT`, Neo4j
 nodes and relationships via `MERGE`.
@@ -223,14 +240,14 @@ go run . seed --test-user --test-admin                 # just the logins
 ```
 
 **Verse & image of the day.** `daily` upserts curated rows into
-`daily_features` (Postgres); the backend serves them instead of the built-in
-rotation, falling back per-date when absent. A verse may be one reference or a
+`daily_features` (Postgres); a date without a row gets the built-in rotation
+(`libs/canon/daily.go`), the same one `--fill` writes. A verse may be one reference or a
 same-chapter range. `data/daily_feasts.json` covers the major fixed feasts (its
 `MM-DD` dates apply to `--year`); the rest of the year uses the fallback.
 
 ```bash
-go run . daily --file data/daily_feasts.json --year 2026 --fill  # every day of 2026
-go run . daily --file data/daily_feasts.json --year 2026         # feasts only
+go run . daily --file data/daily_feasts.json --year 2027         # the feasts of a year
+go run . daily --file data/daily_feasts.json --year 2027 --fill  # every day of it
 go run . daily --date 2026-08-06 --verse MAT.17.2 --image https://…
 ```
 
@@ -418,8 +435,9 @@ the serial); otherwise it fails and lists them.
 The orchestrator (`scripts/e2e.sh`) does, in order:
 
 1. Starts Postgres + Memgraph (`docker compose up -d`) and waits for health.
-2. Applies the migrations and seeds the databases idempotently: the CEE Bible, the Catechism in
-   EN/ES/LA, the USCCB readings, the daily features, and the test account
+2. Applies the migrations and seeds the databases idempotently: the CEE and
+   WEB-CE Bibles, the Catechism in EN/ES/LA, the readings of both sources, the
+   daily features, and the test account
    `test@saecula.app` / `saecula123` (`--test-user`).
 3. Builds and starts the backend on `:8080` (it is stopped on exit).
 4. Delegates the device/app/Metro/Maestro phase to
@@ -483,12 +501,12 @@ matching how the app resolves "today" from the device's local date.
 | `POST` | `/auth/verify/{request,confirm}` | — | Resend the code / `{email, code}` → JWT + user |
 | `POST` | `/auth/password/{forgot,reset}` | — | Email a reset code / `{email, code, new_password}` |
 | `GET` | `/api/timeline` | Bearer | Hybrid graph+text query (below) |
-| `GET` | `/api/bible/books?lang=` | Bearer | Canonical catalog + seeded chapter counts, localized names |
+| `GET` | `/api/bible/books?lang=` | Bearer | Canonical catalog + chapter counts of the edition, localized names |
 | `GET` | `/api/bible/{book}/{chapter}?lang=&translation=` | Bearer | One chapter's verses; `{book}` is a USFM code (`JHN`) or slug (`john`) |
 | `GET` | `/api/bible/translations` | Bearer | Available editions in the translation store |
-| `GET` | `/api/bible/search?q=&translation=` | Bearer | Full-text verse search |
+| `GET` | `/api/bible/search?q=&lang=&translation=` | Bearer | Full-text verse search in one language or edition |
 | `GET` | `/api/bible/daily?lang=&translation=` | Bearer | Verse (or range) + image of the day; curated `daily_features` row, else built-in rotation |
-| `GET` | `/api/readings/{daily,date}?lang=&translation=` | Bearer | Day's Mass readings: citations + localized verse text |
+| `GET` | `/api/readings/{daily,date}?lang=&translation=` | Bearer | Day's Mass readings in order: citations + localized verse text; `alternative` marks an option for the one before |
 | `GET` | `/api/calendar/{daily,date}?lang=` | Bearer | Liturgical day (santoral + temporal cycle) |
 | `GET` | `/api/calendar/year/{year}?lang=` | Bearer | Whole gregorian year of the General Roman calendar |
 | `GET` | `/api/catechism?lang=&from=&limit=` | Bearer | Paginated CCC paragraphs |
@@ -499,7 +517,7 @@ matching how the app resolves "today" from the device's local date.
 | `GET` | `/api/related?ids=&kinds=&lang=` | Bearer | Graph neighbors of one or more entities |
 | `GET` | `/api/images/background` | Bearer | Background art of the day |
 | `GET` `POST` | `/api/bookmarks`, `/api/bookmarks/group` | Bearer | List / save verses, alone or as a group |
-| `GET` `PUT` `DELETE` | `/api/bookmarks/{entityID}[/highlight,/note]`, `/by-id/{id}`, `/group/{groupID}` | Bearer | Read, annotate or remove a saved verse or group |
+| `GET` `PUT` `DELETE` | `/api/bookmarks/{entityID}[/highlight,/note]`, `/by-id/{id}`, `/group/{groupID}` | Bearer | Read, annotate or remove a saved verse or group (404 if it was not saved with `POST` first) |
 | `POST` `GET` | `/api/streak/checkin`, `/api/streak`, `/api/streak/history?from=&to=` | Bearer | Credit a day / summary / past activity |
 | `GET` `PATCH` | `/api/preferences` | Bearer | Synced theme, language, reader and notification settings |
 | `POST` `DELETE` | `/api/notifications/token[/{token}]` | Bearer | Register / remove a device push token |
@@ -566,6 +584,8 @@ Authorization: Bearer <token>
 
 1. **Graph** — fetch every concept node whose lifespan overlaps
    `[start_year, end_year]` (negative years = BC), ordered chronologically.
+   Verses and Catechism paragraphs are left out: they carry a year too, but
+   there are 38,000 of them.
 2. **PostgreSQL** — bulk-fetch the localized `raw_content` for all returned
    `entity_id`s in the requested `lang` (optionally pinned to a specific
    `translation` edition), then join in memory.
@@ -592,7 +612,7 @@ negative = BC), `end_year` (integer), and `era` (e.g. `"Patristic"`,
 | `LiturgicalDay` | `id`, `date`, `title`, `lectionary` |
 
 Relationships created by the seeder so far: `(:Verse)-[:FOLLOWS]->(:Verse)`
-(canonical order), `(:LiturgicalDay)-[:READS_*]->(:Verse)`,
+(canonical order), `(:LiturgicalDay)-[:READS_* {position, alternative}]->(:Verse)`,
 `(:CatechismParagraph)-[:CITES]->` verses, saints and works, and
 `(:Saint)-[:WROTE]->(:Work)`.
 
@@ -639,7 +659,11 @@ concept graph / Timeline / public MCP server, and a smaller content backlog
 ## Security notes
 
 - Passwords hashed with **bcrypt** (default cost).
-- Stateless **HS256 JWTs**, 24 h expiry by default.
+- Stateless **HS256 JWTs**, 30-day expiry by default (`JWT_EXPIRATION`). Every
+  request also checks `password_changed_at`, so a password change ends all
+  sessions at once.
+- Request bodies are capped at 1 MB. Passwords take 8 to 72 bytes, bcrypt's
+  limit.
 - `JWT_SECRET` **must** be set in production (`APP_ENV=production` enforces
   this); the baked-in dev secret is for local development only.
 - **`/auth` is throttled per client IP** (per /64 for IPv6) across all its

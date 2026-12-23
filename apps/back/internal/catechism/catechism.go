@@ -23,8 +23,7 @@ type Paragraph struct {
 	Text   string `json:"text"`
 }
 
-// API serves the Catechism. Text is currently English-only (translation
-// ccc_scborromeo_en); lang defaults to "en".
+// API serves the Catechism in the languages seeded.
 type API struct {
 	q *gen.Queries
 }
@@ -51,7 +50,7 @@ type searchResult struct {
 // GET /api/catechism/search?q=&lang=&limit=
 func (a *API) Search(w http.ResponseWriter, r *http.Request) {
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	limit := queryInt(r, "limit", 20)
 	if limit < 1 || limit > 50 {
 		limit = 20
@@ -109,7 +108,7 @@ type listResponse struct {
 // `to` (optional, 0 = no bound) caps the paragraph number so a request can be
 // scoped to one part of the Catechism.
 func (a *API) List(w http.ResponseWriter, r *http.Request) {
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	from := queryInt(r, "from", 1)
 	to := queryInt(r, "to", 0)
 	limit := queryInt(r, "limit", defaultLimit)
@@ -153,7 +152,7 @@ func (a *API) One(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "number must be a positive integer")
 		return
 	}
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 
 	row, err := a.q.CatechismByEntity(r.Context(), gen.CatechismByEntityParams{
 		EntityID:     "CCC." + strconv.Itoa(number),
@@ -164,13 +163,6 @@ func (a *API) One(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, http.StatusOK, Paragraph{Number: int(row.Num), Text: row.RawContent})
-}
-
-func langParam(r *http.Request) string {
-	if lang := r.URL.Query().Get("lang"); lang != "" {
-		return lang
-	}
-	return "en"
 }
 
 func queryInt(r *http.Request, key string, def int) int {

@@ -53,6 +53,10 @@ func VaticanNewsReadingsURL(date time.Time) string {
 // punctuation this charset excludes.
 var vnCitation = regexp.MustCompile(`^([123]\s+)?\p{L}[\p{L} ]*\s[\d][\d\sa-d.,;:–—-]*$`)
 
+// vnShortForm is the optional shorter version printed after the full citation
+// ("Juan 1, 1-18 o 1, 1-5. 9-14"). Only the full one is kept.
+var vnShortForm = regexp.MustCompile(`\s+o\s+\d.*$`)
+
 // VaticanNewsScraper downloads daily readings for a date range. The Fetcher
 // is injected; lengths (optional) lets cross-chapter citations expand.
 type VaticanNewsScraper struct {
@@ -158,6 +162,7 @@ func (s *VaticanNewsScraper) scrapeDay(ctx context.Context, date time.Time) (*mo
 		emitted := 0
 		section.Find("p").Each(func(_ int, p *goquery.Selection) {
 			text := strings.TrimSpace(strings.Join(strings.Fields(p.Text()), " "))
+			text = vnShortForm.ReplaceAllString(text, "")
 			switch normalizeBookName(text) {
 			case "primera lectura":
 				pending = "reading_1"
@@ -168,6 +173,25 @@ func (s *VaticanNewsScraper) scrapeDay(ctx context.Context, date time.Time) (*mo
 			}
 			if len(text) > 60 || !vnCitation.MatchString(text) {
 				return
+			}
+
+			// Some pages print the heading with the citation in it ("Lectura
+			// del segundo libro de Samuel 7, 1-5") and then the citation
+			// itself: that is one reading, and the plain form wins.
+			if n := len(day.Readings); emitted > 0 {
+				last := &day.Readings[n-1]
+				if last.Reference == text {
+					return
+				}
+				if pending == "" && repeatsHeadingES(last.Reference, text) {
+					last.Reference = text
+					ids, err := ExpandReferenceES(text, s.lengths)
+					if err != nil {
+						warnings = append(warnings, fmt.Sprintf("%s %q: %v", last.Type, text, err))
+					}
+					last.VerseIDs = ids
+					return
+				}
 			}
 
 			readingType := pending

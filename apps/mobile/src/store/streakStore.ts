@@ -3,13 +3,18 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { checkinStreak, fetchStreak } from '@/api/client';
+import { todayLocalISO } from '@/lib/dates';
 import { syncScheduledNotifications } from '@/lib/notifications';
 import type { ActivityType } from '@/types/api';
 
 interface StreakState {
   current: number;
   best: number;
+  // Only true on the day in doneOn: ask isTodayDone, or it stays true past
+  // midnight for as long as the app is kept open.
   todayDone: boolean;
+  doneOn: string | null;
+  isTodayDone: () => boolean;
   lastActiveDay: string | null;
   // Transient (not persisted): the streak count to celebrate when a check-in
   // completes today for the first time, else null. A root overlay watches it.
@@ -22,17 +27,18 @@ interface StreakState {
   // done. Fire-and-forget: a failure never blocks the devotional action.
   checkin: (type: ActivityType) => void;
   clearCelebrate: () => void;
+  // reset forgets the signed-in user's streak.
+  reset: () => void;
 }
+
+const EMPTY = { current: 0, best: 0, todayDone: false, doneOn: null, lastActiveDay: null, celebrate: null, checkingIn: false };
 
 export const useStreakStore = create<StreakState>()(
   persist(
     (set, get) => ({
-      current: 0,
-      best: 0,
-      todayDone: false,
-      lastActiveDay: null,
-      celebrate: null,
-      checkingIn: false,
+      ...EMPTY,
+
+      isTodayDone: () => get().todayDone && get().doneOn === todayLocalISO(),
 
       refresh: async () => {
         try {
@@ -41,6 +47,7 @@ export const useStreakStore = create<StreakState>()(
             current: s.current,
             best: s.best,
             todayDone: s.todayDone,
+            doneOn: todayLocalISO(),
             lastActiveDay: s.lastActiveDay,
           });
           void syncScheduledNotifications().catch(() => {});
@@ -50,16 +57,16 @@ export const useStreakStore = create<StreakState>()(
       },
 
       checkin: (type) => {
-        const st = get();
-        if (st.todayDone || st.checkingIn) return;
+        if (get().isTodayDone() || get().checkingIn) return;
         set({ checkingIn: true });
         checkinStreak(type)
           .then((s) => {
-            const firstToday = !get().todayDone && s.todayDone;
+            const firstToday = !get().isTodayDone() && s.todayDone;
             set({
               current: s.current,
               best: s.best,
               todayDone: s.todayDone,
+              doneOn: todayLocalISO(),
               lastActiveDay: s.lastActiveDay,
               checkingIn: false,
               celebrate: firstToday ? s.current : get().celebrate,
@@ -73,6 +80,8 @@ export const useStreakStore = create<StreakState>()(
       },
 
       clearCelebrate: () => set({ celebrate: null }),
+
+      reset: () => set(EMPTY),
     }),
     {
       name: 'saecula-streak',
@@ -81,6 +90,7 @@ export const useStreakStore = create<StreakState>()(
         current: s.current,
         best: s.best,
         todayDone: s.todayDone,
+        doneOn: s.doneOn,
         lastActiveDay: s.lastActiveDay,
       }),
     },

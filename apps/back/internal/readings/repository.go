@@ -7,12 +7,12 @@ package readings
 import (
 	"context"
 	"sort"
-	"strconv"
 	"strings"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
 
+	"saecula/canon"
 	"saecula/db/gen"
 )
 
@@ -21,6 +21,11 @@ import (
 type Reading struct {
 	Type     string
 	VerseIDs []string
+	// Position is its place in the Mass, 0 in data seeded before readings were
+	// numbered.
+	Position int
+	// Alternative marks an option for the reading before it.
+	Alternative bool
 }
 
 // Day is a liturgical day with its readings, as stored in the graph.
@@ -68,13 +73,16 @@ func NewNeo4jGraphRepository(driver neo4j.DriverWithContext) *Neo4jGraphReposito
 }
 
 func (repo *Neo4jGraphRepository) DayReadings(ctx context.Context, date string) (*Day, error) {
-	// One row per reading type; verse IDs collected per type. A day with no
-	// verse edges yields a single row with rel = null.
+	// One row per reading. The position keeps apart readings that share a type
+	// (the two gospels of Easter Sunday). A day with no verse edges yields a
+	// single row with rel = null.
 	const cypher = `
 		MATCH (d:LiturgicalDay {date: $date})
 		OPTIONAL MATCH (d)-[r]->(v:Verse)
 		RETURN d.title AS title, d.lectionary AS lectionary,
-		       type(r) AS rel, collect(v.id) AS verse_ids`
+		       type(r) AS rel, r.position AS position, r.alternative AS alternative,
+		       collect(v.id) AS verse_ids
+		ORDER BY position`
 
 	result, err := neo4j.ExecuteQuery(ctx, repo.driver, cypher,
 		map[string]any{"date": date},
@@ -111,9 +119,15 @@ func (repo *Neo4jGraphRepository) DayReadings(ctx context.Context, date string) 
 		if len(ids) == 0 {
 			continue
 		}
+		position, _ := record.Get("position")
+		n, _ := position.(int64)
+		alternative, _ := record.Get("alternative")
+		isAlternative, _ := alternative.(bool)
 		day.Readings = append(day.Readings, Reading{
-			Type:     relTypeToSlug(relStr),
-			VerseIDs: sortVerseIDs(ids),
+			Type:        relTypeToSlug(relStr),
+			VerseIDs:    sortVerseIDs(ids),
+			Position:    int(n),
+			Alternative: isAlternative,
 		})
 	}
 	return day, nil
@@ -143,24 +157,14 @@ func toStringSlice(v any) []string {
 // so "WIS.12.9" precedes "WIS.12.10" (lexical order would not).
 func sortVerseIDs(ids []string) []string {
 	sort.SliceStable(ids, func(i, j int) bool {
-		ca, va := chapterVerse(ids[i])
-		cb, vb := chapterVerse(ids[j])
+		_, ca, va, _ := canon.ParseVerseID(ids[i])
+		_, cb, vb, _ := canon.ParseVerseID(ids[j])
 		if ca != cb {
 			return ca < cb
 		}
 		return va < vb
 	})
 	return ids
-}
-
-func chapterVerse(entityID string) (chapter, verse int) {
-	parts := strings.Split(entityID, ".")
-	if len(parts) != 3 {
-		return 0, 0
-	}
-	chapter, _ = strconv.Atoi(parts[1])
-	verse, _ = strconv.Atoi(parts[2])
-	return chapter, verse
 }
 
 // ---------------------------------------------------------------------------

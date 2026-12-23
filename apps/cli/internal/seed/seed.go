@@ -34,6 +34,16 @@ type Relationship struct {
 	ToID      string
 	ToLabel   string // label to MERGE for the target stub
 	FromLabel string // label to match for the source
+
+	// Reading is set on the edges of a Mass reading only.
+	Reading *ReadingSlot
+}
+
+// ReadingSlot tells apart the readings of a day that share a type: Easter
+// Sunday has two gospels, and the Easter Vigil a psalm after every reading.
+type ReadingSlot struct {
+	Position    int  // 1-based order in the Mass
+	Alternative bool // an option for the reading before it
 }
 
 // TextStore abstracts the localized translation store.
@@ -45,6 +55,8 @@ type TextStore interface {
 type GraphStore interface {
 	MergeNodes(ctx context.Context, nodes []GraphNode) error
 	MergeRelationships(ctx context.Context, rels []Relationship) error
+	// ClearReadings removes the reading edges of the given liturgical days.
+	ClearReadings(ctx context.Context, dayIDs []string) error
 }
 
 // Report summarizes what a seed run touched.
@@ -84,6 +96,17 @@ func (s *Seeder) Seed(ctx context.Context, doc *model.Document) (*Report, error)
 	}
 	if err := s.graph.MergeNodes(ctx, nodes); err != nil {
 		return nil, fmt.Errorf("merge nodes: %w", err)
+	}
+	if doc.Type == model.TypeDailyReadings {
+		// A day is replaced as a whole: merging would mix the citations of two
+		// sources, or keep the ones a corrected file dropped.
+		ids := make([]string, len(nodes))
+		for i, n := range nodes {
+			ids[i] = n.ID
+		}
+		if err := s.graph.ClearReadings(ctx, ids); err != nil {
+			return nil, fmt.Errorf("clear readings: %w", err)
+		}
 	}
 	if len(rels) > 0 {
 		if err := s.graph.MergeRelationships(ctx, rels); err != nil {
@@ -238,13 +261,15 @@ func mapDocument(doc *model.Document) ([]TextRecord, []GraphNode, []Relationship
 			}
 			nodes = append(nodes, GraphNode{Label: "LiturgicalDay", ID: entityID, Props: props})
 
-			for _, r := range day.Readings {
+			for i, r := range day.Readings {
 				relType := readsRelType(r.Type)
+				slot := &ReadingSlot{Position: i + 1, Alternative: r.Alternative}
 				for _, verseID := range r.VerseIDs {
 					rels = append(rels, Relationship{
 						FromID: entityID, FromLabel: "LiturgicalDay",
 						Type: relType,
 						ToID: verseID, ToLabel: "Verse",
+						Reading: slot,
 					})
 				}
 			}

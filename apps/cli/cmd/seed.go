@@ -177,6 +177,10 @@ func init() {
 	seedCmd.Flags().BoolVar(&seedOpts.testAdmin, "test-admin", false,
 		"seed the dev admin login admin@saecula.app / saecula123 (Postgres only)")
 
+	for _, name := range []string{"file", "citations", "saints"} {
+		markJSONFile(seedCmd.Flags(), name)
+	}
+
 	// Database flags live on seed only — scrape never touches a database.
 	seedCmd.Flags().StringVar(&seedOpts.postgresDSN, "pg-dsn",
 		"postgres://saecula:saecula_dev_password@localhost:5432/saecula?sslmode=disable",
@@ -187,6 +191,7 @@ func init() {
 		"neo4j", "Neo4j username")
 	seedCmd.Flags().StringVar(&seedOpts.neo4jPassword, "neo4j-password",
 		"saecula_dev_password", "Neo4j password")
+	markSecret(seedCmd.Flags(), "neo4j-password")
 
 	rootCmd.AddCommand(seedCmd)
 }

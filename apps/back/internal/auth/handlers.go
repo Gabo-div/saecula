@@ -46,6 +46,14 @@ func mustHash(password string) string {
 	return string(hash)
 }
 
+// maxPasswordBytes is where bcrypt stops: it refuses anything longer. Accented
+// letters take two bytes, so in characters the limit can be lower.
+const maxPasswordBytes = 72
+
+func validPasswordLength(password string) bool {
+	return len(password) >= 8 && len(password) <= maxPasswordBytes
+}
+
 // normalizeEmail canonicalizes an email address for storage and lookup:
 // lowercased, trimmed. Applied consistently everywhere an email is read
 // from a request, so casing never creates a duplicate identity.
@@ -137,8 +145,8 @@ func (a *API) Register(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "invalid email address")
 		return
 	}
-	if len(req.Password) < 8 {
-		httpx.WriteError(w, http.StatusBadRequest, "password must be at least 8 characters")
+	if !validPasswordLength(req.Password) {
+		httpx.WriteError(w, http.StatusBadRequest, "password must be between 8 and 72 characters")
 		return
 	}
 
@@ -301,8 +309,8 @@ func (a *API) PasswordReset(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	req.Email = normalizeEmail(req.Email)
-	if len(req.NewPassword) < 8 {
-		httpx.WriteError(w, http.StatusBadRequest, "password must be at least 8 characters")
+	if !validPasswordLength(req.NewPassword) {
+		httpx.WriteError(w, http.StatusBadRequest, "password must be between 8 and 72 characters")
 		return
 	}
 

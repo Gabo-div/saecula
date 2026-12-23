@@ -51,14 +51,16 @@ done
 log "Applying migrations"
 (cd "$ROOT/apps/back" && go run . migrate)
 
-log "Seeding bible + catechism (EN/ES/LA) + readings + test user"
+log "Seeding bibles (ES/EN) + catechism (EN/ES/LA) + readings + test user"
 (
   cd "$ROOT/apps/cli"
   go run . seed \
     --file data/bible_cee.json \
+    --file data/bible_web_ce.json \
     --file data/catechism_ccc_en.json \
     --file data/catechism_ccc_es.json \
     --file data/catechism_ccc_la.json \
+    --file data/readings_vaticannews.json \
     --file data/readings_usccb.json \
     --test-user
   log "Seeding image catalog"

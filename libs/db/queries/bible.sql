@@ -39,7 +39,10 @@ ORDER BY num;
 SELECT entity_id, raw_content
 FROM text_documents
 WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
-  AND (sqlc.arg(translation_id)::text = '' OR translation_id = sqlc.arg(translation_id)::text)
+  AND CASE
+        WHEN sqlc.arg(translation_id)::text <> '' THEN translation_id = sqlc.arg(translation_id)::text
+        ELSE sqlc.arg(lang)::text = '' OR language_code = sqlc.arg(lang)::text
+      END
   AND to_tsvector('simple_unaccent', raw_content) @@ plainto_tsquery('simple_unaccent', sqlc.arg(query)::text)
 ORDER BY ts_rank(to_tsvector('simple_unaccent', raw_content), plainto_tsquery('simple_unaccent', sqlc.arg(query)::text)) DESC, entity_id
 LIMIT sqlc.arg(lim);
@@ -60,3 +63,12 @@ FROM text_documents
 WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
 GROUP BY translation_id, language_code
 ORDER BY language_code, translation_id;
+
+-- name: ChapterCounts :many
+SELECT split_part(entity_id, '.', 1)::text AS code,
+       max(split_part(entity_id, '.', 2)::int)::int AS chapters
+FROM text_documents
+WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+  AND ((sqlc.arg(translation_id)::text <> '' AND translation_id = sqlc.arg(translation_id)::text)
+       OR (sqlc.arg(translation_id)::text = '' AND language_code = sqlc.arg(lang)::text))
+GROUP BY 1;

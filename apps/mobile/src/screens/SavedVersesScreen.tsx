@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -41,15 +41,15 @@ export function SavedVersesScreen({ navigation }: Props) {
 
   const [filter, setFilter] = useState<Filter>('all');
 
-  const reload = useCallback(() => load(filter), [filter, load]);
-
   useEffect(() => {
-    void reload();
-  }, [reload]);
+    void load();
+  }, [load]);
 
   // Collapse group rows (same group_id) into one entry; standalone rows
   // (group_id null) stay individual. Order follows the server's created_at DESC.
-  const items = groupItems(verses);
+  const items = groupItems(
+    verses.filter((v) => filter === 'all' || (filter === 'highlighted' ? v.highlight_color : v.note)),
+  );
 
   const filters: { key: Filter; label: string; icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'] }[] = [
     { key: 'all', label: t('bookmarks.all'), icon: 'bookmark-outline' },
@@ -111,7 +111,7 @@ export function SavedVersesScreen({ navigation }: Props) {
         <ScrollView
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
           refreshControl={
-            <RefreshControl refreshing={loading} onRefresh={reload} tintColor={c.accent} />
+            <RefreshControl refreshing={loading} onRefresh={load} tintColor={c.accent} />
           }
         >
           {items.map((item) =>

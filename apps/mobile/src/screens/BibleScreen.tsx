@@ -20,6 +20,7 @@ import {
   type SearchItem,
 } from '@/components/ReaderChrome';
 import { HeaderIconButton, ScreenHeader } from '@/components/ScreenHeader';
+import { adjacentChapter, type ChapterRef } from '@/lib/chapters';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useLanguageStore } from '@/store/languageStore';
@@ -50,6 +51,7 @@ function BookPicker({
 }) {
   const { t } = useTranslation();
   const { translationId, setLocation, setTranslation } = useReaderStore();
+  const language = useLanguageStore((s) => s.language);
   const c = useAppTheme();
 
   const [step, setStep] = useState<PickerStep>('book');
@@ -111,7 +113,7 @@ function BookPicker({
               <XStack gap="$2" flexWrap="wrap">
                 {translations.map((t) => {
                   const active =
-                    translationId === t.id || (translationId === '' && translations.length === 1);
+                    translationId === t.id || (translationId === '' && t.language_code === language);
                   return (
                     <XStack
                       key={`${t.id}-${t.language_code}`}
@@ -209,6 +211,42 @@ function BookPicker({
   );
 }
 
+// ChapterButton turns the page at the end of a chapter, naming where it goes.
+function ChapterButton({
+  to,
+  icon,
+  testID,
+}: {
+  to: ChapterRef | null;
+  icon: 'chevron-left' | 'chevron-right';
+  testID: string;
+}) {
+  const c = useAppTheme();
+  const setLocation = useReaderStore((s) => s.setLocation);
+  if (!to) return <View />;
+  return (
+    <XStack
+      testID={testID}
+      flexDirection={icon === 'chevron-left' ? 'row' : 'row-reverse'}
+      items="center"
+      gap="$1"
+      px="$3"
+      py="$2.5"
+      rounded={20}
+      bg={c.bgElevated}
+      borderWidth={1}
+      borderColor={c.border}
+      onPress={() => setLocation(to.code, to.chapter)}
+      pressStyle={{ borderColor: c.accent }}
+    >
+      <MaterialCommunityIcons name={icon} size={20} color={c.accent} />
+      <Text color={c.strong} fontSize={14}>
+        {to.name} {to.chapter}
+      </Text>
+    </XStack>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Reader
 // ---------------------------------------------------------------------------
@@ -261,14 +299,14 @@ export function BibleScreen({ navigation }: Props) {
 
   const runSearch = useCallback(
     async (q: string): Promise<SearchItem[]> => {
-      const res = await searchBible(q, language);
+      const res = await searchBible(q, language, translationId);
       return res.results.map((v) => ({
         key: `${v.book_code}.${v.chapter}.${v.verse}`,
         title: v.reference,
         snippet: v.text,
       }));
     },
-    [language],
+    [language, translationId],
   );
 
   const pickResult = (item: SearchItem) => {
@@ -319,27 +357,33 @@ export function BibleScreen({ navigation }: Props) {
         setBooks(b.books);
         setTranslations(t.translations);
       } catch {
-        setError('catalog');
+        // The chapter loads on its own; only the picker is left without books.
       }
     })();
   }, [language, translationId]);
 
-  const load = useCallback(async () => {
+  useEffect(() => {
+    // Turning pages quickly leaves several requests in flight; only the one for
+    // the chapter on screen counts.
+    let current = true;
     setLoading(true);
     setError(null);
-    try {
-      setContent(await fetchChapter(bookCode, chapter));
-      useStreakStore.getState().checkin('bible');
-    } catch {
-      setError(t('bible.loadError'));
-    } finally {
-      setLoading(false);
-    }
-  }, [bookCode, chapter, translationId, language]);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+    fetchChapter(bookCode, chapter)
+      .then((res) => {
+        if (!current) return;
+        setContent(res);
+        useStreakStore.getState().checkin('bible');
+      })
+      .catch(() => {
+        if (current) setError(t('bible.loadError'));
+      })
+      .finally(() => {
+        if (current) setLoading(false);
+      });
+    return () => {
+      current = false;
+    };
+  }, [bookCode, chapter, translationId, language, t]);
 
   // A new chapter invalidates the recorded verse offsets.
   useEffect(() => {
@@ -473,7 +517,10 @@ export function BibleScreen({ navigation }: Props) {
               </View>
             );
           })}
-          <YStack items="center" pt="$14"></YStack>
+          <XStack justify="space-between" gap="$3" pt="$6" pb="$10">
+            <ChapterButton to={adjacentChapter(books, bookCode, chapter, -1)} icon="chevron-left" testID="bible-prev-chapter" />
+            <ChapterButton to={adjacentChapter(books, bookCode, chapter, 1)} icon="chevron-right" testID="bible-next-chapter" />
+          </XStack>
         </ScrollView>
       )}
 

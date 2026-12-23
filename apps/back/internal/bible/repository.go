@@ -12,7 +12,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
 
 	"saecula/db/gen"
 )
@@ -39,13 +38,6 @@ type Translation struct {
 	VerseCount   int64  `json:"verse_count"`
 }
 
-// GraphRepository abstracts the concept graph: how many chapters each book
-// actually has in the seeded data (chapter counts are source data, not
-// canon metadata).
-type GraphRepository interface {
-	ChapterCounts(ctx context.Context) (map[string]int64, error)
-}
-
 // DailyFeature is a curated verse-of-the-day (one verse or a range), an
 // optional background image, and optionally one or more Catechism paragraphs
 // for a specific date.
@@ -64,6 +56,9 @@ type CatechismParagraph struct {
 
 // TextRepository abstracts the localized translation store for Bible reads.
 type TextRepository interface {
+	// ChapterCounts returns how many chapters each book has, keyed by USFM
+	// code, in one edition (translationID) or language.
+	ChapterCounts(ctx context.Context, lang, translationID string) (map[string]int64, error)
 	// ChapterVerses returns every verse of book/chapter in lang, ordered by
 	// verse number. Empty translationID picks a default edition per verse.
 	ChapterVerses(ctx context.Context, bookCode string, chapter int, lang, translationID string) ([]Verse, error)
@@ -81,49 +76,9 @@ type TextRepository interface {
 	// in lang, in the requested order; numbers without a translation are
 	// skipped.
 	CatechismParagraphs(ctx context.Context, numbers []int, lang string) ([]CatechismParagraph, error)
-	// SearchVerses full-text searches verse text, ranked by relevance. Empty
-	// translationID searches every edition.
-	SearchVerses(ctx context.Context, query, translationID string, limit int) ([]SearchHit, error)
-}
-
-// ---------------------------------------------------------------------------
-// Neo4j implementation of GraphRepository
-// ---------------------------------------------------------------------------
-
-type Neo4jGraphRepository struct {
-	driver neo4j.DriverWithContext
-}
-
-var _ GraphRepository = (*Neo4jGraphRepository)(nil)
-
-func NewNeo4jGraphRepository(driver neo4j.DriverWithContext) *Neo4jGraphRepository {
-	return &Neo4jGraphRepository{driver: driver}
-}
-
-func (repo *Neo4jGraphRepository) ChapterCounts(ctx context.Context) (map[string]int64, error) {
-	const cypher = `
-		MATCH (v:Verse)
-		RETURN v.book AS code, max(v.chapter) AS chapters`
-
-	result, err := neo4j.ExecuteQuery(ctx, repo.driver, cypher, nil,
-		neo4j.EagerResultTransformer,
-		neo4j.ExecuteQueryWithReadersRouting(),
-	)
-	if err != nil {
-		return nil, err
-	}
-
-	counts := make(map[string]int64, len(result.Records))
-	for _, record := range result.Records {
-		code, _ := record.Get("code")
-		chapters, _ := record.Get("chapters")
-		codeStr, okCode := code.(string)
-		chaptersInt, okChapters := chapters.(int64)
-		if okCode && okChapters {
-			counts[codeStr] = chaptersInt
-		}
-	}
-	return counts, nil
+	// SearchVerses full-text searches verse text, ranked by relevance. A pinned
+	// translationID wins over lang; with both empty it searches every edition.
+	SearchVerses(ctx context.Context, query, lang, translationID string, limit int) ([]SearchHit, error)
 }
 
 // ---------------------------------------------------------------------------
@@ -275,9 +230,10 @@ func (repo *PostgresTextRepository) CatechismParagraphs(ctx context.Context, num
 	return out, nil
 }
 
-func (repo *PostgresTextRepository) SearchVerses(ctx context.Context, query, translationID string, limit int) ([]SearchHit, error) {
+func (repo *PostgresTextRepository) SearchVerses(ctx context.Context, query, lang, translationID string, limit int) ([]SearchHit, error) {
 	rows, err := repo.q.SearchVerses(ctx, gen.SearchVersesParams{
 		TranslationID: translationID,
+		Lang:          lang,
 		Query:         query,
 		Lim:           int32(limit),
 	})
@@ -303,6 +259,18 @@ func (repo *PostgresTextRepository) Translations(ctx context.Context) ([]Transla
 		translations[i] = Translation{ID: r.TranslationID, LanguageCode: r.LanguageCode, VerseCount: r.VerseCount}
 	}
 	return translations, nil
+}
+
+func (repo *PostgresTextRepository) ChapterCounts(ctx context.Context, lang, translationID string) (map[string]int64, error) {
+	rows, err := repo.q.ChapterCounts(ctx, gen.ChapterCountsParams{TranslationID: translationID, Lang: lang})
+	if err != nil {
+		return nil, err
+	}
+	counts := make(map[string]int64, len(rows))
+	for _, r := range rows {
+		counts[r.Code] = int64(r.Chapters)
+	}
+	return counts, nil
 }
 
 func (repo *PostgresTextRepository) BookNames(ctx context.Context, lang, translationID string) (map[string]string, error) {

@@ -18,6 +18,7 @@ import (
 
 	"saecula/back/internal/httpx"
 	"saecula/back/internal/saints"
+	"saecula/canon"
 )
 
 const maxIDs = 200
@@ -67,12 +68,7 @@ func (a *API) Routes() chi.Router {
 func (a *API) Related(w http.ResponseWriter, r *http.Request) {
 	ids := parseIDs(r.URL.Query().Get("ids"))
 	kinds := parseKinds(r.URL.Query().Get("kinds"))
-	lang := r.URL.Query().Get("lang")
-	if lang == "" {
-		lang = "en"
-	}
-
-	byID, err := a.svc.Neighbors(r.Context(), ids, kinds, lang)
+	byID, err := a.svc.Neighbors(r.Context(), ids, kinds, httpx.Lang(r))
 	if err != nil {
 		httpx.WriteError(w, http.StatusInternalServerError, "load related")
 		return
@@ -88,19 +84,31 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 		return out, nil
 	}
 
-	const cypher = `
-		UNWIND $ids AS sid
-		MATCH (n {id: sid})-[rel]-(m)
-		RETURN sid AS source, type(rel) AS relation,
-		       startNode(rel).id = sid AS outgoing,
-		       m.id AS mid, labels(m)[0] AS kind, properties(m) AS props`
-	res, err := neo4j.ExecuteQuery(ctx, s.driver, cypher,
-		map[string]any{"ids": ids},
-		neo4j.EagerResultTransformer,
-		neo4j.ExecuteQueryWithReadersRouting(),
-	)
-	if err != nil {
-		return nil, err
+	// The id index is per label, so naming the label is the difference between a
+	// lookup and reading every node once per id.
+	byLabel := map[string][]string{}
+	for _, id := range ids {
+		byLabel[nodeLabel(id)] = append(byLabel[nodeLabel(id)], id)
+	}
+	var records []*neo4j.Record
+	for label, ids := range byLabel {
+		if label != "" {
+			label = ":" + label
+		}
+		res, err := neo4j.ExecuteQuery(ctx, s.driver, `
+			UNWIND $ids AS sid
+			MATCH (n`+label+` {id: sid})-[rel]-(m)
+			RETURN sid AS source, type(rel) AS relation,
+			       startNode(rel).id = sid AS outgoing,
+			       m.id AS mid, labels(m)[0] AS kind, properties(m) AS props`,
+			map[string]any{"ids": ids},
+			neo4j.EagerResultTransformer,
+			neo4j.ExecuteQueryWithReadersRouting(),
+		)
+		if err != nil {
+			return nil, err
+		}
+		records = append(records, res.Records...)
 	}
 
 	type raw struct {
@@ -111,7 +119,7 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 	var rows []raw
 	saintIDs := map[string]bool{}
 	workIDs := map[string]bool{}
-	for _, rec := range res.Records {
+	for _, rec := range records {
 		var x raw
 		x.source, _ = str(rec, "source")
 		x.relation, _ = str(rec, "relation")
@@ -172,6 +180,17 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 		})
 	}
 	return out, nil
+}
+
+// nodeLabel tells a node's label from its id, or "" when the id does not say.
+func nodeLabel(id string) string {
+	if _, _, _, ok := canon.ParseVerseID(id); ok {
+		return "Verse"
+	}
+	prefix, _, _ := strings.Cut(id, ".")
+	return map[string]string{
+		"CCC": "CatechismParagraph", "SAINT": "Saint", "WORK": "Work", "LITDAY": "LiturgicalDay",
+	}[prefix]
 }
 
 // label builds a display label from a node's own properties, for kinds whose

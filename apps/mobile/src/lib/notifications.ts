@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 
 import { fetchDailyVerse, registerDeviceToken } from '@/api/client';
+import i18n from '@/i18n';
 import { useNotificationsStore } from '@/store/notificationsStore';
 import type { NotificationType } from '@/store/notificationsStore';
 import { useStreakStore } from '@/store/streakStore';
@@ -33,15 +34,15 @@ export function computeDesired(
 
   if (prefs.streakReminder.enabled && prefs.streakReminder.time && !todayDone) {
     const [hour, minute] = parseTime(prefs.streakReminder.time);
-    out.push({ key: 'streakReminder', title: "Don't break your streak!", body: 'You have not checked in today yet.', hour, minute });
+    out.push({ key: 'streakReminder', title: i18n.t('notifications.streakTitle'), body: i18n.t('notifications.streakBody'), hour, minute });
   }
   if (prefs.dailyVerse.enabled && prefs.dailyVerse.time) {
     const [hour, minute] = parseTime(prefs.dailyVerse.time);
-    out.push({ key: 'dailyVerse', title: "Today's verse", body: dailyVerseBody ?? 'Open the app to read today\'s verse.', hour, minute });
+    out.push({ key: 'dailyVerse', title: i18n.t('notifications.verseTitle'), body: dailyVerseBody ?? i18n.t('notifications.verseBody'), hour, minute });
   }
   if (prefs.prayerPrompt.enabled && prefs.prayerPrompt.time) {
     const [hour, minute] = parseTime(prefs.prayerPrompt.time);
-    out.push({ key: 'prayerPrompt', title: 'Time to pray', body: 'Take a moment for prayer.', hour, minute });
+    out.push({ key: 'prayerPrompt', title: i18n.t('notifications.prayerTitle'), body: i18n.t('notifications.prayerBody'), hour, minute });
   }
   return out;
 }
@@ -118,7 +119,7 @@ export function syncScheduledNotifications(): Promise<void> {
 
 async function doSync(): Promise<void> {
   const { streakReminder, dailyVerse, prayerPrompt } = useNotificationsStore.getState();
-  const todayDone = useStreakStore.getState().todayDone;
+  const todayDone = useStreakStore.getState().isTodayDone();
 
   let dailyVerseBody: string | null = null;
   if (dailyVerse.enabled && dailyVerse.time) {

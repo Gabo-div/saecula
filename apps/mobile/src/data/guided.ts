@@ -1,5 +1,5 @@
 // Guided prayers: Rosary (decade form) plus section-based prayers, all trilingual.
-import type { PrayerLang } from './prayers';
+import type { PrayerLang } from '@saecula/contracts/src/prayers';
 
 export interface RosaryMystery {
   title: Record<PrayerLang, string>;
@@ -731,3 +731,9 @@ export const DIVINE_MERCY: GuidedPrayer = {
 };
 
 export const GUIDED: GuidedPrayer[] = [ROSARY, ANGELUS, STATIONS, DIVINE_MERCY];
+
+// mysterySetFor is the set of mysteries prayed on a date, by the phone's own
+// weekday: the Rosary is an evening prayer, when UTC is already on tomorrow.
+export function mysterySetFor(date: Date): MysterySet {
+  return MYSTERY_SETS.find((s) => s.days.includes(date.getDay())) ?? MYSTERY_SETS[0];
+}

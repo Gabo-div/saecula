@@ -89,14 +89,19 @@ func (s *Neo4jGraphStore) MergeNodes(ctx context.Context, nodes []GraphNode) err
 // in chunks. Targets are MERGEd as stubs so edges survive out-of-order
 // seeding.
 func (s *Neo4jGraphStore) MergeRelationships(ctx context.Context, rels []Relationship) error {
-	type relKey struct{ from, typ, to string }
+	type relKey struct {
+		from, typ, to string
+		reading       bool
+	}
 	grouped := map[relKey][]map[string]any{}
 	for _, r := range rels {
-		key := relKey{from: r.FromLabel, typ: r.Type, to: r.ToLabel}
-		grouped[key] = append(grouped[key], map[string]any{
-			"from": r.FromID,
-			"to":   r.ToID,
-		})
+		key := relKey{from: r.FromLabel, typ: r.Type, to: r.ToLabel, reading: r.Reading != nil}
+		row := map[string]any{"from": r.FromID, "to": r.ToID}
+		if r.Reading != nil {
+			row["position"] = r.Reading.Position
+			row["alternative"] = r.Reading.Alternative
+		}
+		grouped[key] = append(grouped[key], row)
 	}
 
 	for key, batch := range grouped {
@@ -106,11 +111,15 @@ func (s *Neo4jGraphStore) MergeRelationships(ctx context.Context, rels []Relatio
 		if err := s.ensureIndex(ctx, key.to); err != nil {
 			return err
 		}
+		props := ""
+		if key.reading {
+			props = " {position: rel.position, alternative: rel.alternative}"
+		}
 		query := fmt.Sprintf(`
 			UNWIND $rels AS rel
 			MATCH (a:%s {id: rel.from})
 			MERGE (b:%s {id: rel.to})
-			MERGE (a)-[:%s]->(b)`, key.from, key.to, key.typ)
+			MERGE (a)-[:%s%s]->(b)`, key.from, key.to, key.typ, props)
 
 		for _, chunk := range chunks(batch, relChunkSize) {
 			if _, err := neo4j.ExecuteQuery(ctx, s.driver, query,
@@ -120,6 +129,14 @@ func (s *Neo4jGraphStore) MergeRelationships(ctx context.Context, rels []Relatio
 		}
 	}
 	return nil
+}
+
+func (s *Neo4jGraphStore) ClearReadings(ctx context.Context, dayIDs []string) error {
+	_, err := neo4j.ExecuteQuery(ctx, s.driver, `
+		UNWIND $ids AS id
+		MATCH (:LiturgicalDay {id: id})-[r]->(:Verse)
+		DELETE r`, map[string]any{"ids": dayIDs}, neo4j.EagerResultTransformer)
+	return err
 }
 
 // chunks splits items into slices of at most size elements.

@@ -1,3 +1,5 @@
+// The common prayers, shared by the mobile app and the web so a correction
+// reaches both.
 export type PrayerLang = 'en' | 'es' | 'la';
 
 export interface Prayer {

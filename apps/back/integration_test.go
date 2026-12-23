@@ -107,14 +107,13 @@ func TestMain(m *testing.M) {
 	userRepo := auth.NewPostgresUserRepository(pool)
 	graphRepo := timeline.NewNeo4jGraphRepository(driver)
 	textRepo := timeline.NewPostgresTextRepository(pool)
-	bibleGraphRepo := bible.NewNeo4jGraphRepository(driver)
 	bibleTextRepo := bible.NewPostgresTextRepository(pool, "")
 	readingsGraphRepo := readings.NewNeo4jGraphRepository(driver)
 	readingsTextRepo := readings.NewPostgresTextRepository(pool)
 
 	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), testMailer, 1000)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
-	bibleAPI := bible.NewAPI(bibleGraphRepo, bibleTextRepo)
+	bibleAPI := bible.NewAPI(bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
 	calendarAPI, err := calendar.NewAPI()
 	if err != nil {

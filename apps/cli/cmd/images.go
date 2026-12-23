@@ -54,6 +54,7 @@ func runImagesSeed(cmd *cobra.Command, _ []string) error {
 
 func init() {
 	imagesSeedCmd.Flags().StringVar(&imagesSeedOpts.file, "file", "data/images.json", "image manifest JSON")
+	markJSONFile(imagesSeedCmd.Flags(), "file")
 	imagesSeedCmd.Flags().StringVar(&imagesSeedOpts.postgresDSN, "pg-dsn",
 		"postgres://saecula:saecula_dev_password@localhost:5432/saecula?sslmode=disable",
 		"PostgreSQL connection string")
@@ -88,5 +89,6 @@ var imagesPublishOpts struct{ file string }
 
 func init() {
 	imagesPublishCmd.Flags().StringVar(&imagesPublishOpts.file, "file", "data/images.json", "image manifest JSON")
+	markJSONFile(imagesPublishCmd.Flags(), "file")
 	imagesCmd.AddCommand(imagesPublishCmd)
 }

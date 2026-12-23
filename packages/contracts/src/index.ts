@@ -133,6 +133,7 @@ export interface ReadingVerse {
 export interface Reading {
   type: string; // "reading_1", "responsorial_psalm", "gospel", …
   reference: string; // reconstructed citation, e.g. "Wisdom 12:13, 16-19"
+  alternative?: boolean; // an option for the reading before it
   verses: ReadingVerse[];
 }
 

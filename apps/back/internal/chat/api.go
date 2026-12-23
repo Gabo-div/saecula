@@ -7,12 +7,16 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/firebase/genkit/go/ai"
 	"github.com/firebase/genkit/go/genkit"
 	"github.com/go-chi/chi/v5"
+	"github.com/google/uuid"
+	"google.golang.org/genai"
 
 	"saecula/back/internal/auth"
 	"saecula/back/internal/httpx"
@@ -59,6 +63,23 @@ Always cite by id inline, exactly as returned: Scripture as BOOK.CHAPTER.VERSE
 FORMAT: Use Markdown for structure — headings (##), bullet points, **bold** for
 emphasis, *italics* for terms. Keep responses concise, faithful to the
 Magisterium, and answer in the user's language.`
+
+// maxMessageLen bounds one question, in characters. The whole conversation is
+// sent to the model on every turn, so its size is what a chat costs.
+const maxMessageLen = 4000
+
+// languagePrompt points the tools at the edition the reader uses; without a
+// lang they look in the English one. Anything but a known code is ignored, as
+// it would go straight into the system prompt.
+func languagePrompt(lang string) string {
+	if !slices.Contains([]string{"en", "es", "la"}, lang) {
+		lang = "en"
+	}
+	return fmt.Sprintf(`
+
+LANGUAGE: The reader's app is set to %q. Pass lang %q to every tool that takes
+one, and try another language only if it returns nothing.`, lang, lang)
+}
 
 // API serves the AI assistant. When no model is configured (model == "", for
 // want of a provider API key) the chat endpoint reports 503 but conversation
@@ -139,6 +160,14 @@ func (a *API) Chat(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "message is required")
 		return
 	}
+	if utf8.RuneCountInString(req.Message) > maxMessageLen {
+		httpx.WriteError(w, http.StatusBadRequest, "message is too long")
+		return
+	}
+	if req.ConversationID != "" && uuid.Validate(req.ConversationID) != nil {
+		httpx.WriteError(w, http.StatusNotFound, "conversation not found")
+		return
+	}
 
 	// Ownership + history: a supplied conversation must belong to the caller;
 	// otherwise it is created only after a successful answer.
@@ -186,16 +215,13 @@ func (a *API) Chat(w http.ResponseWriter, r *http.Request) {
 	streamed := false
 	toolCalls := []toolCall{}
 	opts := []ai.GenerateOption{
-		ai.WithSystem(systemPrompt),
+		ai.WithSystem(systemPrompt + languagePrompt(req.Lang)),
 		ai.WithMessages(messages...),
 		ai.WithTools(a.tools...),
 		ai.WithModelName(a.model),
 		ai.WithMaxTurns(a.maxTurns),
-		// ponytail: no max-output-tokens cap yet — WithConfig needs the
-		// provider's own config struct (e.g. *genai.GenerateContentConfig),
-		// which would couple this to Gemini. Add per-provider config behind the
-		// provider switch when a hard cap is needed; WithMaxTurns bounds tool
-		// loops meanwhile.
+		// Gemini's own config type: another provider needs its own here.
+		ai.WithConfig(&genai.GenerateContentConfig{MaxOutputTokens: int32(a.maxTokens)}),
 		ai.WithStreaming(func(_ context.Context, chunk *ai.ModelResponseChunk) error {
 			if t := chunk.Text(); t != "" {
 				streamed = true
@@ -322,6 +348,10 @@ func (a *API) GetConversation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := chi.URLParam(r, "id")
+	if uuid.Validate(id) != nil {
+		httpx.WriteError(w, http.StatusNotFound, "conversation not found")
+		return
+	}
 	conv, err := a.repo.GetConversation(r.Context(), userID, id)
 	if err != nil {
 		if errors.Is(err, ErrNotFound) {
@@ -346,6 +376,10 @@ func (a *API) DeleteConversation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := chi.URLParam(r, "id")
+	if uuid.Validate(id) != nil {
+		httpx.WriteError(w, http.StatusNotFound, "conversation not found")
+		return
+	}
 	if err := a.repo.DeleteConversation(r.Context(), userID, id); err != nil {
 		if errors.Is(err, ErrNotFound) {
 			httpx.WriteError(w, http.StatusNotFound, "conversation not found")

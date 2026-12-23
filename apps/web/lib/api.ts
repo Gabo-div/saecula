@@ -16,14 +16,12 @@ import type {
 import type {
   BibleSearchResponse,
   BooksResponse,
-  CalendarDayResponse,
   ChapterResponse,
   CatechismListResponse,
   CatechismSearchResponse,
   DailyReadingsResponse,
-  DailyVerseResponse,
   TranslationsResponse,
-} from './public-types'
+} from '@saecula/contracts'
 
 export const api = axios.create({ baseURL: '' })
 
@@ -154,11 +152,6 @@ export const publicApi = {
     return data
   },
 
-  async fetchDailyVerse(): Promise<DailyVerseResponse> {
-    const { data } = await api.get<DailyVerseResponse>('/api/bible/daily')
-    return data
-  },
-
   async searchBible(q: string, lang = 'es', translation?: string): Promise<BibleSearchResponse> {
     const params: Record<string, string> = { q, lang }
     if (translation) params.translation = translation
@@ -180,13 +173,8 @@ export const publicApi = {
     return data
   },
 
-  async fetchDailyReadings(date: string): Promise<DailyReadingsResponse> {
-    const { data } = await api.get<DailyReadingsResponse>(`/api/readings/${date}`)
-    return data
-  },
-
-  async fetchCalendarDay(date: string): Promise<CalendarDayResponse> {
-    const { data } = await api.get<CalendarDayResponse>(`/api/calendar/${date}`)
+  async fetchDailyReadings(date: string, lang = 'es'): Promise<DailyReadingsResponse> {
+    const { data } = await api.get<DailyReadingsResponse>(`/api/readings/${date}`, { params: { lang } })
     return data
   },
 }

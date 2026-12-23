@@ -31,9 +31,6 @@ localized text. Scripture cross-references are not resolved to verse IDs yet.`,
 }
 
 func runScrapeCatechism(cmd *cobra.Command, _ []string) error {
-	if catechismOpts.lang != "en" && catechismOpts.lang != "es" && catechismOpts.lang != "la" {
-		return fmt.Errorf("unsupported --lang %q (want en, es or la)", catechismOpts.lang)
-	}
 	scraper, err := scrape.NewVaticanCatechismScraper(scrape.NewHTTPFetcher(nil), catechismOpts.lang)
 	if err != nil {
 		return err
@@ -62,9 +59,8 @@ func runScrapeCatechism(cmd *cobra.Command, _ []string) error {
 }
 
 func init() {
-	scrapeCatechismCmd.Flags().StringVar(&catechismOpts.out, "out", "",
-		"output JSON file (default data/catechism_ccc_<lang>.json)")
-	scrapeCatechismCmd.Flags().StringVar(&catechismOpts.lang, "lang", "en",
-		"language edition (all from vatican.va): en, es or la")
+	flags := scrapeCatechismCmd.Flags()
+	choiceVar(flags, &catechismOpts.lang, "lang", "en", "language edition (all from vatican.va)", languageOptions)
+	flags.StringVar(&catechismOpts.out, "out", "", "output JSON file (default data/catechism_ccc_<lang>.json)")
 	scrapeCmd.AddCommand(scrapeCatechismCmd)
 }

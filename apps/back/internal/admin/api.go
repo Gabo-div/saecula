@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -31,6 +32,10 @@ const (
 	maxLanguageLen    = 8
 	maxTranslationLen = 64
 )
+
+// paragraphID is the only shape a Catechism id may have: every Catechism query
+// reads the number back out of it, and fails for all readers if one has none.
+var paragraphID = regexp.MustCompile(`^CCC\.[1-9]\d{0,3}$`)
 
 // API guards itself with requireAdmin, so mounting it among the other session
 // APIs can never expose it to a regular user.
@@ -245,6 +250,9 @@ func (a *API) UpsertText(w http.ResponseWriter, r *http.Request) {
 	t.TranslationID = strings.TrimSpace(t.TranslationID)
 	id := pathID(r)
 	switch {
+	case strings.HasPrefix(id, "CCC.") && !paragraphID.MatchString(id):
+		httpx.WriteError(w, http.StatusBadRequest, "a Catechism id is CCC.<number>")
+		return
 	case utf8.RuneCountInString(id) > maxEntityIDLen:
 		httpx.WriteError(w, http.StatusBadRequest, "entity id is too long")
 		return

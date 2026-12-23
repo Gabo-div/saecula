@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,7 @@ import { Spinner, Text, View, XStack, YStack } from 'tamagui';
 import { fetchDailyReadings } from '@/api/client';
 import { DatePickerSheet } from '@/components/DatePickerSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { todayLocalISO } from '@/lib/dates';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useStreakStore } from '@/store/streakStore';
@@ -36,29 +37,36 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
 
-  const [date, setDate] = useState(route.params?.date ?? isoDate(new Date()));
+  const [date, setDate] = useState(() => route.params?.date ?? todayLocalISO());
   const [data, setData] = useState<DailyReadingsResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const load = useCallback(async () => {
+  useEffect(() => {
+    // Stepping quickly leaves several requests in flight; only the one for the
+    // date on screen counts.
+    let current = true;
     setLoading(true);
     setError(null);
-    try {
-      setData(await fetchDailyReadings(date));
-      useStreakStore.getState().checkin('readings');
-    } catch {
-      setData(null);
-      setError(t('calendar.noReadings'));
-    } finally {
-      setLoading(false);
-    }
-  }, [date, language]);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+    fetchDailyReadings(date)
+      .then((res) => {
+        if (!current) return;
+        setData(res);
+        useStreakStore.getState().checkin('readings');
+      })
+      .catch(() => {
+        if (!current) return;
+        setData(null);
+        setError(t('calendar.noReadings'));
+      })
+      .finally(() => {
+        if (current) setLoading(false);
+      });
+    return () => {
+      current = false;
+    };
+  }, [date, language, t]);
 
   const locale = LOCALES[language] ?? 'en-US';
   let dateLabel = date;
@@ -148,7 +156,10 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
                   color={c.accent}
                   letterSpacing={1.5}
                 >
-                  {readingLabel(reading.type).toUpperCase()}
+                  {(reading.alternative
+                    ? `${t('calendar.alternative')}: ${readingLabel(reading.type)}`
+                    : readingLabel(reading.type)
+                  ).toUpperCase()}
                 </Text>
               </XStack>
               <Text color={c.strong} fontFamily={serif} fontSize={17}>

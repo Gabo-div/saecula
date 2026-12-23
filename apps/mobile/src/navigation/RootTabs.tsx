@@ -38,7 +38,7 @@ export type RootTabParamList = {
   Calendar: NavigatorScreenParams<CalendarStackParamList> | undefined;
   Prayers: NavigatorScreenParams<PrayersStackParamList> | undefined; // from Home; hidden tab
   Ask: NavigatorScreenParams<AskStackParamList> | undefined; // from Home; hidden tab
-  Profile: undefined; // reachable from Home; hidden from the tab bar
+  Profile: NavigatorScreenParams<ProfileStackParamList> | undefined; // reachable from Home; hidden from the tab bar
   Streak: undefined; // reachable from Home; hidden from the tab bar
   Share: undefined; // opened from the selection sheet; hidden from the tab bar
 };

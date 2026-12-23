@@ -16,7 +16,7 @@ if have '*.go'; then
   staged '*.go' | xargs -0 gofmt -w
   staged '*.go' | xargs -0 git add
 
-  # ponytail: lints whole module when any of its files is staged; upgrade to
+  # Lints the whole module when any of its files is staged; switch to
   # per-package if this gets slow on the big modules.
   mods=$(staged '*.go' | tr '\0' '\n' | while read -r f; do
     d=$(dirname "$f")

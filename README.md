@@ -12,12 +12,12 @@ duplicating structural relationships, via a strict dual-database pattern:
 
 | Store | Role | Contents |
 |---|---|---|
-| **Neo4j** | Language-agnostic **Concept Graph** | Objective historical realities, temporal placement (`start_year`/`end_year`/`era`), theological connections. **No long-form body text.** |
+| **Memgraph** (Bolt/Cypher, Neo4j-compatible) | Language-agnostic **Concept Graph** | Objective historical realities, temporal placement (`start_year`/`end_year`/`era`), theological connections. **No long-form body text.** |
 | **PostgreSQL** | Localized **Translation Store** | Multilingual text payloads keyed by `(entity_id, language_code, translation_id)`. |
 
 The two stores are joined by a universal alphanumeric slug, the `entity_id`
 (e.g. `JHN.3.16`, `CCC.1422`, `COUNCIL.NICEA.I`), which is the `id` property
-of every Neo4j node and the first component of the composite primary key in
+of every graph node and the first component of the composite primary key in
 PostgreSQL's `text_documents` table.
 
 ## Monorepo layout
@@ -28,17 +28,18 @@ saecula/
 │   ├── back/       # Go REST API (chi) + public MCP endpoint — modular APIs, DI composition root
 │   ├── cli/        # Go CLI (cobra) — scrape → generic JSON, seed as a separate step
 │   ├── mobile/     # React Native app (Expo + TypeScript, Tamagui v2, Zustand, Axios)
-│   ├── web/        # Next.js 15 public reader + admin panel (Tamagui v2, SSR-safe)
+│   ├── web/        # Next.js 15 reader + admin panel (Tamagui v2, SSR-safe)
 │   └── thesis/     # Thesis proposal sources + JS tool to render them to Word
 ├── packages/
 │   ├── config/     # Shared TS/ESLint/Prettier configs (@saecula/config)
 │   └── contracts/  # Shared API contract types (@saecula/contracts) — single source of truth
 ├── libs/
 │   ├── apikey/     # Shared Go module: API key minting + hashing (back & cli)
-│   └── canon/      # Shared Go module: canonical catalog of the 73 books
+│   ├── canon/      # Shared Go module: canonical catalog of the 73 books
+│   ├── db/         # Shared Go module: goose migrations + sqlc queries
+│   └── env/        # Shared Go module: root .env loader
 ├── scripts/
-│   ├── e2e.sh      # Repo-wide E2E orchestrator (compose + seed + back → delegates Maestro)
-│   └── go-test.sh  # Runs the Go test suites across back + cli
+│   └── e2e.sh      # Repo-wide E2E orchestrator (compose + seed + back → delegates Maestro)
 ├── package.json    # bun workspaces + Turborepo root
 ├── turbo.json      # Turborepo task pipeline
 ├── bun.lock        # single lockfile for all JS/TS workspaces
@@ -77,9 +78,13 @@ bun install           # install + link all workspaces
 bun run typecheck     # tsc across @saecula/contracts and the mobile app
 bun run lint          # golangci-lint (back + cli) + eslint (mobile)
 bun run format        # gofmt (back + cli) + eslint --fix (mobile)
-bun run test          # turbo test + go test (back + cli)
+bun run test          # go test (back + cli), jest (mobile), bun test (web)
 bun run e2e           # full pipeline: compose + seed + back + Maestro (dev build)
 ```
+
+The backend integration tests need the seeded databases: with them down,
+`go test` in `apps/back` skips the whole suite and still prints `ok`. Run it
+with `-v` to see which happened.
 
 The mobile app's Maestro runner is **independent** — from `apps/mobile`:
 
@@ -145,8 +150,13 @@ go run .
 
 The API listens on `:8080`. Configuration is environment-driven
 (`HTTP_ADDR`, `POSTGRES_DSN`, `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`,
-`JWT_SECRET`, `JWT_EXPIRATION`); defaults match docker-compose. The chat
-assistant is enabled only when `GEMINI_API_KEY` is set — with `CHAT_MODEL`
+`JWT_SECRET`, `JWT_EXPIRATION`); defaults match docker-compose. The
+backend rate-limits `/auth` per client IP (`AUTH_RATE_PER_MIN`, default 10).
+**Behind a reverse proxy, set `TRUSTED_PROXIES`** to its CIDRs (e.g.
+`10.0.0.0/8`): unset, `X-Forwarded-For` is ignored and every user would share
+the proxy's budget. The Next.js server counts as a proxy for web users.
+
+The chat assistant is enabled only when `GEMINI_API_KEY` is set — with `CHAT_MODEL`
 (default `googleai/gemini-flash-latest`), `CHAT_MAX_TOOL_ITERS`,
 `CHAT_MAX_OUTPUT_TOKENS` and `CHAT_RATE_PER_MIN` as the tuning knobs.
 
@@ -202,13 +212,14 @@ go run . seed --file data/sample_john_3.json --file data/sample_catechism.json
 Seeding is idempotent: PostgreSQL texts upsert via `ON CONFLICT`, Neo4j
 nodes and relationships via `MERGE`.
 
-**Basic seed + test login.** `--test-user` seeds the dev account
-`test@saecula.app` / `saecula123` (Postgres only, no Neo4j needed). Combine
-with a data file for a one-shot basic setup, or run it alone:
+**Basic seed + dev logins.** `--test-user` seeds `test@saecula.app` and
+`--test-admin` seeds `admin@saecula.app`, both with password `saecula123` and
+already verified (Postgres only, no graph needed). Combine with a data file for
+a one-shot basic setup, or run them alone:
 
 ```bash
 go run . seed --file data/bible_cee.json --test-user   # basic data + login
-go run . seed --test-user                              # just the login
+go run . seed --test-user --test-admin                 # just the logins
 ```
 
 **Verse & image of the day.** `daily` upserts curated rows into
@@ -268,14 +279,16 @@ Five tabs in a liturgical theme (mode × accent):
   crosses book boundaries. Reading position persists across launches.
 - **Catechism** — infinite-scroll reader of the numbered CCC paragraphs
   (from `/api/catechism`).
-- **Explore** — placeholder for the chronological timeline (see Roadmap).
+- **Explore** — searchable saints index with profiles; the chronological
+  timeline will live here too (see Roadmap).
 - **Calendar** — a hub of dated sections: daily Mass readings (with a date
   picker), the santoral (saints by month), and celebrations (the liturgical
   year by month, each tappable for a detail sheet linking to its readings),
   all from `/api/readings` and `/api/calendar`.
-- **Ask** — AI chat tab (streaming thread, tool calls with friendly labels, a
-  details sheet with model + tools + references, suggested questions, a
-  floating input with a bottom fade, and per-message actions).
+**Ask**, the AI chat (streaming thread, tool calls with friendly labels, a
+details sheet with model + tools + references, suggested questions, a floating
+input with a bottom fade, and per-message actions), opens from Home rather than
+from a tab.
 
 Profile/settings (theme, accent, language, translation) is reached from a
 button in the Home header, not a tab. **Prayers** are opened the same way
@@ -304,11 +317,13 @@ variable at bundle time, so **restart `expo start` after editing `.env`**.
 Every request is logged to the Metro/browser console in dev
 (`[api] → …` / `[api] ← …`).
 
-### 5. Run the web reader (public)
+### 5. Run the web reader
 
-The web app in `apps/web` is a **Next.js 15** App Router app that serves two purposes: a public read-only Bible/Catechism/Readings/Prayers/Ask reader, and an admin panel for graph and translation editing.
+The web app in `apps/web` is a **Next.js 15** App Router app that serves two purposes: a read-only Bible/Catechism/Readings/Prayers/Ask reader, and an admin panel for graph and translation editing.
 
-**Public reader routes** (no login required):
+**Reader routes.** The pages that read from the API ask for a login (`/login`,
+the same account as the mobile app): the seeded texts are copyrighted and not
+cleared for public distribution — see [`SOURCES.md`](SOURCES.md).
 
 | Route | Content |
 |---|---|
@@ -317,6 +332,7 @@ The web app in `apps/web` is a **Next.js 15** App Router app that serves two pur
 | `/lecturas` | Daily Mass readings — date picker, full reading text |
 | `/prayers` | Prayers hub — individual prayers with EN/ES/LA selector |
 | `/chat` | Ask (AI chat) — requires backend with `GEMINI_API_KEY` |
+| `/login` | Reader login; returns to the page that asked for it |
 
 ```bash
 cd apps/web
@@ -324,13 +340,16 @@ bun install
 bun run dev     # http://localhost:3000
 ```
 
-The web app consumes the **same Go API** as the mobile app. The API URL defaults to `http://localhost:8080` and is configurable via `NEXT_PUBLIC_API_URL` in `.env`.
+The web app consumes the **same Go API** as the mobile app. The API URL defaults to `http://localhost:8080` and is configurable via `BACKEND_URL` in `apps/web/.env` (Next proxies `/api` and `/auth` to it; it is read at build time).
 
-Admin panel routes (`/admin/*`) require a JWT with the `admin` role — see the admin section below for details.
+Admin panel routes (`/admin/*`) require an account with the `admin` role — see the next section.
 
 ### 6. Run the admin panel
 
-The admin panel is built into `apps/web` and protected behind JWT auth with an `admin` role claim.
+The admin panel is built into `apps/web` on top of `/api/admin/*`. The backend
+checks `users.role` on every request, so revoking it takes effect immediately.
+There is no endpoint that grants it; outside of dev, promote an account with
+`UPDATE users SET role = 'admin' WHERE email = '…';`.
 
 ```bash
 # In apps/web:
@@ -399,7 +418,7 @@ the serial); otherwise it fails and lists them.
 The orchestrator (`scripts/e2e.sh`) does, in order:
 
 1. Starts Postgres + Memgraph (`docker compose up -d`) and waits for health.
-2. Seeds the databases idempotently: the CEE Bible, the Catechism in
+2. Applies the migrations and seeds the databases idempotently: the CEE Bible, the Catechism in
    EN/ES/LA, the USCCB readings, the daily features, and the test account
    `test@saecula.app` / `saecula123` (`--test-user`).
 3. Builds and starts the backend on `:8080` (it is stopped on exit).
@@ -459,18 +478,31 @@ matching how the app resolves "today" from the device's local date.
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| `POST` | `/auth/register` | — | `{email, password}` → JWT + user |
-| `POST` | `/auth/login` | — | `{email, password}` → JWT + user |
+| `POST` | `/auth/register` | — | `{email, password}` → user; emails a 6-digit code |
+| `POST` | `/auth/login` | — | `{email, password}` → JWT + user (403 until verified) |
+| `POST` | `/auth/verify/{request,confirm}` | — | Resend the code / `{email, code}` → JWT + user |
+| `POST` | `/auth/password/{forgot,reset}` | — | Email a reset code / `{email, code, new_password}` |
 | `GET` | `/api/timeline` | Bearer | Hybrid graph+text query (below) |
 | `GET` | `/api/bible/books?lang=` | Bearer | Canonical catalog + seeded chapter counts, localized names |
 | `GET` | `/api/bible/{book}/{chapter}?lang=&translation=` | Bearer | One chapter's verses; `{book}` is a USFM code (`JHN`) or slug (`john`) |
 | `GET` | `/api/bible/translations` | Bearer | Available editions in the translation store |
+| `GET` | `/api/bible/search?q=&translation=` | Bearer | Full-text verse search |
 | `GET` | `/api/bible/daily?lang=&translation=` | Bearer | Verse (or range) + image of the day; curated `daily_features` row, else built-in rotation |
 | `GET` | `/api/readings/{daily,date}?lang=&translation=` | Bearer | Day's Mass readings: citations + localized verse text |
 | `GET` | `/api/calendar/{daily,date}?lang=` | Bearer | Liturgical day (santoral + temporal cycle) |
 | `GET` | `/api/calendar/year/{year}?lang=` | Bearer | Whole gregorian year of the General Roman calendar |
-| `GET` | `/api/catechism?lang=&from=&limit=` | Bearer | Paginated CCC paragraphs (English) |
+| `GET` | `/api/catechism?lang=&from=&limit=` | Bearer | Paginated CCC paragraphs |
+| `GET` | `/api/catechism/search?q=&lang=` | Bearer | Full-text paragraph search |
 | `GET` | `/api/catechism/{number}?lang=` | Bearer | One CCC paragraph |
+| `GET` | `/api/saints?q=&month=&sort=&limit=&offset=&lang=` | Bearer | Paginated saints index |
+| `GET` | `/api/saints/{key}` · `/api/saints/romcal-ids` | Bearer | One profile (`SAINT.*` or romcal id) / calendar ids that have one |
+| `GET` | `/api/related?ids=&kinds=&lang=` | Bearer | Graph neighbors of one or more entities |
+| `GET` | `/api/images/background` | Bearer | Background art of the day |
+| `GET` `POST` | `/api/bookmarks`, `/api/bookmarks/group` | Bearer | List / save verses, alone or as a group |
+| `GET` `PUT` `DELETE` | `/api/bookmarks/{entityID}[/highlight,/note]`, `/by-id/{id}`, `/group/{groupID}` | Bearer | Read, annotate or remove a saved verse or group |
+| `POST` `GET` | `/api/streak/checkin`, `/api/streak`, `/api/streak/history?from=&to=` | Bearer | Credit a day / summary / past activity |
+| `GET` `PATCH` | `/api/preferences` | Bearer | Synced theme, language, reader and notification settings |
+| `POST` `DELETE` | `/api/notifications/token[/{token}]` | Bearer | Register / remove a device push token |
 | `POST` | `/api/chat` | Bearer | Streaming chat (SSE: token, tool_start, tool_end, done, error) |
 | `GET` | `/api/chat/conversations` | Bearer | List the user's conversations |
 | `GET` | `/api/chat/conversations/{id}` | Bearer | One conversation + messages (metadata: model, tool calls) |
@@ -479,6 +511,10 @@ matching how the app resolves "today" from the device's local date.
 | `GET` | `/api/keys` | Bearer | The user's live keys (prefix + usage totals, never the secret) |
 | `GET` | `/api/keys/usage?days=` | Bearer | Per-key, per-day, per-tool call counts |
 | `DELETE` | `/api/keys/{id}` | Bearer | Revoke a key |
+| `GET` | `/api/admin/graph`, `/api/admin/graph/meta` | **Admin** | Nodes with the links between them / known labels and types |
+| `GET` `POST` `PATCH` `DELETE` | `/api/admin/nodes[/{id}]` | **Admin** | Concept nodes; a patch merges props and `null` removes one |
+| `POST` `DELETE` | `/api/admin/relationships` | **Admin** | `{source, target, type}` |
+| `GET` `PUT` `DELETE` | `/api/admin/texts[/{id}]` | **Admin** | Search entities, edit their translations |
 | `POST` `GET` | `/mcp` | **API key** | Public MCP endpoint (below) |
 | `GET` | `/health` | — | Liveness probe |
 
@@ -528,7 +564,7 @@ GET /api/timeline?start_year=-100&end_year=451&lang=es&translation=jerusalem_197
 Authorization: Bearer <token>
 ```
 
-1. **Neo4j** — fetch every concept node whose lifespan overlaps
+1. **Graph** — fetch every concept node whose lifespan overlaps
    `[start_year, end_year]` (negative years = BC), ordered chronologically.
 2. **PostgreSQL** — bulk-fetch the localized `raw_content` for all returned
    `entity_id`s in the requested `lang` (optionally pinned to a specific
@@ -537,7 +573,7 @@ Authorization: Bearer <token>
 Nodes with no translation in the requested language still appear on the
 timeline — only their `text` field is absent.
 
-## Graph schema (Neo4j)
+## Graph schema (Memgraph)
 
 All nodes carry the global temporal properties `start_year` (integer,
 negative = BC), `end_year` (integer), and `era` (e.g. `"Patristic"`,
@@ -552,21 +588,34 @@ negative = BC), `end_year` (integer), and `era` (e.g. `"Patristic"`,
 | `Council` | `id`, `name_en`, `name_es`, `location` |
 | `Dogma` | `id`, `name_en`, `name_es`, `short_definition_es` |
 | `HistoricalEvent` | `id`, `title_en`, `title_es` |
+| `Work` | `id` |
+| `LiturgicalDay` | `id`, `date`, `title`, `lectionary` |
 
 Relationships created by the seeder so far: `(:Verse)-[:FOLLOWS]->(:Verse)`
-(canonical order) and `(:CatechismParagraph)-[:CITES]->(:Verse)`.
+(canonical order), `(:LiturgicalDay)-[:READS_*]->(:Verse)`,
+`(:CatechismParagraph)-[:CITES]->` verses, saints and works, and
+`(:Saint)-[:WROTE]->(:Work)`.
 
-Relationships pending (needed for `graph_related` and cross-reference
-queries): `(:Saint)-[:READS]->(:Verse)`, `(:Council)-[:DEFINES]->(:Dogma)`,
-and Catechism footnote cross-references.
+Relationships pending: `(:Saint)-[:READS]->(:Verse)` and
+`(:Council)-[:DEFINES]->(:Dogma)`.
 
 ## Relational schema (PostgreSQL)
 
-- `users(id UUID PK, email UNIQUE, password_hash, created_at)`
+The migrations in `libs/db/migrations/` are the reference; in short:
+
+- `users(id UUID PK, email UNIQUE, password_hash, email_verified, password_changed_at, role)`
+- `auth_codes` — hashed verification/reset codes, with attempts and expiry
 - `text_documents(entity_id, language_code, translation_id, raw_content, metadata JSONB)`
   with composite `PRIMARY KEY (entity_id, language_code, translation_id)`
 - `daily_features(feature_date PK, verse_ids TEXT[], image_url)` — curated
   verse (or range) and background image per date; seeded via `saecula-cli daily`
+- `image_assets` — art catalog (attribution + R2 variants)
+- `saints` — profile data, joined to the graph by `id` and the calendar by `romcal_id`
+- `user_saved_verses` — bookmarks, highlights and notes, optionally grouped
+- `activity_days` — one row per user, day and activity; streaks are computed from it
+- `user_preferences`, `device_tokens` — synced settings and push tokens
+- `chat_conversations`, `chat_messages` — Ask history
+- `api_keys`, `api_key_usage` — MCP credentials and per-day usage
 
 ## Roadmap
 
@@ -593,6 +642,10 @@ concept graph / Timeline / public MCP server, and a smaller content backlog
 - Stateless **HS256 JWTs**, 24 h expiry by default.
 - `JWT_SECRET` **must** be set in production (`APP_ENV=production` enforces
   this); the baked-in dev secret is for local development only.
+- **`/auth` is throttled per client IP** (per /64 for IPv6) across all its
+  routes. Verification and reset codes allow 5 guesses each and at most 10
+  codes per account and purpose in 24 hours. The limiter is in-memory, so it
+  only holds for a single backend instance.
 - **API keys** (public MCP endpoint) are a separate credential class from the
   session JWT: neither works where the other belongs. 256 bits of entropy,
   stored only as SHA-256 (no KDF needed at that entropy), shown once at
@@ -601,5 +654,5 @@ concept graph / Timeline / public MCP server, and a smaller content backlog
 - Tool failures on `/mcp` return a generic message; the detail (which can name
   tables and queries) stays in the server log.
 - Docker credentials above are for local development only. So are the
-  `--test-user` login and the `.mcp.json` key, which is why seeding them under
+  `--test-user` / `--test-admin` logins and the `.mcp.json` key, which is why seeding them under
   `APP_ENV=production` is refused.

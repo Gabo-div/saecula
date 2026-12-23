@@ -9,13 +9,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
 import i18n from '@/i18n';
-import { registerForPushNotifications, syncScheduledNotifications } from '@/lib/notifications';
-import { hydrateAllPreferences } from '@/lib/preferences';
+import { syncScheduledNotifications } from '@/lib/notifications';
+import { endUserSession, startUserSession } from '@/lib/session';
 import { navigationRef } from '@/navigation/ref';
 import { RootTabs } from '@/navigation/RootTabs';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { useAuthStore } from '@/store/authStore';
 import { useLanguageStore } from '@/store/languageStore';
+import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { tamaguiConfig } from './tamagui.config';
 
@@ -33,25 +34,27 @@ export default function App() {
   // drives ?lang= on the API); i18next follows it.
   const language = useLanguageStore((s) => s.language);
   useEffect(() => {
-    if (i18n.language !== language) {
-      void i18n.changeLanguage(language);
-    }
-  }, [language]);
+    if (i18n.language === language) return;
+    void i18n.changeLanguage(language).then(() => {
+      // Scheduled reminders carry their text, so they are written again.
+      if (isAuthenticated()) void syncScheduledNotifications().catch(() => {});
+    });
+  }, [language, isAuthenticated]);
 
-  // Pull every synced preference (theme/language/reader/notifications) on
-  // login, then sync the notification schedule now that it reflects the
-  // server's copy. Also re-sync whenever the app comes back to the
-  // foreground, so reminders stay in step with streak/prefs changes made
-  // while backgrounded.
+  // Load the user's data on login and forget it on logout. Coming back to the
+  // foreground refreshes the streak, which also re-syncs the reminders: the
+  // app may have been left open since yesterday.
   useEffect(() => {
     if (!(token && isAuthenticated())) return;
-    void hydrateAllPreferences().then(() => syncScheduledNotifications().catch(() => {}));
-    void registerForPushNotifications();
+    void startUserSession();
 
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void syncScheduledNotifications().catch(() => {});
+      if (state === 'active') void useStreakStore.getState().refresh();
     });
-    return () => sub.remove();
+    return () => {
+      sub.remove();
+      endUserSession();
+    };
   }, [token, isAuthenticated]);
 
   const isDark = c.mode !== 'light';

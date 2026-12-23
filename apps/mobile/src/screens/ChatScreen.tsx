@@ -491,6 +491,7 @@ export function ChatScreen({ navigation, route }: Props) {
             },
           },
         );
+        if (ctrl.signal.aborted) return; // a new chat was started meanwhile
         convId.current = res.conversation_id;
         setTurns((prev) => [
           ...prev,
@@ -503,11 +504,13 @@ export function ChatScreen({ navigation, route }: Props) {
           lastFailed.current = message;
         }
       } finally {
-        setStreaming(false);
-        setPartial('');
-        setCurrentToolCalls([]);
-        streamTools.current = [];
-        abort.current = null;
+        if (abort.current === ctrl || abort.current === null) {
+          setStreaming(false);
+          setPartial('');
+          setCurrentToolCalls([]);
+          streamTools.current = [];
+          abort.current = null;
+        }
       }
     },
     [streaming, language],
@@ -853,6 +856,12 @@ export function ChatScreen({ navigation, route }: Props) {
             size={24}
             color={c.accent}
             onPress={() => {
+              // Or the answer on its way would land in the new chat.
+              abort.current?.abort();
+              abort.current = null;
+              setStreaming(false);
+              setPartial('');
+              setCurrentToolCalls([]);
               convId.current = undefined;
               setTurns([]);
               setError(false);

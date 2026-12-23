@@ -39,6 +39,7 @@ const es: typeof en = {
     holyDay: 'Fiesta de precepto',
     saintsEmpty: 'Solo días feriales este mes.',
     celebrationsEmpty: 'No hay solemnidades ni fiestas este mes.',
+    alternative: 'o bien',
     readingTypes: {
       reading_1: 'Primera lectura',
       reading_i: 'Primera lectura',
@@ -49,6 +50,11 @@ const es: typeof en = {
       sequence: 'Secuencia',
       gospel: 'Evangelio',
       epistle: 'Epístola',
+      reading_iii: 'Tercera lectura',
+      reading_iv: 'Cuarta lectura',
+      reading_v: 'Quinta lectura',
+      reading_vi: 'Sexta lectura',
+      reading_vii: 'Séptima lectura',
     },
   },
   home: {
@@ -146,6 +152,14 @@ const es: typeof en = {
     createError: 'No se pudo crear la clave',
     tooMany: 'Demasiadas claves activas. Revoca una primero.',
     revokeError: 'No se pudo revocar la clave',
+  },
+  notifications: {
+    streakTitle: '¡No pierdas tu racha!',
+    streakBody: 'Hoy todavía no has registrado tu momento de oración o lectura.',
+    verseTitle: 'El versículo de hoy',
+    verseBody: 'Abre la app para leer el versículo de hoy.',
+    prayerTitle: 'Hora de orar',
+    prayerBody: 'Tómate un momento para la oración.',
   },
   settings: {
     title: 'Ajustes',

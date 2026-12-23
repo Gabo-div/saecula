@@ -1,5 +1,8 @@
 // Unit tests cover logic (stores, API client, helpers). Screens are covered by
 // the Maestro flows, see test:e2e.
+// Behind UTC, so a date computed in UTC shows up as the wrong day.
+process.env.TZ = 'America/Caracas';
+
 module.exports = {
   preset: 'jest-expo',
   testPathIgnorePatterns: ['/node_modules/', '/android/', '/ios/'],

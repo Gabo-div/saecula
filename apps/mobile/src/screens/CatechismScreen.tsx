@@ -351,7 +351,7 @@ export function CatechismScreen({ navigation }: Props) {
     let cancelled = false;
     fetchRelated(
       missing.map((n) => `CCC.${n}`),
-      { kinds: ['Saint', 'Work'] },
+      { kinds: ['Saint', 'Work'], lang },
     )
       .then((res) => {
         if (cancelled) return;

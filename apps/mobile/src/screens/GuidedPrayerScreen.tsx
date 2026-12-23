@@ -10,12 +10,13 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import {
   GUIDED,
   MYSTERY_SETS,
+  mysterySetFor,
   type GuidedPrayer,
   type GuidedSection,
   type GuidedStep,
   type MysterySet,
 } from '@/data/guided';
-import { PRAYERS, type PrayerLang } from '@/data/prayers';
+import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useStreakStore } from '@/store/streakStore';
@@ -108,10 +109,7 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
   const isRosary = !!prayer.rosary;
   const [lang, setLang] = useState<PrayerLang>(headerLang);
 
-  const todaySet = useMemo(() => {
-    const dow = new Date().getUTCDay();
-    return MYSTERY_SETS.find((s) => s.days.includes(dow)) ?? MYSTERY_SETS[0];
-  }, []);
+  const todaySet = useMemo(() => mysterySetFor(new Date()), []);
   // 'today' tracks the weekday set; any other value pins an explicit set.
   const [selection, setSelection] = useState<'today' | MysterySet['id']>('today');
   const set =

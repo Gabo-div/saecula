@@ -39,6 +39,7 @@ const en: Translations = {
     holyDay: 'Holy day of obligation',
     saintsEmpty: 'Only ferial days this month.',
     celebrationsEmpty: 'No solemnities or feasts this month.',
+    alternative: 'or',
     readingTypes: {
       reading_1: 'First reading',
       reading_i: 'First reading',
@@ -49,6 +50,11 @@ const en: Translations = {
       sequence: 'Sequence',
       gospel: 'Gospel',
       epistle: 'Epistle',
+      reading_iii: 'Third reading',
+      reading_iv: 'Fourth reading',
+      reading_v: 'Fifth reading',
+      reading_vi: 'Sixth reading',
+      reading_vii: 'Seventh reading',
     },
   },
   home: {
@@ -146,6 +152,14 @@ const en: Translations = {
     createError: 'Could not create the key',
     tooMany: 'Too many active keys. Revoke one first.',
     revokeError: 'Could not revoke the key',
+  },
+  notifications: {
+    streakTitle: 'Don\'t break your streak!',
+    streakBody: 'You have not checked in today yet.',
+    verseTitle: 'Today\'s verse',
+    verseBody: 'Open the app to read today\'s verse.',
+    prayerTitle: 'Time to pray',
+    prayerBody: 'Take a moment for prayer.',
   },
   settings: {
     title: 'Settings',
@@ -307,6 +321,7 @@ export interface Translations {
     holyDay: string;
     saintsEmpty: string;
     celebrationsEmpty: string;
+    alternative: string;
     readingTypes: Record<string, string>;
   };
   home: {
@@ -400,6 +415,14 @@ export interface Translations {
     createError: string;
     tooMany: string;
     revokeError: string;
+  };
+  notifications: {
+    streakTitle: string;
+    streakBody: string;
+    verseTitle: string;
+    verseBody: string;
+    prayerTitle: string;
+    prayerBody: string;
   };
   settings: {
     title: string;

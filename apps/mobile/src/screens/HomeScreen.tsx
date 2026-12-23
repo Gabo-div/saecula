@@ -12,6 +12,7 @@ import { HeaderIconButton, ScreenHeader } from '@/components/ScreenHeader';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { StreakSheet } from '@/components/StreakSheet';
+import { useToday } from '@/lib/useToday';
 import type { RootTabParamList } from '@/navigation/RootTabs';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useLanguageStore } from '@/store/languageStore';
@@ -99,6 +100,8 @@ export function HomeScreen({ navigation }: Props) {
   const streakCurrent = useStreakStore((s) => s.current);
   const [streakOpen, setStreakOpen] = useState(false);
 
+  const today = useToday();
+
   useEffect(() => {
     void useStreakStore.getState().refresh();
   }, []);
@@ -137,7 +140,7 @@ export function HomeScreen({ navigation }: Props) {
     setCalDay(cal.status === 'fulfilled' ? cal.value : null);
     setBg(background.status === 'fulfilled' ? background.value : null);
     setLoading(false);
-  }, [language]);
+  }, [language, today]);
 
   useEffect(() => {
     void load();
@@ -341,7 +344,7 @@ export function HomeScreen({ navigation }: Props) {
             <QuickAction
               icon="bookmark-multiple-outline"
               label={t('bookmarks.title')}
-              onPress={() => navigation.navigate('Profile')}
+              onPress={() => navigation.navigate('Profile', { screen: 'SavedVerses' })}
             />
             <QuickAction
               icon="book-cross"

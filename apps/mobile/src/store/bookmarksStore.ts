@@ -4,11 +4,11 @@ import {
   fetchSavedVerses,
   saveVerse,
   setHighlight,
-  setNote,
   deleteSavedVerse,
   createBookmarkGroup,
   deleteBookmarkGroup,
 } from '@/api/client';
+import { useAuthStore } from '@/store/authStore';
 import type { SavedVerse } from '@/types/api';
 
 // A verse can now hold several bookmark rows: at most one standalone
@@ -44,26 +44,17 @@ function upsertSingle(verses: SavedVerse[], row: SavedVerse): SavedVerse[] {
   return next;
 }
 
-const nowISO = () => new Date().toISOString();
-
 interface BookmarksState {
   verses: SavedVerse[];
   singleByEntity: Record<string, SavedVerse>;
   highlightByEntity: Record<string, string>;
   loading: boolean;
-  error: string | null;
-  hydrated: boolean;
 
-  load: (filter?: string) => Promise<void>;
-  save: (payload: {
-    entity_id: string;
-    reference: string;
-    verse_text: string;
-    highlight_color?: string | null;
-    note?: string | null;
-  }) => Promise<SavedVerse>;
+  // Loads every saved verse. Both readers take their highlights from here, so
+  // it runs when the session starts and never holds a filtered list.
+  load: () => Promise<void>;
+  clear: () => void;
   toggleHighlight: (entityId: string, reference: string, verseText: string, color: string) => Promise<void>;
-  removeHighlight: (entityId: string) => Promise<void>;
   updateNote: (entityId: string, reference: string, verseText: string, note: string) => Promise<void>;
   remove: (entityId: string) => Promise<void>;
   createGroup: (
@@ -71,7 +62,6 @@ interface BookmarksState {
     opts: { highlight_color?: string | null; note?: string | null },
   ) => Promise<void>;
   deleteGroup: (groupId: string) => Promise<void>;
-  get: (entityId: string) => SavedVerse | null;
 }
 
 function setVerses(verses: SavedVerse[]) {
@@ -83,63 +73,39 @@ export const useBookmarksStore = create<BookmarksState>()((set, get) => ({
   singleByEntity: {},
   highlightByEntity: {},
   loading: false,
-  error: null,
-  hydrated: false,
 
-  load: async (filter?: string) => {
-    set({ loading: true, error: null });
+  load: async () => {
+    const { token } = useAuthStore.getState();
+    set({ loading: true });
     try {
-      const res = await fetchSavedVerses(filter);
-      set({ ...setVerses(res.verses), loading: false, hydrated: true });
+      const res = await fetchSavedVerses();
+      // Signed out (or in as someone else) while this was on its way.
+      if (useAuthStore.getState().token === token) set(setVerses(res.verses));
     } catch {
-      set({ error: 'Failed to load saved verses', loading: false });
+      // keep what is there; Saved Verses can be pulled to refresh
+    } finally {
+      set({ loading: false });
     }
   },
 
-  save: async (payload) => {
-    const verse = await saveVerse(payload);
-    set((s) => setVerses(upsertSingle(s.verses, verse)));
-    return verse;
-  },
+  clear: () => set(setVerses([])),
 
+  // Saving sends the whole verse, never just the color or the note: the server
+  // stores what it is given, and the list shows the reference and the text.
   toggleHighlight: async (entityId, reference, verseText, color) => {
     const existing = get().singleByEntity[entityId];
-    const clearing = existing?.highlight_color === color;
-    await setHighlight(entityId, clearing ? null : color);
-    const base: SavedVerse = existing ?? {
-      id: '',
-      entity_id: entityId,
-      reference,
-      verse_text: verseText,
-      created_at: nowISO(),
-      updated_at: nowISO(),
-    };
-    set((s) =>
-      setVerses(upsertSingle(s.verses, { ...base, highlight_color: clearing ? null : color, updated_at: nowISO() })),
-    );
-  },
-
-  removeHighlight: async (entityId) => {
-    await setHighlight(entityId, null);
-    const existing = get().singleByEntity[entityId];
-    if (!existing) return;
-    set((s) =>
-      setVerses(upsertSingle(s.verses, { ...existing, highlight_color: null, updated_at: nowISO() })),
-    );
+    if (existing?.highlight_color === color) {
+      await setHighlight(entityId, null);
+      set((s) => setVerses(upsertSingle(s.verses, { ...existing, highlight_color: null, updated_at: new Date().toISOString() })));
+      return;
+    }
+    const row = await saveVerse({ entity_id: entityId, reference, verse_text: verseText, highlight_color: color });
+    set((s) => setVerses(upsertSingle(s.verses, row)));
   },
 
   updateNote: async (entityId, reference, verseText, note) => {
-    await setNote(entityId, note);
-    const existing = get().singleByEntity[entityId];
-    const base: SavedVerse = existing ?? {
-      id: '',
-      entity_id: entityId,
-      reference,
-      verse_text: verseText,
-      created_at: nowISO(),
-      updated_at: nowISO(),
-    };
-    set((s) => setVerses(upsertSingle(s.verses, { ...base, note, updated_at: nowISO() })));
+    const row = await saveVerse({ entity_id: entityId, reference, verse_text: verseText, note });
+    set((s) => setVerses(upsertSingle(s.verses, row)));
   },
 
   remove: async (entityId) => {
@@ -160,6 +126,4 @@ export const useBookmarksStore = create<BookmarksState>()((set, get) => ({
     await deleteBookmarkGroup(groupId);
     set((s) => setVerses(s.verses.filter((v) => v.group_id !== groupId)));
   },
-
-  get: (entityId) => get().singleByEntity[entityId] ?? null,
 }));

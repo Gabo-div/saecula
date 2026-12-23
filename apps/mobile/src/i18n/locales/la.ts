@@ -40,6 +40,7 @@ const la: typeof en = {
     holyDay: 'Dies festus de praecepto',
     saintsEmpty: 'Tantum dies feriales hoc mense.',
     celebrationsEmpty: 'Nullae sollemnitates aut festa hoc mense.',
+    alternative: 'vel',
     readingTypes: {
       reading_1: 'Lectio prima',
       reading_i: 'Lectio prima',
@@ -50,6 +51,11 @@ const la: typeof en = {
       sequence: 'Sequentia',
       gospel: 'Evangelium',
       epistle: 'Epistula',
+      reading_iii: 'Lectio tertia',
+      reading_iv: 'Lectio quarta',
+      reading_v: 'Lectio quinta',
+      reading_vi: 'Lectio sexta',
+      reading_vii: 'Lectio septima',
     },
   },
   home: {
@@ -147,6 +153,14 @@ const la: typeof en = {
     createError: 'Clavis creari non potuit',
     tooMany: 'Nimium claves vigentes. Unam prius revoca.',
     revokeError: 'Clavis revocari non potuit',
+  },
+  notifications: {
+    streakTitle: 'Noli seriem tuam frangere!',
+    streakBody: 'Hodie nondum orasti neque legisti.',
+    verseTitle: 'Versus hodiernus',
+    verseBody: 'Aperi app ut versum hodiernum legas.',
+    prayerTitle: 'Tempus orandi',
+    prayerBody: 'Paulisper ora.',
   },
   settings: {
     title: 'Optiones',

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, View, XStack, YStack } from 'tamagui';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { PRAYERS, type PrayerLang } from '@/data/prayers';
+import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';

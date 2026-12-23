@@ -1,5 +1,6 @@
 import axios, { AxiosError } from 'axios';
 
+import { todayLocalISO } from '@/lib/dates';
 import { useAuthStore } from '@/store/authStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useReaderStore } from '@/store/readerStore';
@@ -34,6 +35,8 @@ import type {
   TranslationsResponse,
   UserPreferences,
 } from '@/types/api';
+
+export { todayLocalISO };
 
 // Backend URL comes from .env (EXPO_PUBLIC_API_URL — Expo loads .env files
 // natively and inlines EXPO_PUBLIC_* at bundle time). Default: localhost.
@@ -164,14 +167,6 @@ function bibleParams(): Record<string, string> {
   };
 }
 
-// todayLocalISO formats the device's local date as YYYY-MM-DD, so "today"
-// rolls over at the user's own midnight rather than the server's UTC one.
-export function todayLocalISO(): string {
-  const d = new Date();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${m}-${day}`;
-}
 
 export async function fetchBooks(): Promise<BooksResponse> {
   const { data } = await api.get<BooksResponse>('/api/bible/books', {
@@ -256,10 +251,10 @@ export async function fetchSaints(params: SaintsListParams = {}): Promise<Saints
 // catechism paragraph, saint, …), keyed by id, optionally filtered by kind.
 export async function fetchRelated(
   ids: string[],
-  opts: { kinds?: string[] } = {},
+  opts: { kinds?: string[]; lang?: string } = {},
 ): Promise<RelatedResponse> {
   if (ids.length === 0) return {};
-  const lang = useLanguageStore.getState().language;
+  const lang = opts.lang ?? useLanguageStore.getState().language;
   const { data } = await api.get<RelatedResponse>('/api/related', {
     params: { lang, ids: ids.join(','), kinds: opts.kinds?.join(',') },
   });
@@ -378,22 +373,9 @@ export async function unregisterDeviceToken(token: string): Promise<void> {
 
 // --- Bookmarks / Saved Verses ------------------------------------------------
 
-export async function fetchSavedVerses(filter?: string): Promise<SavedVersesResponse> {
-  const { data } = await api.get<SavedVersesResponse>('/api/bookmarks', {
-    params: filter ? { filter } : {},
-  });
+export async function fetchSavedVerses(): Promise<SavedVersesResponse> {
+  const { data } = await api.get<SavedVersesResponse>('/api/bookmarks');
   return data;
-}
-
-export async function getSavedVerse(entityId: string): Promise<SavedVerse | null> {
-  try {
-    const { data } = await api.get<SavedVerse>(
-      `/api/bookmarks/${encodeURIComponent(entityId)}`,
-    );
-    return data;
-  } catch {
-    return null;
-  }
 }
 
 export async function saveVerse(payload: {
@@ -414,16 +396,6 @@ export async function setHighlight(
   await api.put(
     `/api/bookmarks/${encodeURIComponent(entityId)}/highlight`,
     { color },
-  );
-}
-
-export async function setNote(
-  entityId: string,
-  note: string | null,
-): Promise<void> {
-  await api.put(
-    `/api/bookmarks/${encodeURIComponent(entityId)}/note`,
-    { note },
   );
 }
 

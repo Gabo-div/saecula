@@ -98,8 +98,8 @@ var bookAliasesES = func() map[string]string {
 	}
 	extra := map[string]string{
 		// alternate full names
-		"salmo": "PSA", "hechos": "ACT", "cantares": "SNG",
-		"siracide": "SIR", "sirac": "SIR", "qohelet": "ECC",
+		"salmo": "PSA", "hechos": "ACT", "cantares": "SNG", "cantar": "SNG",
+		"siracide": "SIR", "siracides": "SIR", "siracida": "SIR", "sirac": "SIR", "qohelet": "ECC",
 		// Spanish abbreviations (some pages abbreviate, e.g. "Hb 4,1-16")
 		"gn": "GEN", "ex": "EXO", "lv": "LEV", "nm": "NUM", "dt": "DEU",
 		"jos": "JOS", "jue": "JDG", "jc": "JDG", "rt": "RUT",
@@ -226,8 +226,63 @@ var esChapterComma = regexp.MustCompile(`(^|[;–—-])\s*(\d+)\s*,\s*`)
 // expandCitation understands: chapters are set off with a comma and verse
 // groups with a period ("12, 13. 16-19" ≡ "12:13, 16-19").
 func convertESCitation(citation string) string {
-	citation = esChapterComma.ReplaceAllString(citation, "$1$2:")
-	return strings.ReplaceAll(citation, ".", ",")
+	chapter := 0
+	citation = esChapterComma.ReplaceAllStringFunc(citation, func(match string) string {
+		m := esChapterComma.FindStringSubmatch(match)
+		n, _ := strconv.Atoi(m[2])
+		// Chapters only go up, so a smaller number after a dash ends a verse
+		// range: "9, 2-3, 11-14" stays inside chapter 9.
+		if n < chapter {
+			return match
+		}
+		chapter = n
+		return m[1] + m[2] + ":"
+	})
+	return strings.ReplaceAll(strings.TrimRight(citation, ": "), ".", ",")
+}
+
+var ordinalsES = map[string]string{
+	"primer": "1 ", "primera": "1 ", "segundo": "2 ", "segunda": "2 ", "tercera": "3 ",
+}
+
+// bookFromLeadInES resolves the long form a page prints when it lacks the
+// short one: "Lectura de la primera carta del apóstol san Juan". The book is
+// the longest ending that names one, with the ordinal found on the way.
+func bookFromLeadInES(book string) (string, bool) {
+	words := strings.Fields(normalizeBookName(book))
+	if len(words) == 0 || words[0] != "lectura" {
+		return "", false
+	}
+	ordinal := ""
+	for i, w := range words {
+		if n, ok := ordinalsES[w]; ok {
+			ordinal = n
+		}
+		if code, ok := bookAliasesES[ordinal+strings.Join(words[i:], " ")]; ok {
+			return code, true
+		}
+	}
+	return "", false
+}
+
+func bookCodeES(book string) (string, bool) {
+	if code, ok := bookAliasesES[normalizeBookName(book)]; ok {
+		return code, true
+	}
+	return bookFromLeadInES(book)
+}
+
+// repeatsHeadingES reports whether citation is the plain form of a heading
+// that already named the same book.
+func repeatsHeadingES(heading, citation string) bool {
+	headingBook, _ := splitBookAndCitation(heading)
+	from, ok := bookFromLeadInES(headingBook)
+	if !ok {
+		return false
+	}
+	book, _ := splitBookAndCitation(citation)
+	to, ok := bookCodeES(book)
+	return ok && from == to
 }
 
 // ExpandReferenceES resolves a Spanish citation as printed by Vatican News
@@ -236,7 +291,7 @@ func ExpandReferenceES(raw string, lengths ChapterLengths) ([]string, error) {
 	cleaned := citationPrefix.ReplaceAllString(strings.TrimSpace(raw), "")
 	book, citation := splitBookAndCitation(cleaned)
 
-	code, ok := bookAliasesES[normalizeBookName(book)]
+	code, ok := bookCodeES(book)
 	if !ok {
 		return nil, fmt.Errorf("unknown book %q in %q", book, raw)
 	}

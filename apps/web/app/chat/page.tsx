@@ -27,15 +27,19 @@ export default function ChatPage() {
   const convId = useRef<string | undefined>(undefined)
   const abortRef = useRef<AbortController | null>(null)
 
-  const send = useCallback(async (text?: string) => {
-    const message = (text ?? input).trim()
+  const lastMessage = useRef('')
+
+  const send = () => {
+    const message = input.trim()
     if (!message || streaming) return
     setInput('')
+    setMessages((prev) => [...prev, { role: 'user', content: message, id: `user-${Date.now()}` }])
+    void ask(message)
+  }
+
+  const ask = useCallback(async (message: string) => {
+    lastMessage.current = message
     setError(false)
-
-    const userMsg: Message = { role: 'user', content: message, id: `user-${Date.now()}` }
-    setMessages((prev) => [...prev, userMsg])
-
     setStreaming(true)
     const ctrl = new AbortController()
     abortRef.current = ctrl
@@ -105,7 +109,7 @@ export default function ChatPage() {
       setStreaming(false)
       abortRef.current = null
     }
-  }, [input, streaming])
+  }, [])
 
   const newChat = () => {
     convId.current = undefined
@@ -158,7 +162,7 @@ export default function ChatPage() {
             <span style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Error al enviar. </span>
             <span
               style={{ color: 'var(--accent)', fontSize: '0.9rem', fontWeight: 700, cursor: 'pointer' }}
-              onClick={() => void send()}
+              onClick={() => void ask(lastMessage.current)}
             >
               Reintentar
             </span>
@@ -170,11 +174,11 @@ export default function ChatPage() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && void send()}
+          onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && send()}
           placeholder="Escribe tu pregunta..."
           disabled={streaming}
         />
-        <button onClick={() => void send()} disabled={!input.trim() || streaming}>
+        <button onClick={send} disabled={!input.trim() || streaming}>
           {streaming ? '...' : 'Enviar'}
         </button>
       </div>

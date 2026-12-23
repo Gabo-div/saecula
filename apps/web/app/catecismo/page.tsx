@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { publicApi, apiErrorMessage } from '@/lib/api'
-import type { CatechismParagraph, CatechismSearchResult } from '@/lib/public-types'
+import type { CatechismParagraph, CatechismSearchResult } from '@saecula/contracts'
 
 type Lang = 'es' | 'en' | 'la'
 
@@ -38,12 +38,18 @@ const CATECHISM_PARTS = [
   },
 ]
 
+// Where each option of the section picker starts, in order.
+const SECTION_STARTS = CATECHISM_PARTS.flatMap((p) => (p.sections ? p.sections.map((s) => s.from) : [p.from])).sort((a, b) => a - b)
+
+const PAGE = 80
+
 const LANG_LABELS: Record<Lang, string> = { es: 'Español', en: 'English', la: 'Latina' }
 
 export default function CatechismPage() {
   const [lang, setLang] = useState<Lang>('es')
   const [from, setFrom] = useState(1)
   const [paragraphs, setParagraphs] = useState<CatechismParagraph[]>([])
+  const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -55,8 +61,9 @@ export default function CatechismPage() {
     setLoading(true)
     setError(null)
     try {
-      const res = await publicApi.fetchCatechism(start, undefined, 80, l)
+      const res = await publicApi.fetchCatechism(start, undefined, PAGE, l)
       setParagraphs(res.paragraphs)
+      setHasMore(res.has_more)
     } catch (err) {
       setError(apiErrorMessage(err))
     } finally {
@@ -131,7 +138,7 @@ export default function CatechismPage() {
           {searchResults.map((r) => (
             <div key={r.number} className="reader-search-item" onClick={() => jumpTo(r.number)}>
               <div className="reader-search-ref">CCC {r.number}</div>
-              <div className="reader-search-text" dangerouslySetInnerHTML={{ __html: r.text }} />
+              <div className="reader-search-text">{r.snippet}</div>
             </div>
           ))}
         </div>
@@ -140,7 +147,7 @@ export default function CatechismPage() {
       {/* Section navigation */}
       <div className="reader-controls" style={{ marginBottom: 24 }}>
         <select
-          value={from}
+          value={SECTION_STARTS.findLast((start) => start <= from) ?? 1}
           onChange={(e) => setFrom(Number(e.target.value))}
         >
           {CATECHISM_PARTS.map((part) =>
@@ -166,6 +173,11 @@ export default function CatechismPage() {
               {p.text}
             </p>
           ))}
+          <div className="reader-date-nav">
+            <button onClick={() => setFrom(Math.max(1, from - PAGE))} disabled={from <= 1}>← Anterior</button>
+            <span>{paragraphs[0].number}–{paragraphs[paragraphs.length - 1].number}</span>
+            <button onClick={() => setFrom(paragraphs[paragraphs.length - 1].number + 1)} disabled={!hasMore}>Siguiente →</button>
+          </div>
         </div>
       ) : (
         <div className="reader-empty">Selecciona una sección.</div>

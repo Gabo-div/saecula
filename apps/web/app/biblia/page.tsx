@@ -1,8 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { publicApi, apiErrorMessage } from '@/lib/api'
-import type { Book, ChapterResponse, Translation, BibleSearchResult } from '@/lib/public-types'
+import type { Book, ChapterResponse, Translation, BibleSearchResult } from '@saecula/contracts'
 
 export default function BiblePage() {
   const [books, setBooks] = useState<Book[]>([])
@@ -22,7 +22,8 @@ export default function BiblePage() {
     void publicApi.fetchTranslations().then((res) => {
       setTranslations(res.translations)
       if (res.translations.length > 0 && !selectedTranslation) {
-        setSelectedTranslation(res.translations[0].id)
+        const spanish = res.translations.find((t) => t.language_code === 'es')
+        setSelectedTranslation((spanish ?? res.translations[0]).id)
       }
     }).catch(() => {})
   }, [selectedTranslation])
@@ -35,25 +36,20 @@ export default function BiblePage() {
       .catch(() => {})
   }, [selectedTranslation])
 
-  const loadChapter = useCallback(
-    async (book: string, ch: number) => {
-      setLoading(true)
-      setError(null)
-      try {
-        const data = await publicApi.fetchChapter(book, ch, 'es', selectedTranslation || undefined)
-        setChapter(data)
-      } catch (err) {
-        setError(apiErrorMessage(err))
-      } finally {
-        setLoading(false)
-      }
-    },
-    [selectedTranslation],
-  )
-
   useEffect(() => {
-    void loadChapter(selectedBook, selectedChapter)
-  }, [selectedBook, selectedChapter, loadChapter])
+    // Only the answer for the chapter on screen counts, however late it arrives.
+    let current = true
+    setLoading(true)
+    setError(null)
+    publicApi
+      .fetchChapter(selectedBook, selectedChapter, 'es', selectedTranslation || undefined)
+      .then((data) => current && setChapter(data))
+      .catch((err) => current && setError(apiErrorMessage(err)))
+      .finally(() => current && setLoading(false))
+    return () => {
+      current = false
+    }
+  }, [selectedBook, selectedChapter, selectedTranslation])
 
   const currentBook = books.find((b) => b.code === selectedBook)
   const chapters = currentBook ? Array.from({ length: currentBook.chapters }, (_, i) => i + 1) : []
@@ -117,7 +113,7 @@ export default function BiblePage() {
           onChange={(e) => setSelectedTranslation(e.target.value)}
         >
           {translations.map((t) => (
-            <option key={t.id} value={t.id}>{t.name}</option>
+            <option key={t.id} value={t.id}>{t.id.replace(/_/g, ' ').toUpperCase()} · {t.language_code.toUpperCase()}</option>
           ))}
         </select>
       </div>
@@ -143,8 +139,8 @@ export default function BiblePage() {
         <div className="reader-search-results" style={{ marginBottom: 24 }}>
           {searchResults.map((r, i) => (
             <div key={i} className="reader-search-item" onClick={() => jumpToResult(r)}>
-              <div className="reader-search-ref">{r.book_code} {r.chapter}:{r.verse}</div>
-              <div className="reader-search-text" dangerouslySetInnerHTML={{ __html: r.text }} />
+              <div className="reader-search-ref">{r.reference}</div>
+              <div className="reader-search-text">{r.text}</div>
             </div>
           ))}
         </div>

@@ -53,6 +53,7 @@ export interface SentRequest {
   url: string
   body: unknown
   headers: Record<string, unknown>
+  params: unknown
 }
 
 // Answers the axios client from a "METHOD /path" table and records what it sent.
@@ -67,6 +68,7 @@ export function fakeBackend(routes: Record<string, unknown>): SentRequest[] {
       url,
       body: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
       headers: { ...config.headers },
+      params: config.params,
     })
     const route = routes[`${method} ${url}`]
     const answer = typeof route === 'function' ? await route(config.params) : route

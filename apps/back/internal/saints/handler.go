@@ -103,16 +103,9 @@ func (a *API) RomcalIDs(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{"romcal_ids": ids})
 }
 
-func lang(r *http.Request) string {
-	if l := r.URL.Query().Get("lang"); l != "" {
-		return l
-	}
-	return "en"
-}
-
 func (a *API) List(w http.ResponseWriter, r *http.Request) {
 	p := ListParams{
-		Lang:   lang(r),
+		Lang:   httpx.Lang(r),
 		Query:  strings.TrimSpace(r.URL.Query().Get("q")),
 		Month:  atoiClamp(r.URL.Query().Get("month"), 0, 0, 12),
 		Sort:   r.URL.Query().Get("sort"),
@@ -149,7 +142,7 @@ func atoiClamp(s string, def, min, max int) int {
 }
 
 func (a *API) Get(w http.ResponseWriter, r *http.Request) {
-	detail, err := a.repo.Get(r.Context(), chi.URLParam(r, "key"), lang(r))
+	detail, err := a.repo.Get(r.Context(), chi.URLParam(r, "key"), httpx.Lang(r))
 	if errors.Is(err, ErrNotFound) {
 		httpx.WriteError(w, http.StatusNotFound, "saint not found")
 		return

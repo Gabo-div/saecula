@@ -46,7 +46,7 @@ type Config struct {
 	GeminiAPIKey        string
 	ChatModel           string
 	ChatMaxToolIters    int
-	ChatMaxOutputTokens int
+	ChatMaxOutputTokens int // per model call; a thinking model spends it on reasoning too
 	ChatRatePerMin      int
 
 	// Public MCP endpoint. Mounted only when the chat tools exist, since it
@@ -72,7 +72,7 @@ func Load() (*Config, error) {
 		Neo4jUser:     getEnv("NEO4J_USER", "neo4j"),
 		Neo4jPassword: getEnv("NEO4J_PASSWORD", "saecula_dev_password"),
 		JWTSecret:     []byte(getEnv("JWT_SECRET", "")),
-		JWTExpiration: 24 * time.Hour,
+		JWTExpiration: 30 * 24 * time.Hour,
 
 		ResendAPIKey: getEnv("RESEND_API_KEY", ""),
 		EmailFrom:    getEnv("EMAIL_FROM", "Saecula <onboarding@saecula.app>"),
@@ -82,7 +82,7 @@ func Load() (*Config, error) {
 		GeminiAPIKey:        getEnv("GEMINI_API_KEY", ""),
 		ChatModel:           getEnv("CHAT_MODEL", "googleai/gemini-flash-latest"),
 		ChatMaxToolIters:    getEnvInt("CHAT_MAX_TOOL_ITERS", 5),
-		ChatMaxOutputTokens: getEnvInt("CHAT_MAX_OUTPUT_TOKENS", 1024),
+		ChatMaxOutputTokens: getEnvInt("CHAT_MAX_OUTPUT_TOKENS", 8192),
 		ChatRatePerMin:      getEnvInt("CHAT_RATE_PER_MIN", 20),
 
 		MCPRatePerMin: getEnvInt("MCP_RATE_PER_MIN", 60),

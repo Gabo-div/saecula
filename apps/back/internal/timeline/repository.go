@@ -32,7 +32,8 @@ type LocalizedText struct {
 
 // GraphRepository abstracts the concept graph. Implementations return
 // nodes whose lifespan overlaps [startYear, endYear], chronologically
-// ordered, without text payloads.
+// ordered, without text payloads. Verses and Catechism paragraphs are left out:
+// they carry a year too, but there are 38,000 of them.
 type GraphRepository interface {
 	NodesInRange(ctx context.Context, startYear, endYear int64) ([]Node, error)
 }
@@ -61,7 +62,8 @@ func NewNeo4jGraphRepository(driver neo4j.DriverWithContext) *Neo4jGraphReposito
 func (repo *Neo4jGraphRepository) NodesInRange(ctx context.Context, startYear, endYear int64) ([]Node, error) {
 	const cypher = `
 		MATCH (n)
-		WHERE n.start_year IS NOT NULL
+		WHERE NOT (n:Verse OR n:CatechismParagraph)
+		  AND n.start_year IS NOT NULL
 		  AND n.start_year <= $end_year
 		  AND coalesce(n.end_year, n.start_year) >= $start_year
 		RETURN n.id        AS id,

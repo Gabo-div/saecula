@@ -24,6 +24,10 @@ type API interface {
 	Routes() chi.Router
 }
 
+// maxBodyBytes caps every request body. The largest legitimate one is a text
+// saved from the admin panel, a few kilobytes.
+const maxBodyBytes = 1 << 20
+
 // Config wires the server from injected dependencies.
 type Config struct {
 	Addr string
@@ -58,6 +62,7 @@ func New(cfg Config) *Server {
 	r.Use(middleware.Recoverer)
 	r.Use(conditionalTimeout(30 * time.Second))
 	r.Use(corsMiddleware)
+	r.Use(middleware.RequestSize(maxBodyBytes))
 
 	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) {
 		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})

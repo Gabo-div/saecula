@@ -24,7 +24,7 @@ import (
 
 // ScriptureRepo is the slice of the Bible text store the tools need.
 type ScriptureRepo interface {
-	SearchVerses(ctx context.Context, query, translationID string, limit int) ([]bible.SearchHit, error)
+	SearchVerses(ctx context.Context, query, lang, translationID string, limit int) ([]bible.SearchHit, error)
 	ChapterVerses(ctx context.Context, bookCode string, chapter int, lang, translationID string) ([]bible.Verse, error)
 }
 
@@ -64,7 +64,8 @@ func Register(g *genkit.Genkit, d Deps) []ai.Tool {
 
 type searchScriptureIn struct {
 	Query       string `json:"query"`
-	Translation string `json:"translation,omitempty"` // edition id; empty = all editions
+	Lang        string `json:"lang,omitempty"`        // empty = all languages
+	Translation string `json:"translation,omitempty"` // edition id; wins over lang
 }
 
 type scriptureHit struct {
@@ -77,7 +78,7 @@ func (d Deps) searchScripture(ctx *ai.ToolContext, in searchScriptureIn) ([]scri
 	if q == "" {
 		return nil, fmt.Errorf("query is required")
 	}
-	rows, err := d.Scripture.SearchVerses(ctx.Context, q, in.Translation, maxResults)
+	rows, err := d.Scripture.SearchVerses(ctx.Context, q, in.Lang, in.Translation, maxResults)
 	if err != nil {
 		return nil, err
 	}
@@ -211,6 +212,7 @@ func (d Deps) getCatechism(ctx *ai.ToolContext, in getCatechismIn) ([]catechismP
 
 type graphRelatedIn struct {
 	EntityID string `json:"entity_id"`
+	Lang     string `json:"lang,omitempty"`
 }
 
 func (d Deps) graphRelated(ctx *ai.ToolContext, in graphRelatedIn) ([]related.Neighbor, error) {
@@ -218,7 +220,11 @@ func (d Deps) graphRelated(ctx *ai.ToolContext, in graphRelatedIn) ([]related.Ne
 	if id == "" {
 		return nil, fmt.Errorf("entity_id is required")
 	}
-	byID, err := d.Related.Neighbors(ctx.Context, []string{id}, nil, "en")
+	lang := in.Lang
+	if lang == "" {
+		lang = "en"
+	}
+	byID, err := d.Related.Neighbors(ctx.Context, []string{id}, nil, lang)
 	if err != nil {
 		return nil, err
 	}

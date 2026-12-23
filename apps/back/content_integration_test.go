@@ -1,0 +1,96 @@
+package main
+
+import (
+	"context"
+	"net/http"
+	"testing"
+)
+
+// A highlight must never create a row without its verse: the app would list a
+// blank entry, and the text could not be recovered.
+func TestHighlightAndNoteNeedASavedVerse(t *testing.T) {
+	token := authToken(t)
+	expect(t, token, http.MethodPut, "/api/bookmarks/JHN.3.16/highlight", map[string]string{"color": "#F5D063"}, http.StatusNotFound)
+	expect(t, token, http.MethodPut, "/api/bookmarks/JHN.3.16/note", map[string]string{"note": "n"}, http.StatusNotFound)
+
+	expect(t, token, http.MethodPost, "/api/bookmarks", map[string]string{
+		"entity_id": "JHN.3.16", "reference": "Juan 3:16", "verse_text": "Porque tanto amó", "highlight_color": "#F5D063",
+	}, http.StatusOK)
+	expect(t, token, http.MethodPut, "/api/bookmarks/JHN.3.16/note", map[string]string{"note": "n"}, http.StatusOK)
+	expect(t, token, http.MethodPut, "/api/bookmarks/JHN.3.16/highlight", map[string]any{"color": nil}, http.StatusOK)
+
+	got := decode[struct {
+		Reference string  `json:"reference"`
+		VerseText string  `json:"verse_text"`
+		Note      *string `json:"note"`
+		Color     *string `json:"highlight_color"`
+	}](t, expect(t, token, http.MethodGet, "/api/bookmarks/JHN.3.16", nil, http.StatusOK))
+	if got.Reference != "Juan 3:16" || got.VerseText != "Porque tanto amó" || got.Note == nil || got.Color != nil {
+		t.Fatalf("after note and clearing the color: %+v", got)
+	}
+}
+
+func TestMalformedBookmarkIDsAreNotFound(t *testing.T) {
+	token := authToken(t)
+	expect(t, token, http.MethodDelete, "/api/bookmarks/by-id/abc", nil, http.StatusNotFound)
+	expect(t, token, http.MethodDelete, "/api/bookmarks/group/abc", nil, http.StatusNotFound)
+}
+
+// The timeline shows events and people. Every verse and paragraph carries a
+// year too, and with them a wide range weighs tens of megabytes.
+func TestTimelineLeavesOutTheTexts(t *testing.T) {
+	token := authToken(t)
+	raw := expect(t, token, http.MethodGet, "/api/timeline?start_year=-2000&end_year=2100&lang=es", nil, http.StatusOK)
+	got := decode[struct {
+		Nodes []struct {
+			Labels []string `json:"labels"`
+		} `json:"nodes"`
+	}](t, raw)
+	for _, n := range got.Nodes {
+		if n.Labels[0] == "Verse" || n.Labels[0] == "CatechismParagraph" {
+			t.Fatalf("a %s is on the timeline (%d nodes, %d bytes)", n.Labels[0], len(got.Nodes), len(raw))
+		}
+	}
+}
+
+// Every Catechism query reads the number out of the id, so one that has none
+// would break the whole section.
+func TestAdminCannotBreakTheCatechism(t *testing.T) {
+	admin := adminToken(t)
+	doc := map[string]string{"language_code": "es", "translation_id": "itest", "raw_content": "x"}
+	for _, id := range []string{"CCC.intro", "CCC.", "CCC.0", "CCC.99999999999", "CCC.1.2"} {
+		expect(t, admin, http.MethodPut, "/api/admin/texts/"+id, doc, http.StatusBadRequest)
+	}
+	expect(t, admin, http.MethodPut, "/api/admin/texts/CCC.2866", doc, http.StatusNoContent)
+	expect(t, admin, http.MethodDelete, "/api/admin/texts/CCC.2866", map[string]string{"language_code": "es", "translation_id": "itest"}, http.StatusNoContent)
+	expect(t, admin, http.MethodGet, "/api/catechism?lang=es&from=1&limit=5", nil, http.StatusOK)
+}
+
+func TestChapterCountsFollowTheEdition(t *testing.T) {
+	ctx := context.Background()
+	pool := testPool(t)
+	if _, err := pool.Exec(ctx, `INSERT INTO text_documents (entity_id, language_code, translation_id, raw_content)
+		VALUES ('MAL.9.1', 'xx', 'itest_edition', 'x') ON CONFLICT DO NOTHING`); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _, _ = pool.Exec(ctx, `DELETE FROM text_documents WHERE translation_id = 'itest_edition'`) })
+
+	token := authToken(t)
+	for query, want := range map[string]int{"lang=es": 3, "lang=xx": 9, "lang=es&translation=itest_edition": 9} {
+		got := decode[struct {
+			Books []struct {
+				Code     string `json:"code"`
+				Chapters int    `json:"chapters"`
+			} `json:"books"`
+		}](t, expect(t, token, http.MethodGet, "/api/bible/books?"+query, nil, http.StatusOK))
+		chapters := 0
+		for _, b := range got.Books {
+			if b.Code == "MAL" {
+				chapters = b.Chapters
+			}
+		}
+		if chapters != want {
+			t.Errorf("%s: Malachi has %d chapters, want %d", query, chapters, want)
+		}
+	}
+}

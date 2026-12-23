@@ -17,13 +17,12 @@ import (
 // API serves the Bible reading endpoints: book catalog, chapter text,
 // available translations and the verse of the day.
 type API struct {
-	graph GraphRepository
 	texts TextRepository
 	now   func() time.Time // injected clock so the daily verse is testable
 }
 
-func NewAPI(graph GraphRepository, texts TextRepository) *API {
-	return &API{graph: graph, texts: texts, now: time.Now}
+func NewAPI(texts TextRepository) *API {
+	return &API{texts: texts, now: time.Now}
 }
 
 // Pattern is where the server mounts this API (under the protected group).
@@ -56,16 +55,16 @@ type bookResponse struct {
 }
 
 // Books merges the canonical catalog (order, slugs, localized names) with
-// the chapter counts present in the seeded graph. Books with no seeded
+// the chapter counts of the requested edition or language. Books with no seeded
 // verses are omitted — the reader can only open what exists.
 func (a *API) Books(w http.ResponseWriter, r *http.Request) {
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	translation := r.URL.Query().Get("translation")
 
-	counts, err := a.graph.ChapterCounts(r.Context())
+	counts, err := a.texts.ChapterCounts(r.Context(), lang, translation)
 	if err != nil {
 		slog.Error("bible: chapter counts", "error", err)
-		httpx.WriteError(w, http.StatusInternalServerError, "graph query failed")
+		httpx.WriteError(w, http.StatusInternalServerError, "book lookup failed")
 		return
 	}
 
@@ -140,7 +139,7 @@ func (a *API) Chapter(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "chapter must be a positive integer")
 		return
 	}
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	translation := r.URL.Query().Get("translation")
 
 	verses, err := a.texts.ChapterVerses(r.Context(), book.Code, chapter, lang, translation)
@@ -155,7 +154,7 @@ func (a *API) Chapter(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// The book title as the selected edition names it, catalog fallback.
-	bookTitle := bookName(*book, lang)
+	bookTitle := book.Name(lang)
 	if bt, err := a.texts.VerseText(r.Context(), "BIBLE."+book.Code, lang, translation); err == nil && bt != nil && bt.Text != "" {
 		bookTitle = bt.Text
 	}
@@ -174,13 +173,6 @@ func (a *API) Chapter(w http.ResponseWriter, r *http.Request) {
 // GET /api/bible/daily?lang=&translation=
 // ---------------------------------------------------------------------------
 
-// dailyVerses is a curated rotation of well-known verses; the day of the
-// year picks deterministically, so every client sees the same verse on the
-// same date without any stored state.
-var dailyVerses = []string{
-	"REV.12.1",
-}
-
 type dailyResponse struct {
 	Date                string               `json:"date"`
 	BookCode            string               `json:"book_code"`
@@ -195,7 +187,7 @@ type dailyResponse struct {
 }
 
 func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	today := a.now().UTC()
 	date := today.Format("2006-01-02")
 
@@ -211,8 +203,8 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 		date = dp
 	}
 
-	// A curated feature (admin/CLI seeded) wins; otherwise fall back to the
-	// deterministic built-in rotation. A lookup error is not fatal — degrade
+	// A curated feature (CLI seeded) wins; otherwise fall back to the built-in
+	// rotation, which gives every client the same verse on the same date. A lookup error is not fatal — degrade
 	// to the fallback rather than 500 the home screen.
 	var verseIDs []string
 	var imageURL string
@@ -227,10 +219,12 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 		catechismNums = f.CatechismNumbers
 	}
 	if len(verseIDs) == 0 {
-		verseIDs = []string{dailyVerses[today.YearDay()%len(dailyVerses)]}
+		verse, paragraph := canon.Daily(today.YearDay())
+		verseIDs = []string{verse}
+		catechismNums = []int{paragraph}
 	}
 
-	bookCode, chapter, vFirst, ok := splitEntity(verseIDs[0])
+	bookCode, chapter, vFirst, ok := canon.ParseVerseID(verseIDs[0])
 	if !ok {
 		slog.Error("bible: daily verse has malformed entity id", "entity_id", verseIDs[0])
 		httpx.WriteError(w, http.StatusInternalServerError, "daily verse misconfigured")
@@ -257,12 +251,7 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	name := bookName(*book, lang)
-	_, _, vLast, _ := splitEntity(verseIDs[len(verseIDs)-1])
-	reference := fmt.Sprintf("%s %d,%d", name, chapter, vFirst)
-	if vLast != vFirst {
-		reference = fmt.Sprintf("%s %d,%d-%d", name, chapter, vFirst, vLast)
-	}
+	_, _, vLast, _ := canon.ParseVerseID(verseIDs[len(verseIDs)-1])
 
 	// The daily Catechism paragraph(s), when the feature lists any. A lookup
 	// error degrades to an empty list rather than failing the whole request.
@@ -275,9 +264,9 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, dailyResponse{
 		Date:                date,
 		BookCode:            book.Code,
-		BookName:            name,
+		BookName:            book.Name(lang),
 		Chapter:             chapter,
-		Reference:           reference,
+		Reference:           book.Reference(lang, chapter, vFirst, vLast),
 		ImageURL:            imageURL,
 		Attribution:         attribution,
 		Verses:              verses,
@@ -290,26 +279,12 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 // helpers
 // ---------------------------------------------------------------------------
 
-func langParam(r *http.Request) string {
-	if lang := r.URL.Query().Get("lang"); lang != "" {
-		return lang
-	}
-	return "en"
-}
-
-func bookName(b canon.Book, lang string) string {
-	if lang == "es" {
-		return b.NameES
-	}
-	return b.NameEN
-}
-
 // bookNameOr prefers the source title, falling back to the catalog name.
 func bookNameOr(sourceName string, b canon.Book, lang string) string {
 	if sourceName != "" {
 		return sourceName
 	}
-	return bookName(b, lang)
+	return b.Name(lang)
 }
 
 type searchResult struct {
@@ -324,7 +299,7 @@ type searchResult struct {
 // GET /api/bible/search?q=&translation=&lang=&limit=
 func (a *API) Search(w http.ResponseWriter, r *http.Request) {
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
-	lang := langParam(r)
+	lang := httpx.Lang(r)
 	limit := 20
 	if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 && n <= 50 {
 		limit = n
@@ -332,44 +307,30 @@ func (a *API) Search(w http.ResponseWriter, r *http.Request) {
 
 	results := []searchResult{}
 	if len([]rune(q)) >= 2 {
-		hits, err := a.texts.SearchVerses(r.Context(), q, r.URL.Query().Get("translation"), limit)
+		hits, err := a.texts.SearchVerses(r.Context(), q, lang, r.URL.Query().Get("translation"), limit)
 		if err != nil {
 			slog.Error("bible: search", "error", err)
 			httpx.WriteError(w, http.StatusInternalServerError, "search failed")
 			return
 		}
 		for _, h := range hits {
-			code, chapter, verse, ok := splitEntity(h.EntityID)
+			code, chapter, verse, ok := canon.ParseVerseID(h.EntityID)
 			if !ok {
 				continue
 			}
-			name := code
-			if b, ok := canon.ByCode(code); ok {
-				name = bookName(*b, lang)
+			book, ok := canon.ByCode(code)
+			if !ok {
+				continue
 			}
 			results = append(results, searchResult{
 				BookCode:  code,
-				BookName:  name,
+				BookName:  book.Name(lang),
 				Chapter:   chapter,
 				Verse:     verse,
-				Reference: fmt.Sprintf("%s %d,%d", name, chapter, verse),
+				Reference: book.Reference(lang, chapter, verse, verse),
 				Text:      h.Text,
 			})
 		}
 	}
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{"query": q, "results": results})
-}
-
-// splitEntity decomposes a BOOK.CHAPTER.VERSE entity ID.
-func splitEntity(entityID string) (book string, chapter, verse int, ok bool) {
-	parts := strings.Split(entityID, ".")
-	if len(parts) != 3 {
-		return "", 0, 0, false
-	}
-	chapter, errChapter := strconv.Atoi(parts[1])
-	verse, errVerse := strconv.Atoi(parts[2])
-	if errChapter != nil || errVerse != nil {
-		return "", 0, 0, false
-	}
-	return parts[0], chapter, verse, true
 }

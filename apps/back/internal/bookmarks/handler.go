@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/google/uuid"
 
 	"saecula/back/internal/auth"
 	"saecula/back/internal/httpx"
@@ -45,6 +46,23 @@ func (a *API) Routes() chi.Router {
 
 func userID(r *http.Request) (string, bool) {
 	return auth.UserIDFromContext(r.Context())
+}
+
+// saved answers 404 when the user has not saved the verse. These endpoints only
+// carry a color or a note, so creating the row here would leave it without the
+// verse's reference and text: POST /api/bookmarks saves all of it.
+func (a *API) saved(w http.ResponseWriter, r *http.Request, uid, entityID string) bool {
+	v, err := a.repo.Get(r.Context(), uid, entityID)
+	if err != nil {
+		slog.Error("bookmarks: lookup", "error", err)
+		httpx.WriteError(w, http.StatusInternalServerError, "lookup failed")
+		return false
+	}
+	if v == nil {
+		httpx.WriteError(w, http.StatusNotFound, "verse not saved")
+		return false
+	}
+	return true
 }
 
 // ---------------------------------------------------------------------------
@@ -184,6 +202,10 @@ func (a *API) DeleteGroup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	groupID := chi.URLParam(r, "groupID")
+	if uuid.Validate(groupID) != nil {
+		httpx.WriteError(w, http.StatusNotFound, "group not found")
+		return
+	}
 	if err := a.repo.DeleteGroup(r.Context(), uid, groupID); err != nil {
 		slog.Error("bookmarks: delete group", "error", err)
 		httpx.WriteError(w, http.StatusInternalServerError, "delete failed")
@@ -214,16 +236,7 @@ func (a *API) SetHighlight(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Auto-save the verse if it doesn't exist yet, so highlighting works
-	// without a separate save step.
-	existing, _ := a.repo.Get(r.Context(), uid, entityID)
-	if existing == nil {
-		if _, err := a.repo.Upsert(r.Context(), uid, entityID, "", "", req.Color, nil); err != nil {
-			slog.Error("bookmarks: auto-save for highlight", "error", err)
-			httpx.WriteError(w, http.StatusInternalServerError, "save failed")
-			return
-		}
-		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "saved"})
+	if !a.saved(w, r, uid, entityID) {
 		return
 	}
 
@@ -257,14 +270,7 @@ func (a *API) SetNote(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	existing, _ := a.repo.Get(r.Context(), uid, entityID)
-	if existing == nil {
-		if _, err := a.repo.Upsert(r.Context(), uid, entityID, "", "", nil, req.Note); err != nil {
-			slog.Error("bookmarks: auto-save for note", "error", err)
-			httpx.WriteError(w, http.StatusInternalServerError, "save failed")
-			return
-		}
-		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "saved"})
+	if !a.saved(w, r, uid, entityID) {
 		return
 	}
 
@@ -307,6 +313,10 @@ func (a *API) DeleteByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := chi.URLParam(r, "id")
+	if uuid.Validate(id) != nil {
+		httpx.WriteError(w, http.StatusNotFound, "bookmark not found")
+		return
+	}
 
 	if err := a.repo.DeleteByID(r.Context(), uid, id); err != nil {
 		slog.Error("bookmarks: delete by id", "error", err)

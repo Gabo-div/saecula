@@ -58,10 +58,7 @@ func (a *API) Get(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "start_year must be <= end_year")
 		return
 	}
-	lang := q.Get("lang")
-	if lang == "" {
-		lang = "en"
-	}
+	lang := httpx.Lang(r)
 	translation := q.Get("translation") // optional: pin a specific edition
 
 	nodes, err := a.graph.NodesInRange(r.Context(), startYear, endYear)

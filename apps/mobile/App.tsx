@@ -10,6 +10,7 @@ import { SourceSerif4_400Regular_Italic } from '@expo-google-fonts/source-serif-
 import { SourceSerif4_600SemiBold } from '@expo-google-fonts/source-serif-4/600SemiBold';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
@@ -17,6 +18,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
+import { Opening } from '@/components/opening/Opening';
 import i18n from '@/i18n';
 import { syncScheduledNotifications } from '@/lib/notifications';
 import { endUserSession, startUserSession } from '@/lib/session';
@@ -30,6 +32,8 @@ import { useOnboardingStore } from '@/store/onboardingStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { tamaguiConfig } from './tamagui.config';
+
+void SplashScreen.preventAutoHideAsync();
 
 // What someone who is not signed in sees.
 function Welcome() {
@@ -112,20 +116,21 @@ export default function App() {
 
   // A font that fails to load is no reason to keep the app shut: the text
   // falls back to the system font.
-  if (!fontsLoaded && !fontsError) return null;
+  const ready = fontsLoaded || fontsError;
+  const signedIn = token && isAuthenticated();
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.bg }}>
       <SafeAreaProvider>
         <TamaguiProvider config={tamaguiConfig} defaultTheme={isDark ? 'dark' : 'light'}>
           <StatusBar style={isDark ? 'light' : 'dark'} />
-          {token && isAuthenticated() ? (
+          {ready && signedIn && (
             <NavigationContainer theme={navigationTheme} ref={navigationRef}>
               <RootTabs />
             </NavigationContainer>
-          ) : (
-            <Welcome />
           )}
+          {ready && !signedIn && <Welcome />}
+          <Opening />
         </TamaguiProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

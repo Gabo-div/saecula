@@ -8,9 +8,6 @@
     "icon": "./assets/icon/icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "splash": {
-      "backgroundColor": "#0e0f12"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.saecula.app"
@@ -34,6 +31,13 @@
     "plugins": [
       "expo-localization",
       "expo-media-library",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon/splash-empty.png",
+          "backgroundColor": "#0e0f12"
+        }
+      ],
       [
         "expo-notifications",
         {

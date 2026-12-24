@@ -26,6 +26,11 @@ export function Phoenix({ pose = 'rest', size }: { pose?: PhoenixPose; size: num
   return <Image source={POSES[pose]} style={{ width: size, height: size }} contentFit="contain" />;
 }
 
+// Where the whole bird would be, for his head to look out of a 44 point portrait:
+// the drawing of the head is this part of the others, inside a border of 2.
+const HEAD_UNIT = 40 / 304;
+export const BIRD_IN_PORTRAIT = { x: 2 - 216 * HEAD_UNIT, y: 2 + 10 * HEAD_UNIT, size: 580 * HEAD_UNIT };
+
 export function PhoenixAvatar({ size = 44 }: { size?: number }) {
   const c = useAppTheme();
   return (

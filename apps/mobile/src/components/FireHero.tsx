@@ -5,6 +5,8 @@ import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reani
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'tamagui';
 
+import { Landing } from '@/components/Landing';
+
 /* eslint-disable @typescript-eslint/no-require-imports -- no *.svg module typings in this project */
 const FIRE = require('../../assets/phoenix/fire.svg');
 const EMBERS = require('../../assets/phoenix/embers.svg');
@@ -42,17 +44,11 @@ export function FireHero({
       <Animated.View style={[styles.bottom, { height: width * FIRE_RATIO }, fire]}>
         <Image source={FIRE} style={StyleSheet.absoluteFill} />
       </Animated.View>
-      <View
-        position="absolute"
-        b={PANEL_RADIUS}
-        self="center"
-        width={size}
-        height={size}
-        rounded={size / 2}
-        bg={'#fdeed0' as never}
-      />
       <View position="absolute" t={0} b={PANEL_RADIUS} l={0} r={0} items="center" justify="flex-end" overflow="hidden">
-        {children(size)}
+        <Landing size={size} bird={{ x: 0, y: 0, size }}>
+          <View position="absolute" b={0} width={size} height={size} rounded={size / 2} bg={'#fdeed0' as never} />
+          {children(size)}
+        </Landing>
       </View>
       <Animated.View style={[styles.bottom, { height: width * EMBERS_RATIO }, embers]}>
         <Image source={EMBERS} style={StyleSheet.absoluteFill} />

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { XStack } from 'tamagui';
 
-import { PhoenixAvatar } from '@/components/Phoenix';
+import { Landing } from '@/components/Landing';
+import { BIRD_IN_PORTRAIT, PhoenixAvatar } from '@/components/Phoenix';
 import { IconButton, Text } from '@/components/ui';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -27,7 +28,9 @@ export function ScreenHeader({
       {onBack ? (
         <IconButton icon="chevron-left" testID={backTestID} tone={glass ? 'glass' : 'card'} onPress={onBack} />
       ) : (
-        <PhoenixAvatar />
+        <Landing size={44} bird={BIRD_IN_PORTRAIT}>
+          <PhoenixAvatar />
+        </Landing>
       )}
       <Text
         flex={1}

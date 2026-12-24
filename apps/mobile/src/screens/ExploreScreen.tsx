@@ -1,51 +1,61 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { Image } from 'react-native';
+import { View, XStack, YStack } from 'tamagui';
 
-import { ScreenHeader } from '@/components/ScreenHeader';
+import { fetchSaints } from '@/api/client';
+import { DayScreen } from '@/components/DayScreen';
+import { Card, Chevron, Text } from '@/components/ui';
 import type { ExploreStackParamList } from '@/navigation/RootTabs';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 
 type Props = NativeStackScreenProps<ExploreStackParamList, 'ExploreHome'>;
 
+const PORTRAITS = 5;
+
 export function ExploreScreen({ navigation }: Props) {
-  const insets = useSafeAreaInsets();
   const c = useAppTheme();
   const { t } = useTranslation();
+  const [portraits, setPortraits] = useState<string[]>([]);
+
+  useEffect(() => {
+    fetchSaints({ limit: 20 })
+      .then((r) => setPortraits(r.saints.flatMap((s) => s.image_url ?? []).slice(0, PORTRAITS)))
+      .catch(() => {});
+  }, []);
 
   return (
-    <View flex={1} bg={c.bg} pt={insets.top + 8}>
-      <ScreenHeader title={t('explore.title')} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        <XStack
-          items="center"
-          gap="$3"
-          p="$4"
-          rounded="$8"
-          bg={c.bgElevated}
-          borderWidth={1}
-          borderColor={c.border}
-          onPress={() => navigation.navigate('SaintsIndex')}
-          pressStyle={{ opacity: 0.75 }}
-        >
-          <View width={44} height={44} rounded={22} bg={c.chip} items="center" justify="center">
-            <MaterialCommunityIcons name="account-group-outline" size={22} color={c.accent} />
-          </View>
-          <YStack flex={1} gap="$1">
-            <Text color={c.strong} fontFamily={serif} fontSize={17}>
+    <DayScreen title={t('explore.title')}>
+      <Card
+        role="button"
+        mx="$4"
+        p={18}
+        gap={16}
+        onPress={() => navigation.navigate('SaintsIndex')}
+        pressStyle={{ opacity: 0.75 }}
+      >
+        {portraits.length > 0 && (
+          <XStack>
+            {portraits.map((uri, i) => (
+              <View key={uri} ml={i === 0 ? 0 : -12} rounded={34} borderWidth={3} borderColor={c.bgElevated}>
+                <Image source={{ uri }} style={{ width: 62, height: 62, borderRadius: 31 }} />
+              </View>
+            ))}
+          </XStack>
+        )}
+        <XStack items="center">
+          <YStack flex={1} gap={2}>
+            <Text color={c.text} fontSize={20} fontWeight="700">
               {t('saints.title')}
             </Text>
-            <Text color={c.muted} fontSize={13}>
+            <Text color={c.muted} fontSize={15}>
               {t('saints.exploreCardBody')}
             </Text>
           </YStack>
-          <MaterialCommunityIcons name="chevron-right" size={22} color={c.muted} />
+          <Chevron />
         </XStack>
-      </ScrollView>
-    </View>
+      </Card>
+    </DayScreen>
   );
 }

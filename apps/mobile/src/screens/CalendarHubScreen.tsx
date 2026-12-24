@@ -2,19 +2,18 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { View, XStack, YStack } from 'tamagui';
 
-import { ScreenHeader } from '@/components/ScreenHeader';
+import { DayScreen } from '@/components/DayScreen';
+import { Chevron, Text, type IconName } from '@/components/ui';
+import { useToday } from '@/lib/useToday';
+import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList, RootTabParamList } from '@/navigation/RootTabs';
+import { useDayStore } from '@/store/dayStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
-
-type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+import { liturgicalColor } from '@/theme/liturgical';
 
 // The Calendar hub is nested in a stack inside the Calendar tab, so its
 // navigation prop composes both.
@@ -39,75 +38,71 @@ function SectionCard({
   const c = useAppTheme();
   return (
     <XStack
+      role="button"
       items="center"
-      gap="$3"
-      p="$4"
-      rounded="$8"
+      gap={16}
+      p={18}
+      rounded={22}
       bg={c.bgElevated}
-      borderWidth={1}
-      borderColor={c.border}
       onPress={onPress}
       pressStyle={{ opacity: 0.75 }}
     >
-      <View
-        width={44}
-        height={44}
-        rounded={22}
-        bg={c.chip}
-        items="center"
-        justify="center"
-      >
-        <MaterialCommunityIcons name={icon} size={22} color={c.accent} />
+      <View width={46} height={46} rounded={23} bg={c.raised} items="center" justify="center">
+        <MaterialCommunityIcons name={icon} size={24} color={c.accent} />
       </View>
-      <YStack flex={1} gap="$1">
-        <Text color={c.strong} fontFamily={serif} fontSize={17}>
+      <YStack flex={1} gap={2}>
+        <Text color={c.text} fontSize={18} fontWeight="700">
           {title}
         </Text>
-        <Text color={c.muted} fontSize={13}>
+        <Text color={c.muted} fontSize={14}>
           {description}
         </Text>
       </YStack>
-      <MaterialCommunityIcons name="chevron-right" size={22} color={c.muted} />
+      <Chevron />
     </XStack>
   );
 }
 
 export function CalendarHubScreen({ navigation }: Props) {
-  const insets = useSafeAreaInsets();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
+  const celebration = useDayStore((s) => s.calendar?.celebrations[0]);
 
-  const today = new Date();
-  const locale = LOCALES[language] ?? 'en-US';
-  let dateLabel: string;
-  try {
-    dateLabel = today.toLocaleDateString(locale, {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  } catch {
-    dateLabel = today.toISOString().slice(0, 10);
-  }
+  const date = new Date(`${useToday()}T00:00:00`);
+  const format = (options: Intl.DateTimeFormatOptions) => {
+    try {
+      return capitalize(date.toLocaleDateString(LOCALES[language] ?? 'en-US', options));
+    } catch {
+      return '';
+    }
+  };
 
   return (
-    <View flex={1} bg={c.bg} pt={insets.top + 8}>
-      <ScreenHeader title={t('calendar.title')} />
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-        <Text color={c.accent} fontFamily={serif} fontSize={15} mb="$2">
-          {dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)}
-        </Text>
+    <DayScreen title={t('calendar.title')}>
+      <YStack px="$4" gap={10}>
+        <YStack px={2} pb={12} gap={4}>
+          <Text color={c.text} fontSize={30} lineHeight={36} fontWeight="800" letterSpacing={-0.5}>
+            {format({ day: 'numeric', month: 'long' })}
+          </Text>
+          <XStack items="center" gap={8}>
+            {celebration && (
+              <View width={10} height={10} rounded={5} bg={liturgicalColor(celebration.colors[0])} />
+            )}
+            <Text color={c.text} fontSize={16}>
+              {[format({ weekday: 'long' }), celebration?.season_name].filter(Boolean).join(', ')}
+            </Text>
+          </XStack>
+        </YStack>
 
         <SectionCard
-          icon="book-open-page-variant-outline"
+          icon="book-open-outline"
           title={t('calendar.readings')}
           description={t('calendar.readingsDesc')}
           onPress={() => navigation.navigate('DailyReadings')}
         />
         <SectionCard
-          icon="account-heart-outline"
+          icon="account-group-outline"
           title={t('calendar.saints')}
           description={t('calendar.saintsDesc')}
           onPress={() => navigation.navigate('SaintsCalendar')}
@@ -118,7 +113,7 @@ export function CalendarHubScreen({ navigation }: Props) {
           description={t('calendar.celebrationsDesc')}
           onPress={() => navigation.navigate('Celebrations')}
         />
-      </ScrollView>
-    </View>
+      </YStack>
+    </DayScreen>
   );
 }

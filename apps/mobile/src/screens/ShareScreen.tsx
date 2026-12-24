@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { File, Paths } from 'expo-file-system';
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as Sharing from 'expo-sharing';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,29 +10,24 @@ import { Alert, BackHandler, Image as RNImage, PixelRatio, Platform, ScrollView,
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { runOnJS } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { View, XStack, YStack } from 'tamagui';
 
+import { DEFAULT_PICTURE } from '@/components/DayScreen';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { AccentSwatches, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
 import { superscript } from '@/components/ReaderChrome';
 import { navigationRef } from '@/navigation/ref';
+import { dayImage, useDayStore } from '@/store/dayStore';
 import { selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme, useThemeStore } from '@/store/themeStore';
-import { ACCENTS, ACCENT_KEYS, buildTheme, serif, type AccentKey, type ThemeMode } from '@/theme/colors';
+import { ACCENTS, ACCENT_KEYS, buildTheme, FONT, type AccentKey, type AppTheme, type ThemeMode } from '@/theme/colors';
 
 const RATIOS = [
-  { key: '1:1', ar: 1, icon: 'crop-square' },
-  { key: '3:4', ar: 3 / 4, icon: 'crop-portrait' },
-  { key: '4:5', ar: 4 / 5, icon: 'image-outline' },
-  { key: '9:16', ar: 9 / 16, icon: 'cellphone' },
-] as const satisfies readonly {
-  key: string;
-  ar: number;
-  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
-}[];
-
-// Bundled placeholder hero, used as the share card's background art.
-// eslint-disable-next-line @typescript-eslint/no-require-imports -- no *.jpg module typings in this project
-const DEFAULT_HERO = require('../../assets/default-hero.jpg');
+  { key: '1:1', ar: 1 },
+  { key: '3:4', ar: 3 / 4 },
+  { key: '4:5', ar: 4 / 5 },
+  { key: '9:16', ar: 9 / 16 },
+];
 
 export function ShareScreen() {
   const insets = useSafeAreaInsets();
@@ -45,8 +41,10 @@ export function ShareScreen() {
   const [cardMode, setCardMode] = useState<ThemeMode>(appMode);
   const [cardAccent, setCardAccent] = useState<AccentKey>(appAccent);
   const cardTheme = useMemo(() => buildTheme(cardMode, cardAccent), [cardMode, cardAccent]);
-  const [bgOn, setBgOn] = useState(false);
-  const [overlay, setOverlay] = useState(0.4); // scrim opacity over the image
+  const [bgOn, setBgOn] = useState(true);
+  const [overlay, setOverlay] = useState(0); // scrim opacity over the image
+  const imageUrl = useDayStore((s) => dayImage(s).url);
+  const attribution = useDayStore((s) => dayImage(s).attribution);
 
   const items = useSelectionStore((s) => s.items);
   const headerPrefix = useSelectionStore((s) => s.headerPrefix);
@@ -118,56 +116,54 @@ export function ShareScreen() {
     }
   };
 
+  const card = { ratio, items, label, c: cardTheme, imageUrl, attribution, bgOn, overlay };
+
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('bookmarks.share')} onBack={goBack} />
 
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 16, gap: 16 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 28, gap: 20 }}>
         {/* On-screen preview (scaled down). */}
-        <View items="center">
-          <ShareCard width={Math.min(width - 40, height * 0.45 * ratio)} ratio={ratio} items={items} label={label} c={cardTheme} bgOn={bgOn} overlay={overlay} />
+        <View self="center" rounded={22} overflow="hidden">
+          <ShareCard {...card} width={Math.min(width - 40, height * 0.42 * ratio)} />
         </View>
 
         {/* Real card rendered off-screen. view-shot captures at
             (dp × pixelRatio) px, so we render at 1080/pixelRatio dp to export
             an exactly 1080-wide PNG on any screen density. */}
         <RNView style={{ position: 'absolute', left: -100000, top: 0 }} pointerEvents="none">
-          <ShareCard
-            width={1080 / PixelRatio.get()}
-            ratio={ratio}
-            items={items}
-            label={label}
-            c={cardTheme}
-            cardRef={cardRef}
-            bgOn={bgOn}
-            overlay={overlay}
-          />
+          <ShareCard {...card} width={1080 / PixelRatio.get()} cardRef={cardRef} />
         </RNView>
 
-        {/* Aspect-ratio selector — full-width pills with icon + ratio. */}
-        <YStack gap="$2">
-          <Text color={c.muted} fontSize={11} letterSpacing={2} fontWeight="700">
-            {t('bookmarks.format').toUpperCase()}
-          </Text>
-          <XStack gap="$2">
+        <YStack gap={10}>
+          <SectionLabel>{t('bookmarks.format')}</SectionLabel>
+          <XStack gap={8}>
             {RATIOS.map((r) => {
-              const active = Math.abs(r.ar - ratio) < 0.001;
+              const active = r.ar === ratio;
+              const h = r.ar === 1 ? 24 : 28;
               return (
                 <YStack
                   key={r.key}
+                  role="button"
+                  aria-selected={active}
                   flex={1}
+                  height={76}
                   items="center"
-                  gap="$1"
-                  py="$2"
-                  rounded={12}
-                  bg={active ? c.accent : 'transparent'}
-                  borderWidth={1}
-                  borderColor={active ? c.accent : c.border}
+                  justify="center"
+                  gap={7}
+                  rounded={18}
+                  bg={active ? c.fill : c.bgElevated}
                   onPress={() => setRatio(r.ar)}
                   pressStyle={{ opacity: 0.7 }}
                 >
-                  <MaterialCommunityIcons name={r.icon} size={20} color={active ? c.bg : c.strong} />
-                  <Text color={active ? c.bg : c.strong} fontSize={12} fontWeight="600">
+                  <View
+                    width={Math.round(h * r.ar)}
+                    height={h}
+                    rounded={5}
+                    borderWidth={2}
+                    borderColor={active ? c.onFill : c.text}
+                  />
+                  <Text color={active ? c.onFill : c.text} fontSize={14} fontWeight="700">
                     {r.key}
                   </Text>
                 </YStack>
@@ -176,93 +172,37 @@ export function ShareScreen() {
           </XStack>
         </YStack>
 
-        {/* Card theme */}
-        <YStack gap="$2">
-          <Text color={c.muted} fontSize={11} letterSpacing={2} fontWeight="700">
-            {t('settings.theme').toUpperCase()}
-          </Text>
-          <XStack gap="$2">
-            {(['light', 'dark', 'amoled'] as ThemeMode[]).map((m) => {
-              const active = cardMode === m;
-              return (
-                <View
-                  key={m}
-                  flex={1}
-                  items="center"
-                  py="$2"
-                  rounded={12}
-                  bg={active ? c.accent : 'transparent'}
-                  borderWidth={1}
-                  borderColor={active ? c.accent : c.border}
-                  onPress={() => setCardMode(m)}
-                  pressStyle={{ opacity: 0.7 }}
-                >
-                  <Text color={active ? c.bg : c.strong} fontSize={12} fontWeight="600">
-                    {t(`settings.${m}`)}
-                  </Text>
-                </View>
-              );
-            })}
-          </XStack>
+        <YStack gap={10}>
+          <SectionLabel>{t('settings.theme')}</SectionLabel>
+          <Segmented
+            options={(['light', 'dark', 'amoled'] as ThemeMode[]).map((m) => ({ value: m, label: t(`settings.${m}`) }))}
+            value={cardMode}
+            onChange={setCardMode}
+          />
         </YStack>
 
-        {/* Card accent */}
-        <YStack gap="$2">
-          <Text color={c.muted} fontSize={11} letterSpacing={2} fontWeight="700">
-            {t('settings.accent').toUpperCase()}
-          </Text>
-          <XStack gap="$3" items="center">
-            {ACCENT_KEYS.map((k) => {
-              const color = ACCENTS[k][cardMode === 'light' ? 'light' : 'dark'].base;
-              const active = cardAccent === k;
-              return (
-                <View
-                  key={k}
-                  width={34}
-                  height={34}
-                  rounded={17}
-                  style={{ backgroundColor: color }}
-                  borderWidth={active ? 3 : 0}
-                  borderColor={c.strong}
-                  onPress={() => setCardAccent(k)}
-                  pressStyle={{ opacity: 0.7 }}
-                />
-              );
-            })}
-          </XStack>
+        <YStack gap={10}>
+          <SectionLabel>{t('settings.accent')}</SectionLabel>
+          <AccentSwatches
+            colors={ACCENT_KEYS.map((key) => ({ key, color: ACCENTS[key].bright }))}
+            value={cardAccent}
+            onChange={(key) => setCardAccent(key as AccentKey)}
+          />
         </YStack>
 
-        {/* Background image + opacity */}
-        <YStack gap="$2">
-          <Text color={c.muted} fontSize={11} letterSpacing={2} fontWeight="700">
-            {t('bookmarks.background').toUpperCase()}
-          </Text>
-          <XStack gap="$2">
-            {[false, true].map((on) => {
-              const active = bgOn === on;
-              return (
-                <View
-                  key={String(on)}
-                  flex={1}
-                  items="center"
-                  py="$2"
-                  rounded={12}
-                  bg={active ? c.accent : 'transparent'}
-                  borderWidth={1}
-                  borderColor={active ? c.accent : c.border}
-                  onPress={() => setBgOn(on)}
-                  pressStyle={{ opacity: 0.7 }}
-                >
-                  <Text color={active ? c.bg : c.strong} fontSize={12} fontWeight="600">
-                    {on ? t('bookmarks.bgImage') : t('bookmarks.bgNone')}
-                  </Text>
-                </View>
-              );
-            })}
-          </XStack>
+        <YStack gap={10}>
+          <SectionLabel>{t('bookmarks.background')}</SectionLabel>
+          <Segmented
+            options={[
+              { value: false, label: t('bookmarks.bgNone') },
+              { value: true, label: t('bookmarks.bgImage') },
+            ]}
+            value={bgOn}
+            onChange={setBgOn}
+          />
           {bgOn && (
-            <XStack items="center" gap="$3">
-              <MaterialCommunityIcons name="opacity" size={18} color={c.muted} />
+            <XStack items="center" gap={12} px={4}>
+              <MaterialCommunityIcons name="opacity" size={20} color={c.muted} />
               <View flex={1}>
                 <Slider value={overlay} onChange={setOverlay} c={c} />
               </View>
@@ -270,9 +210,9 @@ export function ShareScreen() {
           )}
         </YStack>
 
-        <YStack gap="$2" pb={insets.bottom + 8}>
-          <ShareButton icon="image-outline" label={t('bookmarks.shareImage')} onPress={shareImage} accent />
-          <ShareButton icon="text-box-outline" label={t('bookmarks.shareText')} onPress={shareTextOut} />
+        <YStack gap={10}>
+          <PillButton icon="image-outline" label={t('bookmarks.shareImage')} onPress={shareImage} />
+          <PillButton soft icon="text-box-outline" label={t('bookmarks.shareText')} onPress={shareTextOut} />
         </YStack>
       </ScrollView>
     </View>
@@ -288,21 +228,24 @@ function ShareCard({
   label,
   c,
   cardRef,
+  imageUrl,
+  attribution,
   bgOn,
-  bgUri,
   overlay,
 }: {
   width: number;
   ratio: number;
   items: { number: number; text: string }[];
   label: string;
-  c: any;
+  c: AppTheme;
   cardRef?: React.RefObject<any>;
-  bgOn?: boolean;
-  bgUri?: string;
+  imageUrl?: string;
+  attribution?: string;
+  bgOn: boolean;
   overlay: number;
 }) {
-  const pad = width * 0.066;
+  const fill = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
+  const pad = width * 0.075;
   return (
     <RNView
       ref={cardRef}
@@ -311,62 +254,65 @@ function ShareCard({
         width,
         aspectRatio: ratio,
         backgroundColor: c.bg,
-        borderWidth: 1,
-        borderColor: c.border,
-        padding: pad,
+        justifyContent: 'flex-end',
+        paddingTop: pad,
         overflow: 'hidden',
       }}
     >
       {bgOn && (
         <>
-          <RNImage
-            source={bgUri ? { uri: bgUri } : DEFAULT_HERO}
-            resizeMode="cover"
-            style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-          />
-          <RNView
-            style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: c.bg, opacity: overlay }}
-          />
+          <RNImage source={imageUrl ? { uri: imageUrl } : DEFAULT_PICTURE} resizeMode="cover" style={fill} />
+          <RNView style={{ ...fill, backgroundColor: c.bg, opacity: overlay }} />
         </>
       )}
-      <RNView style={{ width: width * 0.12, height: width * 0.006, borderRadius: 1, backgroundColor: c.accent, opacity: 0.5, alignSelf: 'center' }} />
-      <RNText
-        adjustsFontSizeToFit
-        numberOfLines={24}
-        minimumFontScale={0.15}
-        style={{
-          flex: 1,
-          color: c.text,
-          fontFamily: serif,
-          fontSize: width * 0.078,
-          textAlign: 'center',
-          textAlignVertical: 'center',
-          fontStyle: 'italic',
-          marginVertical: width * 0.033,
-        }}
-      >
-        “
-        {items.map((it, idx) => (
-          <RNText key={idx}>
-            <RNText style={{ color: c.accent, fontWeight: '700', fontStyle: 'normal' }}>
-              {superscript(it.number)}{' '}
+      <RNView style={{ flexShrink: 1, paddingHorizontal: pad, paddingBottom: pad * 0.8 }}>
+        {/* Starts above the text and grows with it, so a long passage stays
+            readable over any picture. */}
+        {bgOn && (
+          <LinearGradient
+            colors={[`${c.bg}00`, `${c.bg}cc`, c.bg]}
+            locations={[0, 0.35, 0.75]}
+            style={{ ...fill, top: -width * 0.28 }}
+          />
+        )}
+        <RNText
+          adjustsFontSizeToFit
+          numberOfLines={24}
+          minimumFontScale={0.15}
+          style={{
+            flexShrink: 1,
+            color: c.text,
+            fontFamily: FONT.serif,
+            fontSize: width * 0.07,
+            lineHeight: width * 0.098,
+          }}
+        >
+          {items.map((it, idx) => (
+            <RNText key={idx}>
+              {items.length > 1 && <RNText style={{ color: c.accent }}>{superscript(it.number)} </RNText>}
+              {it.text}
+              {idx < items.length - 1 ? ' ' : ''}
             </RNText>
-            {it.text}
-            {idx < items.length - 1 ? '  ' : ''}
+          ))}
+        </RNText>
+        <RNView style={{ flexDirection: 'row', alignItems: 'baseline', gap: pad, marginTop: width * 0.045 }}>
+          <RNText
+            numberOfLines={1}
+            style={{ flex: 1, color: c.accent, fontFamily: FONT.bold, fontSize: width * 0.044 }}
+          >
+            {label}
           </RNText>
-        ))}
-        ”
-      </RNText>
-      <RNText
-        adjustsFontSizeToFit
-        numberOfLines={1}
-        style={{ color: c.accent, fontFamily: serif, fontSize: width * 0.042, fontWeight: '600', textAlign: 'center' }}
-      >
-        — {label}
-      </RNText>
-      <RNText style={{ color: c.muted, fontSize: width * 0.028, letterSpacing: 1, textAlign: 'center', marginTop: width * 0.033 }}>
-        SAECULA
-      </RNText>
+          <RNText style={{ color: c.text, fontFamily: FONT.bold, fontSize: width * 0.044 }}>Saecula</RNText>
+        </RNView>
+        {bgOn && imageUrl && attribution ? (
+          <RNText
+            numberOfLines={1}
+            style={{ color: c.muted, fontFamily: FONT.body, fontSize: width * 0.024, marginTop: width * 0.015 }}
+          >
+            {attribution}
+          </RNText>
+        ) : null}
+      </RNView>
     </RNView>
   );
 }
@@ -397,38 +343,5 @@ function Slider({
         <RNView style={{ position: 'absolute', left: `${value * 100}%`, marginLeft: -9, width: 18, height: 18, borderRadius: 9, backgroundColor: c.accent }} />
       </RNView>
     </GestureDetector>
-  );
-}
-
-function ShareButton({
-  icon,
-  label,
-  onPress,
-  accent,
-}: {
-  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
-  label: string;
-  onPress: () => void;
-  accent?: boolean;
-}) {
-  const c = useAppTheme();
-  return (
-    <XStack
-      items="center"
-      gap="$3"
-      px="$4"
-      py="$3.5"
-      rounded={12}
-      bg={accent ? c.accent : 'transparent'}
-      borderWidth={accent ? 0 : 1}
-      borderColor={c.border}
-      onPress={onPress}
-      pressStyle={{ opacity: 0.7 }}
-    >
-      <MaterialCommunityIcons name={icon} size={20} color={accent ? c.bg : c.strong} />
-      <Text color={accent ? c.bg : c.strong} fontSize={15} fontWeight={accent ? '600' : '400'}>
-        {label}
-      </Text>
-    </XStack>
   );
 }

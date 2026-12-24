@@ -1,16 +1,17 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, FlatList } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { deleteConversation, listConversations } from '@/api/chat';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { Tino } from '@/components/Tino';
+import { IconButton, Text } from '@/components/ui';
 import type { AskStackParamList } from '@/navigation/RootTabs';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 import type { ChatConversation } from '@/types/api';
 
 type Props = NativeStackScreenProps<AskStackParamList, 'Conversations'>;
@@ -48,35 +49,22 @@ export function ConversationsScreen({ navigation }: Props) {
   };
 
   return (
-    <View flex={1} bg={c.bg} pt={insets.top + 6}>
-      <XStack items="center" px="$3" py="$2" gap="$2">
-        <MaterialCommunityIcons
-          name="chevron-left"
-          size={28}
-          color={c.strong}
-          testID="chat-history-back"
-          onPress={() => navigation.goBack()}
-        />
-        <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="700" flex={1}>
-          {t('chat.history')}
-        </Text>
-        <MaterialCommunityIcons
-          name="plus"
-          size={24}
-          color={c.accent}
-          onPress={() => navigation.navigate('Chat', {})}
-        />
-      </XStack>
-      <Separator borderColor={c.border} />
+    <View flex={1} bg={c.bg} pt={insets.top + 8}>
+      <ScreenHeader
+        title={t('chat.history')}
+        onBack={() => navigation.goBack()}
+        backTestID="chat-history-back"
+        right={<IconButton icon="plus" onPress={() => navigation.navigate('Chat', {})} />}
+      />
 
       {loading ? (
         <YStack flex={1} items="center" justify="center">
           <Spinner size="large" color={c.accent} />
         </YStack>
       ) : items.length === 0 ? (
-        <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
-          <MaterialCommunityIcons name="chat-outline" size={40} color={c.muted} />
-          <Text color={c.muted} text="center">
+        <YStack flex={1} items="center" justify="center" px="$6" gap="$4">
+          <Tino pose="talk" size={160} />
+          <Text color={c.muted} fontSize={16} text="center">
             {t('chat.emptyHistory')}
           </Text>
         </YStack>
@@ -84,25 +72,24 @@ export function ConversationsScreen({ navigation }: Props) {
         <FlatList
           data={items}
           keyExtractor={(x) => x.id}
-          ItemSeparatorComponent={() => <Separator borderColor={c.border} opacity={0.5} />}
+          contentContainerStyle={{ padding: 16, gap: 8, paddingBottom: insets.bottom + 16 }}
           renderItem={({ item }) => (
             <XStack
+              role="button"
               items="center"
-              px="$4"
-              py="$3"
-              gap="$3"
+              minH={60}
+              pl={18}
+              pr={8}
+              gap={8}
+              rounded={22}
+              bg={c.bgElevated}
               onPress={() => navigation.navigate('Chat', { conversationId: item.id })}
-              pressStyle={{ bg: c.bgElevated }}
+              pressStyle={{ opacity: 0.75 }}
             >
-              <Text color={c.strong} fontSize={15} flex={1} numberOfLines={1}>
+              <Text color={c.text} fontSize={16} fontWeight="600" flex={1} numberOfLines={1}>
                 {item.title || t('chat.newChat')}
               </Text>
-              <MaterialCommunityIcons
-                name="trash-can-outline"
-                size={20}
-                color={c.muted}
-                onPress={() => remove(item.id)}
-              />
+              <IconButton icon="trash-can-outline" tone="plain" color={c.muted} onPress={() => remove(item.id)} />
             </XStack>
           )}
         />

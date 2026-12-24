@@ -1,4 +1,3 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Clipboard from 'expo-clipboard';
@@ -6,9 +5,11 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Input, Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, YStack } from 'tamagui';
 
 import { createApiKey, fetchApiKeys, revokeApiKey } from '@/api/client';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { Card, Field, IconButton, PillButton, Text } from '@/components/ui';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
 import { useAppTheme } from '@/store/themeStore';
 import { mono } from '@/theme/colors';
@@ -89,118 +90,77 @@ export function ApiKeysScreen({ navigation }: Props) {
 
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
-      <XStack items="center" gap="$3" px="$4" py="$2">
-        <MaterialCommunityIcons
-          testID="apikeys-back"
-          name="chevron-left"
-          size={28}
-          color={c.strong}
-          onPress={() => navigation.goBack()}
-        />
-        <Text color={c.strong} fontSize={20}>
-          {t('apiKeys.title')}
+      <ScreenHeader title={t('apiKeys.title')} onBack={() => navigation.goBack()} backTestID="apikeys-back" />
+
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 32, gap: 16 }}
+      >
+        <Text color={c.muted} fontSize={16} lineHeight={23}>
+          {t('apiKeys.subtitle')}
         </Text>
-      </XStack>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
-        <YStack px="$4" pt="$2" gap="$3">
-          <Text color={c.muted} fontSize={13}>
-            {t('apiKeys.subtitle')}
+        {error ? (
+          <Text color={c.error} fontSize={15}>
+            {error}
           </Text>
+        ) : null}
 
-          {error ? (
-            <Text color="$red10" fontSize={13}>
-              {error}
+        {fresh ? (
+          <Card p={18} gap={12} borderWidth={1} borderColor={c.accent} testID="apikeys-fresh">
+            <Text color={c.text} fontSize={15} lineHeight={21}>
+              {t('apiKeys.copyOnce')}
             </Text>
-          ) : null}
-
-          {fresh ? (
-            <YStack
-              gap="$2"
-              p="$3"
-              borderWidth={1}
-              borderColor={c.accent}
-              rounded={10}
-              testID="apikeys-fresh"
-            >
-              <Text color={c.strong} fontSize={13}>
-                {t('apiKeys.copyOnce')}
-              </Text>
-              <Text color={c.strong} fontSize={12} fontFamily={mono} selectable>
-                {fresh.key}
-              </Text>
-              <XStack gap="$2">
-                <Button size="$3" onPress={copy} flex={1}>
-                  {copied ? t('apiKeys.copied') : t('apiKeys.copy')}
-                </Button>
-                <Button size="$3" chromeless onPress={() => setFresh(null)}>
-                  {t('apiKeys.done')}
-                </Button>
-              </XStack>
-            </YStack>
-          ) : null}
-
-          {naming ? (
-            <XStack gap="$2">
-              <Input
-                testID="apikeys-name"
-                flex={1}
-                size="$3"
-                value={name}
-                onChangeText={setName}
-                placeholder={t('apiKeys.namePlaceholder')}
-                maxLength={64}
-                autoFocus
-                onSubmitEditing={() => void create()}
-              />
-              <Button size="$3" onPress={() => void create()} disabled={creating}>
-                {creating ? <Spinner /> : t('apiKeys.create')}
-              </Button>
-            </XStack>
-          ) : (
-            <Button
-              testID="apikeys-new"
-              size="$3"
-              self="flex-start"
-              onPress={() => setNaming(true)}
-            >
-              {t('apiKeys.newKey')}
-            </Button>
-          )}
-
-          <Separator borderColor={c.border} />
-
-          {loading ? (
-            <Spinner />
-          ) : keys.length === 0 ? (
-            <Text color={c.muted} fontSize={13}>
-              {t('apiKeys.empty')}
+            <Text color={c.text} fontSize={14} fontFamily={mono} selectable>
+              {fresh.key}
             </Text>
-          ) : (
-            keys.map((k) => (
-              <XStack key={k.id} items="center" gap="$3" py="$2">
-                <YStack flex={1} gap="$1">
-                  <Text color={c.strong} fontSize={15}>
-                    {k.name}
-                  </Text>
-                  <Text color={c.muted} fontSize={12} fontFamily={mono}>
-                    {k.prefix}…
-                  </Text>
-                  <Text color={c.muted} fontSize={11}>
-                    {k.total_calls} {t('apiKeys.calls')}
-                    {k.total_errors > 0 ? ` · ${k.total_errors} ${t('apiKeys.errors')}` : ''}
-                  </Text>
-                </YStack>
-                <MaterialCommunityIcons
-                  name="trash-can-outline"
-                  size={22}
-                  color={c.muted}
-                  onPress={() => revoke(k)}
-                />
-              </XStack>
-            ))
-          )}
-        </YStack>
+            <PillButton label={copied ? t('apiKeys.copied') : t('apiKeys.copy')} icon="content-copy" onPress={copy} />
+            <PillButton soft label={t('apiKeys.done')} onPress={() => setFresh(null)} />
+          </Card>
+        ) : null}
+
+        {naming ? (
+          <YStack gap={12}>
+            <Field
+              testID="apikeys-name"
+              label={t('apiKeys.namePlaceholder')}
+              value={name}
+              onChangeText={setName}
+              maxLength={64}
+              autoFocus
+              onSubmitEditing={() => void create()}
+            />
+            <PillButton label={t('apiKeys.create')} busy={creating} onPress={() => void create()} />
+          </YStack>
+        ) : (
+          <PillButton testID="apikeys-new" icon="plus" label={t('apiKeys.newKey')} onPress={() => setNaming(true)} />
+        )}
+
+        {loading ? (
+          <Spinner color={c.accent} />
+        ) : keys.length === 0 ? (
+          <Text color={c.muted} fontSize={16}>
+            {t('apiKeys.empty')}
+          </Text>
+        ) : (
+          keys.map((k) => (
+            <Card key={k.id} flexDirection="row" items="center" pl={18} pr={8} py={14}>
+              <YStack flex={1} gap={3}>
+                <Text color={c.text} fontSize={17} fontWeight="700">
+                  {k.name}
+                </Text>
+                <Text color={c.muted} fontSize={14} fontFamily={mono}>
+                  {k.prefix}…
+                </Text>
+                <Text color={c.muted} fontSize={14}>
+                  {k.total_calls} {t('apiKeys.calls')}
+                  {k.total_errors > 0 ? `, ${k.total_errors} ${t('apiKeys.errors')}` : ''}
+                </Text>
+              </YStack>
+              <IconButton icon="trash-can-outline" tone="plain" color={c.muted} onPress={() => revoke(k)} />
+            </Card>
+          ))
+        )}
       </ScrollView>
     </View>
   );

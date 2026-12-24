@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, BackHandler, Image, ScrollView, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
+import { Alert, BackHandler, Image, Modal, ScrollView, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   interpolate,
@@ -11,20 +11,20 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { fetchRelated } from '@/api/client';
+import { Card, Chevron, IconButton, ListRow, PillButton, Text, TextLink, type IconName } from '@/components/ui';
 import { groupLabel } from '@/lib/verseRange';
+import { verseProse } from '@/lib/verseText';
 import { navigationRef } from '@/navigation/ref';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useReaderStore } from '@/store/readerStore';
 import { selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
+import { FONT, serif } from '@/theme/colors';
 import type { RelatedNeighbor, SavedVerse } from '@/types/api';
-
-type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
 const KIND_ICON: Record<string, IconName> = {
   Saint: 'account',
@@ -35,7 +35,9 @@ const KIND_ICON: Record<string, IconName> = {
 };
 
 const HIGHLIGHT_COLORS = ['#F5D063', '#E88B8B', '#7BAFD4', '#8BC68B', '#B39DDB'];
-const MINI_HEIGHT = 176;
+const MINI_HEIGHT = 258;
+// The closed sheet floats a little off the edges; open, it reaches them.
+const MINI_MARGIN = 8;
 
 export function SelectionSheet() {
   const insets = useSafeAreaInsets();
@@ -53,6 +55,7 @@ export function SelectionSheet() {
   const [tab, setTab] = useState<'saved' | 'related'>('saved');
   const [noteMode, setNoteMode] = useState(false);
   const [noteText, setNoteText] = useState('');
+  const noteInput = useRef<TextInput>(null);
 
   // Related tab: graph neighbors of the (first) selected entity, minus the
   // adjacent-verse FOLLOWS noise. Fetched lazily when the tab is opened.
@@ -110,7 +113,6 @@ export function SelectionSheet() {
   const snapTo = (toExpanded: boolean) => {
     progress.value = withTiming(toExpanded ? 1 : 0, { duration: 220 });
     setExpanded(toExpanded);
-    if (!toExpanded) setNoteMode(false);
   };
 
   // Drag anywhere on the sheet to grow/shrink it.
@@ -122,7 +124,12 @@ export function SelectionSheet() {
     });
 
   const panelStyle = useAnimatedStyle(() => ({
-    height: interpolate(progress.value, [0, 1], [MINI_HEIGHT + insets.bottom, expandedHeight]),
+    height: interpolate(progress.value, [0, 1], [MINI_HEIGHT, expandedHeight]),
+    bottom: interpolate(progress.value, [0, 1], [MINI_MARGIN + insets.bottom, 0]),
+    left: interpolate(progress.value, [0, 1], [MINI_MARGIN, 0]),
+    right: interpolate(progress.value, [0, 1], [MINI_MARGIN, 0]),
+    borderBottomLeftRadius: interpolate(progress.value, [0, 1], [30, 0]),
+    borderBottomRightRadius: interpolate(progress.value, [0, 1], [30, 0]),
   }));
   const scrimStyle = useAnimatedStyle(() => ({ opacity: interpolate(progress.value, [0, 1], [0, 0.55]) }));
 
@@ -199,258 +206,244 @@ export function SelectionSheet() {
   };
 
   return (
-    <>
-      <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+    <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+      <Animated.View
+        style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, scrimStyle]}
+        pointerEvents={expanded ? 'auto' : 'none'}
+        onTouchEnd={expanded ? () => snapTo(false) : undefined}
+      />
+
+      <GestureDetector gesture={pan}>
         <Animated.View
-          style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, scrimStyle]}
-          pointerEvents={expanded ? 'auto' : 'none'}
-          onTouchEnd={expanded ? () => snapTo(false) : undefined}
-        />
+          style={[
+            {
+              position: 'absolute',
+              overflow: 'hidden',
+              backgroundColor: c.sheet,
+              borderTopLeftRadius: 30,
+              borderTopRightRadius: 30,
+              borderWidth: 1,
+              borderColor: c.border,
+              paddingTop: 12,
+              paddingHorizontal: 14,
+              gap: 10,
+            },
+            panelStyle,
+          ]}
+        >
+          <XStack items="center" pl={6} gap={12}>
+            <Text color={c.text} fontSize={20} fontWeight="700" flex={1} numberOfLines={1}>
+              {label}
+            </Text>
+            <View px={6}>
+              <TextLink label={t('common.cancel')} onPress={onCancel} />
+            </View>
+          </XStack>
 
-        <GestureDetector gesture={pan}>
-          <Animated.View
-            style={[
-              {
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: c.bgElevated,
-                borderTopLeftRadius: 24,
-                borderTopRightRadius: 24,
-                borderWidth: 1,
-                borderColor: c.border,
-              },
-              panelStyle,
-            ]}
-          >
-            {/* Header: range · cancel */}
-            <XStack items="center" px="$4" pt="$3" pb="$2" gap="$2">
-              <Text color={c.strong} fontSize={15} fontWeight="700" flex={1} numberOfLines={1}>
-                {label}
-              </Text>
-              <XStack
-                px="$3"
-                py="$1.5"
-                rounded={10}
-                bg={c.chip}
-                onPress={onCancel}
+          {/* Highlight: colours speak for themselves. */}
+          <XStack justify="space-between" items="center" px={16} height={68} rounded={22} bg={c.bgElevated}>
+            {HIGHLIGHT_COLORS.map((hc) => (
+              <View
+                key={hc}
+                role="button"
+                width={44}
+                height={44}
+                rounded={22}
+                style={{ backgroundColor: hc }}
+                onPress={() => applyHighlight(hc)}
                 pressStyle={{ opacity: 0.7 }}
-              >
-                <Text color={c.muted} fontSize={13} fontWeight="600">
-                  {t('common.cancel')}
-                </Text>
-              </XStack>
-            </XStack>
+              />
+            ))}
+          </XStack>
 
-            {expanded ? (
-              <YStack flex={1}>
-                <XStack px="$4" pt="$2" gap="$5">
-                  {(['saved', 'related'] as const).map((k) => (
-                    <YStack key={k} onPress={() => setTab(k)} pb="$2" gap="$1">
-                      <Text
-                        color={tab === k ? c.strong : c.muted}
-                        fontSize={15}
-                        fontWeight={tab === k ? '700' : '400'}
-                      >
-                        {k === 'saved' ? t('bookmarks.title') : t('bookmarks.related')}
-                      </Text>
-                      <View height={2} rounded={1} bg={tab === k ? c.accent : 'transparent'} />
-                    </YStack>
-                  ))}
-                </XStack>
-                <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24 }}>
-                  {tab === 'related' ? (
-                    related === null ? (
-                      <Spinner mt="$6" color={c.accent} />
-                    ) : related.length === 0 ? (
-                      <Text color={c.muted} fontSize={14} text="center" mt="$6">
-                        {t('bookmarks.relatedEmpty')}
-                      </Text>
-                    ) : (
-                      <YStack gap="$2">
-                        {related.map((n) => {
-                          const tappable = isTappable(n.kind);
-                          return (
-                            <XStack
-                              key={`${n.relation}-${n.id}`}
-                              items="center"
-                              gap="$3"
-                              p="$3"
-                              rounded="$8"
-                              bg={c.bgElevated}
-                              borderWidth={1}
-                              borderColor={c.border}
-                              onPress={tappable ? () => openNeighbor(n) : undefined}
-                              pressStyle={tappable ? { opacity: 0.7 } : undefined}
-                            >
-                              {n.kind === 'Saint' && n.image_url ? (
-                                <Image
-                                  source={{ uri: n.image_url }}
-                                  style={{ width: 32, height: 32, borderRadius: 16 }}
-                                />
-                              ) : (
-                                <MaterialCommunityIcons
-                                  name={KIND_ICON[n.kind] ?? 'link-variant'}
-                                  size={22}
-                                  color={c.accentDim}
-                                />
-                              )}
-                              <Text flex={1} color={c.strong} fontSize={14} numberOfLines={1}>
-                                {n.label}
-                              </Text>
-                              {tappable && (
-                                <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} />
-                              )}
-                            </XStack>
-                          );
-                        })}
-                      </YStack>
-                    )
-                  ) : savedEntries.length === 0 ? (
-                    <Text color={c.muted} fontSize={14} text="center" mt="$6">
-                      {t('bookmarks.empty')}
+          <XStack gap={8}>
+            <View flex={1}>
+              <PillButton
+                soft
+                icon="note-text-outline"
+                label={t('bookmarks.note')}
+                onPress={() => {
+                  setNoteText('');
+                  setNoteMode(true);
+                }}
+              />
+            </View>
+            <View flex={1}>
+              <PillButton
+                soft
+                icon="share-variant-outline"
+                label={t('bookmarks.share')}
+                onPress={() => {
+                  // Set before navigating so the reader's blur handler
+                  // doesn't clear the selection out from under the page.
+                  setSharing(true);
+                  navigationRef.navigate('Share');
+                }}
+              />
+            </View>
+          </XStack>
+
+          {!expanded ? (
+            <TextLink
+              quiet
+              label={t('bookmarks.seeRelated')}
+              onPress={() => {
+                setTab('related');
+                snapTo(true);
+              }}
+            />
+          ) : (
+            <YStack flex={1}>
+              <XStack px={6} gap={24}>
+                {(['saved', 'related'] as const).map((k) => (
+                  <YStack
+                    key={k}
+                    role="tab"
+                    aria-selected={tab === k}
+                    height={44}
+                    justify="flex-end"
+                    gap={7}
+                    onPress={() => setTab(k)}
+                  >
+                    <Text color={tab === k ? c.text : c.muted} fontSize={16} fontWeight={tab === k ? '700' : '600'}>
+                      {k === 'saved' ? t('bookmarks.title') : t('bookmarks.related')}
+                    </Text>
+                    <View height={3} rounded={2} bg={tab === k ? c.accent : 'transparent'} />
+                  </YStack>
+                ))}
+              </XStack>
+              <ScrollView contentContainerStyle={{ paddingTop: 12, paddingBottom: insets.bottom + 24 }}>
+                {tab === 'related' ? (
+                  related === null ? (
+                    <Spinner mt="$6" color={c.accent} />
+                  ) : related.length === 0 ? (
+                    <Text color={c.muted} fontSize={16} text="center" mt="$6">
+                      {t('bookmarks.relatedEmpty')}
                     </Text>
                   ) : (
-                    savedEntries.map((e) => <SavedRow key={e.key} rows={e.rows} />)
-                  )}
-                </ScrollView>
-              </YStack>
-            ) : noteMode ? (
-              <YStack px="$4" pt="$1" gap="$3">
-                <TextInput
-                  value={noteText}
-                  onChangeText={setNoteText}
-                  placeholder={t('bookmarks.noteForSelectedPlaceholder')}
-                  placeholderTextColor={c.muted}
-                  multiline
-                  autoFocus
-                  style={{
-                    color: c.text,
-                    backgroundColor: c.bg,
-                    borderRadius: 10,
-                    borderWidth: 1,
-                    borderColor: c.border,
-                    paddingHorizontal: 14,
-                    paddingVertical: 10,
-                    fontSize: 15,
-                    minHeight: 60,
-                    textAlignVertical: 'top',
-                  }}
-                />
-                <XStack gap="$2" justify="flex-end">
-                  <XStack px="$4" py="$2" rounded={10} bg={c.chip} onPress={() => setNoteMode(false)} pressStyle={{ opacity: 0.7 }}>
-                    <Text color={c.strong} fontSize={14}>{t('common.cancel')}</Text>
-                  </XStack>
-                  <XStack px="$4" py="$2" rounded={10} bg={c.accent} onPress={applyNote} pressStyle={{ opacity: 0.7 }}>
-                    <Text color={c.bg} fontSize={14} fontWeight="600">{t('bookmarks.saveNote')}</Text>
-                  </XStack>
-                </XStack>
-              </YStack>
-            ) : (
-              <YStack flex={1}>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingHorizontal: 16, gap: 10, alignItems: 'center' }}
-                >
-                  {/* Highlight: colours speak for themselves. */}
-                  <XStack items="center" gap="$2.5" px="$3" height={72} rounded={16} bg={c.bg} borderWidth={1} borderColor={c.border}>
-                    {HIGHLIGHT_COLORS.map((hc) => (
-                      <View
-                        key={hc}
-                        width={30}
-                        height={30}
-                        rounded={15}
-                        style={{ backgroundColor: hc }}
-                        onPress={() => applyHighlight(hc)}
-                        pressStyle={{ opacity: 0.7 }}
-                      />
-                    ))}
-                  </XStack>
-
-                  <VButton icon="note-text-outline" label={t('bookmarks.note')} onPress={() => { setNoteText(''); setNoteMode(true); }} />
-                  <VButton
-                    icon="share-variant-outline"
-                    label={t('bookmarks.share')}
-                    onPress={() => {
-                      // Set before navigating so the reader's blur handler
-                      // doesn't clear the selection out from under the page.
-                      setSharing(true);
-                      navigationRef.navigate('Share');
-                    }}
-                  />
-                </ScrollView>
-
-                {/* Drag-up hint (kept above the Android nav bar). */}
-                <XStack items="center" justify="center" gap="$1" pt="$2" pb={insets.bottom + 4}>
-                  <MaterialCommunityIcons name="chevron-up" size={16} color={c.muted} />
-                  <Text color={c.muted} fontSize={12}>
-                    {t('bookmarks.dragMore')}
+                    <Card>
+                      {related.map((n, i) => (
+                        <ListRow
+                          key={`${n.relation}-${n.id}`}
+                          first={i === 0}
+                          title={n.label}
+                          icon={KIND_ICON[n.kind] ?? 'link-variant'}
+                          left={
+                            n.kind === 'Saint' && n.image_url ? (
+                              <Image
+                                source={{ uri: n.image_url }}
+                                style={{ width: 36, height: 36, borderRadius: 18 }}
+                              />
+                            ) : undefined
+                          }
+                          right={isTappable(n.kind) ? <Chevron /> : undefined}
+                          onPress={isTappable(n.kind) ? () => openNeighbor(n) : undefined}
+                        />
+                      ))}
+                    </Card>
+                  )
+                ) : savedEntries.length === 0 ? (
+                  <Text color={c.muted} fontSize={16} lineHeight={23} text="center" mt="$6">
+                    {t('bookmarks.empty')}
                   </Text>
-                </XStack>
-              </YStack>
-            )}
-          </Animated.View>
-        </GestureDetector>
-      </View>
-    </>
+                ) : (
+                  <Card>
+                    {savedEntries.map((e, i) => (
+                      <SavedRow key={e.key} rows={e.rows} first={i === 0} />
+                    ))}
+                  </Card>
+                )}
+              </ScrollView>
+            </YStack>
+          )}
+        </Animated.View>
+      </GestureDetector>
+
+      {/* The note opens at the top of the screen, clear of the keyboard. */}
+      <Modal
+        visible={noteMode}
+        transparent
+        statusBarTranslucent
+        animationType="fade"
+        onRequestClose={() => setNoteMode(false)}
+        // autoFocus does not raise the keyboard inside an Android modal.
+        onShow={() => noteInput.current?.focus()}
+      >
+        <View flex={1} bg={c.scrim} px={8} pt={insets.top + 16} onPress={() => setNoteMode(false)}>
+          <YStack
+            bg={c.sheet}
+            rounded={30}
+            borderWidth={1}
+            borderColor={c.border}
+            p={16}
+            gap={14}
+            onPress={(e) => e.stopPropagation()}
+          >
+            <XStack items="center">
+              <Text flex={1} color={c.text} fontSize={20} fontWeight="700">
+                {t('bookmarks.note')}
+              </Text>
+              <IconButton icon="close" tone="raised" onPress={() => setNoteMode(false)} />
+            </XStack>
+            <Text color={c.muted} fontFamily={serif} fontSize={17} lineHeight={25} numberOfLines={4}>
+              {items.map((i) => i.text).join(' ')}
+            </Text>
+            <TextInput
+              ref={noteInput}
+              value={noteText}
+              onChangeText={setNoteText}
+              accessibilityLabel={t('bookmarks.note')}
+              placeholder={t(items.length > 1 ? 'bookmarks.noteForSelectedPlaceholder' : 'bookmarks.notePlaceholder')}
+              placeholderTextColor={c.muted}
+              selectionColor={c.accent}
+              multiline
+              style={{
+                color: c.text,
+                backgroundColor: c.bgElevated,
+                borderRadius: 18,
+                borderWidth: 1,
+                borderColor: c.accent,
+                paddingHorizontal: 18,
+                paddingVertical: 14,
+                fontFamily: FONT.body,
+                fontSize: 17,
+                lineHeight: 25,
+                height: 150,
+                textAlignVertical: 'top',
+              }}
+            />
+            <PillButton label={t('bookmarks.saveNote')} onPress={applyNote} />
+          </YStack>
+        </View>
+      </Modal>
+    </View>
   );
 }
 
-function VButton({
-  icon,
-  label,
-  onPress,
-}: {
-  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
-  label: string;
-  onPress: () => void;
-}) {
-  const c = useAppTheme();
-  return (
-    <YStack
-      items="center"
-      justify="center"
-      gap="$1.5"
-      width={84}
-      height={72}
-      rounded={16}
-      bg={c.bg}
-      borderWidth={1}
-      borderColor={c.border}
-      onPress={onPress}
-      pressStyle={{ opacity: 0.7 }}
-    >
-      <MaterialCommunityIcons name={icon} size={24} color={c.accent} />
-      <Text color={c.strong} fontSize={12}>{label}</Text>
-    </YStack>
-  );
-}
-
-function SavedRow({ rows }: { rows: SavedVerse[] }) {
+function SavedRow({ rows, first }: { rows: SavedVerse[]; first: boolean }) {
   const c = useAppTheme();
   const isGroup = rows.length > 1;
   const color = rows.find((r) => r.highlight_color)?.highlight_color ?? null;
   const note = rows.find((r) => r.note)?.note ?? null;
   const label = isGroup ? groupLabel(rows) : rows[0].reference || rows[0].entity_id;
-  const text = rows.map((r) => r.verse_text).join(' ');
   return (
-    <YStack py="$2" gap="$1">
-      <XStack items="center" gap="$2">
-        {color && <View width={9} height={9} rounded={5} style={{ backgroundColor: color }} />}
-        <Text color={c.accent} fontSize={12} fontWeight="600" flex={1} numberOfLines={1}>
+    <YStack px={18} py={14} gap={6} borderTopWidth={first ? 0 : 1} borderTopColor={c.border}>
+      <XStack items="center" gap={10}>
+        {color && <View width={12} height={12} rounded={6} style={{ backgroundColor: color }} />}
+        <Text color={c.muted} fontSize={15} fontWeight="600" flex={1} numberOfLines={1}>
           {label}
         </Text>
-        {isGroup && <MaterialCommunityIcons name="bookmark-multiple-outline" size={13} color={c.muted} />}
       </XStack>
-      <Text color={c.text} fontFamily={serif} fontSize={14} numberOfLines={3}>
-        {text}
+      <Text color={c.text} fontFamily={serif} fontSize={17} lineHeight={25} numberOfLines={3}>
+        {verseProse(rows.map((r) => r.verse_text).join(' '))}
       </Text>
       {note && (
-        <Text color={c.accentDim} fontSize={12} fontStyle="italic" numberOfLines={2}>
-          {note}
-        </Text>
+        <XStack gap={8} items="center">
+          <MaterialCommunityIcons name="note-text-outline" size={16} color={c.muted} />
+          <Text color={c.muted} fontSize={15} flex={1} numberOfLines={2}>
+            {note}
+          </Text>
+        </XStack>
       )}
     </YStack>
   );

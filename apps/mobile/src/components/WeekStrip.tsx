@@ -1,5 +1,8 @@
-import { Text, View, XStack, YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 
+import { StreakDay } from '@/components/Tino';
+import { Text } from '@/components/ui';
+import { weekdayInitials } from '@/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -20,64 +23,28 @@ export function mondayOf(d: Date): Date {
   return copy;
 }
 
-// The current week, Monday → Sunday: a done day is a filled accent circle,
-// today gets a ring, future days are muted.
+// The current week, Monday → Sunday.
 export function WeekStrip({ done }: { done: Set<string> }) {
   const c = useAppTheme();
   const language = useLanguageStore((s) => s.language);
-  const locale = LOCALES[language] ?? 'en-US';
-
-  const today = new Date();
-  const todayISO = localISO(today);
-  const monday = mondayOf(today);
-
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
-    const iso = localISO(d);
-    let label = ['L', 'M', 'X', 'J', 'V', 'S', 'D'][i];
-    try {
-      label = d.toLocaleDateString(locale, { weekday: 'narrow' }).toUpperCase();
-    } catch {
-      // keep fallback
-    }
-    return {
-      iso,
-      label,
-      dayNum: d.getDate(),
-      done: done.has(iso),
-      isToday: iso === todayISO,
-      future: iso > todayISO,
-    };
-  });
+  const today = localISO(new Date());
+  const monday = mondayOf(new Date());
 
   return (
     <XStack justify="space-between" width="100%">
-      {week.map((d) => (
-        <YStack key={d.iso} items="center" gap="$2" flex={1}>
-          <Text color={c.muted} fontSize={11} fontWeight="700">
-            {d.label}
-          </Text>
-          <View
-            width={34}
-            height={34}
-            rounded={17}
-            items="center"
-            justify="center"
-            bg={d.done ? c.accent : 'transparent'}
-            borderWidth={d.isToday && !d.done ? 2 : 0}
-            borderColor={c.accent}
-          >
-            <Text
-              color={d.done ? c.bg : d.future ? c.muted : c.text}
-              fontSize={14}
-              fontWeight={d.done || d.isToday ? '700' : '400'}
-            >
-              {d.dayNum}
+      {weekdayInitials(LOCALES[language] ?? 'en-US').map((label, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const iso = localISO(d);
+        return (
+          <YStack key={iso} items="center" gap="$2" flex={1}>
+            <Text color={c.muted} fontSize={13} fontWeight="600">
+              {label}
             </Text>
-          </View>
-        </YStack>
-      ))}
+            <StreakDay day={d.getDate()} done={done.has(iso)} today={iso === today} size={42} />
+          </YStack>
+        );
+      })}
     </XStack>
   );
 }

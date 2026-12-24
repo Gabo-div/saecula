@@ -94,8 +94,10 @@ const la: typeof en = {
     begin: 'Incipe',
     finished: 'Oratio completa',
     again: 'Iterum orare',
+    done: 'Factum',
   },
   reader: {
+    search: 'Quaerere',
     accessibility: 'Accessibilitas',
     fontSize: 'Magnitudo litterarum',
     searchPlaceholder: 'Quaerere…',
@@ -282,7 +284,7 @@ const la: typeof en = {
     note: 'Nota',
     related: 'Relata',
     relatedEmpty: 'Nihil relatum adhuc.',
-    dragMore: 'Deduc sursum ut plura videas',
+    seeRelated: 'Relata videre',
     format: 'Forma',
   },
 };

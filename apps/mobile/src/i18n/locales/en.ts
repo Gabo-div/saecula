@@ -93,8 +93,10 @@ const en: Translations = {
     begin: 'Begin',
     finished: 'Prayer complete',
     again: 'Pray again',
+    done: 'Done',
   },
   reader: {
+    search: 'Search',
     accessibility: 'Accessibility',
     fontSize: 'Font size',
     searchPlaceholder: 'Search…',
@@ -281,7 +283,7 @@ const en: Translations = {
     note: 'Note',
     related: 'Related',
     relatedEmpty: 'Nothing related yet.',
-    dragMore: 'Swipe up for more',
+    seeRelated: 'See related',
     format: 'Format',
   },
 };
@@ -360,8 +362,10 @@ export interface Translations {
     begin: string;
     finished: string;
     again: string;
+    done: string;
   };
   reader: {
+    search: string;
     accessibility: string;
     fontSize: string;
     searchPlaceholder: string;
@@ -544,7 +548,7 @@ export interface Translations {
     note: string;
     related: string;
     relatedEmpty: string;
-    dragMore: string;
+    seeRelated: string;
     format: string;
   };
 }

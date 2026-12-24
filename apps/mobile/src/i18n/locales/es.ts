@@ -93,8 +93,10 @@ const es: typeof en = {
     begin: 'Comenzar',
     finished: 'Oración completa',
     again: 'Rezar de nuevo',
+    done: 'Listo',
   },
   reader: {
+    search: 'Buscar',
     accessibility: 'Accesibilidad',
     fontSize: 'Tamaño de fuente',
     searchPlaceholder: 'Buscar…',
@@ -281,7 +283,7 @@ const es: typeof en = {
     note: 'Nota',
     related: 'Relacionados',
     relatedEmpty: 'Nada relacionado por ahora.',
-    dragMore: 'Desliza para ver más',
+    seeRelated: 'Ver relacionados',
     format: 'Formato',
   },
 };

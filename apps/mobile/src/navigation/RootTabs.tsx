@@ -4,7 +4,9 @@ import { getFocusedRouteNameFromRoute, type NavigatorScreenParams } from '@react
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Text } from 'react-native';
 
+import { useTabBarStyle } from '@/navigation/tabBarStyle';
 import { BibleScreen } from '@/screens/BibleScreen';
 import { CalendarHubScreen } from '@/screens/CalendarHubScreen';
 import { CatechismScreen } from '@/screens/CatechismScreen';
@@ -29,6 +31,7 @@ import { ShareScreen } from '@/screens/ShareScreen';
 import { SelectionSheet } from '@/components/SelectionSheet';
 import { StreakCelebration } from '@/components/StreakCelebration';
 import { useAppTheme } from '@/store/themeStore';
+import { FONT } from '@/theme/colors';
 
 export type RootTabParamList = {
   Home: undefined;
@@ -93,15 +96,17 @@ type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 const TAB_ICONS: Record<keyof RootTabParamList, IconName> = {
   Home: 'home-variant-outline',
   Bible: 'book-cross',
-  Catechism: 'book-education-outline',
+  Catechism: 'book-open-outline',
   Explore: 'compass-outline',
-  Calendar: 'calendar-month-outline',
+  Calendar: 'calendar-blank-outline',
   Prayers: 'hands-pray',
   Ask: 'star-four-points-outline',
   Profile: 'account-circle-outline',
   Streak: 'fire',
   Share: 'share-variant-outline',
 };
+
+const HIDDEN_TABS: (keyof RootTabParamList)[] = ['Prayers', 'Ask', 'Profile', 'Streak'];
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 const CalendarStack = createNativeStackNavigator<CalendarStackParamList>();
@@ -183,7 +188,8 @@ export function RootTabs() {
   const { t } = useTranslation();
   const c = useAppTheme();
 
-  const tabBarStyle = { backgroundColor: c.bg, borderTopColor: c.border, borderTopWidth: 1 };
+  const tabBarStyle = useTabBarStyle();
+  const tabBarLabelStyle = { alignSelf: 'stretch', textAlign: 'center', fontFamily: FONT.bold, fontSize: 11 } as const;
 
   return (
     <>
@@ -194,7 +200,7 @@ export function RootTabs() {
           tabBarActiveTintColor: c.accent,
           tabBarInactiveTintColor: c.muted,
           tabBarStyle,
-          tabBarLabelStyle: { fontSize: 11 },
+          tabBarLabelStyle,
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name={TAB_ICONS[route.name]} size={size} color={color} />
           ),
@@ -203,7 +209,25 @@ export function RootTabs() {
         <Tab.Screen
           name="Home"
           component={HomeScreen}
-          options={{ tabBarLabel: t('tabs.home'), tabBarButtonTestID: 'tab-home' }}
+          options={({ navigation }) => {
+            // Prayers, chat, profile and streak have no tab: they open from
+            // Home, so Home stays lit while one of them is up.
+            // The bar takes its inactive colour from the focused tab alone, so
+            // the icon and label carry their own.
+            const { routes, index } = navigation.getState();
+            const inside = HIDDEN_TABS.includes(routes[index].name);
+            return {
+              tabBarButtonTestID: 'tab-home',
+              tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons name={TAB_ICONS.Home} size={size} color={inside ? c.accent : color} />
+              ),
+              tabBarLabel: ({ color }) => (
+                <Text numberOfLines={1} style={[tabBarLabelStyle, { color: inside ? c.accent : color }]}>
+                  {t('tabs.home')}
+                </Text>
+              ),
+            };
+          }}
         />
         <Tab.Screen
           name="Bible"
@@ -237,7 +261,7 @@ export function RootTabs() {
               tabBarStyle:
                 focused === 'GuidedPrayer'
                   ? { display: 'none' }
-                  : { backgroundColor: c.bg, borderTopColor: c.border, borderTopWidth: 1 },
+                  : tabBarStyle,
             };
           }}
         />

@@ -1,4 +1,8 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import { fetchBackground, fetchCalendarDay, fetchDailyVerse } from '@/api/client';
+import { useLanguageStore } from '@/store/languageStore';
+import { useReaderStore } from '@/store/readerStore';
 import { dayImage, useDayStore } from './dayStore';
 
 jest.mock('@/api/client', () => ({
@@ -46,4 +50,60 @@ it('ignores a slow answer that a newer load has replaced', async () => {
   answerFirst({ ...verse, reference: 'yesterday' });
   await first;
   expect(useDayStore.getState().verse?.reference).toBe('Lucas 2, 11');
+});
+
+describe('what the phone keeps', () => {
+  const asked = () => (fetchDailyVerse as jest.Mock).mock.calls.length;
+
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date(2026, 11, 24, 8), doNotFake: ['nextTick', 'setImmediate'] });
+    useLanguageStore.setState({ language: 'es' });
+    useReaderStore.setState({ translationId: '' });
+  });
+  afterEach(() => jest.useRealTimers());
+
+  it('asks once for a day that is complete', async () => {
+    await useDayStore.getState().loadOnce();
+    await useDayStore.getState().loadOnce();
+    expect(asked()).toBe(1);
+  });
+
+  it('asks again for another day, language or translation', async () => {
+    await useDayStore.getState().loadOnce();
+    jest.setSystemTime(new Date(2026, 11, 25, 8));
+    await useDayStore.getState().loadOnce();
+    expect(asked()).toBe(2);
+    useLanguageStore.setState({ language: 'la' });
+    await useDayStore.getState().loadOnce();
+    expect(asked()).toBe(3);
+    useReaderStore.setState({ translationId: 'vulgate' });
+    await useDayStore.getState().loadOnce();
+    expect(asked()).toBe(4);
+  });
+
+  it('asks again when something was missing', async () => {
+    (fetchBackground as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+    await useDayStore.getState().loadOnce();
+    await useDayStore.getState().loadOnce();
+    expect(asked()).toBe(2);
+  });
+
+  it('opens with the day it had', async () => {
+    await useDayStore.getState().load();
+    const saved = await AsyncStorage.getItem('saecula-day');
+    useDayStore.setState({ verse: null, calendar: null, background: null });
+    await AsyncStorage.setItem('saecula-day', saved!);
+    await useDayStore.persist.rehydrate();
+    expect(useDayStore.getState()).toMatchObject({ verse, calendar, background, loading: false });
+  });
+
+  it('forgets yesterday', async () => {
+    await useDayStore.getState().load();
+    const saved = await AsyncStorage.getItem('saecula-day');
+    useDayStore.setState({ verse: null, calendar: null, background: null });
+    await AsyncStorage.setItem('saecula-day', saved!);
+    jest.setSystemTime(new Date(2026, 11, 25, 8));
+    await useDayStore.persist.rehydrate();
+    expect(useDayStore.getState()).toMatchObject({ verse: null, calendar: null, background: null });
+  });
 });

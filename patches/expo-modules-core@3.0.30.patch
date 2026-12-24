@@ -1,0 +1,48 @@
+diff --git a/src/NativeViewManagerAdapter.native.tsx b/src/NativeViewManagerAdapter.native.tsx
+index 61646f88b3db681a301da4e851cc3eacafb65ad8..1199aad0c5faf7cba903af62d5e5b1d4bb1da846 100644
+--- a/src/NativeViewManagerAdapter.native.tsx
++++ b/src/NativeViewManagerAdapter.native.tsx
+@@ -104,15 +104,16 @@ export function requireNativeViewManager<P>(
+   moduleName: string,
+   viewName?: string
+ ): ComponentType<P> {
+-  const { viewManagersMetadata } = NativeModules.NativeUnimoduleProxy;
++  // Reading the metadata builds every view manager of the app while JavaScript waits.
++  if (__DEV__) {
++    const { viewManagersMetadata } = NativeModules.NativeUnimoduleProxy;
+ 
+-  const viewManagerConfig = viewManagersMetadata?.[moduleName];
+-
+-  if (__DEV__ && !viewManagerConfig) {
+-    const exportedViewManagerNames = Object.keys(viewManagersMetadata).join(', ');
+-    console.warn(
+-      `The native view manager for module(${moduleName}) ${viewName ? ` required by name (${viewName})` : ''}) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [${exportedViewManagerNames}].`
+-    );
++    if (!viewManagersMetadata?.[moduleName]) {
++      const exportedViewManagerNames = Object.keys(viewManagersMetadata).join(', ');
++      console.warn(
++        `The native view manager for module(${moduleName}) ${viewName ? ` required by name (${viewName})` : ''}) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [${exportedViewManagerNames}].`
++      );
++    }
+   }
+ 
+   const ReactNativeComponent = requireCachedNativeComponent(moduleName, viewName);
+diff --git a/src/sweet/setUpJsLogger.fx.ts b/src/sweet/setUpJsLogger.fx.ts
+index 58faf738badb67ad0520c386d21655014347801a..3d67947203bd027fec819beff9bc1ae8f16372c5 100644
+--- a/src/sweet/setUpJsLogger.fx.ts
++++ b/src/sweet/setUpJsLogger.fx.ts
+@@ -1,4 +1,3 @@
+-import NativeJSLogger from './NativeJSLogger';
+ import Platform from '../Platform';
+ import { CodedError } from '../errors/CodedError';
+ 
+@@ -7,6 +6,9 @@ type LogListener = {
+   eventName: string;
+ };
+ 
++// Looking for the logger in production loads the legacy modules proxy for nothing.
++const NativeJSLogger = __DEV__ ? require('./NativeJSLogger').default : null;
++
+ if (__DEV__ && (Platform.OS === 'android' || Platform.OS === 'ios') && NativeJSLogger) {
+   const onNewException: LogListener = {
+     eventName: 'ExpoModulesCoreJSLogger.onNewError',

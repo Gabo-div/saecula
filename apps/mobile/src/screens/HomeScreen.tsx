@@ -139,7 +139,7 @@ export function HomeScreen({ navigation }: Props) {
   const setLocation = useReaderStore((s) => s.setLocation);
   const streakCurrent = useStreakStore((s) => s.current);
   const [streakOpen, setStreakOpen] = useState(false);
-  const { verse: daily, calendar, loading, load } = useDayStore();
+  const { verse: daily, calendar, loading, load, loadOnce } = useDayStore();
   const today = useToday();
 
   useEffect(() => {
@@ -147,8 +147,8 @@ export function HomeScreen({ navigation }: Props) {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load, language, today]);
+    void loadOnce();
+  }, [loadOnce, language, today]);
 
   const [carouselIndex, setCarouselIndex] = useState(0);
   const { width: winWidth } = useWindowDimensions();

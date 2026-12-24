@@ -15,13 +15,17 @@ import { RootTabs } from '@/navigation/RootTabs';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/OnboardingScreen';
 import { useAuthStore } from '@/store/authStore';
+import { useDayStore } from '@/store/dayStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useOnboardingStore } from '@/store/onboardingStore';
+import { useReaderStore } from '@/store/readerStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { FONT_FILES } from '@/theme/fonts';
 
 void SplashScreen.preventAutoHideAsync();
+// Home shows them, and what the stores keep on the phone is read in one go.
+void [useDayStore, useStreakStore, useReaderStore];
 
 // What someone who is not signed in sees.
 function Welcome() {

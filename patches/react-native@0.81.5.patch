@@ -1,0 +1,37 @@
+diff --git a/Libraries/ReactNative/BridgelessUIManager.js b/Libraries/ReactNative/BridgelessUIManager.js
+index 119e2a9815cc713d45b8dd98252a24fca3509a3e..866f8aa0ed70d9053508776f5e3e287fc926ede5 100644
+--- a/Libraries/ReactNative/BridgelessUIManager.js
++++ b/Libraries/ReactNative/BridgelessUIManager.js
+@@ -260,12 +260,21 @@ const UIManagerJSPlatformAPIs = Platform.select({
+   },
+ });
+ 
++const viewManagerConfigs: {[viewManagerName: string]: ?Object} = {};
++
+ const UIManagerJS: UIManagerJSInterface & {[string]: any} = {
+   ...UIManagerJSOverridenAPIs,
+   ...UIManagerJSDeprecatedPlatformAPIs,
+   ...UIManagerJSPlatformAPIs,
+   ...UIManagerJSUnusedInNewArchAPIs,
+   getViewManagerConfig: (viewManagerName: string): mixed => {
++    if (getConstantsForViewManager) {
++      if (!(viewManagerName in viewManagerConfigs)) {
++        viewManagerConfigs[viewManagerName] =
++          getConstantsForViewManager(viewManagerName);
++      }
++      return viewManagerConfigs[viewManagerName];
++    }
+     if (getUIManagerConstants) {
+       const constants = getUIManagerConstantsCached();
+       if (
+@@ -396,7 +405,9 @@ const UIManagerJS: UIManagerJSInterface & {[string]: any} = {
+   },
+ };
+ 
+-if (getUIManagerConstants) {
++// Where each view manager can be asked for on its own, nothing is read until then:
++// this table asks for all of them, and UIManager.js copies it, on every start.
++if (getUIManagerConstants && !getConstantsForViewManager) {
+   Object.keys(getUIManagerConstantsCached()).forEach(viewConfigName => {
+     UIManagerJS[viewConfigName] = getUIManagerConstantsCached()[viewConfigName];
+   });

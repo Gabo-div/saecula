@@ -16,6 +16,12 @@ config.resolver.nodeModulesPaths = [
 ];
 config.resolver.unstable_enablePackageExports = false;
 
+// A module runs the first time something of it is used, so what a screen needs
+// waits until that screen opens.
+config.transformer.getTransformOptions = async () => ({
+  transform: { experimentalImportSupport: true, inlineRequires: true },
+});
+
 // These packages MUST be a single instance in the bundle. Since adding the
 // web workspace, bun installs a second physical copy of each at the repo root,
 // and Metro's hierarchical lookup would otherwise resolve them to different

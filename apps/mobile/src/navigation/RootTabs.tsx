@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { getFocusedRouteNameFromRoute, type NavigatorScreenParams } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useState } from 'react';
 
 import { TabBar } from '@/navigation/TabBar';
 import { BibleScreen } from '@/screens/BibleScreen';
@@ -26,6 +27,8 @@ import { StreakScreen } from '@/screens/StreakScreen';
 import { ShareScreen } from '@/screens/ShareScreen';
 import { SelectionSheet } from '@/components/SelectionSheet';
 import { StreakCelebration } from '@/components/StreakCelebration';
+import { useSelectionStore } from '@/store/selectionUiStore';
+import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 
 export type RootTabParamList = {
@@ -99,10 +102,10 @@ function AskStackNavigator() {
     <AskStack.Navigator
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}
     >
-      <AskStack.Screen name="Chat" component={ChatScreen} />
-      <AskStack.Screen name="Conversations" component={ConversationsScreen} />
-      <AskStack.Screen name="Bible" component={BibleScreen} />
-      <AskStack.Screen name="Catechism" component={CatechismScreen} />
+      <AskStack.Screen name="Chat" getComponent={() => ChatScreen} />
+      <AskStack.Screen name="Conversations" getComponent={() => ConversationsScreen} />
+      <AskStack.Screen name="Bible" getComponent={() => BibleScreen} />
+      <AskStack.Screen name="Catechism" getComponent={() => CatechismScreen} />
     </AskStack.Navigator>
   );
 }
@@ -113,11 +116,11 @@ function CalendarStackNavigator() {
     <CalendarStack.Navigator
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}
     >
-      <CalendarStack.Screen name="CalendarHome" component={CalendarHubScreen} />
-      <CalendarStack.Screen name="DailyReadings" component={DailyReadingsScreen} />
-      <CalendarStack.Screen name="SaintsCalendar" component={SaintsScreen} />
-      <CalendarStack.Screen name="Celebrations" component={CelebrationsScreen} />
-      <CalendarStack.Screen name="SaintDetail" component={SaintDetailScreen} />
+      <CalendarStack.Screen name="CalendarHome" getComponent={() => CalendarHubScreen} />
+      <CalendarStack.Screen name="DailyReadings" getComponent={() => DailyReadingsScreen} />
+      <CalendarStack.Screen name="SaintsCalendar" getComponent={() => SaintsScreen} />
+      <CalendarStack.Screen name="Celebrations" getComponent={() => CelebrationsScreen} />
+      <CalendarStack.Screen name="SaintDetail" getComponent={() => SaintDetailScreen} />
     </CalendarStack.Navigator>
   );
 }
@@ -128,9 +131,9 @@ function ExploreStackNavigator() {
     <ExploreStack.Navigator
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}
     >
-      <ExploreStack.Screen name="ExploreHome" component={ExploreScreen} />
-      <ExploreStack.Screen name="SaintsIndex" component={SaintsIndexScreen} />
-      <ExploreStack.Screen name="SaintDetail" component={SaintDetailScreen} />
+      <ExploreStack.Screen name="ExploreHome" getComponent={() => ExploreScreen} />
+      <ExploreStack.Screen name="SaintsIndex" getComponent={() => SaintsIndexScreen} />
+      <ExploreStack.Screen name="SaintDetail" getComponent={() => SaintDetailScreen} />
     </ExploreStack.Navigator>
   );
 }
@@ -141,9 +144,9 @@ function PrayersStackNavigator() {
     <PrayersStack.Navigator
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}
     >
-      <PrayersStack.Screen name="PrayersHome" component={PrayersHubScreen} />
-      <PrayersStack.Screen name="PrayerDetail" component={PrayerDetailScreen} />
-      <PrayersStack.Screen name="GuidedPrayer" component={GuidedPrayerScreen} />
+      <PrayersStack.Screen name="PrayersHome" getComponent={() => PrayersHubScreen} />
+      <PrayersStack.Screen name="PrayerDetail" getComponent={() => PrayerDetailScreen} />
+      <PrayersStack.Screen name="GuidedPrayer" getComponent={() => GuidedPrayerScreen} />
     </PrayersStack.Navigator>
   );
 }
@@ -154,10 +157,10 @@ function ProfileStackNavigator() {
     <ProfileStack.Navigator
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}
     >
-      <ProfileStack.Screen name="ProfileHome" component={ProfileScreen} />
-      <ProfileStack.Screen name="SavedVerses" component={SavedVersesScreen} />
-      <ProfileStack.Screen name="Settings" component={SettingsScreen} />
-      <ProfileStack.Screen name="ApiKeys" component={ApiKeysScreen} />
+      <ProfileStack.Screen name="ProfileHome" getComponent={() => ProfileScreen} />
+      <ProfileStack.Screen name="SavedVerses" getComponent={() => SavedVersesScreen} />
+      <ProfileStack.Screen name="Settings" getComponent={() => SettingsScreen} />
+      <ProfileStack.Screen name="ApiKeys" getComponent={() => ApiKeysScreen} />
     </ProfileStack.Navigator>
   );
 }
@@ -170,9 +173,9 @@ export function RootTabs() {
         screenOptions={{ headerShown: false }}
         tabBar={(props) => <TabBar {...props} />}
       >
-        <Tab.Screen name="Home" component={HomeScreen} />
-        <Tab.Screen name="Bible" component={BibleScreen} />
-        <Tab.Screen name="Catechism" component={CatechismScreen} />
+        <Tab.Screen name="Home" getComponent={() => HomeScreen} />
+        <Tab.Screen name="Bible" getComponent={() => BibleScreen} />
+        <Tab.Screen name="Catechism" getComponent={() => CatechismScreen} />
         <Tab.Screen name="Explore" component={ExploreStackNavigator} />
         <Tab.Screen name="Calendar" component={CalendarStackNavigator} />
         <Tab.Screen
@@ -187,11 +190,26 @@ export function RootTabs() {
         {/* Full-screen chat: no tab bar while the Ask stack is focused. */}
         <Tab.Screen name="Ask" component={AskStackNavigator} options={{ tabBarStyle: { display: 'none' } }} />
         <Tab.Screen name="Profile" component={ProfileStackNavigator} />
-        <Tab.Screen name="Streak" component={StreakScreen} />
-        <Tab.Screen name="Share" component={ShareScreen} />
+        <Tab.Screen name="Streak" getComponent={() => StreakScreen} />
+        <Tab.Screen name="Share" getComponent={() => ShareScreen} />
       </Tab.Navigator>
-      <StreakCelebration />
-      <SelectionSheet />
+      <Sheets />
+    </>
+  );
+}
+
+// Each one is built the first time it opens, and then stays for its way out.
+function Sheets() {
+  const celebrating = useStreakStore((s) => s.celebrate != null);
+  const selecting = useSelectionStore((s) => s.items.length > 0);
+  const [met, setMet] = useState({ celebrating, selecting });
+  if ((celebrating && !met.celebrating) || (selecting && !met.selecting)) {
+    setMet({ celebrating: met.celebrating || celebrating, selecting: met.selecting || selecting });
+  }
+  return (
+    <>
+      {met.celebrating && <StreakCelebration />}
+      {met.selecting && <SelectionSheet />}
     </>
   );
 }

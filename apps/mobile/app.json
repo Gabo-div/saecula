@@ -53,7 +53,8 @@
             ]
           }
         }
-      ]
+      ],
+      "./plugins/withLeanRelease"
     ],
     "extra": {
       "eas": {

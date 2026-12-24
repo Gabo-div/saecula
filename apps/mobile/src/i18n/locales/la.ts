@@ -69,7 +69,7 @@ const la: typeof en = {
   },
   streak: {
     title: 'Continuatio',
-    tagline: 'Omnis dies quo oras vel legis continuationem auget.',
+    tagline: 'Omnis dies quo oras vel legis ignem alit.',
     current: 'continuatio praesens',
     best: 'optima continuatio',
     today: 'Hodie perfectum',
@@ -80,7 +80,7 @@ const la: typeof en = {
     weeks_other: '{{count}} hebdomadae continuae',
     history: 'Historiam videre',
     completedTitle: 'Dies perfectus!',
-    keepGoing: 'Persevera, ne continuationem frangas.',
+    keepGoing: 'Persevera, ne ignis exstinguatur.',
     continue: 'Perge',
   },
   prayers: {

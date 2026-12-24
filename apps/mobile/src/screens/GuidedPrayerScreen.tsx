@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, XStack, YStack } from 'tamagui';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Tino } from '@/components/Tino';
+import { Phoenix } from '@/components/Phoenix';
 import { Card, Chip, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
 import {
   GUIDED,
@@ -227,7 +227,7 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
     return (
       <View flex={1} bg={c.bg} pt={insets.top + 8} pb={insets.bottom + 16} px={24}>
         <YStack flex={1} items="center" justify="center" gap={8}>
-          <Tino pose="pray" size={220} />
+          <Phoenix pose="pray" size={220} />
           <Text color={c.text} fontSize={30} lineHeight={36} fontWeight="800" text="center" mt={12}>
             {t('prayers.finished')}
           </Text>

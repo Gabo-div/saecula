@@ -6,24 +6,26 @@ import { useAppTheme } from '@/store/themeStore';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- no *.svg module typings in this project */
 const POSES = {
-  rest: require('../../assets/tino/rest.svg'),
-  hello: require('../../assets/tino/hello.svg'),
-  read: require('../../assets/tino/read.svg'),
-  pray: require('../../assets/tino/pray.svg'),
-  talk: require('../../assets/tino/talk.svg'),
-  party: require('../../assets/tino/party.svg'),
+  rest: require('../../assets/phoenix/rest.svg'),
+  hello: require('../../assets/phoenix/hello.svg'),
+  read: require('../../assets/phoenix/read.svg'),
+  pray: require('../../assets/phoenix/pray.svg'),
+  talk: require('../../assets/phoenix/talk.svg'),
+  party: require('../../assets/phoenix/party.svg'),
 };
-const HEAD = require('../../assets/tino/head.svg');
+const HEAD = require('../../assets/phoenix/head.svg');
+const FLAME = require('../../assets/phoenix/day.svg');
 /* eslint-enable @typescript-eslint/no-require-imports */
 
-export type TinoPose = keyof typeof POSES;
+export type PhoenixPose = keyof typeof POSES;
 
-// Tino, the peacock whose body is the S of Saecula.
-export function Tino({ pose = 'rest', size }: { pose?: TinoPose; size: number }) {
+// The phoenix whose body is the S of Saecula: for the early Church, the bird of the
+// Resurrection.
+export function Phoenix({ pose = 'rest', size }: { pose?: PhoenixPose; size: number }) {
   return <Image source={POSES[pose]} style={{ width: size, height: size }} contentFit="contain" />;
 }
 
-export function TinoAvatar({ size = 44 }: { size?: number }) {
+export function PhoenixAvatar({ size = 44 }: { size?: number }) {
   const c = useAppTheme();
   return (
     <View
@@ -31,7 +33,7 @@ export function TinoAvatar({ size = 44 }: { size?: number }) {
       height={size}
       rounded={size / 2}
       overflow="hidden"
-      bg={'#eceef2' as never}
+      bg={'#fdeed0' as never}
       borderWidth={Math.max(2, Math.round(size / 32))}
       borderColor={c.fill}
     >
@@ -40,7 +42,7 @@ export function TinoAvatar({ size = 44 }: { size?: number }) {
   );
 }
 
-// A completed day is one eye of Tino's tail; the other days are plain discs.
+// A completed day is a flame; the other days are plain discs.
 export function StreakDay({
   day,
   done,
@@ -71,24 +73,12 @@ export function StreakDay({
       </View>
     );
   }
-  const ring = (d: number, color: string, child: React.ReactNode) => (
-    <View width={d} height={d} rounded={d / 2} items="center" justify="center" bg={color as never}>
-      {child}
+  return (
+    <View width={size} height={size} items="center" justify="flex-end" pb={size * 0.15}>
+      <Image source={FLAME} style={{ position: 'absolute', width: size, height: size }} contentFit="contain" />
+      <Text color={'#17181c' as never} fontSize={14} lineHeight={18} fontWeight="800">
+        {day}
+      </Text>
     </View>
-  );
-  return ring(
-    size,
-    '#1f9a8a',
-    ring(
-      size * 0.81,
-      '#f0ae35',
-      ring(
-        size * 0.62,
-        '#1f4690',
-        <Text color={'#ffffff' as never} fontSize={13} fontWeight="800">
-          {day}
-        </Text>,
-      ),
-    ),
   );
 }

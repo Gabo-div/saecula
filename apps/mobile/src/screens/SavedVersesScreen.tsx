@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Tino } from '@/components/Tino';
+import { Phoenix } from '@/components/Phoenix';
 import { Card, Chip, IconButton, Text, type IconName } from '@/components/ui';
 import { groupLabel, parseEntity } from '@/lib/verseRange';
 import { verseProse } from '@/lib/verseText';
@@ -92,7 +92,7 @@ export function SavedVersesScreen({ navigation }: Props) {
         </YStack>
       ) : items.length === 0 ? (
         <YStack flex={1} items="center" justify="center" px="$8" gap="$4">
-          <Tino pose="read" size={170} />
+          <Phoenix pose="read" size={170} />
           <Text color={c.muted} text="center" fontSize={16} lineHeight={23}>
             {t('bookmarks.empty')}
           </Text>

@@ -68,7 +68,7 @@ const es: typeof en = {
   },
   streak: {
     title: 'Racha',
-    tagline: 'Cada día que rezas o lees suma a tu racha.',
+    tagline: 'Cada día que rezas o lees aviva el fuego.',
     current: 'racha actual',
     best: 'mejor racha',
     today: 'Hoy completado',
@@ -79,7 +79,7 @@ const es: typeof en = {
     weeks_other: '{{count}} semanas seguidas',
     history: 'Ver historial',
     completedTitle: '¡Día completado!',
-    keepGoing: 'Sigue así, no rompas tu racha.',
+    keepGoing: 'Sigue así, no dejes que se apague.',
     continue: 'Continuar',
   },
   prayers: {

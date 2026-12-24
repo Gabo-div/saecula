@@ -12,7 +12,7 @@ import {
   requestVerifyCode,
   resetPassword,
 } from '@/api/client';
-import { Tino, type TinoPose } from '@/components/Tino';
+import { Phoenix, type PhoenixPose } from '@/components/Phoenix';
 import { Field, PillButton, Text, TextLink } from '@/components/ui';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import { useAppTheme } from '@/store/themeStore';
@@ -20,7 +20,7 @@ import { FONT } from '@/theme/colors';
 
 type Mode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
-const POSES: Record<Mode, TinoPose> = {
+const POSES: Record<Mode, PhoenixPose> = {
   login: 'hello',
   register: 'rest',
   verify: 'talk',
@@ -172,7 +172,7 @@ export function LoginScreen() {
         }}
       >
         <YStack items="center" gap={6}>
-          <Tino pose={POSES[mode]} size={signing ? 170 : 140} />
+          <Phoenix pose={POSES[mode]} size={signing ? 170 : 140} />
           <Text color={c.text} fontSize={40} lineHeight={46} fontWeight="700" letterSpacing={-1.2} mt={8}>
             {t('common.appName')}
           </Text>

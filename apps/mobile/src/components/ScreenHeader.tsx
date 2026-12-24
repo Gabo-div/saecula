@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { XStack } from 'tamagui';
 
-import { TinoAvatar } from '@/components/Tino';
+import { PhoenixAvatar } from '@/components/Phoenix';
 import { IconButton, Text } from '@/components/ui';
 import { useAppTheme } from '@/store/themeStore';
 
-// Tino's portrait + screen title. When onBack is given the portrait is
+// The phoenix's portrait + screen title. When onBack is given the portrait is
 // replaced by a back chevron, so pushed sub-screens get a consistent way back.
 // `glass` is for a header that lies over a picture.
 export function ScreenHeader({
@@ -27,7 +27,7 @@ export function ScreenHeader({
       {onBack ? (
         <IconButton icon="chevron-left" testID={backTestID} tone={glass ? 'glass' : 'card'} onPress={onBack} />
       ) : (
-        <TinoAvatar />
+        <PhoenixAvatar />
       )}
       <Text
         flex={1}

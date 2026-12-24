@@ -8,7 +8,7 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { deleteConversation, listConversations } from '@/api/chat';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Tino } from '@/components/Tino';
+import { Phoenix } from '@/components/Phoenix';
 import { IconButton, Text } from '@/components/ui';
 import type { AskStackParamList } from '@/navigation/RootTabs';
 import { useAppTheme } from '@/store/themeStore';
@@ -63,7 +63,7 @@ export function ConversationsScreen({ navigation }: Props) {
         </YStack>
       ) : items.length === 0 ? (
         <YStack flex={1} items="center" justify="center" px="$6" gap="$4">
-          <Tino pose="talk" size={160} />
+          <Phoenix pose="talk" size={160} />
           <Text color={c.muted} fontSize={16} text="center">
             {t('chat.emptyHistory')}
           </Text>

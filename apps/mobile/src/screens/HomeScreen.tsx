@@ -7,7 +7,7 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { DayScreen } from '@/components/DayScreen';
 import { StreakSheet } from '@/components/StreakSheet';
-import { Tino } from '@/components/Tino';
+import { Phoenix } from '@/components/Phoenix';
 import { IconButton, Text, type IconName } from '@/components/ui';
 import { useToday } from '@/lib/useToday';
 import { verseProse } from '@/lib/verseText';
@@ -19,7 +19,7 @@ import { useLanguageStore } from '@/store/languageStore';
 import { useReaderStore } from '@/store/readerStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
+import { EMBER, serif } from '@/theme/colors';
 import { liturgicalColor } from '@/theme/liturgical';
 
 // Quick actions: equal-width vertical tiles, icon over label.
@@ -205,7 +205,7 @@ export function HomeScreen({ navigation }: Props) {
               onPress={() => setStreakOpen(true)}
               pressStyle={{ opacity: 0.7 }}
             >
-              <MaterialCommunityIcons name="fire" size={20} color={c.accent} />
+              <MaterialCommunityIcons name="fire" size={20} color={EMBER} />
               <Text color={c.onGlass} fontSize={16} fontWeight="700">
                 {streakCurrent}
               </Text>
@@ -284,7 +284,7 @@ export function HomeScreen({ navigation }: Props) {
           />
         </XStack>
 
-        {/* Today's celebration, with Tino leaning in */}
+        {/* Today's celebration, with the phoenix leaning in */}
         {celebration && (
           <YStack
             mx="$4"
@@ -311,7 +311,7 @@ export function HomeScreen({ navigation }: Props) {
               bg={'rgba(255,255,255,0.65)' as never}
             />
             <View position="absolute" r={4} b={-10}>
-              <Tino size={108} />
+              <Phoenix size={108} />
             </View>
             <Text color={c.onFill} fontSize={13} fontWeight="700" opacity={0.8}>
               {t('home.celebrationOfDay')}

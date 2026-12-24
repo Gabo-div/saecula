@@ -20,7 +20,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon/foreground.png",
         "monochromeImage": "./assets/icon/monochrome.png",
-        "backgroundColor": "#fdeab8"
+        "backgroundColor": "#17181c"
       },
       "permissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -38,7 +38,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icon/notification.png",
-          "color": "#2f66c4"
+          "color": "#ec6324"
         }
       ]
     ],

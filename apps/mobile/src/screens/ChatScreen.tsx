@@ -11,7 +11,7 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 import { ChatError, getConversation, streamChat, type ToolCall } from '@/api/chat';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
-import { Tino, TinoAvatar } from '@/components/Tino';
+import { Phoenix, PhoenixAvatar } from '@/components/Phoenix';
 import { BottomFade, Card, Chevron, IconButton, ListRow, SectionLabel, Text, TextLink, type IconName } from '@/components/ui';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import type { AskStackParamList } from '@/navigation/RootTabs';
@@ -665,7 +665,7 @@ export function ChatScreen({ navigation, route }: Props) {
           >
             {disabled ? (
               <YStack items="center" px="$5" pt="$8" gap={16}>
-                <Tino pose="rest" size={170} />
+                <Phoenix pose="rest" size={170} />
                 <Text color={c.muted} fontSize={17} lineHeight={24} text="center">
                   {t('chat.disabled')}
                 </Text>
@@ -673,7 +673,7 @@ export function ChatScreen({ navigation, route }: Props) {
             ) : turns.length === 0 && !streaming ? (
               <YStack gap={10}>
                 <YStack items="center" gap={12} pt={4} pb={14}>
-                  <Tino pose="talk" size={180} />
+                  <Phoenix pose="talk" size={180} />
                   <Text color={c.text} fontSize={18} fontWeight="600" text="center">
                     {t('chat.empty')}
                   </Text>
@@ -842,12 +842,12 @@ export function ChatScreen({ navigation, route }: Props) {
   );
 }
 
-// Tino answers: his portrait, and what he is reading or has read.
+// An answer: the phoenix's portrait, and what it is reading or has read.
 function Speaker({ note, busy = false }: { note: string; busy?: boolean }) {
   const c = useAppTheme();
   return (
     <XStack items="center" gap={10}>
-      <TinoAvatar size={36} />
+      <PhoenixAvatar size={36} />
       {note ? (
         <Text flex={1} color={c.muted} fontSize={15} lineHeight={20}>
           {note}

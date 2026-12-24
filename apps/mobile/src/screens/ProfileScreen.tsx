@@ -7,7 +7,7 @@ import { View, YStack } from 'tamagui';
 
 import { unregisterDeviceToken } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { TinoAvatar } from '@/components/Tino';
+import { PhoenixAvatar } from '@/components/Phoenix';
 import { Card, Chevron, IconButton, ListRow, SectionLabel, Text } from '@/components/ui';
 import { getExpoPushToken } from '@/lib/notifications';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
@@ -59,7 +59,7 @@ export function ProfileScreen({ navigation }: Props) {
 
       <ScrollView contentContainerStyle={{ paddingBottom: space }}>
         <YStack items="center" pt="$5" pb="$6" gap="$3">
-          <TinoAvatar size={112} />
+          <PhoenixAvatar size={112} />
           <Text color={c.text} fontSize={18} fontWeight="700">
             {user?.email ?? ''}
           </Text>

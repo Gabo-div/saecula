@@ -10,7 +10,7 @@ import { Platform } from 'react-native';
 export type ThemeMode = 'dark' | 'amoled' | 'light';
 export type AccentKey = 'gold' | 'crimson' | 'marian' | 'olive' | 'violet';
 
-// Gold is the crest of Tino, the mascot; the rest follow the liturgy: red of
+// Gold is the inner flame of the phoenix, the mascot; the rest follow the liturgy: red of
 // the martyrs, Marian blue, ordinary-time green, Advent/Lent violet. `bright`
 // fills buttons in every mode and colours text on dark surfaces; `deep` is the
 // same hue dark enough for text on light ones.
@@ -21,6 +21,9 @@ export const ACCENTS: Record<AccentKey, { bright: string; deep: string }> = {
   olive: { bright: '#9db866', deep: '#4f6420' },
   violet: { bright: '#b38fd6', deep: '#63417f' },
 };
+
+// Fire, whatever the accent. Only the phoenix and the streak wear it.
+export const EMBER: ThemeColor = '#ec6324';
 
 export const ACCENT_KEYS = Object.keys(ACCENTS) as AccentKey[];
 

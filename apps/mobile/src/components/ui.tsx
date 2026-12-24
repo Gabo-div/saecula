@@ -6,7 +6,7 @@ import { Spinner, styled, Text as TamaguiText, View, XStack, YStack } from 'tama
 
 import { capitalize } from '@/lib/text';
 import { useAppTheme } from '@/store/themeStore';
-import { FONT, type ThemeColor } from '@/theme/colors';
+import { EMBER, FONT, type ThemeColor } from '@/theme/colors';
 
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -373,8 +373,8 @@ export function Stepper({
   );
 }
 
-// The accent choices of the app and of the share card. Gold is Tino's own, so
-// it shows his two colours.
+// The accent choices of the app and of the share card. Gold is the phoenix's own, so
+// it shows its two colours.
 export function AccentSwatches({
   colors,
   value,
@@ -402,7 +402,7 @@ export function AccentSwatches({
           onPress={() => onChange(key)}
           pressStyle={{ opacity: 0.8 }}
         >
-          {key === 'gold' && <View position="absolute" t={0} b={0} l={0} width={22} bg={'#2f66c4' as never} />}
+          {key === 'gold' && <View position="absolute" t={0} b={0} l={0} width={22} bg={EMBER} />}
           {key === value && (
             <View width={26} height={26} rounded={13} bg={'#ffffff' as never} items="center" justify="center">
               <MaterialCommunityIcons name="check" size={18} color="#14162b" />

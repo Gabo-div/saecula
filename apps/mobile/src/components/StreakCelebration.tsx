@@ -5,11 +5,12 @@ import { XStack, YStack } from 'tamagui';
 
 import { fetchStreakHistory } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
-import { Tino } from '@/components/Tino';
+import { Phoenix } from '@/components/Phoenix';
 import { PillButton, Text } from '@/components/ui';
 import { WeekStrip, localISO, mondayOf } from '@/components/WeekStrip';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
+import { EMBER } from '@/theme/colors';
 
 // Bottom sheet celebrating the first devotional action that completes the day.
 // Driven by streakStore.celebrate; dismissed by tapping the scrim or the button.
@@ -37,7 +38,7 @@ export function StreakCelebration() {
     <Sheet visible={count != null} onClose={clear}>
       <YStack px="$4" gap={18}>
         <YStack items="center" gap={6}>
-          <Tino pose="party" size={250} />
+          <Phoenix pose="party" size={300} />
           <Text color={c.text} fontSize={28} lineHeight={34} fontWeight="800" text="center">
             {t('streak.completedTitle')}
           </Text>
@@ -46,7 +47,7 @@ export function StreakCelebration() {
           </Text>
         </YStack>
         <XStack items="center" justify="center" gap={8}>
-          <MaterialCommunityIcons name="fire" size={34} color={c.accent} />
+          <MaterialCommunityIcons name="fire" size={34} color={EMBER} />
           <Text color={c.text} fontSize={48} lineHeight={54} fontWeight="800">
             {count ?? 0}
           </Text>

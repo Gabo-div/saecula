@@ -5,11 +5,12 @@ import { View, XStack, YStack } from 'tamagui';
 
 import { fetchStreakHistory } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
-import { Tino } from '@/components/Tino';
+import { Phoenix } from '@/components/Phoenix';
 import { PillButton, Text } from '@/components/ui';
 import { WeekStrip, localISO, mondayOf } from '@/components/WeekStrip';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
+import { EMBER } from '@/theme/colors';
 
 // weeksInARow counts consecutive Mon–Sun weeks (ending this week) that hold at
 // least one active day. The current week counts once it has any activity.
@@ -42,7 +43,7 @@ export function StreakNumbers() {
   return (
     <XStack gap="$7">
       {[
-        { value: current, label: t('streak.current'), color: c.accent },
+        { value: current, label: t('streak.current'), color: EMBER },
         { value: best, label: t('streak.best'), color: c.muted },
       ].map((s) => (
         <YStack key={s.label} gap={2}>
@@ -96,7 +97,7 @@ export function StreakSheet({
             <StreakNumbers />
           </YStack>
           <View mt={-4} mr={-6}>
-            <Tino pose="hello" size={120} />
+            <Phoenix pose="hello" size={128} />
           </View>
         </XStack>
         <WeekStrip done={done} />

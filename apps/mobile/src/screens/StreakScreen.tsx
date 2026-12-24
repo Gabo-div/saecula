@@ -7,7 +7,7 @@ import { View, XStack, YStack } from 'tamagui';
 import { fetchStreakHistory } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StreakNumbers } from '@/components/StreakSheet';
-import { StreakDay } from '@/components/Tino';
+import { StreakDay } from '@/components/Phoenix';
 import { Stepper, Text } from '@/components/ui';
 import { monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
 import { useTabBarSpace } from '@/navigation/tabs';

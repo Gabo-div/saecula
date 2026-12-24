@@ -68,7 +68,7 @@ const en: Translations = {
   },
   streak: {
     title: 'Streak',
-    tagline: 'Every day you pray or read adds to your streak.',
+    tagline: 'Every day you pray or read feeds the flame.',
     current: 'current streak',
     best: 'best streak',
     today: 'Done today',
@@ -79,7 +79,7 @@ const en: Translations = {
     weeks_other: '{{count}} weeks in a row',
     history: 'View history',
     completedTitle: 'Day complete!',
-    keepGoing: 'Keep it up — don’t break your streak.',
+    keepGoing: 'Keep it up. Don’t let it go out.',
     continue: 'Continue',
   },
   prayers: {

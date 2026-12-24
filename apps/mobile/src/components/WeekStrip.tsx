@@ -1,6 +1,6 @@
 import { XStack, YStack } from 'tamagui';
 
-import { StreakDay } from '@/components/Tino';
+import { StreakDay } from '@/components/Phoenix';
 import { Text } from '@/components/ui';
 import { weekdayInitials } from '@/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';

@@ -15,8 +15,10 @@ const SETTLE_MS = 400;
 export function readingMode(onChange: (hidden: boolean) => void) {
   let hidden = false;
   let lastY = 0;
+  let lastRange: number | null = null;
   let run = 0; // signed distance since the last flip or turn
   let dragging = false;
+  let jumping = false;
   let settledAt = 0;
 
   const set = (next: boolean) => {
@@ -28,16 +30,21 @@ export function readingMode(onChange: (hidden: boolean) => void) {
   };
 
   const scroll = (y: number, range: number) => {
-    const dy = y - lastY;
+    // Text added above moves `y` without any scroll, and leaves the distance to the
+    // end as it was.
+    const fromTop = y - lastY;
+    const fromEnd = fromTop - (range - (lastRange ?? range));
+    const dy = Math.abs(fromEnd) < Math.abs(fromTop) ? fromEnd : fromTop;
     lastY = y;
+    lastRange = range;
     if (y < TOP) {
       run = 0;
       if (!dragging) set(false);
       return;
     }
-    const settling = Date.now() < settledAt;
-    if (settling || dy * run < 0) run = 0;
-    if (settling) return;
+    const ignored = jumping || Date.now() < settledAt;
+    if (ignored || dy * run < 0) run = 0;
+    if (ignored) return;
     run += dy;
     // Resizing the list under a finger moves the text against it, and a flick ends
     // up thrown the other way.
@@ -51,21 +58,29 @@ export function readingMode(onChange: (hidden: boolean) => void) {
     hidden = false;
     run = 0;
     dragging = false;
+    jumping = false;
   };
 
   return {
     scroll,
     beginDrag: () => {
       dragging = true;
+      jumping = false;
     },
     endDrag: (y: number, range: number) => {
       dragging = false;
       scroll(y, range);
     },
+    // The app is about to move the text itself: until a finger does, the chrome
+    // stays as it is.
+    jump: () => {
+      jumping = true;
+    },
     show,
     // Another text, at its top.
     reset: () => {
       lastY = 0;
+      lastRange = null;
       show();
     },
   };

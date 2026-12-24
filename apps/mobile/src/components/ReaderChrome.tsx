@@ -1,23 +1,27 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useFocusEffect } from '@react-navigation/native';
-import { memo, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  FlatList,
   LayoutAnimation,
   Pressable,
   ScrollView,
   Text as NativeText,
-  type FlatList,
+  type FlatListProps,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   type TextInput,
 } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { Sheet } from '@/components/Sheet';
 import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
 import { splitMatches } from '@/lib/matches';
+import { PAGE } from '@/lib/paragraphPages';
 import { readingMode } from '@/lib/readingMode';
 import { TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/navigation/tabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
@@ -51,13 +55,14 @@ const MINI_BAR_HEIGHT = 36;
 
 // Where a reader stands in reading mode (see lib/readingMode), for the chrome it
 // draws itself; the tab bar is toggled through the navigator's own options. The
-// list takes `scroll` as props. `page` names the text on screen: another one opens
-// with its chrome. `bottom` is what floats over the end of the text, the tab bar or
-// the mini bar; it stays the same in both modes, so nothing moves under a thumb.
+// list takes `scroll` as props. `page` stands for what is open: another one comes
+// with its chrome, which stays until a finger scrolls. `bottom` is what floats over
+// the end of the text, the tab bar or the mini bar; it stays the same in both
+// modes, so nothing moves under a thumb.
 export function useReaderChrome(
   navigation: { setOptions: (o: object) => void },
   inStack: boolean,
-  page: string,
+  page: unknown,
 ) {
   const insets = useSafeAreaInsets();
   const [compact, setCompact] = useState(false);
@@ -87,6 +92,7 @@ export function useReaderChrome(
 
   useEffect(() => {
     mode.reset();
+    mode.jump();
     setCompact(false);
   }, [page, mode]);
 
@@ -204,20 +210,84 @@ export const Passage = memo(function Passage({
   );
 });
 
-// For a list's onScrollToIndexFailed: the row is not measured yet, so go to about
-// where it is and try again once the rows there have been drawn.
-export function scrollNearIndex(
-  list: RefObject<FlatList | null>,
-  { index, averageItemLength }: { index: number; averageItemLength: number },
-) {
-  list.current?.scrollToOffset({ offset: Math.max(0, averageItemLength * index - 80), animated: true });
-  setTimeout(() => {
-    // The page may have been turned meanwhile, and asking for a row that a shorter
-    // chapter does not have throws.
-    if (index < (list.current?.props.data?.length ?? 0)) {
-      list.current?.scrollToIndex({ index, animated: true, viewPosition: 0.15 });
-    }
-  }, 350);
+// Rows drawn with the one a list opens at. They have to fill the screen even when
+// they are short, or the row can't get to its place.
+const ABOVE = 5;
+const BELOW = 25;
+// How much of the text above shows over the row a list opens at.
+const PEEK = 56;
+// Android keeps a row in place only while it is mounted, and React Native unmounts it
+// if text is added above during a fast scroll. So a list that opens part way down
+// keeps all its rows; one that opens at its start only grows at the end.
+const KEEP_PLACE = {
+  maintainVisibleContentPosition: { minIndexForVisible: 0 },
+  removeClippedSubviews: false,
+  disableVirtualization: true,
+};
+
+// The text of a reader. It opens with row `start` in place, however deep it is:
+// only the rows around it are drawn, out of sight until it is where it goes. The
+// ones above are added as the reading gets near them, without moving it.
+export function ReaderList<T>({
+  start: startNow,
+  data,
+  ListHeaderComponent,
+  onStartReached,
+  ...props
+}: Omit<FlatListProps<T>, 'data'> & { data: T[]; start: number }) {
+  const list = useRef<FlatList<T>>(null);
+  const [start] = useState(startNow);
+  const partWay = start > 0;
+  const [first, setFirst] = useState(Math.max(0, Math.min(start - ABOVE, data.length - BELOW)));
+  const [open, setOpen] = useState(!partWay);
+  const placed = useRef(!partWay);
+  const opacity = useSharedValue(partWay ? 0 : 1);
+  const fade = useAnimatedStyle(() => ({ opacity: opacity.value }));
+
+  const addAbove = (info: { distanceFromStart: number }) => {
+    if (first > 0) setFirst(Math.max(0, first - PAGE));
+    else onStartReached?.(info);
+  };
+
+  // Not before the fade ends: a scroll takes a while to reach the screen, and rows
+  // added above in the meantime would leave it at another one.
+  const finishOpening = () => {
+    setOpen(true);
+    addAbove({ distanceFromStart: 0 });
+  };
+
+  const place = () => {
+    if (placed.current) return;
+    placed.current = true;
+    list.current?.scrollToIndex({ index: start - first, animated: false, viewOffset: PEEK });
+    if (!placed.current) return;
+    opacity.value = withTiming(1, { duration: 220 }, (finished) => {
+      if (finished) scheduleOnRN(finishOpening);
+    });
+  };
+
+  return (
+    <Animated.View style={[{ flex: 1 }, fade]}>
+      <FlatList
+        ref={list}
+        data={first > 0 ? data.slice(first) : data}
+        // A row stays in place only if the height of those added above it is known, so
+        // a whole page of them is drawn as it comes.
+        initialNumToRender={!partWay ? undefined : open ? PAGE : ABOVE + BELOW}
+        {...(partWay && KEEP_PLACE)}
+        ListHeaderComponent={first > 0 ? null : ListHeaderComponent}
+        onStartReached={open ? addAbove : undefined}
+        onStartReachedThreshold={2}
+        onContentSizeChange={place}
+        onScrollToIndexFailed={() => {
+          // Not measured yet.
+          placed.current = false;
+          requestAnimationFrame(place);
+        }}
+        {...props}
+      />
+    </Animated.View>
+  );
 }
 
 // Accessibility sheet: pick the reader's body-text size.

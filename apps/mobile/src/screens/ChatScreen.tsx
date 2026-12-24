@@ -719,7 +719,7 @@ export function ChatScreen({ navigation, route }: Props) {
               </YStack>
             )}
           </ScrollView>
-          <BottomFade />
+          <BottomFade height={72} />
 
           {/* Floating "jump to latest" button */}
           {showScrollToBottom && !disabled && (

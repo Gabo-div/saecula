@@ -8,6 +8,7 @@ import { View } from 'tamagui';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Text } from '@/components/ui';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { dayImage, useDayStore } from '@/store/dayStore';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -89,6 +90,7 @@ export function DayScreen({
   children: ReactNode;
 }) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const focused = useIsFocused();
   const { height } = useWindowDimensions();
@@ -100,7 +102,7 @@ export function DayScreen({
       {focused && <StatusBar style="light" />}
       <ScrollView
         refreshControl={refreshControl}
-        contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + 8, paddingBottom: 12 }}
+        contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + 8, paddingBottom: space }}
       >
         <DayPicture height={contentY + (c.mode === 'light' ? -14 : 84)} attribution={attribution} />
         <ScreenHeader title={title} right={right} glass />

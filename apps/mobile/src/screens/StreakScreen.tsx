@@ -10,6 +10,7 @@ import { StreakNumbers } from '@/components/StreakSheet';
 import { StreakDay } from '@/components/Tino';
 import { Stepper, Text } from '@/components/ui';
 import { monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -23,6 +24,7 @@ export function StreakScreen({ navigation }: { navigation: { goBack: () => void 
   const c = useAppTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const language = useLanguageStore((s) => s.language);
   const locale = LOCALES[language] ?? 'en-US';
 
@@ -61,7 +63,7 @@ export function StreakScreen({ navigation }: { navigation: { goBack: () => void 
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('streak.title')} onBack={() => navigation.goBack()} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24, gap: 22 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: space, gap: 22 }}>
         <StreakNumbers />
 
         <Stepper

@@ -13,6 +13,7 @@ import { HeaderShade } from '@/components/DayScreen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Card, IconButton, ListRow, SectionLabel, Text } from '@/components/ui';
 import { capitalize } from '@/lib/text';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 import type { SaintDetail } from '@/types/api';
@@ -34,6 +35,7 @@ function lifespan(born?: number, died?: number): string {
 
 export function SaintDetailScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -104,7 +106,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
   return (
     <View flex={1} bg={c.bg}>
       {focused && <StatusBar style="light" />}
-      <ScrollView contentContainerStyle={{ paddingBottom: 44, gap: 24 }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingBottom: space, gap: 24 }} showsVerticalScrollIndicator={false}>
         {/* On dark surfaces the portrait bleeds into the page, with the name laid
             over the fade; on light ones it stays crisp and the name goes below. */}
         <YStack gap={18}>

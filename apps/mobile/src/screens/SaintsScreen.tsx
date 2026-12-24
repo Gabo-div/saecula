@@ -11,6 +11,7 @@ import { Chevron, Stepper, Text } from '@/components/ui';
 import { todayAsUTC } from '@/lib/dates';
 import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 import { liturgicalColor, rankOrder } from '@/theme/liturgical';
@@ -44,6 +45,7 @@ interface DayEntry {
 // screen.
 export function SaintsScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -146,7 +148,7 @@ export function SaintsScreen({ navigation }: Props) {
       )}
 
       {days && !loading && entries.length > 0 && (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: space }}>
           {entries.map((e) => (
             <XStack key={e.iso} gap={12} py={12} borderBottomWidth={1} borderBottomColor={c.border}>
               <YStack width={42} items="center">

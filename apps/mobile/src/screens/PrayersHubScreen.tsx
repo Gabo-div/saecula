@@ -10,6 +10,7 @@ import { Card, Chevron, SectionLabel, Text } from '@/components/ui';
 import { GUIDED } from '@/data/guided';
 import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -33,6 +34,7 @@ function pick(rec: Record<PrayerLang, string>, lang: PrayerLang): string {
 
 export function PrayersHubScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -43,7 +45,7 @@ export function PrayersHubScreen({ navigation }: Props) {
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('home.prayers')} onBack={() => navigation.goBack()} />
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: 32 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: space }}>
         <YStack gap={10}>
           <SectionLabel>{t('prayers.guided')}</SectionLabel>
           <XStack flexWrap="wrap" gap={10}>

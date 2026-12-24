@@ -256,7 +256,7 @@ export function BibleScreen({ navigation }: Props) {
   const language = useLanguageStore((s) => s.language);
   const { bookCode, chapter, translationId, targetVerse, setLocation, clearTarget } =
     useReaderStore();
-  const { compact, onScroll } = useReaderChrome(navigation);
+  const { compact, onScroll, bottom } = useReaderChrome(navigation, inStack);
   const fontScale = useReaderPrefs((s) => s.fontScale);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -439,7 +439,7 @@ export function BibleScreen({ navigation }: Props) {
             key={`${bookCode}.${chapter}.${translationId}`}
             onScroll={onScroll}
             scrollEventThrottle={16}
-            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 14 }}
+            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: bottom + 12 }}
           >
             <YStack items="center" pt={4} pb={20}>
               <Text color={c.muted} fontSize={16} fontWeight="600">
@@ -491,8 +491,8 @@ export function BibleScreen({ navigation }: Props) {
               />
             </View>
           </ScrollView>
-          <BottomFade />
-          <View position="absolute" b={14} r={16}>
+          <BottomFade height={bottom + 24} />
+          <View position="absolute" b={bottom + 12} r={16}>
             <ChapterButton
               to={adjacentChapter(books, bookCode, chapter, 1)}
               icon="chevron-right"

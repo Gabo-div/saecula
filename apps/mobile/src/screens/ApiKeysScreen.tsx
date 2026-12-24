@@ -11,6 +11,7 @@ import { createApiKey, fetchApiKeys, revokeApiKey } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Card, Field, IconButton, PillButton, Text } from '@/components/ui';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useAppTheme } from '@/store/themeStore';
 import { mono } from '@/theme/colors';
 import type { ApiKey, CreatedApiKey } from '@/types/api';
@@ -19,6 +20,7 @@ type Props = NativeStackScreenProps<ProfileStackParamList, 'ApiKeys'>;
 
 export function ApiKeysScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
 
@@ -94,7 +96,7 @@ export function ApiKeysScreen({ navigation }: Props) {
 
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 32, gap: 16 }}
+        contentContainerStyle={{ padding: 16, paddingBottom: space, gap: 16 }}
       >
         <Text color={c.muted} fontSize={16} lineHeight={23}>
           {t('apiKeys.subtitle')}

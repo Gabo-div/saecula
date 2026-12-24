@@ -1,6 +1,15 @@
 import '@tamagui/sheet/setup-gesture-handler';
 
+import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
+import { Figtree_500Medium_Italic } from '@expo-google-fonts/figtree/500Medium_Italic';
+import { Figtree_600SemiBold } from '@expo-google-fonts/figtree/600SemiBold';
+import { Figtree_700Bold } from '@expo-google-fonts/figtree/700Bold';
+import { Figtree_800ExtraBold } from '@expo-google-fonts/figtree/800ExtraBold';
+import { SourceSerif4_400Regular } from '@expo-google-fonts/source-serif-4/400Regular';
+import { SourceSerif4_400Regular_Italic } from '@expo-google-fonts/source-serif-4/400Regular_Italic';
+import { SourceSerif4_600SemiBold } from '@expo-google-fonts/source-serif-4/600SemiBold';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
@@ -21,6 +30,17 @@ import { useAppTheme } from '@/store/themeStore';
 import { tamaguiConfig } from './tamagui.config';
 
 export default function App() {
+  const [fontsLoaded, fontsError] = useFonts({
+    Figtree_500Medium,
+    Figtree_500Medium_Italic,
+    Figtree_600SemiBold,
+    Figtree_700Bold,
+    Figtree_800ExtraBold,
+    SourceSerif4_400Regular,
+    SourceSerif4_400Regular_Italic,
+    SourceSerif4_600SemiBold,
+  });
+
   // Theme (mode + accent) comes from the persisted theme store; every
   // color below follows it live.
   const c = useAppTheme();
@@ -67,12 +87,16 @@ export default function App() {
       card: c.bg,
       text: c.text,
       border: c.border,
-      notification: c.card,
+      notification: c.fill,
     },
   };
 
+  // A font that fails to load is no reason to keep the app shut: the text
+  // falls back to the system font.
+  if (!fontsLoaded && !fontsError) return null;
+
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.bg }}>
       <SafeAreaProvider>
         <TamaguiProvider config={tamaguiConfig} defaultTheme={isDark ? 'dark' : 'light'}>
           <StatusBar style={isDark ? 'light' : 'dark'} />

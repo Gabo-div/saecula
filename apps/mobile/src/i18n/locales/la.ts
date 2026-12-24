@@ -4,7 +4,6 @@ import type en from './en';
 const la: typeof en = {
   common: {
     appName: 'Saecula',
-    tagline: 'Viginti saecula, una linea temporum',
     cancel: 'Cancella',
     delete: 'Dele',
   },
@@ -179,6 +178,27 @@ const la: typeof en = {
     dailyVerse: 'Versus hodiernus',
     prayerPrompt: 'Monitio orationis',
     notificationsDenied: 'Nuntiationes in configuratione systematis inactivae sunt.',
+  },
+  onboarding: {
+    helloTitle: 'Salve! Ignis sum',
+    helloText: 'Phoenix tuus sum. Tecum lego, tecum oro, tecum fidem cotidie disco.',
+    doTitle: 'Lege, ora, interroga',
+    doRead: 'Biblia et Catechismum lege',
+    doPray: 'Orationibus ductis ora',
+    doAsk: 'De fide interroga',
+    doFollow: 'Calendarium liturgicum sequere',
+    whyTitle: 'Cur phoenix?',
+    whyText:
+      'Fabula narrat me in igne mori et ex cineribus renasci. Ideo primi christiani in me signum Resurrectionis viderunt.',
+    riseTitle: 'Cum Christo mori et renasci',
+    riseText: 'Cotidie nobis ipsis et peccato morimur, et Christus nos secum renasci facit.',
+    riseVerse: '«Si autem mortui sumus cum Christo, credimus quia simul etiam vivemus cum eo»',
+    riseReference: 'Ad Romanos 6:8',
+    streakTitle: 'Ille ignis est continuatio tua',
+    streakText: 'Quovis die quo oras vel legis flammam accendis. Si exstinguitur, semper renasci potes.',
+    skip: 'Omitte',
+    next: 'Perge',
+    haveAccount: 'Rationem iam habeo',
   },
   login: {
     email: 'Email',

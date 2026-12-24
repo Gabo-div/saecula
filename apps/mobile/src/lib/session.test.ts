@@ -1,5 +1,6 @@
 import { fetchSavedVerses } from '@/api/client';
 import { useBookmarksStore } from '@/store/bookmarksStore';
+import { useOnboardingStore } from '@/store/onboardingStore';
 import { useStreakStore } from '@/store/streakStore';
 import { endUserSession, startUserSession } from './session';
 
@@ -29,4 +30,12 @@ it('nothing of one user is left for the next one', () => {
   endUserSession();
   expect(useBookmarksStore.getState()).toMatchObject({ verses: [], singleByEntity: {}, highlightByEntity: {} });
   expect(useStreakStore.getState()).toMatchObject({ current: 0, best: 0, todayDone: false, lastActiveDay: null });
+});
+
+it('someone who signed in does not get the onboarding when they sign out', async () => {
+  useOnboardingStore.setState({ seen: false });
+  (fetchSavedVerses as jest.Mock).mockResolvedValue({ verses: [] });
+  await startUserSession();
+  endUserSession();
+  expect(useOnboardingStore.getState().seen).toBe(true);
 });

@@ -11,6 +11,7 @@ const POSES = {
   read: require('../../assets/phoenix/read.svg'),
   pray: require('../../assets/phoenix/pray.svg'),
   talk: require('../../assets/phoenix/talk.svg'),
+  rise: require('../../assets/phoenix/rise.svg'),
   party: require('../../assets/phoenix/party.svg'),
 };
 const HEAD = require('../../assets/phoenix/head.svg');
@@ -19,8 +20,8 @@ const FLAME = require('../../assets/phoenix/day.svg');
 
 export type PhoenixPose = keyof typeof POSES;
 
-// The phoenix whose body is the S of Saecula: for the early Church, the bird of the
-// Resurrection.
+// Ignis, the phoenix whose body is the S of Saecula: for the early Church, the bird of
+// the Resurrection.
 export function Phoenix({ pose = 'rest', size }: { pose?: PhoenixPose; size: number }) {
   return <Image source={POSES[pose]} style={{ width: size, height: size }} contentFit="contain" />;
 }
@@ -40,6 +41,10 @@ export function PhoenixAvatar({ size = 44 }: { size?: number }) {
       <Image source={HEAD} style={{ width: '100%', height: '100%' }} contentFit="cover" />
     </View>
   );
+}
+
+export function Flame({ size }: { size: number }) {
+  return <Image source={FLAME} style={{ width: size, height: size }} contentFit="contain" />;
 }
 
 // A completed day is a flame; the other days are plain discs.
@@ -75,7 +80,9 @@ export function StreakDay({
   }
   return (
     <View width={size} height={size} items="center" justify="flex-end" pb={size * 0.15}>
-      <Image source={FLAME} style={{ position: 'absolute', width: size, height: size }} contentFit="contain" />
+      <View position="absolute">
+        <Flame size={size} />
+      </View>
       <Text color={'#17181c' as never} fontSize={14} lineHeight={18} fontWeight="800">
         {day}
       </Text>

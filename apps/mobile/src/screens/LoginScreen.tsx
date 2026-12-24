@@ -1,8 +1,9 @@
+import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { YStack } from 'tamagui';
+import { View, YStack } from 'tamagui';
 
 import {
   confirmVerifyCode,
@@ -12,6 +13,7 @@ import {
   requestVerifyCode,
   resetPassword,
 } from '@/api/client';
+import { FireHero, PANEL_RADIUS } from '@/components/FireHero';
 import { Phoenix, type PhoenixPose } from '@/components/Phoenix';
 import { Field, PillButton, Text, TextLink } from '@/components/ui';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
@@ -32,12 +34,12 @@ function errorMessage(e: unknown, fallback: string): string {
   return (e as { response?: { data?: { error?: string } } })?.response?.data?.error ?? fallback;
 }
 
-export function LoginScreen() {
+export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' }) {
   const { t } = useTranslation();
   const c = useAppTheme();
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardInset();
-  const [mode, setMode] = useState<Mode>('login');
+  const [mode, setMode] = useState<Mode>(start);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
@@ -160,34 +162,36 @@ export function LoginScreen() {
 
   return (
     <YStack flex={1} bg={c.bg} pb={keyboard}>
+      <StatusBar style="light" />
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{
-          flexGrow: 1,
-          justifyContent: 'center',
-          gap: 28,
-          paddingHorizontal: 24,
-          paddingTop: insets.top + 24,
-          paddingBottom: insets.bottom + 24,
-        }}
+        bounces={false}
+        contentContainerStyle={{ flexGrow: 1 }}
       >
-        <YStack items="center" gap={6}>
-          <Phoenix pose={POSES[mode]} size={signing ? 170 : 140} />
-          <Text color={c.text} fontSize={40} lineHeight={46} fontWeight="700" letterSpacing={-1.2} mt={8}>
-            {t('common.appName')}
-          </Text>
-          <Text color={c.muted} fontSize={16} text="center">
-            {t('common.tagline')}
-          </Text>
-        </YStack>
+        <View flex={1} minH={200}>
+          <FireHero>{(size) => <Phoenix pose={POSES[mode]} size={size} />}</FireHero>
+        </View>
 
-        <YStack gap={16}>
-          {!signing && (
+        <YStack
+          mt={-PANEL_RADIUS}
+          borderTopLeftRadius={PANEL_RADIUS}
+          borderTopRightRadius={PANEL_RADIUS}
+          bg={c.bg}
+          px={24}
+          pt={24}
+          pb={insets.bottom + 16}
+          gap={16}
+        >
+          {signing ? (
+            <Text color={c.text} fontSize={38} lineHeight={44} fontWeight="800" letterSpacing={-1.2} text="center">
+              {t('common.appName')}
+            </Text>
+          ) : (
             <YStack gap={5}>
-              <Text color={c.text} fontSize={22} lineHeight={27} fontWeight="700">
+              <Text color={c.text} fontSize={26} lineHeight={31} fontWeight="800" letterSpacing={-0.4} text="center">
                 {heading[mode][0]}
               </Text>
-              <Text color={c.muted} fontSize={16} lineHeight={22}>
+              <Text color={c.muted} fontSize={16} lineHeight={22} text="center">
                 {heading[mode][1]}
               </Text>
             </YStack>

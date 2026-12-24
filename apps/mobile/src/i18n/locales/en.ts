@@ -3,7 +3,6 @@
 const en: Translations = {
   common: {
     appName: 'Saecula',
-    tagline: 'Twenty centuries, one timeline',
     cancel: 'Cancel',
     delete: 'Delete',
   },
@@ -179,6 +178,27 @@ const en: Translations = {
     prayerPrompt: 'Prayer prompt',
     notificationsDenied: 'Notifications are off in system settings.',
   },
+  onboarding: {
+    helloTitle: 'Hi, I’m Ignis',
+    helloText: 'I’m the phoenix of Saecula, and my name means “fire”. I’ll be with you as you read, pray and get to know the faith, day by day.',
+    doTitle: 'Read, pray and ask',
+    doRead: 'Read the Bible and the Catechism',
+    doPray: 'Pray with guided prayers',
+    doAsk: 'Ask your questions about the faith',
+    doFollow: 'Follow the liturgical calendar',
+    whyTitle: 'Why a phoenix?',
+    whyText:
+      'Legend says I die in the fire and rise from my ashes. That is why the first Christians saw in me a sign of the Resurrection.',
+    riseTitle: 'Die and rise with Christ',
+    riseText: 'Every day we die to ourselves and to sin, and Christ raises us to new life with him.',
+    riseVerse: '“If we died with Christ, we believe that we will also live with him.”',
+    riseReference: 'Romans 6:8',
+    streakTitle: 'Your streak is that fire',
+    streakText: 'Each day you pray or read, you light a flame. If it goes out, you can always rise again.',
+    skip: 'Skip',
+    next: 'Next',
+    haveAccount: 'I already have an account',
+  },
   login: {
     email: 'Email',
     password: 'Password',
@@ -290,7 +310,7 @@ const en: Translations = {
 
 // Shared shape: same keys everywhere, free values per locale.
 export interface Translations {
-  common: { appName: string; tagline: string; cancel: string; delete: string };
+  common: { appName: string; cancel: string; delete: string };
   tabs: {
     home: string;
     calendar: string;
@@ -484,6 +504,26 @@ export interface Translations {
     suggestCatechismOnFaith: string;
     suggestDailyGospel: string;
     suggestExplainBaptism: string;
+  };
+  onboarding: {
+    helloTitle: string;
+    helloText: string;
+    doTitle: string;
+    doRead: string;
+    doPray: string;
+    doAsk: string;
+    doFollow: string;
+    whyTitle: string;
+    whyText: string;
+    riseTitle: string;
+    riseText: string;
+    riseVerse: string;
+    riseReference: string;
+    streakTitle: string;
+    streakText: string;
+    skip: string;
+    next: string;
+    haveAccount: string;
   };
   login: {
     email: string;

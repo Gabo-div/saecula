@@ -11,7 +11,7 @@ import { SourceSerif4_600SemiBold } from '@expo-google-fonts/source-serif-4/600S
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -23,11 +23,30 @@ import { endUserSession, startUserSession } from '@/lib/session';
 import { navigationRef } from '@/navigation/ref';
 import { RootTabs } from '@/navigation/RootTabs';
 import { LoginScreen } from '@/screens/LoginScreen';
+import { OnboardingScreen } from '@/screens/OnboardingScreen';
 import { useAuthStore } from '@/store/authStore';
 import { useLanguageStore } from '@/store/languageStore';
+import { useOnboardingStore } from '@/store/onboardingStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { tamaguiConfig } from './tamagui.config';
+
+// What someone who is not signed in sees.
+function Welcome() {
+  const seen = useOnboardingStore((s) => s.seen);
+  const finish = useOnboardingStore((s) => s.finish);
+  const [start, setStart] = useState<'login' | 'register'>('login');
+  if (seen === null) return null;
+  if (seen) return <LoginScreen start={start} />;
+  return (
+    <OnboardingScreen
+      onDone={(next) => {
+        setStart(next);
+        finish();
+      }}
+    />
+  );
+}
 
 export default function App() {
   const [fontsLoaded, fontsError] = useFonts({
@@ -105,7 +124,7 @@ export default function App() {
               <RootTabs />
             </NavigationContainer>
           ) : (
-            <LoginScreen />
+            <Welcome />
           )}
         </TamaguiProvider>
       </SafeAreaProvider>

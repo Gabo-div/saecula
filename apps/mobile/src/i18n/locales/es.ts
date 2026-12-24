@@ -3,7 +3,6 @@ import type en from './en';
 const es: typeof en = {
   common: {
     appName: 'Saecula',
-    tagline: 'Veinte siglos, una línea del tiempo',
     cancel: 'Cancelar',
     delete: 'Eliminar',
   },
@@ -178,6 +177,27 @@ const es: typeof en = {
     dailyVerse: 'Versículo de hoy',
     prayerPrompt: 'Aviso de oración',
     notificationsDenied: 'Las notificaciones están desactivadas en ajustes del sistema.',
+  },
+  onboarding: {
+    helloTitle: 'Hola, soy Ignis',
+    helloText: 'Soy el fénix de Saecula y mi nombre significa «fuego». Te acompaño a leer, rezar y conocer la fe, día a día.',
+    doTitle: 'Lee, reza y pregunta',
+    doRead: 'Lee la Biblia y el Catecismo',
+    doPray: 'Reza con oraciones guiadas',
+    doAsk: 'Pregunta tus dudas sobre la fe',
+    doFollow: 'Sigue el calendario litúrgico',
+    whyTitle: '¿Por qué un fénix?',
+    whyText:
+      'La leyenda dice que muero en el fuego y renazco de mis cenizas. Por eso los primeros cristianos vieron en mí un signo de la Resurrección.',
+    riseTitle: 'Morir y renacer con Cristo',
+    riseText: 'Cada día morimos a nosotros mismos y al pecado, y Cristo nos hace renacer con él.',
+    riseVerse: '«Si hemos muerto con Cristo, creemos que también viviremos con él»',
+    riseReference: 'Romanos 6:8',
+    streakTitle: 'Tu racha es ese fuego',
+    streakText: 'Cada día que rezas o lees enciendes una llama. Si se apaga, siempre puedes renacer.',
+    skip: 'Saltar',
+    next: 'Siguiente',
+    haveAccount: 'Ya tengo cuenta',
   },
   login: {
     email: 'Email',

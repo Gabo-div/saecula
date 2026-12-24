@@ -8,13 +8,19 @@ env:
 ---
 # Shared bootstrap. Safe to run from any flow:
 #  1. Clears app state and launches the app fresh (deterministic).
-#  2. Waits for the login screen to be ready (JS bundle load).
+#  2. Waits for the onboarding (JS bundle load) and skips it to the login screen.
 #  3. Logs in with the seeded test account (test@saecula.app / saecula123).
 #  4. Forces the UI language to Spanish via Settings.
 # Every flow starts by including this helper.
 - clearState
 - stopApp
 - openLink: ${DEV_URL}
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-skip"
+    timeout: 60000
+- tapOn:
+    id: "onboarding-skip"
 - extendedWaitUntil:
     visible:
       id: "login-submit"

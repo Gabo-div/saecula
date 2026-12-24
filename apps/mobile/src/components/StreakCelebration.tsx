@@ -37,7 +37,8 @@ export function StreakCelebration() {
   return (
     <Sheet visible={count != null} onClose={clear}>
       <YStack px="$4" gap={18}>
-        <YStack items="center" gap={6}>
+        {/* The drawing is empty above the sparks. */}
+        <YStack items="center" gap={6} mt={-44}>
           <Phoenix pose="party" size={300} />
           <Text color={c.text} fontSize={28} lineHeight={34} fontWeight="800" text="center">
             {t('streak.completedTitle')}

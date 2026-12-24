@@ -1,0 +1,40 @@
+appId: ${APP_ID || "com.saecula.app"}
+env:
+  DEV_URL: ${DEV_URL || "saecula://expo-development-client/?url=http%3A%2F%2F10.0.2.2%3A8081"}
+---
+# First launch: the phoenix's five steps, then sign-in. The next launch goes
+# straight to sign-in. Texts follow the device's language, so it goes by ids.
+- clearState
+- stopApp
+- openLink: ${DEV_URL}
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-next"
+    timeout: 60000
+- assertVisible:
+    id: "onboarding-skip"
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- tapOn:
+    id: "onboarding-next"
+- waitForAnimationToEnd
+- tapOn:
+    id: "onboarding-next"
+- waitForAnimationToEnd
+- tapOn:
+    id: "onboarding-next"
+- assertVisible:
+    id: "onboarding-register"
+- tapOn:
+    id: "onboarding-login"
+- assertVisible:
+    id: "login-submit"
+- stopApp
+- openLink: ${DEV_URL}
+- extendedWaitUntil:
+    visible:
+      id: "login-submit"
+    timeout: 60000
+- assertNotVisible:
+    id: "onboarding-next"

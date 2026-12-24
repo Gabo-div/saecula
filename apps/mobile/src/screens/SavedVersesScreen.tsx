@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
-import { HeaderIconButton, ScreenHeader } from '@/components/ScreenHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { Tino } from '@/components/Tino';
+import { Card, Chip, IconButton, Text, type IconName } from '@/components/ui';
 import { groupLabel, parseEntity } from '@/lib/verseRange';
+import { verseProse } from '@/lib/verseText';
 import { navigationRef } from '@/navigation/ref';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
@@ -51,9 +54,9 @@ export function SavedVersesScreen({ navigation }: Props) {
     verses.filter((v) => filter === 'all' || (filter === 'highlighted' ? v.highlight_color : v.note)),
   );
 
-  const filters: { key: Filter; label: string; icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'] }[] = [
+  const filters: { key: Filter; label: string; icon?: IconName }[] = [
     { key: 'all', label: t('bookmarks.all'), icon: 'bookmark-outline' },
-    { key: 'highlighted', label: t('bookmarks.highlighted'), icon: 'format-color-fill' },
+    { key: 'highlighted', label: t('bookmarks.highlighted') },
     { key: 'notes', label: t('bookmarks.withNotes'), icon: 'note-text-outline' },
   ];
 
@@ -64,61 +67,56 @@ export function SavedVersesScreen({ navigation }: Props) {
         onBack={() => navigation.goBack()}
       />
 
-      <XStack px="$4" py="$3" gap="$2">
-        {filters.map((f) => {
-          const active = filter === f.key;
-          return (
-            <XStack
-              key={f.key}
-              px="$3"
-              py="$2"
-              rounded={18}
-              bg={active ? c.accent : 'transparent'}
-              borderWidth={1}
-              borderColor={active ? c.accent : c.border}
-              items="center"
-              gap="$1"
-              onPress={() => setFilter(f.key)}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <MaterialCommunityIcons
-                name={f.icon}
-                size={14}
-                color={active ? (c.bg as any) : (c.muted as any)}
-              />
-              <Text color={active ? (c.bg as any) : (c.strong as any)} fontSize={12}>
-                {f.label}
-              </Text>
-            </XStack>
-          );
-        })}
-      </XStack>
-
-      <Separator borderColor={c.border} mx="$4" />
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 8, gap: 8 }}
+        style={{ flexGrow: 0, flexShrink: 0 }}
+      >
+        {filters.map((f) => (
+          <Chip
+            key={f.key}
+            label={f.label}
+            icon={f.icon}
+            selected={filter === f.key}
+            onPress={() => setFilter(f.key)}
+          />
+        ))}
+      </ScrollView>
 
       {loading && verses.length === 0 ? (
         <YStack flex={1} items="center" justify="center">
           <Spinner size="large" color={c.accent} />
         </YStack>
       ) : items.length === 0 ? (
-        <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
-          <MaterialCommunityIcons name="bookmark-off-outline" size={48} color={c.muted} />
-          <Text color={c.muted} text="center" fontSize={15}>
+        <YStack flex={1} items="center" justify="center" px="$8" gap="$4">
+          <Tino pose="read" size={170} />
+          <Text color={c.muted} text="center" fontSize={16} lineHeight={23}>
             {t('bookmarks.empty')}
           </Text>
         </YStack>
       ) : (
         <ScrollView
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: 32, gap: 10 }}
           refreshControl={
             <RefreshControl refreshing={loading} onRefresh={load} tintColor={c.accent} />
           }
         >
           {items.map((item) =>
             item.kind === 'single' ? (
-              <SavedVerseRow key={item.verse.id} verse={item.verse} onDelete={remove} />
+              <SavedCard
+                key={item.verse.id}
+                label={item.verse.reference || item.verse.entity_id}
+                rows={[item.verse]}
+                onDelete={() => remove(item.verse.entity_id)}
+              />
             ) : (
-              <SavedGroupRow key={item.groupId} rows={item.rows} onDelete={() => deleteGroup(item.groupId)} />
+              <SavedCard
+                key={item.groupId}
+                label={groupLabel(item.rows)}
+                rows={item.rows}
+                onDelete={() => deleteGroup(item.groupId)}
+              />
             ),
           )}
         </ScrollView>
@@ -127,59 +125,52 @@ export function SavedVersesScreen({ navigation }: Props) {
   );
 }
 
-function SavedVerseRow({
-  verse,
+function SavedCard({
+  label,
+  rows,
   onDelete,
 }: {
-  verse: SavedVerse;
-  onDelete: (entityId: string) => Promise<void>;
+  label: string;
+  rows: SavedVerse[];
+  onDelete: () => void;
 }) {
   const c = useAppTheme();
+  const color = rows.find((r) => r.highlight_color)?.highlight_color;
+  const note = rows.find((r) => r.note)?.note;
 
   return (
-    <YStack
-      py="$3"
-      px="$2"
-      borderBottomWidth={1}
-      borderBottomColor={c.border}
-      gap="$2"
-    >
-      <XStack items="center" gap="$2">
-        {verse.highlight_color && (
-          <View
-            width={10}
-            height={10}
-            rounded={5}
-            style={{ backgroundColor: verse.highlight_color }}
-          />
-        )}
-        <Text color={c.accent} fontSize={12} fontWeight="600" flex={1} numberOfLines={1}>
-          {verse.reference || verse.entity_id}
+    <Card pl={18} pr={8} pt={6} pb={16} gap={4}>
+      <XStack items="center" gap={10}>
+        {color && <View width={12} height={12} rounded={6} style={{ backgroundColor: color }} />}
+        <Text color={c.muted} fontSize={15} fontWeight="600" flex={1} numberOfLines={1}>
+          {label}
         </Text>
-        <HeaderIconButton
-          icon="delete-outline"
-          onPress={() => onDelete(verse.entity_id)}
-        />
+        <IconButton icon="trash-can-outline" tone="plain" color={c.muted} onPress={onDelete} />
       </XStack>
-      <Text
-        color={c.text}
-        fontFamily={serif}
-        fontSize={15}
-        lineHeight={22}
-        numberOfLines={3}
-        onPress={() => openBookmark(verse.entity_id)}
-      >
-        {verse.verse_text}
-      </Text>
-      {verse.note && (
-        <XStack gap="$1" items="center" mt="$1">
-          <MaterialCommunityIcons name="note-text-outline" size={12} color={c.accentDim} />
-          <Text color={c.accentDim} fontSize={12} fontStyle="italic" flex={1} numberOfLines={2}>
-            {verse.note}
+      <YStack pr={10} gap={8}>
+        {rows.map((r) => (
+          <Text
+            key={r.id}
+            color={c.text}
+            fontFamily={serif}
+            fontSize={18}
+            lineHeight={27}
+            numberOfLines={4}
+            onPress={() => openBookmark(r.entity_id)}
+          >
+            {verseProse(r.verse_text)}
           </Text>
-        </XStack>
-      )}
-    </YStack>
+        ))}
+        {note && (
+          <XStack gap={8} items="center">
+            <MaterialCommunityIcons name="note-text-outline" size={16} color={c.muted} />
+            <Text color={c.muted} fontSize={15} flex={1} numberOfLines={3}>
+              {note}
+            </Text>
+          </XStack>
+        )}
+      </YStack>
+    </Card>
   );
 }
 
@@ -206,45 +197,4 @@ function groupItems(verses: SavedVerse[]): SavedItem[] {
     }
   }
   return items;
-}
-
-function SavedGroupRow({ rows, onDelete }: { rows: SavedVerse[]; onDelete: () => void }) {
-  const c = useAppTheme();
-  const color = rows.find((r) => r.highlight_color)?.highlight_color ?? null;
-  const note = rows.find((r) => r.note)?.note ?? null;
-  const label = groupLabel(rows);
-
-  return (
-    <YStack py="$3" px="$2" borderBottomWidth={1} borderBottomColor={c.border} gap="$2">
-      <XStack items="center" gap="$2">
-        {color && <View width={10} height={10} rounded={5} style={{ backgroundColor: color }} />}
-        <MaterialCommunityIcons name="bookmark-multiple-outline" size={13} color={c.accent} />
-        <Text color={c.accent} fontSize={12} fontWeight="600" flex={1} numberOfLines={1}>
-          {label}
-        </Text>
-        <HeaderIconButton icon="delete-outline" onPress={onDelete} />
-      </XStack>
-      {rows.map((r) => (
-        <Text
-          key={r.id}
-          color={c.text}
-          fontFamily={serif}
-          fontSize={15}
-          lineHeight={22}
-          numberOfLines={3}
-          onPress={() => openBookmark(r.entity_id)}
-        >
-          {r.verse_text}
-        </Text>
-      ))}
-      {note && (
-        <XStack gap="$1" items="center" mt="$1">
-          <MaterialCommunityIcons name="note-text-outline" size={12} color={c.accentDim} />
-          <Text color={c.accentDim} fontSize={12} fontStyle="italic" flex={1} numberOfLines={2}>
-            {note}
-          </Text>
-        </XStack>
-      )}
-    </YStack>
-  );
 }

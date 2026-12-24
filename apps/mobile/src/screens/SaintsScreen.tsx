@@ -1,18 +1,18 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { fetchCalendarYear, fetchSaintRomcalIds } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Chevron, Stepper, Text } from '@/components/ui';
 import { todayAsUTC } from '@/lib/dates';
+import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 import { liturgicalColor, rankOrder } from '@/theme/liturgical';
 import type { Celebration } from '@/types/api';
 
@@ -124,103 +124,61 @@ export function SaintsScreen({ navigation }: Props) {
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('calendar.saints')} onBack={() => navigation.goBack()} />
 
-      {/* Month stepper */}
-      <XStack items="center" px="$4" py="$2" gap="$2">
-        <View
-          width={40}
-          height={40}
-          rounded={20}
-          bg={c.chip}
-          items="center"
-          justify="center"
-          onPress={() => setViewMonth((m) => addMonths(m, -1))}
-          pressStyle={{ opacity: 0.7 }}
-        >
-          <MaterialCommunityIcons name="chevron-left" size={24} color={c.accent} />
-        </View>
-        <View flex={1} height={40} items="center" justify="center" rounded={20} bg={c.chip}>
-          <Text color={c.strong} fontFamily={serif} fontSize={16}>
-            {monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)}
-          </Text>
-        </View>
-        <View
-          width={40}
-          height={40}
-          rounded={20}
-          bg={c.chip}
-          items="center"
-          justify="center"
-          onPress={() => setViewMonth((m) => addMonths(m, 1))}
-          pressStyle={{ opacity: 0.7 }}
-        >
-          <MaterialCommunityIcons name="chevron-right" size={24} color={c.accent} />
-        </View>
-      </XStack>
+      <View px="$4" py={6}>
+        <Stepper
+          label={monthLabel}
+          onPrev={() => setViewMonth((m) => addMonths(m, -1))}
+          onNext={() => setViewMonth((m) => addMonths(m, 1))}
+        />
+      </View>
 
       {loading && <Spinner mt="$4" size="large" color={c.accent} />}
       {error && !loading && (
-        <Text color={c.muted} self="center" mt="$8" px="$8" text="center">
+        <Text color={c.muted} fontSize={16} self="center" mt="$8" px="$8" text="center">
           {error}
         </Text>
       )}
 
       {days && !loading && entries.length === 0 && (
-        <Text color={c.muted} self="center" mt="$8" px="$8" text="center">
+        <Text color={c.muted} fontSize={16} self="center" mt="$8" px="$8" text="center">
           {t('calendar.saintsEmpty')}
         </Text>
       )}
 
       {days && !loading && entries.length > 0 && (
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}>
           {entries.map((e) => (
-            <XStack key={e.iso} gap="$3" items="flex-start">
-              {/* Date block */}
-              <YStack width={44} items="center">
-                <Text color={c.strong} fontFamily={serif} fontSize={22} lineHeight={26}>
+            <XStack key={e.iso} gap={12} py={12} borderBottomWidth={1} borderBottomColor={c.border}>
+              <YStack width={42} items="center">
+                <Text color={c.text} fontSize={22} lineHeight={26} fontWeight="700">
                   {e.day}
                 </Text>
-                <Text color={c.muted} fontSize={11} textTransform="uppercase">
-                  {e.weekday}
+                <Text color={c.muted} fontSize={13}>
+                  {capitalize(e.weekday)}
                 </Text>
               </YStack>
 
-              {/* Celebrations that day */}
-              <YStack flex={1} gap="$2">
+              <YStack flex={1} gap={10} justify="center">
                 {e.cels.map((cel, i) => {
                   const hasSaint = saintIds.has(cel.id);
                   return (
                     <XStack
                       key={`${cel.id}-${i}`}
-                      gap="$2"
-                      items="flex-start"
+                      gap={12}
+                      items="center"
                       onPress={hasSaint ? () => navigation.navigate('SaintDetail', { key: cel.id }) : undefined}
                       pressStyle={hasSaint ? { opacity: 0.6 } : undefined}
                     >
-                      <View
-                        width={8}
-                        height={8}
-                        rounded={4}
-                        mt={7}
-                        bg={liturgicalColor(cel.colors[0])}
-                      />
-                      <YStack flex={1}>
-                        <Text color={c.text} fontFamily={serif} fontSize={15} lineHeight={20}>
+                      <View width={10} height={10} rounded={5} bg={liturgicalColor(cel.colors[0])} />
+                      <YStack flex={1} gap={2}>
+                        <Text color={c.text} fontSize={16} lineHeight={21} fontWeight="600">
                           {cel.name}
                         </Text>
-                        <XStack gap="$2" items="center">
-                          <Text color={c.muted} fontSize={11}>
-                            {cel.rank_name}
-                          </Text>
-                          {cel.optional && (
-                            <Text color={c.muted} fontSize={11} fontStyle="italic">
-                              · {t('calendar.optional')}
-                            </Text>
-                          )}
-                        </XStack>
+                        <Text color={c.muted} fontSize={14}>
+                          {capitalize(cel.rank_name)}
+                        </Text>
                       </YStack>
-                      {hasSaint && (
-                        <MaterialCommunityIcons name="chevron-right" size={18} color={c.muted} style={{ marginTop: 2 }} />
-                      )}
+                      {hasSaint && <Chevron />}
                     </XStack>
                   );
                 })}

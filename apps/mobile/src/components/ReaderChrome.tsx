@@ -5,14 +5,17 @@ import { useTranslation } from 'react-i18next';
 import {
   LayoutAnimation,
   ScrollView,
-  TextInput,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type TextInput,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { Sheet } from '@/components/Sheet';
+import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
+import { splitMatches } from '@/lib/matches';
+import { useTabBarStyle } from '@/navigation/tabBarStyle';
 import { FONT_STEPS, useReaderPrefs } from '@/store/readerPrefsStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
@@ -47,6 +50,7 @@ const THRESHOLD = 72;
 // back. Toggling needs sustained movement (see THRESHOLD) so a tiny scroll
 // won't flip modes. The tab bar is toggled through the navigator's own options.
 export function useReaderChrome(navigation: { setOptions: (o: object) => void }) {
+  const tabBarStyle = useTabBarStyle();
   const [compact, setCompact] = useState(false);
   const compactRef = useRef(false);
   const lastY = useRef(0);
@@ -56,13 +60,16 @@ export function useReaderChrome(navigation: { setOptions: (o: object) => void })
   // Show/hide the tab bar and open a settle window as a side effect of the mode
   // change — never during render, which would update the navigator mid-render.
   useEffect(() => {
-    navigation.setOptions({ tabBarStyle: compact ? { display: 'none' } : undefined });
+    navigation.setOptions({ tabBarStyle: compact ? { display: 'none' } : tabBarStyle });
+  }, [compact, navigation, tabBarStyle]);
+
+  useEffect(() => {
     settling.current = true;
     const id = setTimeout(() => {
       settling.current = false;
     }, 400);
     return () => clearTimeout(id);
-  }, [compact, navigation]);
+  }, [compact]);
 
   const apply = useCallback((next: boolean) => {
     if (compactRef.current === next) return;
@@ -110,42 +117,76 @@ export function useReaderChrome(navigation: { setOptions: (o: object) => void })
       () => () => {
         compactRef.current = false;
         setCompact(false);
-        navigation.setOptions({ tabBarStyle: undefined });
+        navigation.setOptions({ tabBarStyle });
       },
-      [navigation],
+      [navigation, tabBarStyle],
     ),
   );
 
   return { compact, onScroll };
 }
 
-// The serif book/chapter (or section) title shown at the top of a reading.
-export function ReaderTitle({
-  overline,
-  main,
-  giant,
+// What is open, as a button that changes it, plus the reader's tools.
+export function ReaderBar({
+  title,
+  testID,
+  searchTestID,
+  onPick,
+  onSearch,
+  onSettings,
 }: {
-  overline: string;
-  main: string;
-  giant?: boolean;
+  title: string;
+  testID?: string;
+  searchTestID: string;
+  onPick: () => void;
+  onSearch: () => void;
+  onSettings: () => void;
 }) {
   const c = useAppTheme();
   return (
-    <YStack items="center" pt="$2" pb="$5" px="$6" gap="$1">
-      <Text color={c.muted} fontFamily={serif} fontSize={16} letterSpacing={1}>
-        {overline}
-      </Text>
-      <Text
-        color={c.strong}
-        fontFamily={serif}
-        fontWeight="800"
-        fontSize={giant ? 56 : 24}
-        lineHeight={giant ? 60 : 30}
-        text="center"
+    <XStack px="$4" pt={4} pb={10} items="center" gap={8}>
+      <XStack
+        testID={testID}
+        role="button"
+        flex={1}
+        height={44}
+        items="center"
+        gap={8}
+        pl={18}
+        pr={12}
+        rounded={22}
+        bg={c.bgElevated}
+        onPress={onPick}
+        pressStyle={{ opacity: 0.75 }}
       >
-        {main}
-      </Text>
-    </YStack>
+        <Text color={c.text} fontSize={16} fontWeight="700" flex={1} numberOfLines={1}>
+          {title}
+        </Text>
+        <MaterialCommunityIcons name="chevron-down" size={20} color={c.muted} />
+      </XStack>
+      <IconButton icon="book-open-outline" onPress={onPick} />
+      <IconButton icon="magnify" testID={searchTestID} onPress={onSearch} />
+      <IconButton icon="format-size" onPress={onSettings} />
+    </XStack>
+  );
+}
+
+// A verse or paragraph as the reader has marked it. Highlight colours are light
+// in every theme, so the text on them is always dark.
+export function PassageText({ text, highlight, selected }: { text: string; highlight?: string; selected: boolean }) {
+  const c = useAppTheme();
+  return (
+    <Text
+      fontFamily={serif}
+      color={highlight ? '#17181c' : c.text}
+      style={{
+        backgroundColor: highlight,
+        textDecorationLine: selected ? 'underline' : undefined,
+        textDecorationColor: c.accent,
+      }}
+    >
+      {text}
+    </Text>
   );
 }
 
@@ -162,51 +203,39 @@ export function ReaderSettingsSheet({
   const { fontScale, setFontScale } = useReaderPrefs();
 
   return (
-    <Sheet visible={visible} onClose={onClose} grabber={false} padBottom={16}>
-      <XStack items="center" px="$4" py="$3" gap="$3">
-            <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
-              {t('reader.accessibility')}
-            </Text>
-            <View ml="auto">
-              <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={onClose} />
-            </View>
-          </XStack>
-          <Separator borderColor={c.border} />
-
-          <YStack px="$4" py="$4" gap="$3">
-            <Text color={c.muted} fontSize={11} letterSpacing={2}>
-              {t('reader.fontSize').toUpperCase()}
-            </Text>
-            <XStack gap="$2" items="center">
-              {FONT_STEPS.map((step) => {
-                const active = step === fontScale;
-                return (
-                  <View
-                    key={step}
-                    flex={1}
-                    height={56}
-                    rounded="$6"
-                    items="center"
-                    justify="center"
-                    bg={active ? c.accent : 'transparent'}
-                    borderWidth={1}
-                    borderColor={active ? c.accent : c.border}
-                    onPress={() => setFontScale(step)}
-                    pressStyle={{ opacity: 0.7 }}
-                  >
-                    <Text
-                      color={active ? c.bg : c.strong}
-                      fontFamily={serif}
-                      fontSize={Math.round(15 * step)}
-                      fontWeight="700"
-                    >
-                      A
-                    </Text>
-                  </View>
-                );
-              })}
-            </XStack>
-          </YStack>
+    <Sheet visible={visible} onClose={onClose} title={t('reader.accessibility')}>
+      <YStack px="$4" gap={10}>
+        <SectionLabel>{t('reader.fontSize')}</SectionLabel>
+        <XStack gap={8}>
+          {FONT_STEPS.map((step) => {
+            const active = step === fontScale;
+            return (
+              <View
+                key={step}
+                role="button"
+                aria-selected={active}
+                flex={1}
+                height={60}
+                rounded={18}
+                items="center"
+                justify="center"
+                bg={active ? c.fill : c.bgElevated}
+                onPress={() => setFontScale(step)}
+                pressStyle={{ opacity: 0.7 }}
+              >
+                <Text
+                  color={active ? c.onFill : c.text}
+                  fontFamily={serif}
+                  fontSize={Math.round(20 * step)}
+                  fontWeight="600"
+                >
+                  A
+                </Text>
+              </View>
+            );
+          })}
+        </XStack>
+      </YStack>
     </Sheet>
   );
 }
@@ -237,6 +266,7 @@ export function ReaderSearchSheet({
   const [items, setItems] = useState<SearchItem[]>([]);
   const [loading, setLoading] = useState(false);
   const gen = useRef(0);
+  const input = useRef<TextInput>(null);
   const searchRef = useRef(onSearch);
   searchRef.current = onSearch;
 
@@ -278,57 +308,60 @@ export function ReaderSearchSheet({
   }, [visible]);
 
   return (
-    <Sheet visible={visible} onClose={onClose} grabber={false} maxHeight="85%" padBottom={8} avoidKeyboard>
-      <XStack items="center" gap="$2" px="$4" py="$3">
-              <MaterialCommunityIcons name="magnify" size={22} color={c.muted} />
-              <TextInput
-                testID="reader-search-input"
-                value={q}
-                onChangeText={setQ}
-                placeholder={t('reader.searchPlaceholder')}
-                placeholderTextColor={c.muted}
-                autoFocus
-                returnKeyType="search"
-                style={{ flex: 1, color: c.strong, fontSize: 16, paddingVertical: 6 }}
-              />
-              {loading ? (
-                <Spinner color={c.accent} />
-              ) : (
-                <MaterialCommunityIcons name="close" size={22} color={c.muted} onPress={onClose} />
-              )}
-            </XStack>
-            <Separator borderColor={c.border} />
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={t('reader.search')}
+      maxHeight="88%"
+      avoidKeyboard
+      // autoFocus does not raise the keyboard inside an Android modal.
+      onShow={() => input.current?.focus()}
+    >
+      <YStack px="$4" gap={12} shrink={1}>
+        <SearchBox
+          ref={input}
+          testID="reader-search-input"
+          value={q}
+          onChangeText={setQ}
+          placeholder={t('reader.searchPlaceholder')}
+          right={loading ? <Spinner color={c.accent} /> : undefined}
+        />
 
-            {!active ? (
-              <Text color={c.muted} px="$4" py="$4" fontSize={13}>
-                {t('reader.searchHint')}
-              </Text>
-            ) : !loading && items.length === 0 ? (
-              <Text color={c.muted} px="$4" py="$4" fontSize={13}>
-                {t('reader.noResults')}
-              </Text>
-            ) : (
-              <ScrollView keyboardShouldPersistTaps="handled">
-                {items.map((it) => (
-                  <YStack
-                    key={it.key}
-                    testID="search-result"
-                    px="$4"
-                    py="$3"
-                    gap="$1"
-                    onPress={() => onPick(it)}
-                    pressStyle={{ bg: c.bg }}
-                  >
-                    <Text color={c.accent} fontFamily={serif} fontSize={14} fontWeight="600">
-                      {it.title}
-                    </Text>
-                    <Text color={c.text} fontSize={13} lineHeight={19} numberOfLines={2}>
-                      {it.snippet}
-                    </Text>
-                  </YStack>
-                ))}
-              </ScrollView>
-            )}
+        {!active || (!loading && items.length === 0) ? (
+          <Text color={c.muted} px={4} pb={12} fontSize={15}>
+            {active ? t('reader.noResults') : t('reader.searchHint')}
+          </Text>
+        ) : (
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 10 }}>
+            {items.map((it) => (
+              <Card
+                key={it.key}
+                testID="search-result"
+                px={18}
+                py={14}
+                gap={4}
+                onPress={() => onPick(it)}
+                pressStyle={{ opacity: 0.75 }}
+              >
+                <Text color={c.accent} fontSize={14} fontWeight="700">
+                  {it.title}
+                </Text>
+                <Text color={c.text} fontFamily={serif} fontSize={17} lineHeight={25} numberOfLines={3}>
+                  {splitMatches(it.snippet, query).map((part, i) =>
+                    part.match ? (
+                      <Text key={i} color={c.accent} fontFamily={serif} fontWeight="600">
+                        {part.text}
+                      </Text>
+                    ) : (
+                      part.text
+                    ),
+                  )}
+                </Text>
+              </Card>
+            ))}
+          </ScrollView>
+        )}
+      </YStack>
     </Sheet>
   );
 }
@@ -346,7 +379,7 @@ export function ReaderMiniBar({ title }: { title: string }) {
       pb={insets.bottom + 10}
       items="center"
     >
-      <Text color={c.strong} fontSize={15} fontWeight="600">
+      <Text color={c.text} fontSize={15} fontWeight="700">
         {title}
       </Text>
     </View>

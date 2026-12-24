@@ -6,20 +6,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Image, LayoutAnimation, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { fetchCatechism, fetchRelated, searchCatechism } from '@/api/client';
 import {
+  PassageText,
+  ReaderBar,
   ReaderMiniBar,
   ReaderSearchSheet,
   ReaderSettingsSheet,
-  ReaderTitle,
   superscript,
   useReaderChrome,
   type SearchItem,
 } from '@/components/ReaderChrome';
-import { ScreenHeader, HeaderIconButton } from '@/components/ScreenHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
+import { BottomFade, Card, Check, Chevron, Segmented, Text } from '@/components/ui';
 import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry } from '@/data/catechism';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
@@ -105,12 +107,14 @@ function sectionForParagraph(n: number, lang: Lang): Section {
 function SectionPicker({
   visible,
   lang,
+  section,
   onPickLang,
   onPickSection,
   onClose,
 }: {
   visible: boolean;
   lang: Lang;
+  section: Section;
   onPickLang: (l: Lang) => void;
   onPickSection: (s: Section) => void;
   onClose: () => void;
@@ -134,166 +138,135 @@ function SectionPicker({
     });
   };
 
-  const articleRow = (e: CatechismEntry, key: string, pl: '$6' | '$8') => (
+  const isCurrent = (e: { from?: number; to?: number }) => e.from === section.from && e.to === section.to;
+
+  const articleRow = (e: CatechismEntry, key: string, pl: number) => (
     <XStack
       key={key}
+      role="button"
+      minH={52}
       pl={pl}
-      pr="$4"
-      py="$2"
+      pr={18}
+      py={10}
       items="center"
-      gap="$2"
+      gap={12}
+      borderTopWidth={1}
+      borderTopColor={c.border}
       onPress={() =>
         e.from != null &&
         e.to != null &&
         onPickSection({ from: e.from, to: e.to, label: e.label[lang] })
       }
-      pressStyle={{ bg: c.bg }}
+      pressStyle={{ opacity: 0.7 }}
     >
-      <Text color={c.strong} fontSize={14} flex={1}>
-        {e.label[lang]}
-      </Text>
-      <Text color={c.muted} fontSize={11}>
-        {e.from}–{e.to}
-      </Text>
+      <YStack flex={1} gap={2}>
+        <Text color={isCurrent(e) ? c.accent : c.text} fontSize={16} fontWeight="600">
+          {e.label[lang]}
+        </Text>
+        <Text color={c.muted} fontSize={14}>
+          {e.from}–{e.to}
+        </Text>
+      </YStack>
+      {isCurrent(e) && <Check />}
     </XStack>
   );
 
   return (
-    <Sheet visible={visible} onClose={onClose} grabber={false} maxHeight="85%" padBottom={8}>
-      <XStack items="center" px="$4" py="$3" gap="$3">
-        <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
-          {t('catechism.title')}
-        </Text>
-        <View ml="auto">
-          <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={onClose} />
-        </View>
-      </XStack>
-      <Separator borderColor={c.border} />
+    <Sheet visible={visible} onClose={onClose} title={t('catechism.title')} maxHeight="88%" padBottom={8}>
+      <View px="$4" pb={14}>
+        <Segmented
+          options={LANGS.map((l) => ({ value: l, label: LANG_LABELS[l] }))}
+          value={lang}
+          onChange={onPickLang}
+        />
+      </View>
 
-      {/* Translation selector */}
-      <YStack px="$4" py="$3" gap="$2">
-        <Text color={c.muted} fontSize={11} letterSpacing={2}>
-          {t('catechism.translation').toUpperCase()}
-        </Text>
-        <XStack gap="$2">
-          {LANGS.map((l) => {
-            const active = l === lang;
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12 }}>
+        <Card>
+          {/* Prologue — a leaf section */}
+          <View mt={-1}>
+            {articleRow(CATECHISM_PROLOGUE, 'prologue', 18)}
+          </View>
+
+          {/* The four pillars — collapsible, then collapsible chapters. */}
+          {CATECHISM_PARTS.map((part) => {
+            const expanded = openPart === part.key;
+            const reading =
+              section.from > CATECHISM_PROLOGUE.to && section.from >= part.from && section.to <= part.to;
             return (
-              <View
-                key={l}
-                px="$3"
-                py="$2"
-                rounded={18}
-                bg={active ? c.accent : 'transparent'}
-                borderWidth={1}
-                borderColor={active ? c.accent : c.border}
-                onPress={() => onPickLang(l)}
-                pressStyle={{ opacity: 0.7 }}
-              >
-                <Text color={active ? c.bg : c.strong} fontSize={12}>
-                  {LANG_LABELS[l]}
-                </Text>
-              </View>
+              <YStack key={part.key}>
+                <XStack
+                  role="button"
+                  aria-expanded={expanded}
+                  minH={64}
+                  px={18}
+                  py={12}
+                  items="center"
+                  gap={10}
+                  borderTopWidth={1}
+                  borderTopColor={c.border}
+                  onPress={() => togglePart(part.key)}
+                  pressStyle={{ opacity: 0.7 }}
+                >
+                  <Text color={c.accent} fontFamily={serif} fontSize={17} fontWeight="600" width={28}>
+                    {part.roman}
+                  </Text>
+                  <YStack flex={1} gap={2}>
+                    <Text color={reading ? c.accent : c.text} fontSize={17} fontWeight="700">
+                      {part.name[lang]}
+                    </Text>
+                    <Text color={c.muted} fontSize={14}>
+                      {part.from}–{part.to}
+                    </Text>
+                  </YStack>
+                  <View rotate={expanded ? '180deg' : '0deg'}>
+                    <Chevron down />
+                  </View>
+                </XStack>
+
+                {expanded &&
+                  groupEntries(part.entries).map((g, gi) => {
+                    if (!g.header) {
+                      return g.articles.map((e, ai) => articleRow(e, `${part.key}-b-${gi}-${ai}`, 32));
+                    }
+                    const gkey = `${part.key}-${gi}`;
+                    const gopen = openGroups.has(gkey);
+                    return (
+                      <YStack key={gkey}>
+                        <XStack
+                          role="button"
+                          aria-expanded={gopen}
+                          minH={52}
+                          pl={32}
+                          pr={18}
+                          py={10}
+                          items="center"
+                          gap={12}
+                          borderTopWidth={1}
+                          borderTopColor={c.border}
+                          onPress={() => toggleGroup(gkey)}
+                          pressStyle={{ opacity: 0.7 }}
+                        >
+                          <YStack flex={1} gap={2}>
+                            <Text color={c.text} fontSize={16} fontWeight="600">
+                              {g.header.label[lang]}
+                            </Text>
+                            <Text color={c.muted} fontSize={14}>
+                              {g.from}–{g.to}
+                            </Text>
+                          </YStack>
+                          <View rotate={gopen ? '180deg' : '0deg'}>
+                            <Chevron down />
+                          </View>
+                        </XStack>
+                        {gopen && g.articles.map((e, ai) => articleRow(e, `${gkey}-${ai}`, 48))}
+                      </YStack>
+                    );
+                  })}
+              </YStack>
             );
           })}
-        </XStack>
-      </YStack>
-      <Separator borderColor={c.border} />
-
-      <ScrollView contentContainerStyle={{ paddingBottom: 8 }}>
-        {/* Prologue — a leaf section */}
-        <XStack
-          px="$4"
-          py="$3"
-          items="center"
-          gap="$2"
-          onPress={() =>
-            onPickSection({
-              from: CATECHISM_PROLOGUE.from,
-              to: CATECHISM_PROLOGUE.to,
-              label: CATECHISM_PROLOGUE.label[lang],
-            })
-          }
-          pressStyle={{ bg: c.bg }}
-        >
-          <Text color={c.strong} fontSize={15} flex={1}>
-            {CATECHISM_PROLOGUE.label[lang]}
-          </Text>
-          <Text color={c.muted} fontSize={11}>
-            {CATECHISM_PROLOGUE.from}–{CATECHISM_PROLOGUE.to}
-          </Text>
-        </XStack>
-
-        {/* The four pillars — collapsible, then collapsible chapters. */}
-        {CATECHISM_PARTS.map((part) => {
-          const expanded = openPart === part.key;
-          return (
-            <YStack key={part.key}>
-              <XStack
-                px="$4"
-                py="$3"
-                items="center"
-                gap="$2"
-                bg={expanded ? c.bg : 'transparent'}
-                onPress={() => togglePart(part.key)}
-                pressStyle={{ bg: c.bg }}
-              >
-                <Text color={c.accent} fontFamily={serif} fontSize={13} width={22}>
-                  {part.roman}
-                </Text>
-                <Text color={c.strong} fontSize={15} fontWeight="600" flex={1}>
-                  {part.name[lang]}
-                </Text>
-                <Text color={c.muted} fontSize={11}>
-                  {part.from}–{part.to}
-                </Text>
-                <MaterialCommunityIcons
-                  name={expanded ? 'chevron-up' : 'chevron-down'}
-                  size={20}
-                  color={c.muted}
-                />
-              </XStack>
-
-              {expanded &&
-                groupEntries(part.entries).map((g, gi) => {
-                  if (!g.header) {
-                    return g.articles.map((e, ai) =>
-                      articleRow(e, `${part.key}-b-${gi}-${ai}`, '$6'),
-                    );
-                  }
-                  const gkey = `${part.key}-${gi}`;
-                  const gopen = openGroups.has(gkey);
-                  return (
-                    <YStack key={gkey}>
-                      <XStack
-                        pl="$6"
-                        pr="$4"
-                        py="$2.5"
-                        items="center"
-                        gap="$2"
-                        onPress={() => toggleGroup(gkey)}
-                        pressStyle={{ bg: c.bg }}
-                      >
-                        <Text color={c.muted} fontSize={13} fontStyle="italic" flex={1}>
-                          {g.header.label[lang]}
-                        </Text>
-                        <Text color={c.muted} fontSize={11}>
-                          {g.from}–{g.to}
-                        </Text>
-                        <MaterialCommunityIcons
-                          name={gopen ? 'chevron-up' : 'chevron-down'}
-                          size={18}
-                          color={c.muted}
-                        />
-                      </XStack>
-                      {gopen && g.articles.map((e, ai) => articleRow(e, `${gkey}-${ai}`, '$8'))}
-                    </YStack>
-                  );
-                })}
-              <Separator borderColor={c.border} opacity={0.5} />
-            </YStack>
-          );
-        })}
+        </Card>
       </ScrollView>
     </Sheet>
   );
@@ -318,8 +291,8 @@ export function CatechismScreen({ navigation }: Props) {
   const fontScale = useReaderPrefs((s) => s.fontScale);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const pFont = Math.round(16 * fontScale);
-  const pLine = Math.round(pFont * 1.6);
+  const pFont = Math.round(18 * fontScale);
+  const pLine = Math.round(pFont * 1.55);
   const appLang = useLanguageStore((s) => s.language);
 
   const [lang, setLang] = useState<Lang>(
@@ -538,43 +511,25 @@ export function CatechismScreen({ navigation }: Props) {
             onBack={inStack ? () => navigation.goBack() : undefined}
           />
 
-          {/* Section chip + tools */}
-          <XStack px="$4" py="$2" items="center" gap="$2">
-            <XStack
-              flex={1}
-              items="center"
-              gap="$2"
-              px="$3"
-              py="$2"
-              rounded={20}
-              bg={c.bgElevated}
-              borderWidth={1}
-              borderColor={c.border}
-              onPress={() => setPickerOpen(true)}
-              pressStyle={{ borderColor: c.accent }}
-            >
-              <Text color={c.strong} fontSize={14} fontWeight="600" flex={1} numberOfLines={1}>
-                {section.label}
-              </Text>
-              <MaterialCommunityIcons name="chevron-down" size={18} color={c.accent} />
-            </XStack>
-            <HeaderIconButton icon="book-open-variant" onPress={() => setPickerOpen(true)} />
-            <HeaderIconButton icon="magnify" testID="catechism-search" onPress={() => setSearchOpen(true)} />
-            <HeaderIconButton icon="dots-vertical" onPress={() => setSettingsOpen(true)} />
-          </XStack>
-
-          <Separator borderColor={c.border} mx="$4" />
+          <ReaderBar
+            title={section.label}
+            searchTestID="catechism-search"
+            onPick={() => setPickerOpen(true)}
+            onSearch={() => setSearchOpen(true)}
+            onSettings={() => setSettingsOpen(true)}
+          />
         </>
       )}
 
       {error && items.length === 0 ? (
         <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
           <MaterialCommunityIcons name="book-alert-outline" size={40} color={c.muted} />
-          <Text color={c.muted} text="center">
+          <Text color={c.muted} fontSize={16} text="center">
             {error}
           </Text>
         </YStack>
       ) : (
+        <View flex={1}>
         <FlatList
           ref={listRef}
           data={items}
@@ -583,7 +538,9 @@ export function CatechismScreen({ navigation }: Props) {
           onScroll={onScroll}
           scrollEventThrottle={16}
           ListHeaderComponent={
-            <ReaderTitle overline={t('catechism.title')} main={section.label} />
+            <Text color={c.text} fontSize={26} lineHeight={32} fontWeight="700" letterSpacing={-0.3} pt={6} pb={16}>
+              {section.label}
+            </Text>
           }
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 32 }}
           onEndReached={() => load(false)}
@@ -611,11 +568,9 @@ export function CatechismScreen({ navigation }: Props) {
               <View
                 mx={-8}
                 px={8}
-                mb="$3"
-                rounded={6}
-                borderLeftWidth={highlight === item.number ? 3 : 0}
-                borderLeftColor={highlight === item.number ? c.accent : 'transparent'}
-                bg={highlight === item.number ? c.bgElevated : 'transparent'}
+                mb={16}
+                rounded={10}
+                bg={highlight === item.number ? c.raised : 'transparent'}
                 onPress={() =>
                   useSelectionStore.getState().toggle(
                     {
@@ -630,19 +585,10 @@ export function CatechismScreen({ navigation }: Props) {
                 pressStyle={{ opacity: 0.85 }}
               >
                 <Text color={c.text} fontFamily={serif} fontSize={pFont} lineHeight={pLine}>
-                  <Text color={c.accent} fontWeight="700">
+                  <Text color={c.accent} fontFamily={serif} fontWeight="600">
                     {superscript(item.number)}{' '}
                   </Text>
-                  <Text
-                    style={{
-                      backgroundColor: hl ? `${hl}99` : undefined,
-                      textDecorationLine: isSelected ? 'underline' : undefined,
-                      textDecorationStyle: 'dotted',
-                      textDecorationColor: c.accent,
-                    }}
-                  >
-                    {item.text}
-                  </Text>
+                  <PassageText text={item.text} highlight={hl} selected={isSelected} />
                 </Text>
                 {(() => {
                   const cit = citations[item.number];
@@ -650,20 +596,18 @@ export function CatechismScreen({ navigation }: Props) {
                   const saints = cit.filter((n) => n.kind === 'Saint');
                   const works = cit.filter((n) => n.kind === 'Work');
                   return (
-                    <XStack flexWrap="wrap" gap="$2" mt="$2.5" items="center">
-                      <MaterialCommunityIcons name="format-quote-close" size={14} color={c.accentDim} />
+                    <XStack flexWrap="wrap" gap={8} mt={10} items="center">
                       {saints.map((s) => (
                         <XStack
                           key={s.id}
                           items="center"
-                          gap="$1.5"
-                          pl="$1"
-                          pr="$2.5"
-                          py="$1"
-                          rounded="$10"
+                          role="button"
+                          gap={8}
+                          height={44}
+                          pl={6}
+                          pr={16}
+                          rounded={22}
                           bg={c.bgElevated}
-                          borderWidth={1}
-                          borderColor={c.border}
                           onPress={(e) => {
                             (e as { stopPropagation?: () => void }).stopPropagation?.();
                             openSaint(s.id);
@@ -673,18 +617,20 @@ export function CatechismScreen({ navigation }: Props) {
                           {s.image_url ? (
                             <Image
                               source={{ uri: s.image_url }}
-                              style={{ width: 20, height: 20, borderRadius: 10 }}
+                              style={{ width: 32, height: 32, borderRadius: 16 }}
                             />
                           ) : (
-                            <MaterialCommunityIcons name="account" size={16} color={c.accentDim} />
+                            <View width={32} height={32} rounded={16} bg={c.raised} items="center" justify="center">
+                              <MaterialCommunityIcons name="account" size={18} color={c.accent} />
+                            </View>
                           )}
-                          <Text color={c.strong} fontSize={12}>
+                          <Text color={c.text} fontSize={15} fontWeight="600">
                             {s.label}
                           </Text>
                         </XStack>
                       ))}
                       {works.map((w) => (
-                        <Text key={w.id} color={c.muted} fontSize={12} fontStyle="italic">
+                        <Text key={w.id} color={c.muted} fontSize={14} fontStyle="italic">
                           {w.label}
                         </Text>
                       ))}
@@ -695,9 +641,11 @@ export function CatechismScreen({ navigation }: Props) {
             );
           }}
           ListFooterComponent={
-            loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <YStack items="center" pt="$14"></YStack>
+            loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <View height={56} />
           }
         />
+        <BottomFade />
+        </View>
       )}
 
       {compact && <ReaderMiniBar title={section.label} />}
@@ -714,6 +662,7 @@ export function CatechismScreen({ navigation }: Props) {
       <SectionPicker
         visible={pickerOpen}
         lang={lang}
+        section={section}
         onPickLang={setLang}
         onPickSection={(s) => {
           pendingFocus.current = null;

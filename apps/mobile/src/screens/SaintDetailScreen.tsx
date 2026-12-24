@@ -1,16 +1,20 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useIsFocused } from '@react-navigation/native';
+import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, YStack } from 'tamagui';
 
 import { fetchSaint } from '@/api/client';
+import { HeaderShade } from '@/components/DayScreen';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Card, IconButton, ListRow, SectionLabel, Text } from '@/components/ui';
+import { capitalize } from '@/lib/text';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 import type { SaintDetail } from '@/types/api';
 
 // Registered in both the Explore and Calendar stacks, so the props are kept
@@ -34,6 +38,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
   const { width } = useWindowDimensions();
+  const focused = useIsFocused();
 
   const [saint, setSaint] = useState<SaintDetail | null>(null);
   const [status, setStatus] = useState<'loading' | 'ok' | 'notfound' | 'error'>('loading');
@@ -63,7 +68,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
           {status === 'loading' ? (
             <Spinner color={c.accent} />
           ) : (
-            <Text color={c.muted} text="center">
+            <Text color={c.muted} fontSize={16} text="center">
               {t(status === 'notfound' ? 'saints.noDetail' : 'saints.loadError')}
             </Text>
           )}
@@ -75,86 +80,83 @@ export function SaintDetailScreen({ navigation, route }: Props) {
   const dates = lifespan(saint.born, saint.died);
   const office =
     saint.title || (saint.role === 'father' ? t('saints.roleFather') : t('saints.roleSaint'));
-  const heroH = Math.min(Math.round(width * 1.08), 460);
+  const heroH = Math.min(Math.round(width * 1.14), 480);
+  const light = c.mode === 'light';
+
+  const nameplate = (
+    <YStack px={18} gap={4}>
+      <Text color={c.text} fontSize={30} lineHeight={35} fontWeight="800" letterSpacing={-0.5}>
+        {saint.name}
+      </Text>
+      {!!office && (
+        <Text color={c.accent} fontSize={16} fontWeight="700">
+          {capitalize(office)}
+        </Text>
+      )}
+      {!!dates && (
+        <Text color={c.muted} fontSize={16}>
+          {dates}
+        </Text>
+      )}
+    </YStack>
+  );
 
   return (
     <View flex={1} bg={c.bg}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 44 }} showsVerticalScrollIndicator={false}>
-        {/* Hero: the portrait bleeding into the page, name laid over the fade. */}
-        <View width={width} height={heroH}>
-          {saint.image_url && !imgFailed ? (
-            <Image
-              source={{ uri: saint.image_url }}
-              style={StyleSheet.absoluteFillObject}
-              resizeMode="cover"
-              onError={() => setImgFailed(true)}
-            />
-          ) : (
-            <View style={StyleSheet.absoluteFillObject} bg={c.chip} items="center" justify="center">
-              <MaterialCommunityIcons name="account" size={96} color={c.accentDim} />
-            </View>
-          )}
-          <LinearGradient colors={c.overlay} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFillObject} />
-          <YStack position="absolute" b={0} l={0} r={0} px="$5" pb="$5" gap="$2">
-            <Text color={c.strong} fontFamily={serif} fontSize={28} lineHeight={32}>
-              {saint.name}
-            </Text>
-            {!!office && (
-              <Text color={c.accent} fontSize={12} letterSpacing={1} textTransform="uppercase">
-                {office}
-              </Text>
+      {focused && <StatusBar style="light" />}
+      <ScrollView contentContainerStyle={{ paddingBottom: 44, gap: 24 }} showsVerticalScrollIndicator={false}>
+        {/* On dark surfaces the portrait bleeds into the page, with the name laid
+            over the fade; on light ones it stays crisp and the name goes below. */}
+        <YStack gap={18}>
+          <View
+            width={width}
+            height={heroH}
+            justify="flex-end"
+            overflow="hidden"
+            borderBottomLeftRadius={light ? 28 : 0}
+            borderBottomRightRadius={light ? 28 : 0}
+          >
+            {saint.image_url && !imgFailed ? (
+              <Image
+                source={{ uri: saint.image_url }}
+                style={StyleSheet.absoluteFill}
+                resizeMode="cover"
+                onError={() => setImgFailed(true)}
+              />
+            ) : (
+              <View style={StyleSheet.absoluteFill} bg={c.raised} items="center" justify="center">
+                <MaterialCommunityIcons name="account" size={96} color={c.muted} />
+              </View>
             )}
-            {!!dates && (
-              <Text color={c.muted} fontSize={13}>
-                {dates}
-              </Text>
+            <HeaderShade />
+            {!light && (
+              <>
+                <LinearGradient
+                  colors={[`${c.bg}00`, `${c.bg}e0`, c.bg]}
+                  locations={[0.45, 0.8, 1]}
+                  style={StyleSheet.absoluteFill}
+                />
+                {nameplate}
+              </>
             )}
-          </YStack>
-        </View>
+          </View>
+          {light && nameplate}
+        </YStack>
 
-        {/* Works */}
         {saint.works.length > 0 && (
-          <YStack px="$5" pt="$6" gap="$1">
-            <XStack items="center" gap="$3" mb="$2">
-              <View flex={1} height={1} bg={c.border} />
-              <Text color={c.accent} fontFamily={serif} fontSize={12} letterSpacing={2} textTransform="uppercase">
-                {t('saints.works')}
-              </Text>
-              <View flex={1} height={1} bg={c.border} />
-            </XStack>
-            {saint.works.map((w, i) => (
-              <XStack
-                key={w.id}
-                items="center"
-                gap="$3"
-                py="$3"
-                borderBottomWidth={i === saint.works.length - 1 ? 0 : 1}
-                borderColor={c.border}
-              >
-                <MaterialCommunityIcons name="book-open-page-variant-outline" size={20} color={c.accentDim} />
-                <Text flex={1} color={c.text} fontFamily={serif} fontSize={16} lineHeight={21}>
-                  {w.title}
-                </Text>
-              </XStack>
-            ))}
+          <YStack px="$4" gap={10}>
+            <SectionLabel>{t('saints.works')}</SectionLabel>
+            <Card>
+              {saint.works.map((w, i) => (
+                <ListRow key={w.id} first={i === 0} icon="book-open-outline" title={w.title} />
+              ))}
+            </Card>
           </YStack>
         )}
       </ScrollView>
 
-      {/* Floating back button over the hero. */}
-      <View position="absolute" t={insets.top + 8} l={12}>
-        <View
-          width={40}
-          height={40}
-          rounded={20}
-          bg={c.chip}
-          items="center"
-          justify="center"
-          onPress={() => navigation.goBack()}
-          pressStyle={{ opacity: 0.7 }}
-        >
-          <MaterialCommunityIcons name="chevron-left" size={26} color={c.strong} />
-        </View>
+      <View position="absolute" t={insets.top + 16} l={16}>
+        <IconButton icon="chevron-left" tone="glass" testID="screen-back" onPress={() => navigation.goBack()} />
       </View>
     </View>
   );

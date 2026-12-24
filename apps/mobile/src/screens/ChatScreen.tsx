@@ -1,22 +1,25 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { LinearGradient } from 'expo-linear-gradient';
 import * as Clipboard from 'expo-clipboard';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Keyboard, KeyboardAvoidingView, NativeScrollEvent, NativeSyntheticEvent, Platform, ScrollView, TextInput } from 'react-native';
+import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { ChatError, getConversation, streamChat, type ToolCall } from '@/api/chat';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
+import { Tino, TinoAvatar } from '@/components/Tino';
+import { BottomFade, Card, Chevron, IconButton, ListRow, SectionLabel, Text, TextLink, type IconName } from '@/components/ui';
+import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import type { AskStackParamList } from '@/navigation/RootTabs';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useReaderStore } from '@/store/readerStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
+import { FONT, serif } from '@/theme/colors';
 import MarkdownIt from 'markdown-it';
 
 interface Turn {
@@ -87,10 +90,12 @@ function renderInline(
               <Text
                 key={`${k}-cite-${idx}`}
                 color={c.accent}
+                bg={c.raised}
+                fontSize={14}
                 fontWeight="700"
                 onPress={() => goToCitation(p.text)}
               >
-                {p.text}
+                {`\u00a0${citationLabel(p.text).replace(' ', '\u00a0')}\u00a0`}
               </Text>
             ) : (
               p.text
@@ -100,20 +105,20 @@ function renderInline(
       } else if (tok.type === 'strong_open') {
         i++;
         nodes.push(
-          <Text key={k} fontWeight="700">
+          <Text key={k} fontFamily={serif} fontWeight="700">
             {walk('strong_close')}
           </Text>,
         );
       } else if (tok.type === 'em_open') {
         i++;
         nodes.push(
-          <Text key={k} fontStyle="italic">
+          <Text key={k} fontFamily={serif} fontStyle="italic">
             {walk('em_close')}
           </Text>,
         );
       } else if (tok.type === 'code_inline') {
         nodes.push(
-          <Text key={k} bg={c.chip} px={4} py={1} rounded={4} fontSize={13} color={c.text}>
+          <Text key={k} bg={c.raised} fontSize={15} color={c.text}>
             {(tok as MdCode).content}
           </Text>,
         );
@@ -151,7 +156,7 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
         }
         i++;
       }
-      out.push(<Text key={key} color={c.text} fontFamily={serif} fontSize={16} lineHeight={25}>{children}</Text>);
+      out.push(<Text key={key} color={c.text} fontFamily={serif} fontSize={18} lineHeight={27} mb={12}>{children}</Text>);
     } else if (tok.type === 'heading_open') {
       const level = parseInt(tok.tag.slice(1), 10);
       i++;
@@ -163,15 +168,15 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
         }
         i++;
       }
-      const sizes = { 1: 28, 2: 24, 3: 20, 4: 18, 5: 16, 6: 15 };
+      const sizes = { 1: 22, 2: 20, 3: 19 };
       out.push(
         <Text
           key={key}
-          color={c.strong}
-          fontFamily={serif}
-          fontSize={sizes[level as keyof typeof sizes] ?? 16}
+          color={c.text}
+          fontSize={sizes[level as keyof typeof sizes] ?? 18}
           fontWeight="700"
-          py={2}
+          pt={4}
+          pb={8}
         >
           {children}
         </Text>,
@@ -187,6 +192,8 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
       const children: React.ReactNode[] = [];
       while (i < tokens.length && tokens[i].type !== 'list_item_close') {
         const ti = tokens[i];
+        // A nested list renders as its own, deeper items.
+        if (ti.type === 'bullet_list_open' || ti.type === 'ordered_list_open') break;
         if (ti.type === 'inline') {
           children.push(...renderInline(ti.children ?? [], c, goToCitation, `${key}-li`));
         } else if (ti.type === 'paragraph_open') {
@@ -203,9 +210,9 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
         i++;
       }
       out.push(
-        <XStack key={key} gap="$2" ml={listDepth * 16}>
-          <Text color={c.accent} fontSize={16} fontWeight="700">•</Text>
-          <Text flex={1} color={c.text} fontFamily={serif} fontSize={16} lineHeight={25}>
+        <XStack key={key} gap={10} ml={(listDepth - 1) * 16} mb={8}>
+          <Text color={c.accent} fontSize={18} lineHeight={27} fontWeight="700">•</Text>
+          <Text flex={1} color={c.text} fontFamily={serif} fontSize={18} lineHeight={27}>
             {children}
           </Text>
         </XStack>,
@@ -213,8 +220,8 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
     } else if (tok.type === 'code_block') {
       const ct = tok as MdCode;
       out.push(
-        <View key={key} bg={c.chip} rounded={8} p="$3" mx="$2" my={4} borderWidth={1} borderColor={c.border}>
-          <Text fontFamily={serif} fontSize={13} lineHeight={20} color={c.text}>
+        <View key={key} bg={c.bgElevated} rounded={18} p={16} mb={12}>
+          <Text fontFamily={serif} fontSize={16} lineHeight={24} color={c.text}>
             {ct.content}
           </Text>
         </View>,
@@ -315,7 +322,7 @@ function toolInputLabel(tool: ToolCall, _t: TFunction): string | null {
 }
 
 // toolIcon picks an icon per tool kind.
-function toolIcon(name: string): React.ComponentProps<typeof MaterialCommunityIcons>['name'] {
+function toolIcon(name: string): IconName {
   switch (name) {
     case 'search_scripture':
     case 'search_catechism':
@@ -328,6 +335,15 @@ function toolIcon(name: string): React.ComponentProps<typeof MaterialCommunityIc
     default:
       return 'cog-outline';
   }
+}
+
+// toolSummary says in one line what an answer was based on.
+function toolSummary(tools: ToolCall[], t: TFunction): string {
+  const lines = tools.map((tool) => {
+    const input = toolInputLabel(tool, t);
+    return toolLabelPast(tool.name, t) + (input ? `, ${input}` : '');
+  });
+  return [...new Set(lines)].join(' · ');
 }
 
 // extractRefs pulls the entity ids/paragraph numbers a tool returned so the
@@ -352,8 +368,8 @@ export function ChatScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
   const c = useAppTheme();
   const { t } = useTranslation();
+  const keyboard = useKeyboardInset();
   const language = useLanguageStore((s) => s.language);
-  const isDark = c.mode !== 'light';
 
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState('');
@@ -366,7 +382,6 @@ export function ChatScreen({ navigation, route }: Props) {
   const [detailsFor, setDetailsFor] = useState<Turn | null>(null);
   const [moreFor, setMoreFor] = useState<{ turn: Turn; key: string } | null>(null);
   const [showScrollToBottom, setShowScrollToBottom] = useState(false);
-  const [kbHeight, setKbHeight] = useState(0);
 
   const convId = useRef<string | undefined>(route.params?.conversationId);
   const abort = useRef<AbortController | null>(null);
@@ -374,23 +389,6 @@ export function ChatScreen({ navigation, route }: Props) {
   const lastFailed = useRef<string | null>(null);
   const streamTools = useRef<ToolCall[]>([]);
   const pendingInitialScroll = useRef(false);
-
-  // Track the keyboard so the absolutely-positioned input floats above it on
-  // iOS (Android resizes the window itself via adjustResize).
-  useEffect(() => {
-    const show = Keyboard.addListener(
-      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow',
-      (e) => setKbHeight(Platform.OS === 'ios' ? e.endCoordinates.height : 0),
-    );
-    const hide = Keyboard.addListener(
-      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide',
-      () => setKbHeight(0),
-    );
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
 
   useEffect(() => {
     const id = route.params?.conversationId;
@@ -566,428 +564,303 @@ export function ChatScreen({ navigation, route }: Props) {
     );
   }, []);
 
-  // Render the action row inside the assistant bubble: rate, copy, then a
-  // "more" menu that holds the tool-call details view.
-  const renderActions = (turn: Turn, key: string) => {
-    if (turn.role !== 'assistant') return null;
-    return (
-      <XStack gap="$3" mt="$2" pt="$2" borderTopWidth={1} borderTopColor={c.border} items="center">
-        <MaterialCommunityIcons
-          name={turn.rating === 'up' ? 'thumb-up' : 'thumb-up-outline'}
-          size={16}
-          color={turn.rating === 'up' ? c.accent : c.muted}
-          onPress={() => rate(turn, 'up')}
-        />
-        <MaterialCommunityIcons
-          name={turn.rating === 'down' ? 'thumb-down' : 'thumb-down-outline'}
-          size={16}
-          color={turn.rating === 'down' ? c.accent : c.muted}
-          onPress={() => rate(turn, 'down')}
-        />
-        <MaterialCommunityIcons
-          name={copiedId === key ? 'check' : 'content-copy'}
-          size={16}
-          color={copiedId === key ? c.accent : c.muted}
-          onPress={() => copyTurn(turn, key)}
-        />
-        <MaterialCommunityIcons
-          name="dots-horizontal"
-          size={18}
-          color={c.muted}
-          onPress={() => setMoreFor({ turn, key })}
-        />
-      </XStack>
-    );
+  const newChat = () => {
+    // Or the answer on its way would land in the new chat.
+    abort.current?.abort();
+    abort.current = null;
+    setStreaming(false);
+    setPartial('');
+    setCurrentToolCalls([]);
+    convId.current = undefined;
+    setTurns([]);
+    setError(false);
+    lastFailed.current = null;
+    setDetailsFor(null);
+    setMoreFor(null);
+    setCopiedId(null);
   };
+
+  // Rate, copy, then a "more" menu that holds the tool-call details view.
+  const renderActions = (turn: Turn, key: string) => (
+    <XStack ml={-11} items="center">
+      <IconButton
+        tone="plain"
+        icon={turn.rating === 'up' ? 'thumb-up' : 'thumb-up-outline'}
+        color={turn.rating === 'up' ? c.accent : c.muted}
+        onPress={() => rate(turn, 'up')}
+      />
+      <IconButton
+        tone="plain"
+        icon={turn.rating === 'down' ? 'thumb-down' : 'thumb-down-outline'}
+        color={turn.rating === 'down' ? c.accent : c.muted}
+        onPress={() => rate(turn, 'down')}
+      />
+      <IconButton
+        tone="plain"
+        icon={copiedId === key ? 'check' : 'content-copy'}
+        color={copiedId === key ? c.accent : c.muted}
+        onPress={() => copyTurn(turn, key)}
+      />
+      <IconButton tone="plain" icon="dots-horizontal" color={c.muted} onPress={() => setMoreFor({ turn, key })} />
+    </XStack>
+  );
 
   const renderContent = (turn: Turn, key: string) => {
     if (turn.role === 'user') {
       return (
-        <XStack key={key} justify="flex-end" px="$4" py="$2">
-          <View bg={c.accent} rounded={16} px="$3" py="$2" maxW="85%">
-            <Text color={c.bg} fontSize={15}>
-              {turn.content}
-            </Text>
-          </View>
-        </XStack>
+        <View
+          key={key}
+          self="flex-end"
+          maxW="88%"
+          bg={c.raised}
+          rounded={22}
+          borderBottomRightRadius={6}
+          px={18}
+          py={12}
+        >
+          <Text color={c.text} fontSize={17} lineHeight={24}>
+            {turn.content}
+          </Text>
+        </View>
       );
     }
     return (
-      <YStack key={key} px="$4" py="$2">
-        <XStack justify="flex-start">
-          <View bg={c.bgElevated} rounded={16} px="$4" py="$3" maxW="90%" borderWidth={1} borderColor={c.border}>
-            {renderMarkdown(turn.content, c, goToCitation, `msg-${key}`)}
-            {renderActions(turn, key)}
-          </View>
-        </XStack>
+      <YStack key={key} gap={12}>
+        <Speaker note={toolSummary(turn.toolCalls ?? [], t)} />
+        <View px={4}>
+          {renderMarkdown(turn.content, c, goToCitation, `msg-${key}`)}
+          {renderActions(turn, key)}
+        </View>
       </YStack>
     );
   };
 
+  const runningTool = currentToolCalls[currentToolCalls.length - 1];
+  const canSend = !!input.trim() && !streaming;
+
   return (
-    <View flex={1} bg={c.bg}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={insets.top + 48}
-      >
-        <ScrollView
-          ref={scrollRef}
-          contentContainerStyle={{ paddingTop: insets.top + 6 + 48, paddingBottom: insets.bottom + 120 }}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
-          onContentSizeChange={() => {
-            if (streaming || !showScrollToBottom) scrollRef.current?.scrollToEnd({ animated: true });
-          }}
-          keyboardShouldPersistTaps="handled"
-        >
-          {disabled ? (
-            <YStack items="center" justify="center" py="$10" px="$6" gap="$3">
-              <MaterialCommunityIcons name="robot-outline" size={40} color={c.muted} />
-              <Text color={c.muted} text="center">
-                {t('chat.disabled')}
-              </Text>
-            </YStack>
-          ) : turns.length === 0 && !streaming ? (
-            <YStack px="$5" py="$4" gap="$3" items="stretch">
-              <YStack items="center" gap="$2" py="$3">
-                <MaterialCommunityIcons name="star-four-points-outline" size={40} color={c.muted} />
-                <Text color={c.muted} text="center" fontSize={14}>
-                  {t('chat.empty')}
+    <View flex={1} bg={c.bg} pt={insets.top + 8}>
+      <ScreenHeader
+        title={t('chat.title')}
+        backTestID="chat-back"
+        onBack={() => navigation.getParent()?.navigate('Home' as never)}
+        right={
+          <>
+            <IconButton icon="plus" onPress={newChat} />
+            <IconButton icon="clock-outline" testID="chat-history" onPress={() => navigation.navigate('Conversations')} />
+          </>
+        }
+      />
+      <View flex={1} pb={keyboard}>
+        <View flex={1}>
+          <ScrollView
+            ref={scrollRef}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 48, gap: 16 }}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
+            onContentSizeChange={() => {
+              if (streaming || !showScrollToBottom) scrollRef.current?.scrollToEnd({ animated: true });
+            }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {disabled ? (
+              <YStack items="center" px="$5" pt="$8" gap={16}>
+                <Tino pose="rest" size={170} />
+                <Text color={c.muted} fontSize={17} lineHeight={24} text="center">
+                  {t('chat.disabled')}
                 </Text>
               </YStack>
-              <Text color={c.muted} fontSize={12} fontWeight="700" text="center" opacity={0.6}>
-                {t('chat.suggestions')}
-              </Text>
-              {SUGGESTION_KEYS.map((k) => (
-                <View
-                  key={k}
-                  bg={c.bgElevated}
-                  rounded={14}
-                  borderWidth={1}
-                  borderColor={c.border}
-                  p="$3"
-                  onPress={() => sendSuggestion(t(`chat.${k}` as never))}
-                  pressStyle={{ opacity: 0.7 }}
-                >
-                  <XStack gap="$2" items="center">
-                    <MaterialCommunityIcons name="comment-question-outline" size={18} color={c.accent} />
-                    <Text flex={1} fontSize={14} color={c.strong}>
-                      {t(`chat.${k}` as never)}
-                    </Text>
-                  </XStack>
-                </View>
-              ))}
-            </YStack>
-          ) : (
-            turns.map((turn, i) => renderContent(turn, String(i)))
-          )}
-
-          {/* Streaming assistant response: tools / thinking live in a plain row
-              outside the card; the card itself only ever holds markdown. */}
-          {streaming && (
-            <>
-              {currentToolCalls.length > 0 && (
-                <XStack justify="flex-start" px="$5" py={2} gap="$2" items="center">
-                  <Spinner size="small" color={c.accent} />
-                  <MaterialCommunityIcons
-                    name={toolIcon(currentToolCalls[currentToolCalls.length - 1].name)}
-                    size={16}
-                    color={c.muted}
-                  />
-                  <YStack gap={2}>
-                    <Text color={c.muted} fontSize={13}>
-                      {toolLabel(currentToolCalls[currentToolCalls.length - 1].name, t)}
-                    </Text>
-                    {toolInputLabel(currentToolCalls[currentToolCalls.length - 1], t) && (
-                      <Text color={c.muted} fontSize={12}>
-                        {toolInputLabel(currentToolCalls[currentToolCalls.length - 1], t)}
-                      </Text>
-                    )}
-                  </YStack>
-                </XStack>
-              )}
-              {currentToolCalls.length === 0 && !partial && (
-                <XStack justify="flex-start" px="$5" py={2} gap="$2" items="center">
-                  <Spinner size="small" color={c.accent} />
-                  <Text color={c.muted} fontSize={13}>
-                    {t('chat.thinking')}
+            ) : turns.length === 0 && !streaming ? (
+              <YStack gap={10}>
+                <YStack items="center" gap={12} pt={4} pb={14}>
+                  <Tino pose="talk" size={180} />
+                  <Text color={c.text} fontSize={18} fontWeight="600" text="center">
+                    {t('chat.empty')}
                   </Text>
-                </XStack>
-              )}
-              {partial ? (
-                <XStack justify="flex-start" px="$4" py="$2">
-                  <View bg={c.bgElevated} rounded={16} px="$4" py="$3" maxW="90%" borderWidth={1} borderColor={c.border}>
-                    {renderMarkdown(partial, c, goToCitation, 'streaming')}
-                  </View>
-                </XStack>
-              ) : null}
-            </>
-          )}
-
-          {error && (
-            <XStack items="center" justify="center" gap="$2" py="$3">
-              <Text color={c.muted} fontSize={13}>
-                {t('chat.error')}
-              </Text>
-              <Text color={c.accent} fontSize={13} fontWeight="700" onPress={retry}>
-                {t('chat.retry')}
-              </Text>
-            </XStack>
-          )}
-        </ScrollView>
-
-        {/* Floating "jump to latest" button */}
-        {showScrollToBottom && !disabled && (
-          <View
-            style={{ position: 'absolute', left: 0, right: 0, bottom: kbHeight + insets.bottom + 110 }}
-            items="center"
-          >
-            <View
-              width={40}
-              height={40}
-              rounded={20}
-              items="center"
-              justify="center"
-              bg={c.bgElevated}
-              borderWidth={1}
-              borderColor={c.border}
-              onPress={scrollToEnd}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <MaterialCommunityIcons name="chevron-down" size={22} color={c.accent} />
-            </View>
-          </View>
-        )}
-
-        {/* Floating input bar: a rounded pill that sits over the chat, with a
-            gradient fading the messages behind it. */}
-        {/* Bottom fade: the chat content softly fades into the background at the
-            very bottom of the screen, behind the floating input pill. */}
-        {!disabled && (
-          <LinearGradient
-            colors={['transparent', c.bg]}
-            style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 120 }}
-            pointerEvents="none"
-          />
-        )}
-
-        {/* Floating input: absolutely positioned over the chat so messages
-            scroll underneath it. */}
-        {!disabled && (
-          <View
-            style={{ position: 'absolute', left: 0, right: 0, bottom: kbHeight }}
-            pt="$2"
-            pb={insets.bottom + 20}
-          >
-            <View
-              flexDirection="row"
-              items="flex-end"
-              ml="$3"
-              mr="$3"
-              bg={c.bgElevated}
-              rounded={26}
-              borderWidth={1}
-              borderColor={c.border}
-              pl="$4"
-              pr="$2"
-              py="$1"
-              style={{ shadowColor: '#000', shadowOpacity: isDark ? 0.4 : 0.15, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}
-            >
-              <TextInput
-                value={input}
-                onChangeText={setInput}
-                placeholder={t('chat.placeholder')}
-                placeholderTextColor={c.muted}
-                multiline
-                editable={!streaming}
-                style={{ flex: 1, color: c.strong, fontSize: 15, maxHeight: 120, minHeight: 40, paddingVertical: 10 }}
-              />
-              <View
-                width={40}
-                height={40}
-                rounded={20}
-                items="center"
-                justify="center"
-                bg={input.trim() && !streaming ? c.accent : c.chip}
-                onPress={send}
-                pressStyle={{ opacity: 0.7 }}
-              >
-                <MaterialCommunityIcons
-                  name="send"
-                  size={20}
-                  color={input.trim() && !streaming ? c.bg : c.muted}
-                />
-              </View>
-            </View>
-          </View>
-        )}
-      </KeyboardAvoidingView>
-
-      {/* Floating header over a fade, so the chat scrolls under it. */}
-      <View
-        style={{ position: 'absolute', top: 0, left: 0, right: 0 }}
-        pointerEvents="box-none"
-      >
-        <LinearGradient
-          colors={[c.bg, 'transparent']}
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            top: 0,
-            height: insets.top + 6 + 70,
-          }}
-          pointerEvents="none"
-        />
-        <XStack items="center" px="$3" py="$2" gap="$2" pt={insets.top + 6} pointerEvents="box-none">
-          <MaterialCommunityIcons
-            name="chevron-left"
-            size={28}
-            color={c.strong}
-            testID="chat-back"
-            onPress={() => navigation.getParent()?.navigate('Home' as never)}
-          />
-          <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="700" flex={1}>
-            {t('chat.title')}
-          </Text>
-          <MaterialCommunityIcons
-            name="plus"
-            size={24}
-            color={c.accent}
-            onPress={() => {
-              // Or the answer on its way would land in the new chat.
-              abort.current?.abort();
-              abort.current = null;
-              setStreaming(false);
-              setPartial('');
-              setCurrentToolCalls([]);
-              convId.current = undefined;
-              setTurns([]);
-              setError(false);
-              lastFailed.current = null;
-              setDetailsFor(null);
-              setMoreFor(null);
-              setCopiedId(null);
-            }}
-          />
-          <MaterialCommunityIcons
-            name="history"
-            size={24}
-            color={c.accent}
-            testID="chat-history"
-            onPress={() => navigation.navigate('Conversations')}
-          />
-        </XStack>
-      </View>
-
-      {/* Tool-call details */}
-      <Sheet
-        visible={detailsFor !== null}
-        onClose={() => setDetailsFor(null)}
-        grabber={false}
-        maxHeight="85%"
-        padBottom={20}
-      >
-        <XStack items="center" justify="space-between" px="$4" py="$3">
-              <Text fontFamily={serif} fontSize={18} fontWeight="700" color={c.strong}>
-                {t('chat.details')}
-              </Text>
-              <MaterialCommunityIcons
-                name="close"
-                size={24}
-                color={c.muted}
-                onPress={() => setDetailsFor(null)}
-              />
-            </XStack>
-            <Separator borderColor={c.border} />
-            {detailsFor && (
-              <YStack p="$4" gap="$3">
-                {detailsFor.model ? (
-                  <XStack items="center" gap="$2">
-                    <MaterialCommunityIcons name="robot-outline" size={16} color={c.accent} />
-                    <Text fontSize={13} color={c.muted}>
-                      {t('chat.model')}:{' '}
-                      <Text fontWeight="700" color={c.strong}>
-                        {detailsFor.model}
-                      </Text>
-                    </Text>
-                  </XStack>
-                ) : null}
-                <YStack gap="$2">
-                  <Text fontSize={13} fontWeight="700" color={c.strong}>
-                    {t('chat.tools')}
-                  </Text>
-                  {detailsFor.toolCalls && detailsFor.toolCalls.length > 0 ? (
-                    detailsFor.toolCalls.map((tool, i) => {
-                      const refs = extractRefs(tool.output);
-                      const inputLabel = toolInputLabel(tool, t);
-                      return (
-                        <View
-                          key={i}
-                          bg={c.chip}
-                          rounded={10}
-                          p="$3"
-                          borderWidth={1}
-                          borderColor={c.border}
-                        >
-                          <XStack items="center" gap="$2" mb={2}>
-                            <MaterialCommunityIcons name={toolIcon(tool.name)} size={18} color={c.accent} />
-                            <Text flex={1} fontSize={14} fontWeight="700" color={c.strong}>
-                              {toolLabelPast(tool.name, t)}
-                            </Text>
-                            <MaterialCommunityIcons
-                              name={tool.status === 'completed' ? 'check-circle' : 'progress-clock'}
-                              size={16}
-                              color={tool.status === 'completed' ? c.accent : c.muted}
-                            />
-                          </XStack>
-                          {inputLabel && (
-                            <Text fontSize={12} color={c.muted}>
-                              {inputLabel}
-                            </Text>
-                          )}
-                          {refs.length > 0 && (
-                            <Text fontSize={12} color={c.muted} mt={2}>
-                              {t('chat.references')}: {refs.join(', ')}
-                            </Text>
-                          )}
-                        </View>
-                      );
-                    })
-                  ) : (
-                    <Text fontSize={13} color={c.muted}>
-                      {t('chat.noTools')}
-                    </Text>
-                  )}
                 </YStack>
+                <SectionLabel>{t('chat.suggestions')}</SectionLabel>
+                {SUGGESTION_KEYS.map((k) => (
+                  <Card key={k}>
+                    <ListRow
+                      first
+                      title={t(`chat.${k}` as never)}
+                      right={<Chevron />}
+                      onPress={() => sendSuggestion(t(`chat.${k}` as never))}
+                    />
+                  </Card>
+                ))}
+              </YStack>
+            ) : (
+              turns.map((turn, i) => renderContent(turn, String(i)))
+            )}
+
+            {streaming && (
+              <YStack gap={12}>
+                <Speaker
+                  busy={!!runningTool || !partial}
+                  note={
+                    runningTool
+                      ? [toolLabel(runningTool.name, t), toolInputLabel(runningTool, t)].filter(Boolean).join(' ')
+                      : partial
+                        ? ''
+                        : t('chat.thinking')
+                  }
+                />
+                {partial ? <View px={4}>{renderMarkdown(partial, c, goToCitation, 'streaming')}</View> : null}
               </YStack>
             )}
+
+            {error && (
+              <YStack items="center">
+                <Text color={c.error} fontSize={16} text="center">
+                  {t('chat.error')}
+                </Text>
+                <TextLink label={t('chat.retry')} onPress={retry} />
+              </YStack>
+            )}
+          </ScrollView>
+          <BottomFade />
+
+          {/* Floating "jump to latest" button */}
+          {showScrollToBottom && !disabled && (
+            <View position="absolute" l={0} r={0} b={8} items="center" pointerEvents="box-none">
+              <IconButton icon="chevron-down" tone="raised" onPress={scrollToEnd} />
+            </View>
+          )}
+        </View>
+
+        {!disabled && (
+          <XStack
+            mx="$4"
+            mt={4}
+            mb={insets.bottom + 16}
+            items="flex-end"
+            minH={56}
+            pl={20}
+            pr={6}
+            py={6}
+            gap={8}
+            rounded={28}
+            bg={c.bgElevated}
+          >
+            <TextInput
+              value={input}
+              onChangeText={setInput}
+              placeholder={t('chat.placeholder')}
+              placeholderTextColor={c.muted}
+              selectionColor={c.accent}
+              multiline
+              editable={!streaming}
+              style={{
+                flex: 1,
+                color: c.text,
+                fontFamily: FONT.body,
+                fontSize: 17,
+                maxHeight: 130,
+                minHeight: 44,
+                paddingVertical: 11,
+              }}
+            />
+            <View
+              testID="chat-send"
+              role="button"
+              aria-disabled={!canSend}
+              width={44}
+              height={44}
+              rounded={22}
+              items="center"
+              justify="center"
+              bg={canSend ? c.fill : c.raised}
+              onPress={send}
+              pressStyle={{ opacity: 0.8 }}
+            >
+              <MaterialCommunityIcons name="arrow-up" size={24} color={canSend ? c.onFill : c.muted} />
+            </View>
+          </XStack>
+        )}
+      </View>
+
+      <Sheet visible={detailsFor !== null} onClose={() => setDetailsFor(null)} title={t('chat.details')} maxHeight="88%">
+        {detailsFor && (
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }}>
+            {detailsFor.model ? (
+              <Text fontSize={16} color={c.muted}>
+                {t('chat.model')}:{' '}
+                <Text fontSize={16} fontWeight="700" color={c.text}>
+                  {detailsFor.model}
+                </Text>
+              </Text>
+            ) : null}
+            <YStack gap={10}>
+              <SectionLabel>{t('chat.tools')}</SectionLabel>
+              {detailsFor.toolCalls && detailsFor.toolCalls.length > 0 ? (
+                <Card>
+                  {detailsFor.toolCalls.map((tool, i) => {
+                    const refs = extractRefs(tool.output).map(citationLabel);
+                    return (
+                      <ListRow
+                        key={i}
+                        first={i === 0}
+                        icon={toolIcon(tool.name)}
+                        title={toolLabelPast(tool.name, t)}
+                        subtitle={
+                          [toolInputLabel(tool, t), refs.length > 0 && `${t('chat.references')}: ${refs.join(', ')}`]
+                            .filter(Boolean)
+                            .join('\n') || undefined
+                        }
+                      />
+                    );
+                  })}
+                </Card>
+              ) : (
+                <Text fontSize={16} color={c.muted}>
+                  {t('chat.noTools')}
+                </Text>
+              )}
+            </YStack>
+          </ScrollView>
+        )}
       </Sheet>
 
       {/* Per-message "more" menu */}
-      <Sheet visible={moreFor !== null} onClose={() => setMoreFor(null)} grabber={false} padBottom={16}>
-        <View
-          m="$2"
-          rounded={10}
-          onPress={() => {
-            if (moreFor) {
-              setDetailsFor(moreFor.turn);
-              setMoreFor(null);
-            }
-          }}
-          pressStyle={{ bg: c.chip }}
-        >
-          <XStack items="center" gap="$2" p="$3">
-            <MaterialCommunityIcons name="text-box-search-outline" size={20} color={c.accent} />
-            <Text color={c.strong} fontSize={15}>
-              {t('chat.details')}
-            </Text>
-          </XStack>
-        </View>
+      <Sheet visible={moreFor !== null} onClose={() => setMoreFor(null)}>
+        <Card mx="$4">
+          <ListRow
+            first
+            icon="text-box-search-outline"
+            title={t('chat.details')}
+            onPress={() => {
+              if (moreFor) {
+                setDetailsFor(moreFor.turn);
+                setMoreFor(null);
+              }
+            }}
+          />
+        </Card>
       </Sheet>
     </View>
   );
+}
+
+// Tino answers: his portrait, and what he is reading or has read.
+function Speaker({ note, busy = false }: { note: string; busy?: boolean }) {
+  const c = useAppTheme();
+  return (
+    <XStack items="center" gap={10}>
+      <TinoAvatar size={36} />
+      {note ? (
+        <Text flex={1} color={c.muted} fontSize={15} lineHeight={20}>
+          {note}
+        </Text>
+      ) : null}
+      {busy && <Spinner size="small" color={c.accent} />}
+    </XStack>
+  );
+}
+
+// CCC.2077 reads "CCC 2077", JHN.3.16 reads "JHN 3:16".
+function citationLabel(id: string): string {
+  return id.replace('.', ' ').replace('.', ':');
 }
 
 // citationParts splits assistant text into plain and citation segments so the

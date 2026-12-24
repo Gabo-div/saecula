@@ -1,45 +1,25 @@
 import { Platform } from 'react-native';
 
 // ---------------------------------------------------------------------------
-// Theme system: two modes (dark parchment-on-umber, light on-parchment) ×
-// five liturgical accent colors. Components never import fixed colors —
-// they call useAppTheme() (src/store/themeStore.ts), which builds an
-// AppTheme from the persisted mode + accent.
+// Theme system: neutral surfaces in three modes (dark, AMOLED, light) × five
+// accent colours. Components never import fixed colours: they call
+// useAppTheme() (src/store/themeStore.ts), which builds an AppTheme from the
+// persisted mode + accent.
 // ---------------------------------------------------------------------------
 
 export type ThemeMode = 'dark' | 'amoled' | 'light';
 export type AccentKey = 'gold' | 'crimson' | 'marian' | 'olive' | 'violet';
 
-interface AccentShades {
-  base: string; // main accent (icons, highlights, active states)
-  dim: string; // subdued accent (secondary borders)
-  deep: string; // deep tone for filled cards ("Today's word")
-}
-
-// Liturgical palette: gold, red of the martyrs, Marian blue, ordinary-time
-// green, Advent/Lent violet. Light mode uses darker bases for contrast on
-// parchment.
-export const ACCENTS: Record<AccentKey, { dark: AccentShades; light: AccentShades }> = {
-  gold: {
-    dark: { base: '#d9b04c', dim: '#93793a', deep: '#571e30' },
-    light: { base: '#9a7413', dim: '#c2a75e', deep: '#571e30' },
-  },
-  crimson: {
-    dark: { base: '#d05b4a', dim: '#8f4034', deep: '#5c1a14' },
-    light: { base: '#a02e1f', dim: '#c98d84', deep: '#5c1a14' },
-  },
-  marian: {
-    dark: { base: '#6f94c9', dim: '#4c6489', deep: '#1e3252' },
-    light: { base: '#2e5288', dim: '#8ba3c4', deep: '#1e3252' },
-  },
-  olive: {
-    dark: { base: '#94ab5e', dim: '#657643', deep: '#2e3c14' },
-    light: { base: '#4f6420', dim: '#9aa878', deep: '#2e3c14' },
-  },
-  violet: {
-    dark: { base: '#a984c9', dim: '#755b8c', deep: '#3a2352' },
-    light: { base: '#63417f', dim: '#a48fb8', deep: '#3a2352' },
-  },
+// Gold is the crest of Tino, the mascot; the rest follow the liturgy: red of
+// the martyrs, Marian blue, ordinary-time green, Advent/Lent violet. `bright`
+// fills buttons in every mode and colours text on dark surfaces; `deep` is the
+// same hue dark enough for text on light ones.
+export const ACCENTS: Record<AccentKey, { bright: string; deep: string }> = {
+  gold: { bright: '#f0b445', deep: '#855600' },
+  crimson: { bright: '#e87a68', deep: '#a02e1f' },
+  marian: { bright: '#86ade6', deep: '#2e5288' },
+  olive: { bright: '#9db866', deep: '#4f6420' },
+  violet: { bright: '#b38fd6', deep: '#63417f' },
 };
 
 export const ACCENT_KEYS = Object.keys(ACCENTS) as AccentKey[];
@@ -51,112 +31,92 @@ export type ThemeColor = any;
 export interface AppTheme {
   mode: ThemeMode;
   bg: ThemeColor;
-  bgElevated: ThemeColor;
+  bgElevated: ThemeColor; // cards, chips, fields
+  raised: ThemeColor; // buttons and marks on top of a card or a sheet
+  sheet: ThemeColor; // bottom sheets
   border: ThemeColor;
-  strong: ThemeColor; // headings / emphasized text
-  text: ThemeColor; // body text
+  text: ThemeColor;
   muted: ThemeColor; // secondary text
-  accent: ThemeColor;
-  accentDim: ThemeColor;
-  card: ThemeColor; // filled accent card background
-  onCard: ThemeColor; // text on `card`
-  chip: ThemeColor; // translucent pill/button background over images
+  accent: ThemeColor; // text and icons
+  fill: ThemeColor; // main buttons and the celebration card
+  onFill: ThemeColor;
+  segment: ThemeColor; // chosen option of a segmented control
+  onSegment: ThemeColor;
+  glass: ThemeColor; // translucent button over a picture
+  onGlass: ThemeColor;
+  scrim: ThemeColor; // dims the screen behind a sheet
   error: ThemeColor;
-  // Home hero gradient: scrim over the artwork fading into `bg`.
-  overlay: [string, string, string];
 }
 
-// Every accent tints the whole surface palette: the neutrals (background,
-// borders, text) are generated from the accent's hue, so gold gives the
-// warm umber look and Marian blue gives a cold night-blue one.
-const ACCENT_HUES: Record<AccentKey, number> = {
-  gold: 43,
-  crimson: 8,
-  marian: 215,
-  olive: 78,
-  violet: 272,
+type Surfaces = Omit<AppTheme, 'mode' | 'accent' | 'fill' | 'onFill'>;
+
+const DARK: Surfaces = {
+  bg: '#0e0f12',
+  bgElevated: '#1b1d22',
+  raised: '#2a2d34',
+  sheet: '#141619',
+  border: '#2b2e35',
+  text: '#f6f6f4',
+  muted: '#a7aab2',
+  segment: '#34373f',
+  onSegment: '#f6f6f4',
+  glass: 'rgba(24,26,31,0.66)',
+  onGlass: '#ffffff',
+  scrim: 'rgba(0,0,0,0.62)',
+  error: '#f2847a',
 };
 
-const hsl = (h: number, s: number, l: number) => `hsl(${h}, ${s}%, ${l}%)`;
-
-// Minimal HSL→RGB (s/l in %) for building rgba() overlay stops.
-function hslToRgb(h: number, s: number, l: number): [number, number, number] {
-  const sat = s / 100;
-  const lig = l / 100;
-  const k = (n: number) => (n + h / 30) % 12;
-  const a = sat * Math.min(lig, 1 - lig);
-  const f = (n: number) => lig - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-  return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
-}
+const SURFACES: Record<ThemeMode, Surfaces> = {
+  dark: DARK,
+  // Pure black: those pixels stay off.
+  amoled: {
+    ...DARK,
+    bg: '#000000',
+    bgElevated: '#15161a',
+    raised: '#24262c',
+    sheet: '#0c0d0f',
+    border: '#212329',
+  },
+  light: {
+    bg: '#f7f7f6',
+    bgElevated: '#ffffff',
+    raised: '#ebebea',
+    sheet: '#f7f7f6',
+    border: '#e0e0de',
+    text: '#17181c',
+    muted: '#5d6069',
+    segment: '#17181c',
+    onSegment: '#ffffff',
+    glass: 'rgba(255,255,255,0.92)',
+    onGlass: '#17181c',
+    scrim: 'rgba(16,18,24,0.5)',
+    error: '#b3261e',
+  },
+};
 
 export function buildTheme(mode: ThemeMode, accentKey: AccentKey): AppTheme {
-  const hue = ACCENT_HUES[accentKey];
-  const accent = ACCENTS[accentKey][mode === 'light' ? 'light' : 'dark'];
-
-  // AMOLED: pure black surfaces (pixels off), accent-tinted everything else.
-  if (mode === 'amoled') {
-    return {
-      mode,
-      bg: '#000000',
-      bgElevated: hsl(hue, 25, 6),
-      border: hsl(hue, 20, 12),
-      strong: hsl(hue, 35, 88),
-      text: hsl(hue, 28, 84),
-      muted: hsl(hue, 14, 52),
-      chip: 'rgba(0,0,0,0.55)',
-      error: '#e5484d',
-      accent: accent.base,
-      accentDim: accent.dim,
-      card: accent.deep,
-      onCard: hsl(hue, 35, 90),
-      overlay: ['rgba(0,0,0,0.4)', 'rgba(0,0,0,0.92)', 'rgba(0,0,0,1)'],
-    };
-  }
-
-  if (mode === 'dark') {
-    const [r, g, b] = hslToRgb(hue, 29, 5);
-    return {
-      mode,
-      bg: hsl(hue, 29, 5),
-      bgElevated: hsl(hue, 27, 9),
-      border: hsl(hue, 24, 16),
-      strong: hsl(hue, 35, 88),
-      text: hsl(hue, 28, 84),
-      muted: hsl(hue, 14, 56),
-      chip: 'rgba(0,0,0,0.45)',
-      error: '#e5484d',
-      accent: accent.base,
-      accentDim: accent.dim,
-      card: accent.deep,
-      onCard: hsl(hue, 35, 90),
-      overlay: [`rgba(${r},${g},${b},0.35)`, `rgba(${r},${g},${b},0.95)`, `rgba(${r},${g},${b},1)`],
-    };
-  }
-
-  const [r, g, b] = hslToRgb(hue, 50, 95);
-  const [er, eg, eb] = hslToRgb(hue, 60, 98);
+  const { bright, deep } = ACCENTS[accentKey];
   return {
+    ...SURFACES[mode],
     mode,
-    bg: hsl(hue, 50, 95),
-    bgElevated: hsl(hue, 60, 98),
-    border: hsl(hue, 28, 82),
-    strong: hsl(hue, 35, 10),
-    text: hsl(hue, 20, 20),
-    muted: hsl(hue, 14, 41),
-    chip: `rgba(${er},${eg},${eb},0.78)`,
-    error: '#c53035',
-    accent: accent.base,
-    accentDim: accent.dim,
-    card: accent.deep,
-    onCard: hsl(hue, 35, 90),
-    overlay: [`rgba(${r},${g},${b},0.15)`, `rgba(${r},${g},${b},0.9)`, `rgba(${r},${g},${b},1)`],
+    accent: mode === 'light' ? deep : bright,
+    fill: bright,
+    onFill: '#17181c',
   };
 }
 
-// System serif keeps the sacral look without bundling fonts. Tamagui's
-// fontFamily prop is typed against configured font tokens, so the raw
-// platform font name needs a loose type to pass through.
-export const serif: any = Platform.select({ ios: 'Georgia', default: 'serif' });
+// The font families of tamagui.config.ts. Scripture, prayers and the Catechism
+// are set in the serif; everything else is Figtree, the default of
+// components/ui's Text. Loosely typed because Tamagui only accepts its tokens.
+export const serif: any = '$serif';
+
+// Tamagui picks the font file from the weight; React Native's own Text and
+// TextInput need the file's name.
+export const FONT = {
+  body: 'Figtree_500Medium',
+  bold: 'Figtree_700Bold',
+  serif: 'SourceSerif4_400Regular',
+} as const;
 
 // System monospace, for API keys: a secret is verified character by character,
 // which a fixed-width face makes possible. Loosely typed for the same reason

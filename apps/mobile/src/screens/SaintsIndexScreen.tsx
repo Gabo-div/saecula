@@ -2,16 +2,17 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Image, ScrollView, TextInput } from 'react-native';
+import { FlatList, Image, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { fetchSaints } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Chevron, Chip, IconButton, SearchBox, Text } from '@/components/ui';
+import { capitalize } from '@/lib/text';
 import type { ExploreStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 import type { SaintListItem, SaintSort } from '@/types/api';
 
 type Props = NativeStackScreenProps<ExploreStackParamList, 'SaintsIndex'>;
@@ -84,7 +85,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
       } catch {
         label = String(m + 1);
       }
-      return label.charAt(0).toUpperCase() + label.slice(1);
+      return capitalize(label);
     });
   }, [language]);
 
@@ -94,55 +95,39 @@ export function SaintsIndexScreen({ navigation }: Props) {
         s.role === 'father' ? t('saints.roleFather') : s.title || t('saints.roleSaint');
       return (
         <XStack
+          role="button"
           items="center"
-          gap="$3"
-          p="$3"
-          mb="$2"
-          rounded="$8"
+          gap={14}
+          p={12}
+          pr={16}
+          mb={8}
+          rounded={22}
           bg={c.bgElevated}
-          borderWidth={1}
-          borderColor={c.border}
           onPress={() => navigation.navigate('SaintDetail', { key: s.id })}
           pressStyle={{ opacity: 0.75 }}
         >
           {s.image_url && !failed[s.id] ? (
             <Image
               source={{ uri: s.image_url }}
-              style={{ width: 60, height: 60, borderRadius: 30, borderWidth: 1, borderColor: c.border }}
+              style={{ width: 58, height: 58, borderRadius: 29 }}
               onError={() => setFailed((f) => ({ ...f, [s.id]: true }))}
             />
           ) : (
-            <View
-              width={60}
-              height={60}
-              rounded={30}
-              bg={c.chip}
-              borderWidth={1}
-              borderColor={c.border}
-              items="center"
-              justify="center"
-            >
-              <MaterialCommunityIcons name="account" size={30} color={c.accentDim} />
+            <View width={58} height={58} rounded={29} bg={c.raised} items="center" justify="center">
+              <MaterialCommunityIcons name="account" size={30} color={c.muted} />
             </View>
           )}
-          <YStack flex={1} gap="$1">
-            <Text color={c.strong} fontFamily={serif} fontSize={16} numberOfLines={1} ellipsizeMode="tail">
+          <YStack flex={1} gap={2}>
+            <Text color={c.text} fontSize={17} fontWeight="700" numberOfLines={1}>
               {s.name}
             </Text>
             {!!subtitle && (
-              <Text
-                color={c.muted}
-                fontSize={11}
-                textTransform="uppercase"
-                letterSpacing={0.5}
-                numberOfLines={1}
-                ellipsizeMode="tail"
-              >
-                {subtitle}
+              <Text color={c.muted} fontSize={14} numberOfLines={1}>
+                {capitalize(subtitle)}
               </Text>
             )}
           </YStack>
-          <MaterialCommunityIcons name="chevron-right" size={20} color={c.muted} />
+          <Chevron />
         </XStack>
       );
     },
@@ -155,84 +140,36 @@ export function SaintsIndexScreen({ navigation }: Props) {
         title={t('saints.title')}
         onBack={() => navigation.goBack()}
         right={
-          <View
-            width={44}
-            height={44}
-            rounded={22}
-            bg={c.bgElevated}
-            borderWidth={1}
-            borderColor={c.border}
-            items="center"
-            justify="center"
+          <IconButton
+            icon={sort === 'name' ? 'sort-alphabetical-ascending' : 'calendar-month-outline'}
             onPress={() => setSort((s) => (s === 'name' ? 'feast' : 'name'))}
-            pressStyle={{ opacity: 0.7 }}
-          >
-            <MaterialCommunityIcons
-              name={sort === 'name' ? 'sort-alphabetical-ascending' : 'calendar-month-outline'}
-              size={22}
-              color={c.accent}
-            />
-          </View>
+          />
         }
       />
 
-      {/* Search */}
-      <XStack
-        mx="$4"
-        mt="$2"
-        items="center"
-        gap="$2"
-        px="$3"
-        height={42}
-        rounded="$10"
-        bg={c.bgElevated}
-        borderWidth={1}
-        borderColor={c.border}
-      >
-        <MaterialCommunityIcons name="magnify" size={20} color={c.muted} />
-        <TextInput
+      <View px="$4" pt={6}>
+        <SearchBox
           value={query}
           onChangeText={setQuery}
           placeholder={t('saints.searchPlaceholder')}
-          placeholderTextColor={c.muted}
-          returnKeyType="search"
-          style={{ flex: 1, color: c.strong, fontSize: 15, paddingVertical: 0 }}
+          right={
+            query.length > 0 && (
+              <MaterialCommunityIcons name="close-circle" size={20} color={c.muted} onPress={() => setQuery('')} />
+            )
+          }
         />
-        {query.length > 0 && (
-          <MaterialCommunityIcons name="close-circle" size={18} color={c.muted} onPress={() => setQuery('')} />
-        )}
-      </XStack>
+      </View>
 
       {/* Month filter chips (ignored while searching) */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}
-        style={{ flexGrow: 0, flexShrink: 0 }}
+        style={{ flexGrow: 0, flexShrink: 0, opacity: debounced ? 0.4 : 1 }}
       >
-        {[t('saints.monthAll'), ...monthLabels].map((label, i) => {
-          const selected = month === i;
-          return (
-            <View
-              key={i}
-              px="$3"
-              height={32}
-              rounded="$10"
-              items="center"
-              justify="center"
-              opacity={debounced ? 0.4 : 1}
-              bg={selected ? c.accent : c.bgElevated}
-              borderWidth={1}
-              borderColor={selected ? c.accent : c.border}
-              onPress={() => setMonth(i)}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <Text color={selected ? c.onCard : c.muted} fontSize={13}>
-                {label}
-              </Text>
-            </View>
-          );
-        })}
+        {[t('saints.monthAll'), ...monthLabels].map((label, i) => (
+          <Chip key={i} label={label} selected={month === i} onPress={() => setMonth(i)} />
+        ))}
       </ScrollView>
 
       {status === 'loading' && (

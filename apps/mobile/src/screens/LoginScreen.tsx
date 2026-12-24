@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform } from 'react-native';
-import { Button, Input, Spinner, Text, YStack } from 'tamagui';
+import { ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { YStack } from 'tamagui';
 
 import {
   confirmVerifyCode,
@@ -11,10 +12,21 @@ import {
   requestVerifyCode,
   resetPassword,
 } from '@/api/client';
+import { Tino, type TinoPose } from '@/components/Tino';
+import { Field, PillButton, Text, TextLink } from '@/components/ui';
+import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
+import { FONT } from '@/theme/colors';
 
 type Mode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
+
+const POSES: Record<Mode, TinoPose> = {
+  login: 'hello',
+  register: 'rest',
+  verify: 'talk',
+  forgot: 'rest',
+  reset: 'read',
+};
 
 function errorMessage(e: unknown, fallback: string): string {
   return (e as { response?: { data?: { error?: string } } })?.response?.data?.error ?? fallback;
@@ -23,6 +35,8 @@ function errorMessage(e: unknown, fallback: string): string {
 export function LoginScreen() {
   const { t } = useTranslation();
   const c = useAppTheme();
+  const insets = useSafeAreaInsets();
+  const keyboard = useKeyboardInset();
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -104,166 +118,138 @@ export function LoginScreen() {
       }
     });
 
-  const inputProps = {
-    placeholderTextColor: c.muted as never,
-    size: '$4' as const,
-    bg: c.bgElevated,
-    borderColor: c.border,
-    color: c.strong,
-    focusStyle: { borderColor: c.accent },
+  const signing = mode === 'login' || mode === 'register';
+
+  const heading = {
+    verify: [t('login.verifyTitle'), t('login.verifySubtitle')],
+    forgot: [t('login.forgotTitle'), t('login.forgotSubtitle')],
+    reset: [t('login.forgotTitle'), t('login.resetSubtitle')],
   };
 
+  const submit = {
+    login: { label: t('login.signIn'), run: submitLoginOrRegister },
+    register: { label: t('login.createAccount'), run: submitLoginOrRegister },
+    verify: { label: t('login.confirmCode'), run: submitVerify },
+    forgot: { label: t('login.sendResetCode'), run: submitForgot },
+    reset: { label: t('login.resetPassword'), run: submitReset },
+  }[mode];
+
+  const emailField = (testID: string) => (
+    <Field
+      testID={testID}
+      label={t('login.email')}
+      autoCapitalize="none"
+      autoComplete="email"
+      keyboardType="email-address"
+      value={email}
+      onChangeText={setEmail}
+    />
+  );
+
+  const codeField = (testID: string) => (
+    <Field
+      testID={testID}
+      label={t('login.codePlaceholder')}
+      keyboardType="number-pad"
+      maxLength={6}
+      value={code}
+      onChangeText={setCode}
+      style={{ fontFamily: FONT.bold, fontSize: 24, letterSpacing: 12, borderColor: c.accent }}
+    />
+  );
+
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: c.bg }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <YStack flex={1} justify="center" gap="$3" p="$5" bg={c.bg}>
-        <Text self="center" color={c.accent} fontFamily={serif} fontSize={40} letterSpacing={6}>
-          SAECULA
-        </Text>
-        <Text self="center" color={c.muted} mb="$4">
-          {t('common.tagline')}
-        </Text>
-
-        {(mode === 'login' || mode === 'register') && (
-          <>
-            <Input
-              testID="login-email"
-              placeholder={t('login.email')}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              value={email}
-              onChangeText={setEmail}
-              {...inputProps}
-            />
-            <Input
-              testID="login-password"
-              placeholder={t('login.password')}
-              secureTextEntry
-              value={password}
-              onChangeText={setPassword}
-              {...inputProps}
-            />
-          </>
-        )}
-
-        {mode === 'verify' && (
-          <>
-            <Text color={c.muted}>{t('login.verifyTitle')}</Text>
-            <Text color={c.muted}>{t('login.verifySubtitle')}</Text>
-            <Input
-              testID="verify-code"
-              placeholder={t('login.codePlaceholder')}
-              keyboardType="number-pad"
-              value={code}
-              onChangeText={setCode}
-              {...inputProps}
-            />
-          </>
-        )}
-
-        {mode === 'forgot' && (
-          <>
-            <Text color={c.muted}>{t('login.forgotTitle')}</Text>
-            <Text color={c.muted}>{t('login.forgotSubtitle')}</Text>
-            <Input
-              testID="forgot-email"
-              placeholder={t('login.email')}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              value={email}
-              onChangeText={setEmail}
-              {...inputProps}
-            />
-          </>
-        )}
-
-        {mode === 'reset' && (
-          <>
-            <Text color={c.muted}>{t('login.resetSubtitle')}</Text>
-            <Input
-              testID="reset-code"
-              placeholder={t('login.codePlaceholder')}
-              keyboardType="number-pad"
-              value={code}
-              onChangeText={setCode}
-              {...inputProps}
-            />
-            <Input
-              testID="reset-new-password"
-              placeholder={t('login.newPassword')}
-              secureTextEntry
-              value={newPassword}
-              onChangeText={setNewPassword}
-              {...inputProps}
-            />
-          </>
-        )}
-
-        {error && (
-          <Text color={c.error} self="center">
-            {error}
+    <YStack flex={1} bg={c.bg} pb={keyboard}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: 'center',
+          gap: 28,
+          paddingHorizontal: 24,
+          paddingTop: insets.top + 24,
+          paddingBottom: insets.bottom + 24,
+        }}
+      >
+        <YStack items="center" gap={6}>
+          <Tino pose={POSES[mode]} size={signing ? 170 : 140} />
+          <Text color={c.text} fontSize={40} lineHeight={46} fontWeight="700" letterSpacing={-1.2} mt={8}>
+            {t('common.appName')}
           </Text>
-        )}
+          <Text color={c.muted} fontSize={16} text="center">
+            {t('common.tagline')}
+          </Text>
+        </YStack>
 
-        <Button
-          testID="login-submit"
-          size="$4"
-          bg={c.accent}
-          color={c.bg}
-          fontWeight="700"
-          onPress={
-            mode === 'login' || mode === 'register'
-              ? submitLoginOrRegister
-              : mode === 'verify'
-                ? submitVerify
-                : mode === 'forgot'
-                  ? submitForgot
-                  : submitReset
-          }
-          disabled={loading}
-          icon={loading ? <Spinner color={c.bg} /> : undefined}
-          pressStyle={{ bg: c.accentDim }}
-        >
-          {mode === 'register'
-            ? t('login.createAccount')
-            : mode === 'login'
-              ? t('login.signIn')
-              : mode === 'verify'
-                ? t('login.confirmCode')
-                : mode === 'forgot'
-                  ? t('login.sendResetCode')
-                  : t('login.resetPassword')}
-        </Button>
-
-        {mode === 'verify' && (
-          <Button chromeless size="$3" onPress={resend} disabled={loading}>
-            <Text color={c.muted}>{t('login.resendCode')}</Text>
-          </Button>
-        )}
-
-        {(mode === 'login' || mode === 'register') && (
-          <>
-            <Button chromeless size="$3" onPress={() => setMode(mode === 'register' ? 'login' : 'register')}>
-              <Text color={c.muted}>
-                {mode === 'register' ? t('login.haveAccount') : t('login.noAccount')}
+        <YStack gap={16}>
+          {!signing && (
+            <YStack gap={5}>
+              <Text color={c.text} fontSize={22} lineHeight={27} fontWeight="700">
+                {heading[mode][0]}
               </Text>
-            </Button>
-            {mode === 'login' && (
-              <Button chromeless size="$3" onPress={() => setMode('forgot')}>
-                <Text color={c.muted}>{t('login.forgotPassword')}</Text>
-              </Button>
-            )}
-          </>
-        )}
+              <Text color={c.muted} fontSize={16} lineHeight={22}>
+                {heading[mode][1]}
+              </Text>
+            </YStack>
+          )}
 
-        {(mode === 'verify' || mode === 'forgot' || mode === 'reset') && (
-          <Button chromeless size="$3" onPress={() => setMode('login')}>
-            <Text color={c.muted}>{t('login.backToLogin')}</Text>
-          </Button>
-        )}
-      </YStack>
-    </KeyboardAvoidingView>
+          {signing && (
+            <>
+              {emailField('login-email')}
+              <Field
+                testID="login-password"
+                label={t('login.password')}
+                secureTextEntry
+                value={password}
+                onChangeText={setPassword}
+              />
+            </>
+          )}
+          {mode === 'verify' && codeField('verify-code')}
+          {mode === 'forgot' && emailField('forgot-email')}
+          {mode === 'reset' && (
+            <>
+              {codeField('reset-code')}
+              <Field
+                testID="reset-new-password"
+                label={t('login.newPassword')}
+                secureTextEntry
+                value={newPassword}
+                onChangeText={setNewPassword}
+              />
+            </>
+          )}
+
+          {error && (
+            <Text color={c.error} fontSize={15} text="center">
+              {error}
+            </Text>
+          )}
+
+          <PillButton testID="login-submit" label={submit.label} onPress={submit.run} busy={loading} />
+
+          <YStack>
+            {signing ? (
+              <>
+                <TextLink
+                  label={mode === 'register' ? t('login.haveAccount') : t('login.noAccount')}
+                  onPress={() => setMode(mode === 'register' ? 'login' : 'register')}
+                />
+                {mode === 'login' && (
+                  <TextLink quiet label={t('login.forgotPassword')} onPress={() => setMode('forgot')} />
+                )}
+              </>
+            ) : (
+              <>
+                {mode === 'verify' && (
+                  <TextLink label={t('login.resendCode')} onPress={() => !loading && resend()} />
+                )}
+                <TextLink quiet label={t('login.backToLogin')} onPress={() => setMode('login')} />
+              </>
+            )}
+          </YStack>
+        </YStack>
+      </ScrollView>
+    </YStack>
   );
 }

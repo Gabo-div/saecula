@@ -1,50 +1,34 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { ComponentProps } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
+import { Image, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { View, XStack, YStack } from 'tamagui';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Card, Chevron, SectionLabel, Text } from '@/components/ui';
 import { GUIDED } from '@/data/guided';
 import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 
 type Props = NativeStackScreenProps<PrayersStackParamList, 'PrayersHome'>;
-type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
 const LANGS: PrayerLang[] = ['en', 'es', 'la'];
 
-const ICONS: Record<string, IconName> = {
-  'sign-of-the-cross': 'cross',
-  'our-father': 'hands-pray',
-  'hail-mary': 'flower-tulip-outline',
-  'glory-be': 'white-balance-sunny',
-  'apostles-creed': 'book-cross',
-  'hail-holy-queen': 'crown-outline',
-  'guardian-angel': 'shield-cross-outline',
-  'act-of-contrition': 'heart-outline',
-  rosary: 'circle-multiple-outline',
-  angelus: 'bell-outline',
-  stations: 'cross',
-  'divine-mercy': 'white-balance-sunny',
+/* eslint-disable @typescript-eslint/no-require-imports -- no *.jpg module typings in this project */
+// Public domain: Sassoferrato, Leonardo, Velázquez and Raphael.
+const ART: Record<string, number> = {
+  rosary: require('../../assets/prayers/rosary.jpg'),
+  angelus: require('../../assets/prayers/angelus.jpg'),
+  stations: require('../../assets/prayers/stations.jpg'),
+  'divine-mercy': require('../../assets/prayers/divine-mercy.jpg'),
 };
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 function pick(rec: Record<PrayerLang, string>, lang: PrayerLang): string {
   return rec[lang] ?? rec.la ?? rec.en;
-}
-
-function SectionLabel({ children }: { children: string }) {
-  const c = useAppTheme();
-  return (
-    <Text fontSize={11} fontWeight="700" color={c.accent} letterSpacing={1.5}>
-      {children.toUpperCase()}
-    </Text>
-  );
 }
 
 export function PrayersHubScreen({ navigation }: Props) {
@@ -60,69 +44,73 @@ export function PrayersHubScreen({ navigation }: Props) {
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('home.prayers')} onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: 32 }}>
-        {/* Guided prayers — featured */}
-        <YStack gap="$3">
+        <YStack gap={10}>
           <SectionLabel>{t('prayers.guided')}</SectionLabel>
-          {GUIDED.map((g) => (
-            <XStack
-              key={g.id}
-              items="center"
-              gap="$3"
-              p="$4"
-              rounded="$8"
-              bg={c.card}
-              onPress={() => navigation.navigate('GuidedPrayer', { guidedId: g.id })}
-              pressStyle={{ opacity: 0.85 }}
-            >
-              <View width={46} height={46} rounded={23} bg="rgba(255,255,255,0.14)" items="center" justify="center">
-                <MaterialCommunityIcons name={ICONS[g.id] ?? 'hands-pray'} size={26} color={c.onCard} />
+          <XStack flexWrap="wrap" gap={10}>
+            {GUIDED.map((g) => (
+              <View
+                key={g.id}
+                role="button"
+                flex={1}
+                minW="45%"
+                height={172}
+                rounded={22}
+                overflow="hidden"
+                justify="flex-end"
+                bg={c.raised}
+                onPress={() => navigation.navigate('GuidedPrayer', { guidedId: g.id })}
+                pressStyle={{ opacity: 0.85 }}
+              >
+                <Image source={ART[g.id]} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} />
+                <LinearGradient
+                  colors={['rgba(14,15,18,0)', 'rgba(14,15,18,0.72)', 'rgba(14,15,18,0.95)']}
+                  locations={[0.15, 0.6, 1]}
+                  style={StyleSheet.absoluteFill}
+                />
+                <YStack p={14} gap={2}>
+                  <Text color="#ffffff" fontSize={17} lineHeight={21} fontWeight="700">
+                    {pick(g.title, lang)}
+                  </Text>
+                  <Text color="#ffffff" fontSize={13} lineHeight={17} opacity={0.9}>
+                    {pick(g.subtitle, lang)}
+                  </Text>
+                </YStack>
               </View>
-              <YStack flex={1}>
-                <Text color={c.onCard} fontFamily={serif} fontSize={19} fontWeight="600">
-                  {pick(g.title, lang)}
-                </Text>
-                <Text color={c.onCard} fontSize={12} opacity={0.8}>
-                  {pick(g.subtitle, lang)}
-                </Text>
-              </YStack>
-              <MaterialCommunityIcons name="chevron-right" size={24} color={c.onCard} />
-            </XStack>
-          ))}
+            ))}
+          </XStack>
         </YStack>
 
-        {/* Individual prayers */}
-        <YStack gap="$2">
+        <YStack gap={10}>
           <SectionLabel>{t('prayers.individual')}</SectionLabel>
-          {PRAYERS.map((p) => (
-            <XStack
-              key={p.id}
-              items="center"
-              gap="$3"
-              py="$3"
-              px="$3"
-              rounded="$6"
-              bg={c.bgElevated}
-              borderWidth={1}
-              borderColor={c.border}
-              onPress={() => navigation.navigate('PrayerDetail', { prayerId: p.id })}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <View width={36} height={36} rounded={18} bg={c.chip} items="center" justify="center">
-                <MaterialCommunityIcons name={ICONS[p.id] ?? 'hands-pray'} size={19} color={c.accent} />
-              </View>
-              <YStack flex={1}>
-                <Text color={c.strong} fontFamily={serif} fontSize={16} fontWeight="600">
-                  {pick(p.title, lang)}
-                </Text>
-                {lang !== 'la' && (
-                  <Text color={c.muted} fontSize={12} fontStyle="italic">
-                    {p.title.la}
+          <Card>
+            {PRAYERS.map((p, i) => (
+              <XStack
+                key={p.id}
+                role="button"
+                items="center"
+                gap={12}
+                px={18}
+                py={12}
+                minH={64}
+                borderTopWidth={i === 0 ? 0 : 1}
+                borderTopColor={c.border}
+                onPress={() => navigation.navigate('PrayerDetail', { prayerId: p.id })}
+                pressStyle={{ opacity: 0.7 }}
+              >
+                <YStack flex={1} gap={2}>
+                  <Text color={c.text} fontSize={17} fontWeight="600">
+                    {pick(p.title, lang)}
                   </Text>
-                )}
-              </YStack>
-              <MaterialCommunityIcons name="chevron-right" size={22} color={c.muted} />
-            </XStack>
-          ))}
+                  {lang !== 'la' && (
+                    <Text color={c.muted} fontSize={14} fontStyle="italic">
+                      {p.title.la}
+                    </Text>
+                  )}
+                </YStack>
+                <Chevron />
+              </XStack>
+            ))}
+          </Card>
         </YStack>
       </ScrollView>
     </View>

@@ -1,13 +1,12 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { View, XStack, YStack } from 'tamagui';
 
 import { Sheet } from '@/components/Sheet';
-import { todayLocalISO } from '@/lib/dates';
+import { PillButton, Stepper, Text } from '@/components/ui';
+import { monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
 
 const LOCALES: Record<string, string> = { en: 'en-US', es: 'es-ES', la: 'la' };
 
@@ -24,25 +23,6 @@ function startOfMonth(d: Date): Date {
 }
 function addMonths(d: Date, n: number): Date {
   return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
-}
-
-// buildGrid always returns 42 cells (6 weeks), each either a day-of-month or
-// null for the leading/trailing blanks. A fixed 6 rows keeps the sheet the
-// same height for every month (some months span only 5 weeks). Weeks start
-// Sunday.
-const GRID_CELLS = 42;
-
-function buildGrid(monthStart: Date): (number | null)[] {
-  const year = monthStart.getUTCFullYear();
-  const month = monthStart.getUTCMonth();
-  const firstWeekday = monthStart.getUTCDay(); // 0 = Sunday
-  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-
-  const cells: (number | null)[] = [];
-  for (let i = 0; i < firstWeekday; i++) cells.push(null);
-  for (let day = 1; day <= daysInMonth; day++) cells.push(day);
-  while (cells.length < GRID_CELLS) cells.push(null);
-  return cells;
 }
 
 export function DatePickerSheet({
@@ -83,20 +63,7 @@ export function DatePickerSheet({
     // keep fallback
   }
 
-  // Localized single-letter weekday headers, Sunday first.
-  const weekdays: string[] = [];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(Date.UTC(2024, 8, 1 + i)); // 2024-09-01 was a Sunday
-    let label = ['S', 'M', 'T', 'W', 'T', 'F', 'S'][i];
-    try {
-      label = d.toLocaleDateString(locale, { weekday: 'narrow', timeZone: 'UTC' });
-    } catch {
-      // keep fallback
-    }
-    weekdays.push(label);
-  }
-
-  const cells = buildGrid(viewMonth);
+  const cells = monthGrid(year, month);
 
   const pick = (day: number) => {
     onSelect(isoDate(new Date(Date.UTC(year, month, day))));
@@ -104,114 +71,69 @@ export function DatePickerSheet({
   };
 
   return (
-    <Sheet visible={visible} onClose={onClose} grabber={false}>
-      <YStack>
-          {/* Month stepper */}
-          <XStack items="center" justify="space-between" px="$4" py="$3">
-            <View
-              testID="picker-prev-month"
-              width={40}
-              height={40}
-              rounded={20}
-              bg={c.chip}
-              items="center"
-              justify="center"
-              onPress={() => setViewMonth((m) => addMonths(m, -1))}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <MaterialCommunityIcons name="chevron-left" size={24} color={c.accent} />
-            </View>
-            <Text color={c.strong} fontFamily={serif} fontSize={17}>
-              {monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)}
+    <Sheet visible={visible} onClose={onClose}>
+      <YStack px="$4" gap={12}>
+        <Stepper
+          label={monthLabel}
+          onPrev={() => setViewMonth((m) => addMonths(m, -1))}
+          onNext={() => setViewMonth((m) => addMonths(m, 1))}
+          testID={{ prev: 'picker-prev-month', next: 'picker-next-month' }}
+        />
+
+        <XStack>
+          {weekdayInitials(locale).map((w, i) => (
+            <Text key={i} flex={1} text="center" color={c.muted} fontSize={13} fontWeight="600">
+              {w}
             </Text>
-            <View
-              testID="picker-next-month"
-              width={40}
-              height={40}
-              rounded={20}
-              bg={c.chip}
-              items="center"
-              justify="center"
-              onPress={() => setViewMonth((m) => addMonths(m, 1))}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <MaterialCommunityIcons name="chevron-right" size={24} color={c.accent} />
-            </View>
-          </XStack>
+          ))}
+        </XStack>
 
-          {/* Weekday header */}
-          <XStack px="$4">
-            {weekdays.map((w, i) => (
-              <View key={i} flex={1} items="center" py="$1">
-                <Text color={c.muted} fontSize={11} fontWeight="700">
-                  {w.toUpperCase()}
-                </Text>
-              </View>
-            ))}
-          </XStack>
-
-          {/* Day grid */}
-          <YStack px="$4" pt="$1" gap="$1">
-            {Array.from({ length: cells.length / 7 }, (_, row) => (
-              <XStack key={row}>
-                {cells.slice(row * 7, row * 7 + 7).map((day, col) => {
-                  if (day == null) {
-                    return <View key={col} flex={1} height={40} />;
-                  }
-                  const iso = isoDate(new Date(Date.UTC(year, month, day)));
-                  const selected = iso === value;
-                  const isToday = iso === todayISO;
-                  return (
-                    <View key={col} flex={1} items="center" py="$1">
-                      <View
-                        width={36}
-                        height={36}
-                        rounded={18}
-                        items="center"
-                        justify="center"
-                        bg={selected ? c.accent : 'transparent'}
-                        borderWidth={isToday && !selected ? 1 : 0}
-                        borderColor={c.accent}
-                        onPress={() => pick(day)}
-                        pressStyle={{ opacity: 0.7 }}
+        <YStack gap={2}>
+          {Array.from({ length: cells.length / 7 }, (_, row) => (
+            <XStack key={row}>
+              {cells.slice(row * 7, row * 7 + 7).map((day, col) => {
+                if (day == null) return <View key={col} flex={1} height={44} />;
+                const iso = isoDate(new Date(Date.UTC(year, month, day)));
+                const selected = iso === value;
+                const isToday = iso === todayISO;
+                return (
+                  <View key={col} flex={1} items="center">
+                    <View
+                      width={44}
+                      height={44}
+                      rounded={22}
+                      items="center"
+                      justify="center"
+                      bg={selected ? c.fill : 'transparent'}
+                      borderWidth={isToday && !selected ? 2 : 0}
+                      borderColor={c.accent}
+                      onPress={() => pick(day)}
+                      pressStyle={{ opacity: 0.7 }}
+                    >
+                      <Text
+                        color={selected ? c.onFill : c.text}
+                        fontSize={16}
+                        fontWeight={selected || isToday ? '700' : '500'}
                       >
-                        <Text
-                          color={selected ? c.bg : c.strong}
-                          fontSize={15}
-                          fontWeight={selected || isToday ? '700' : '400'}
-                        >
-                          {day}
-                        </Text>
-                      </View>
+                        {day}
+                      </Text>
                     </View>
-                  );
-                })}
-              </XStack>
-            ))}
-          </YStack>
+                  </View>
+                );
+              })}
+            </XStack>
+          ))}
+        </YStack>
 
-          {/* Jump to today */}
-          <XStack px="$4" pt="$3">
-            <View
-              testID="picker-today"
-              flex={1}
-              items="center"
-              py="$3"
-              rounded="$6"
-              bg={c.chip}
-              borderWidth={1}
-              borderColor={c.border}
-              onPress={() => {
-                onSelect(todayISO);
-                onClose();
-              }}
-              pressStyle={{ opacity: 0.7 }}
-            >
-              <Text color={c.accent} fontSize={14} fontWeight="600">
-                {t('calendar.today')}
-              </Text>
-            </View>
-          </XStack>
+        <PillButton
+          soft
+          testID="picker-today"
+          label={t('calendar.today')}
+          onPress={() => {
+            onSelect(todayISO);
+            onClose();
+          }}
+        />
       </YStack>
     </Sheet>
   );

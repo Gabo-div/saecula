@@ -1,15 +1,16 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Separator, Spinner, View, YStack } from 'tamagui';
 
 import { fetchDailyReadings } from '@/api/client';
 import { DatePickerSheet } from '@/components/DatePickerSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Stepper, Text } from '@/components/ui';
 import { todayLocalISO } from '@/lib/dates';
+import { verseLines } from '@/lib/verseText';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useStreakStore } from '@/store/streakStore';
@@ -90,98 +91,54 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('calendar.readings')} onBack={() => navigation.goBack()} />
 
-      {/* Date stepper */}
-      <XStack items="center" px="$4" py="$2" gap="$2">
-        <View
-          testID="readings-prev-day"
-          width={40}
-          height={40}
-          rounded={20}
-          bg={c.chip}
-          items="center"
-          justify="center"
-          onPress={() => setDate((d) => shiftDate(d, -1))}
-          pressStyle={{ opacity: 0.7 }}
-        >
-          <MaterialCommunityIcons name="chevron-left" size={24} color={c.accent} />
-        </View>
-        <XStack
-          testID="readings-date"
-          height={40}
-          items="center"
-          justify="center"
-          gap="$2"
-          px="$3"
-          flex={1}
-          rounded={20}
-          bg={c.chip}
-          onPress={() => setPickerOpen(true)}
-          pressStyle={{ opacity: 0.7 }}
-        >
-          <Text color={c.strong} fontFamily={serif} fontSize={16} lineHeight={20}>
-            {dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)}
-          </Text>
-          <MaterialCommunityIcons name="calendar-month-outline" size={16} color={c.accent} />
-        </XStack>
-        <View
-          testID="readings-next-day"
-          width={40}
-          height={40}
-          rounded={20}
-          bg={c.chip}
-          items="center"
-          justify="center"
-          onPress={() => setDate((d) => shiftDate(d, 1))}
-          pressStyle={{ opacity: 0.7 }}
-        >
-          <MaterialCommunityIcons name="chevron-right" size={24} color={c.accent} />
-        </View>
-      </XStack>
+      <View px="$4" py={6}>
+        <Stepper
+          label={dateLabel}
+          onPrev={() => setDate((d) => shiftDate(d, -1))}
+          onNext={() => setDate((d) => shiftDate(d, 1))}
+          onLabel={() => setPickerOpen(true)}
+          testID={{ prev: 'readings-prev-day', next: 'readings-next-day', label: 'readings-date' }}
+        />
+      </View>
 
       {loading && <Spinner mt="$4" size="large" color={c.accent} />}
       {error && !loading && (
-        <Text color={c.muted} self="center" mt="$8" px="$8" text="center">
+        <Text color={c.muted} fontSize={16} self="center" mt="$8" px="$8" text="center">
           {error}
         </Text>
       )}
 
       {data && !loading && (
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 32, gap: 24 }}>
           {data.readings.map((reading, i) => (
-            <YStack key={`${reading.type}-${i}`} gap="$2">
-              <XStack items="center" gap="$2">
-                <Text
-                  fontSize={11}
-                  fontWeight="700"
-                  color={c.accent}
-                  letterSpacing={1.5}
-                >
-                  {(reading.alternative
+            <YStack key={`${reading.type}-${i}`} gap={10}>
+              {i > 0 && <Separator borderColor={c.border} mb={14} />}
+              <YStack gap={3}>
+                <Text color={c.accent} fontSize={14} fontWeight="600">
+                  {reading.alternative
                     ? `${t('calendar.alternative')}: ${readingLabel(reading.type)}`
-                    : readingLabel(reading.type)
-                  ).toUpperCase()}
+                    : readingLabel(reading.type)}
                 </Text>
-              </XStack>
-              <Text color={c.strong} fontFamily={serif} fontSize={17}>
-                {reading.reference}
-              </Text>
-              <YStack
-                gap="$2"
-                p="$4"
-                rounded="$6"
-                bg={c.bgElevated}
-                borderWidth={1}
-                borderColor={c.border}
-              >
-                {reading.verses.map((v) => (
-                  <Text key={v.entity_id} color={c.text} fontFamily={serif} fontSize={15} lineHeight={24}>
-                    <Text color={c.accent} fontSize={11}>
-                      {v.number}{' '}
-                    </Text>
-                    {v.text ?? '—'}
-                  </Text>
-                ))}
+                <Text color={c.text} fontSize={21} lineHeight={27} fontWeight="700">
+                  {reading.reference}
+                </Text>
               </YStack>
+              {reading.verses.map((v, n) => {
+                const before = reading.verses[n - 1];
+                const skipped = before && before.chapter === v.chapter && v.number > before.number + 1;
+                return (
+                  <YStack key={v.entity_id} gap={10}>
+                    {skipped && (
+                      <Text color={c.muted} fontSize={16}>
+                        (…)
+                      </Text>
+                    )}
+                    <Text color={c.text} fontFamily={serif} fontSize={18} lineHeight={28}>
+                      {v.text ? verseLines(v.text) : '—'}
+                    </Text>
+                  </YStack>
+                );
+              })}
             </YStack>
           ))}
         </ScrollView>

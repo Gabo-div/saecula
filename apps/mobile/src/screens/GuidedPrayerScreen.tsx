@@ -4,9 +4,11 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text, View, XStack, YStack } from 'tamagui';
+import { View, XStack, YStack } from 'tamagui';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { Tino } from '@/components/Tino';
+import { Card, Chip, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
 import {
   GUIDED,
   MYSTERY_SETS,
@@ -158,116 +160,63 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
     return (
       <View flex={1} bg={c.bg} pt={insets.top + 8}>
         <ScreenHeader title={title} onBack={() => navigation.goBack()} />
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 20, paddingBottom: 40 }}>
-          {/* Language — full width, at the very top. */}
-          <XStack rounded={22} bg={c.bgElevated} borderWidth={1} borderColor={c.border} p="$1">
-            {LANGS.map((l) => {
-              const active = l === lang;
-              return (
-                <View
-                  key={l}
-                  flex={1}
-                  py="$2"
-                  rounded={18}
-                  items="center"
-                  bg={active ? c.accent : 'transparent'}
-                  onPress={() => setLang(l)}
-                  pressStyle={{ opacity: 0.7 }}
-                >
-                  <Text color={active ? c.bg : c.muted} fontSize={13} fontWeight={active ? '700' : '500'}>
-                    {LANG_LABELS[l]}
-                  </Text>
-                </View>
-              );
-            })}
-          </XStack>
+        <ScrollView contentContainerStyle={{ paddingVertical: 8, gap: 20, paddingBottom: insets.bottom + 24 }}>
+          <View px="$4">
+            <Segmented
+              options={LANGS.map((l) => ({ value: l, label: LANG_LABELS[l] }))}
+              value={lang}
+              onChange={setLang}
+            />
+          </View>
 
-          <Text color={c.text} fontFamily={serif} fontSize={15} lineHeight={24}>
+          <Text px={20} color={c.text} fontFamily={serif} fontSize={18} lineHeight={27}>
             {pick(prayer.intro, lang)}
           </Text>
 
           {isRosary && (
             <>
-              {/* Mystery set chooser */}
-              <YStack gap="$2">
-                <Text fontSize={11} fontWeight="700" color={c.accent} letterSpacing={1.5}>
-                  {t('prayers.mysteries').toUpperCase()}
-                </Text>
-                <XStack gap="$2" flexWrap="wrap">
-                  <View
-                    px="$3"
-                    py="$2"
-                    rounded={18}
-                    bg={isToday ? c.accent : 'transparent'}
-                    borderWidth={1}
-                    borderColor={isToday ? c.accent : c.border}
-                    onPress={() => setSelection('today')}
-                    pressStyle={{ opacity: 0.7 }}
-                  >
-                    <Text color={isToday ? c.bg : c.strong} fontSize={13} fontWeight="700">
-                      {t('calendar.today')}
-                    </Text>
-                  </View>
-                  {MYSTERY_SETS.map((s) => {
-                    const active = selection === s.id;
-                    return (
-                      <View
-                        key={s.id}
-                        px="$3"
-                        py="$2"
-                        rounded={18}
-                        bg={active ? c.accent : 'transparent'}
-                        borderWidth={1}
-                        borderColor={active ? c.accent : c.border}
-                        onPress={() => setSelection(s.id)}
-                        pressStyle={{ opacity: 0.7 }}
-                      >
-                        <Text color={active ? c.bg : c.strong} fontSize={13}>
-                          {shortName(s, lang)}
-                        </Text>
-                      </View>
-                    );
-                  })}
-                </XStack>
+              <YStack gap={10}>
+                <View px="$4">
+                  <SectionLabel>{t('prayers.mysteries')}</SectionLabel>
+                </View>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
+                >
+                  <Chip label={t('calendar.today')} selected={isToday} onPress={() => setSelection('today')} />
+                  {MYSTERY_SETS.map((s) => (
+                    <Chip
+                      key={s.id}
+                      label={shortName(s, lang)}
+                      selected={selection === s.id}
+                      onPress={() => setSelection(s.id)}
+                    />
+                  ))}
+                </ScrollView>
               </YStack>
 
-              {/* Selected mysteries — always the set type, marked when today's. */}
-              <YStack gap="$3" p="$4" rounded="$8" bg={c.card}>
-                <Text color={c.onCard} fontSize={11} letterSpacing={2} fontWeight="700">
-                  {pick(set.name, lang).toUpperCase()}
-                  {isToday ? `  (${t('calendar.today').toUpperCase()})` : ''}
+              <Card mx="$4" p={18} gap={10}>
+                <Text color={c.text} fontSize={18} fontWeight="700">
+                  {pick(set.name, lang)}
                 </Text>
-                <YStack gap="$2">
-                  {set.mysteries.map((m, i) => (
-                    <XStack key={i} gap="$2" items="baseline">
-                      <Text color={c.onCard} fontFamily={serif} fontSize={13} opacity={0.7} width={20}>
-                        {i + 1}.
-                      </Text>
-                      <Text color={c.onCard} fontFamily={serif} fontSize={15} flex={1}>
-                        {pick(m.title, lang)}
-                      </Text>
-                    </XStack>
-                  ))}
-                </YStack>
-              </YStack>
+                {set.mysteries.map((m, i) => (
+                  <XStack key={i} gap={12}>
+                    <Text color={c.accent} fontSize={16} fontWeight="700" width={14}>
+                      {i + 1}
+                    </Text>
+                    <Text color={c.text} fontSize={16} flex={1}>
+                      {pick(m.title, lang)}
+                    </Text>
+                  </XStack>
+                ))}
+              </Card>
             </>
           )}
 
-          <XStack
-            items="center"
-            justify="center"
-            gap="$2"
-            py="$3"
-            rounded="$8"
-            bg={c.accent}
-            onPress={begin}
-            pressStyle={{ opacity: 0.85 }}
-          >
-            <MaterialCommunityIcons name="play" size={20} color={c.bg} />
-            <Text color={c.bg} fontSize={15} fontWeight="700">
-              {t('prayers.begin')}
-            </Text>
-          </XStack>
+          <View px="$4">
+            <PillButton icon="play-outline" label={t('prayers.begin')} onPress={begin} />
+          </View>
         </ScrollView>
       </View>
     );
@@ -276,30 +225,19 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
   // -- Finished -------------------------------------------------------------
   if (pos >= seq.length) {
     return (
-      <View flex={1} bg={c.bg} pt={insets.top + 8}>
-        <ScreenHeader title={title} onBack={() => navigation.goBack()} />
-        <YStack flex={1} items="center" justify="center" gap="$4" px="$8">
-          <View width={80} height={80} rounded={40} bg={c.card} items="center" justify="center">
-            <MaterialCommunityIcons name="check" size={44} color={c.onCard} />
-          </View>
-          <Text color={c.strong} fontFamily={serif} fontSize={22} fontWeight="600" text="center">
+      <View flex={1} bg={c.bg} pt={insets.top + 8} pb={insets.bottom + 16} px={24}>
+        <YStack flex={1} items="center" justify="center" gap={8}>
+          <Tino pose="pray" size={220} />
+          <Text color={c.text} fontSize={30} lineHeight={36} fontWeight="800" text="center" mt={12}>
             {t('prayers.finished')}
           </Text>
-          <XStack
-            items="center"
-            gap="$2"
-            px="$5"
-            py="$3"
-            rounded="$8"
-            bg={c.accent}
-            onPress={begin}
-            pressStyle={{ opacity: 0.85 }}
-          >
-            <MaterialCommunityIcons name="restart" size={18} color={c.bg} />
-            <Text color={c.bg} fontSize={14} fontWeight="700">
-              {t('prayers.again')}
-            </Text>
-          </XStack>
+          <Text color={c.muted} fontSize={16} text="center">
+            {isRosary ? `${title}, ${pick(set.name, lang)}` : title}
+          </Text>
+        </YStack>
+        <YStack gap={10}>
+          <PillButton label={t('prayers.done')} onPress={() => navigation.goBack()} />
+          <PillButton soft label={t('prayers.again')} onPress={begin} />
         </YStack>
       </View>
     );
@@ -307,96 +245,80 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
 
   // -- Player: one step at a time. ------------------------------------------
   const step = seq[pos];
-  const progress = pos / seq.length;
+  const counting = step.beads > 1;
 
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={title} onBack={() => navigation.goBack()} />
 
-      {/* Progress */}
-      <YStack px="$4" pt="$1" pb="$3" gap="$2">
-        <View height={4} rounded={2} bg={c.bgElevated} overflow="hidden">
-          <View height={4} rounded={2} bg={c.accent} width={`${Math.round(progress * 100)}%`} />
-        </View>
-        <Text color={c.muted} fontSize={11} letterSpacing={1}>
-          {pos + 1} / {seq.length}
-          {step.section ? `  ·  ${step.section}` : ''}
-        </Text>
+      {/* A repeated prayer counts its beads; any other step shows how far along
+          the whole prayer is. */}
+      <YStack px="$4" pt={8} pb={12} gap={10}>
+        {counting ? (
+          <XStack gap={4}>
+            {Array.from({ length: step.beads }, (_, i) => (
+              <View key={i} flex={1} height={6} rounded={3} bg={i < bead ? c.fill : c.raised} />
+            ))}
+          </XStack>
+        ) : (
+          <View height={6} rounded={3} bg={c.raised} overflow="hidden">
+            <View height={6} rounded={3} bg={c.fill} width={`${Math.round(((pos + 1) / seq.length) * 100)}%`} />
+          </View>
+        )}
+        <XStack gap={12}>
+          <Text flex={1} color={c.muted} fontSize={14} fontWeight="600" numberOfLines={1}>
+            {step.section}
+          </Text>
+          <Text color={c.muted} fontSize={14} fontWeight="600">
+            {counting ? `${bead} / ${step.beads}` : `${pos + 1} / ${seq.length}`}
+          </Text>
+        </XStack>
       </YStack>
 
       {/* Step body — scrollable for long prayers; advance with the button below. */}
-      <View flex={1}>
-        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 24, flexGrow: 1 }}>
-          <Text color={c.strong} fontFamily={serif} fontSize={24} fontWeight="600" mb="$4">
-            {step.label}
-          </Text>
-
-          {step.beads > 1 && (
-            <XStack items="center" gap="$3" mb="$4" flexWrap="wrap">
-              <Text color={c.accent} fontSize={15} fontWeight="700">
-                {bead} / {step.beads}
-              </Text>
-              <XStack gap="$1" flexWrap="wrap" flex={1}>
-                {Array.from({ length: step.beads }, (_, i) => (
-                  <View
-                    key={i}
-                    width={12}
-                    height={12}
-                    rounded={6}
-                    bg={i < bead ? c.accent : 'transparent'}
-                    borderWidth={1}
-                    borderColor={i < bead ? c.accent : c.border}
-                  />
-                ))}
-              </XStack>
-            </XStack>
-          )}
-
-          {step.text ? (
-            <Text color={c.text} fontFamily={serif} fontSize={19} lineHeight={32}>
-              {step.text}
-            </Text>
-          ) : null}
-        </ScrollView>
-      </View>
-
-      {/* Controls */}
-      <XStack
-        items="center"
-        justify="space-between"
-        px="$4"
-        py="$3"
-        pb={insets.bottom + 8}
-        borderTopWidth={1}
-        borderTopColor={c.border}
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ padding: 20, flexGrow: 1, justifyContent: 'center', gap: 14 }}
       >
+        <Text color={c.text} fontSize={28} lineHeight={34} fontWeight="800" letterSpacing={-0.4}>
+          {step.label}
+        </Text>
+        {step.text ? (
+          <Text color={c.text} fontFamily={serif} fontSize={22} lineHeight={34}>
+            {step.text}
+          </Text>
+        ) : null}
+      </ScrollView>
+
+      <XStack items="center" gap={10} px="$4" pt={12} pb={insets.bottom + 16}>
         <View
-          width={52}
-          height={52}
-          rounded={26}
+          testID="prayer-previous"
+          role="button"
+          width={60}
+          height={60}
+          rounded={30}
           bg={c.bgElevated}
-          borderWidth={1}
-          borderColor={c.border}
           items="center"
           justify="center"
           opacity={pos === 0 && bead === 1 ? 0.4 : 1}
           onPress={back}
           pressStyle={{ opacity: 0.7 }}
         >
-          <MaterialCommunityIcons name="chevron-left" size={28} color={c.accent} />
+          <MaterialCommunityIcons name="chevron-left" size={28} color={c.text} />
         </View>
         <View
+          testID="prayer-next"
+          role="button"
           flex={1}
-          mx="$3"
-          height={52}
-          rounded={26}
-          bg={c.accent}
+          height={60}
+          rounded={30}
+          bg={c.fill}
           items="center"
           justify="center"
           onPress={advance}
           pressStyle={{ opacity: 0.85 }}
         >
-          <MaterialCommunityIcons name="chevron-right" size={30} color={c.bg} />
+          <MaterialCommunityIcons name="chevron-right" size={32} color={c.onFill} />
         </View>
       </XStack>
     </View>

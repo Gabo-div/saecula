@@ -6,21 +6,24 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, Text, View, XStack, YStack } from 'tamagui';
+import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { fetchBooks, fetchChapter, fetchTranslations, searchBible } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
 import {
+  PassageText,
+  ReaderBar,
   ReaderMiniBar,
   ReaderSearchSheet,
   ReaderSettingsSheet,
-  ReaderTitle,
   superscript,
   useReaderChrome,
   type SearchItem,
 } from '@/components/ReaderChrome';
-import { HeaderIconButton, ScreenHeader } from '@/components/ScreenHeader';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { BottomFade, Chip, SectionLabel, Text } from '@/components/ui';
 import { adjacentChapter, type ChapterRef } from '@/lib/chapters';
+import { verseLines, verseProse } from '@/lib/verseText';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useLanguageStore } from '@/store/languageStore';
@@ -50,7 +53,7 @@ function BookPicker({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const { translationId, setLocation, setTranslation } = useReaderStore();
+  const { bookCode, chapter, translationId, setLocation, setTranslation } = useReaderStore();
   const language = useLanguageStore((s) => s.language);
   const c = useAppTheme();
 
@@ -81,128 +84,115 @@ function BookPicker({
   };
 
   return (
-    <Sheet visible={visible} onClose={close} grabber={false} maxHeight="85%" padBottom={8}>
-      <XStack items="center" px="$4" py="$3" gap="$3">
-        {step === 'chapter' && (
-          <MaterialCommunityIcons
-            name="chevron-left"
-            size={26}
-            color={c.accent}
-            onPress={() => setStep('book')}
-          />
-        )}
-        <Text color={c.strong} fontFamily={serif} fontSize={18} fontWeight="600">
-          {step === 'book'
-            ? t('bible.bookAndVersion')
-            : (pickedBook ? `${pickedBook.name} — ` : '') + t('bible.chapter')}
-        </Text>
-        <View ml="auto">
-          <MaterialCommunityIcons name="close" size={24} color={c.muted} onPress={close} />
-        </View>
-      </XStack>
-      <Separator borderColor={c.border} />
-
+    <Sheet
+      visible={visible}
+      onClose={close}
+      title={step === 'book' ? t('bible.bookAndVersion') : `${pickedBook?.name}, ${t('bible.chapter').toLowerCase()}`}
+      onBack={step === 'chapter' ? () => setStep('book') : undefined}
+      maxHeight="88%"
+      padBottom={8}
+    >
       {step === 'book' ? (
-        <>
-          {/* Version selector */}
-          {translations.length > 0 && (
-            <YStack px="$4" py="$3" gap="$2">
-              <Text color={c.muted} fontSize={11} letterSpacing={2}>
-                {t('bible.version').toUpperCase()}
-              </Text>
-              <XStack gap="$2" flexWrap="wrap">
-                {translations.map((t) => {
-                  const active =
-                    translationId === t.id || (translationId === '' && t.language_code === language);
-                  return (
-                    <XStack
-                      key={`${t.id}-${t.language_code}`}
-                      px="$3"
-                      py="$2"
-                      rounded={18}
-                      bg={active ? c.accent : 'transparent'}
-                      borderWidth={1}
-                      borderColor={active ? c.accent : c.border}
-                      onPress={() => setTranslation(t.id)}
-                      pressStyle={{ opacity: 0.7 }}
-                    >
-                      <Text color={active ? c.bg : c.strong} fontSize={12}>
-                        {t.id.replace(/_/g, ' ').toUpperCase()} · {t.language_code.toUpperCase()}
-                      </Text>
-                    </XStack>
-                  );
-                })}
-              </XStack>
-            </YStack>
-          )}
-          <Separator borderColor={c.border} />
-
-          <FlatList
-            data={rows}
-            keyExtractor={(row, i) => (row.type === 'book' ? row.book.code : `h-${i}`)}
-            renderItem={({ item }) =>
-              item.type === 'header' ? (
-                <Text
-                  px="$4"
-                  pt="$4"
-                  pb="$2"
-                  color={c.accent}
-                  fontSize={11}
-                  letterSpacing={2}
-                  fontWeight="700"
+        <FlatList
+          data={rows}
+          keyExtractor={(row, i) => (row.type === 'book' ? row.book.code : `h-${i}`)}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 12 }}
+          ListHeaderComponent={
+            translations.length > 0 ? (
+              <YStack gap={10}>
+                <SectionLabel>{t('bible.version')}</SectionLabel>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={{ marginHorizontal: -16 }}
+                  contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
                 >
-                  {item.title.toUpperCase()}
-                </Text>
-              ) : (
-                <XStack
-                  testID={`book-${item.book.code}`}
-                  px="$4"
-                  py="$3"
-                  items="center"
-                  onPress={() => {
-                    setPickedBook(item.book);
-                    setStep('chapter');
-                  }}
-                  pressStyle={{ bg: c.bg }}
-                >
-                  <Text color={c.strong} fontSize={15}>
-                    {item.book.name}
-                  </Text>
-                  <Text ml="auto" color={c.muted} fontSize={12}>
-                    {item.book.chapters} {t('bible.chaptersAbbr')}
-                  </Text>
-                </XStack>
-              )
+                  {translations.map((tr) => (
+                    <Chip
+                      key={`${tr.id}-${tr.language_code}`}
+                      label={`${tr.id.replace(/_/g, ' ')}, ${tr.language_code}`.toUpperCase()}
+                      selected={
+                        translationId === tr.id || (translationId === '' && tr.language_code === language)
+                      }
+                      onPress={() => setTranslation(tr.id)}
+                    />
+                  ))}
+                </ScrollView>
+              </YStack>
+            ) : null
+          }
+          renderItem={({ item, index }) => {
+            if (item.type === 'header') {
+              return (
+                <View pt={18} pb={10}>
+                  <SectionLabel>{item.title}</SectionLabel>
+                </View>
+              );
             }
-          />
-        </>
+            // Each testament reads as one card, drawn row by row so the list
+            // still recycles.
+            const first = rows[index - 1]?.type === 'header';
+            const last = rows[index + 1]?.type !== 'book';
+            const current = item.book.code === bookCode;
+            return (
+              <XStack
+                testID={`book-${item.book.code}`}
+                role="button"
+                minH={54}
+                px={18}
+                gap={12}
+                items="center"
+                bg={c.bgElevated}
+                borderTopLeftRadius={first ? 22 : 0}
+                borderTopRightRadius={first ? 22 : 0}
+                borderBottomLeftRadius={last ? 22 : 0}
+                borderBottomRightRadius={last ? 22 : 0}
+                borderTopWidth={first ? 0 : 1}
+                borderTopColor={c.border}
+                onPress={() => {
+                  setPickedBook(item.book);
+                  setStep('chapter');
+                }}
+                pressStyle={{ opacity: 0.7 }}
+              >
+                <Text flex={1} color={current ? c.accent : c.text} fontSize={17} fontWeight={current ? '700' : '600'}>
+                  {item.book.name}
+                </Text>
+                <Text color={c.muted} fontSize={14}>
+                  {item.book.chapters} {t('bible.chaptersAbbr')}
+                </Text>
+              </XStack>
+            );
+          }}
+        />
       ) : (
         pickedBook && (
-          <ScrollView contentContainerStyle={{ padding: 16 }}>
-            <XStack flexWrap="wrap" gap="$2">
-              {Array.from({ length: pickedBook.chapters }, (_, i) => i + 1).map((n) => (
-                <View
-                  testID={`chapter-${n}`}
-                  key={n}
-                  width={52}
-                  height={52}
-                  rounded={10}
-                  bg={c.bg}
-                  borderWidth={1}
-                  borderColor={c.border}
-                  items="center"
-                  justify="center"
-                  onPress={() => {
-                    setLocation(pickedBook.code, n);
-                    close();
-                  }}
-                  pressStyle={{ borderColor: c.accent }}
-                >
-                  <Text color={c.strong} fontSize={15}>
-                    {n}
-                  </Text>
-                </View>
-              ))}
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 12 }}>
+            <XStack flexWrap="wrap">
+              {Array.from({ length: pickedBook.chapters }, (_, i) => i + 1).map((n) => {
+                const current = pickedBook.code === bookCode && n === chapter;
+                return (
+                  <View
+                    testID={`chapter-${n}`}
+                    key={n}
+                    role="button"
+                    aria-selected={current}
+                    width="16.66%"
+                    p={4}
+                    onPress={() => {
+                      setLocation(pickedBook.code, n);
+                      close();
+                    }}
+                    pressStyle={{ opacity: 0.7 }}
+                  >
+                    <View height={52} rounded={16} bg={current ? c.fill : c.bgElevated} items="center" justify="center">
+                      <Text color={current ? c.onFill : c.text} fontSize={17} fontWeight="700">
+                        {n}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
             </XStack>
           </ScrollView>
         )
@@ -211,7 +201,7 @@ function BookPicker({
   );
 }
 
-// ChapterButton turns the page at the end of a chapter, naming where it goes.
+// ChapterButton turns the page, naming where it goes.
 function ChapterButton({
   to,
   icon,
@@ -223,24 +213,25 @@ function ChapterButton({
 }) {
   const c = useAppTheme();
   const setLocation = useReaderStore((s) => s.setLocation);
-  if (!to) return <View />;
+  if (!to) return null;
   return (
     <XStack
       testID={testID}
+      role="button"
       flexDirection={icon === 'chevron-left' ? 'row' : 'row-reverse'}
+      self="flex-start"
       items="center"
-      gap="$1"
-      px="$3"
-      py="$2.5"
-      rounded={20}
-      bg={c.bgElevated}
-      borderWidth={1}
-      borderColor={c.border}
+      gap={4}
+      height={44}
+      pl={icon === 'chevron-left' ? 10 : 18}
+      pr={icon === 'chevron-left' ? 18 : 10}
+      rounded={22}
+      bg={c.raised}
       onPress={() => setLocation(to.code, to.chapter)}
-      pressStyle={{ borderColor: c.accent }}
+      pressStyle={{ opacity: 0.8 }}
     >
-      <MaterialCommunityIcons name={icon} size={20} color={c.accent} />
-      <Text color={c.strong} fontSize={14}>
+      <MaterialCommunityIcons name={icon} size={22} color={c.text} />
+      <Text color={c.text} fontSize={15} fontWeight="700">
         {to.name} {to.chapter}
       </Text>
     </XStack>
@@ -303,7 +294,7 @@ export function BibleScreen({ navigation }: Props) {
       return res.results.map((v) => ({
         key: `${v.book_code}.${v.chapter}.${v.verse}`,
         title: v.reference,
-        snippet: v.text,
+        snippet: verseProse(v.text),
       }));
     },
     [language, translationId],
@@ -315,8 +306,8 @@ export function BibleScreen({ navigation }: Props) {
     setSearchOpen(false);
   };
 
-  const vFont = Math.round(17 * fontScale);
-  const vLine = Math.round(vFont * 1.6);
+  const vFont = Math.round(19 * fontScale);
+  const vLine = Math.round(vFont * 1.55);
 
   const [books, setBooks] = useState<Book[]>([]);
   const [translations, setTranslations] = useState<Translation[]>([]);
@@ -418,33 +409,14 @@ export function BibleScreen({ navigation }: Props) {
             onBack={inStack ? () => navigation.goBack() : undefined}
           />
 
-          {/* Location chip + tools */}
-          <XStack px="$4" py="$2" items="center" gap="$2">
-            <XStack
-              testID="bible-location"
-              flex={1}
-              items="center"
-              gap="$2"
-              px="$3"
-              py="$2"
-              rounded={20}
-              bg={c.bgElevated}
-              borderWidth={1}
-              borderColor={c.border}
-              onPress={() => setPickerOpen(true)}
-              pressStyle={{ borderColor: c.accent }}
-            >
-              <Text color={c.strong} fontSize={14} fontWeight="600" flex={1} numberOfLines={1}>
-                {title}
-              </Text>
-              <MaterialCommunityIcons name="chevron-down" size={18} color={c.accent} />
-            </XStack>
-            <HeaderIconButton icon="book-open-variant" onPress={() => setPickerOpen(true)} />
-            <HeaderIconButton icon="magnify" testID="bible-search" onPress={() => setSearchOpen(true)} />
-            <HeaderIconButton icon="dots-vertical" onPress={() => setSettingsOpen(true)} />
-          </XStack>
-
-          <Separator borderColor={c.border} mx="$4" />
+          <ReaderBar
+            title={title}
+            testID="bible-location"
+            searchTestID="bible-search"
+            onPick={() => setPickerOpen(true)}
+            onSearch={() => setSearchOpen(true)}
+            onSettings={() => setSettingsOpen(true)}
+          />
         </>
       )}
 
@@ -456,72 +428,78 @@ export function BibleScreen({ navigation }: Props) {
       ) : error ? (
         <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
           <MaterialCommunityIcons name="book-alert-outline" size={40} color={c.muted} />
-          <Text color={c.muted} text="center">
+          <Text color={c.muted} fontSize={16} text="center">
             {error}
           </Text>
         </YStack>
       ) : (
-        <ScrollView
-          ref={scrollRef}
-          key={`${bookCode}.${chapter}.${translationId}`}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 32 }}
-        >
-          <ReaderTitle overline={bookName} main={String(chapterNo)} giant />
-          {content?.verses.map((verse) => {
-            const hl = highlightByEntity[verse.entity_id];
-            const isHighlighted = !!hl;
-            const isSelected = selectedIds.has(verse.entity_id);
-            return (
-              <View
-                key={verse.entity_id}
-                onLayout={(e) => onVerseLayout(verse.number, e.nativeEvent.layout.y)}
-                mb="$3"
-                mx={-8}
-                px={8}
-                rounded={6}
-                borderLeftWidth={highlight === verse.number ? 3 : 0}
-                borderLeftColor={highlight === verse.number ? c.accent : 'transparent'}
-                bg={highlight === verse.number ? c.bgElevated : 'transparent'}
-                onPress={() =>
-                  useSelectionStore.getState().toggle(
-                    {
-                      entityId: verse.entity_id,
-                      reference: `${bookName} ${chapterNo}:${verse.number}`,
-                      text: verse.text,
-                      number: verse.number,
-                    },
-                    { headerPrefix: `${bookName} ${chapterNo}:`, share: { bookName, chapter: chapterNo } },
-                  )
-                }
-                pressStyle={{ opacity: 0.85 }}
-              >
-                <Text color={c.text} fontFamily={serif} fontSize={vFont} lineHeight={vLine}>
-                  <Text color={c.accent} fontWeight="700">
-                    {superscript(verse.number)}{' '}
+        <View flex={1}>
+          <ScrollView
+            ref={scrollRef}
+            key={`${bookCode}.${chapter}.${translationId}`}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 14 }}
+          >
+            <YStack items="center" pt={4} pb={20}>
+              <Text color={c.muted} fontSize={16} fontWeight="600">
+                {bookName}
+              </Text>
+              <Text color={c.text} fontFamily={serif} fontWeight="600" fontSize={60} lineHeight={70}>
+                {chapterNo}
+              </Text>
+            </YStack>
+            {content?.verses.map((verse) => {
+              const hl = highlightByEntity[verse.entity_id];
+              const isSelected = selectedIds.has(verse.entity_id);
+              return (
+                <View
+                  key={verse.entity_id}
+                  onLayout={(e) => onVerseLayout(verse.number, e.nativeEvent.layout.y)}
+                  mb={14}
+                  mx={-8}
+                  px={8}
+                  rounded={10}
+                  bg={highlight === verse.number ? c.raised : 'transparent'}
+                  onPress={() =>
+                    useSelectionStore.getState().toggle(
+                      {
+                        entityId: verse.entity_id,
+                        reference: `${bookName} ${chapterNo}:${verse.number}`,
+                        text: verseProse(verse.text),
+                        number: verse.number,
+                      },
+                      { headerPrefix: `${bookName} ${chapterNo}:`, share: { bookName, chapter: chapterNo } },
+                    )
+                  }
+                  pressStyle={{ opacity: 0.85 }}
+                >
+                  <Text color={c.text} fontFamily={serif} fontSize={vFont} lineHeight={vLine}>
+                    <Text color={c.accent} fontFamily={serif} fontWeight="600">
+                      {superscript(verse.number)}{' '}
+                    </Text>
+                    <PassageText text={verseLines(verse.text)} highlight={hl} selected={isSelected} />
                   </Text>
-                  {/* Highlight tints only the text (slightly transparent);
-                      selection shows a dotted underline, no block styling. */}
-                  <Text
-                    style={{
-                      backgroundColor: isHighlighted ? `${hl}99` : undefined,
-                      textDecorationLine: isSelected ? 'underline' : undefined,
-                      textDecorationStyle: 'dotted',
-                      textDecorationColor: c.accent,
-                    }}
-                  >
-                    {verse.text}
-                  </Text>
-                </Text>
-              </View>
-            );
-          })}
-          <XStack justify="space-between" gap="$3" pt="$6" pb="$10">
-            <ChapterButton to={adjacentChapter(books, bookCode, chapter, -1)} icon="chevron-left" testID="bible-prev-chapter" />
-            <ChapterButton to={adjacentChapter(books, bookCode, chapter, 1)} icon="chevron-right" testID="bible-next-chapter" />
-          </XStack>
-        </ScrollView>
+                </View>
+              );
+            })}
+            <View minH={80} justify="flex-end">
+              <ChapterButton
+                to={adjacentChapter(books, bookCode, chapter, -1)}
+                icon="chevron-left"
+                testID="bible-prev-chapter"
+              />
+            </View>
+          </ScrollView>
+          <BottomFade />
+          <View position="absolute" b={14} r={16}>
+            <ChapterButton
+              to={adjacentChapter(books, bookCode, chapter, 1)}
+              icon="chevron-right"
+              testID="bible-next-chapter"
+            />
+          </View>
+        </View>
       )}
 
       {compact && <ReaderMiniBar title={title} />}

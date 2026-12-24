@@ -1,10 +1,13 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   LayoutAnimation,
+  Pressable,
   ScrollView,
+  Text as NativeText,
+  type FlatList,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   type TextInput,
@@ -16,9 +19,11 @@ import { Sheet } from '@/components/Sheet';
 import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
 import { splitMatches } from '@/lib/matches';
 import { TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/navigation/tabs';
+import { useBookmarksStore } from '@/store/bookmarksStore';
 import { FONT_STEPS, useReaderPrefs } from '@/store/readerPrefsStore';
+import { useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme } from '@/store/themeStore';
-import { serif } from '@/theme/colors';
+import { FONT, serif } from '@/theme/colors';
 
 // A gentle fade+resize so the chrome eases in and out instead of snapping.
 const ANIM = LayoutAnimation.create(
@@ -176,23 +181,73 @@ export function ReaderBar({
   );
 }
 
-// A verse or paragraph as the reader has marked it. Highlight colours are light
-// in every theme, so the text on them is always dark.
-export function PassageText({ text, highlight, selected }: { text: string; highlight?: string; selected: boolean }) {
+// A verse or paragraph of a reader. A chapter puts well over a hundred of these on
+// screen, so each one listens to its own marks and the rest stay still, and they
+// are plain React Native views, which cost far less to draw than Tamagui's.
+export const Passage = memo(function Passage({
+  entityId,
+  number,
+  text,
+  fontSize,
+  gap,
+  found,
+  onPress,
+}: {
+  entityId: string;
+  number: number;
+  text: string;
+  fontSize: number;
+  gap: number;
+  found: boolean; // briefly lit after a search or a citation lands on it
+  onPress: (number: number) => void;
+}) {
   const c = useAppTheme();
+  const highlight = useBookmarksStore((s) => s.highlightByEntity[entityId]);
+  const selected = useSelectionStore((s) => s.items.some((i) => i.entityId === entityId));
   return (
-    <Text
-      fontFamily={serif}
-      color={highlight ? '#17181c' : c.text}
-      style={{
-        backgroundColor: highlight,
-        textDecorationLine: selected ? 'underline' : undefined,
-        textDecorationColor: c.accent,
-      }}
+    <Pressable
+      onPress={() => onPress(number)}
+      style={({ pressed }) => ({
+        marginHorizontal: -8,
+        paddingHorizontal: 8,
+        marginBottom: gap,
+        borderRadius: 10,
+        backgroundColor: found ? c.raised : undefined,
+        opacity: pressed ? 0.85 : 1,
+      })}
     >
-      {text}
-    </Text>
+      <NativeText style={{ color: c.text, fontFamily: FONT.serif, fontSize, lineHeight: Math.round(fontSize * 1.55) }}>
+        <NativeText style={{ color: c.accent, fontFamily: FONT.serifBold }}>{superscript(number)} </NativeText>
+        {/* Highlight colours are light in every theme, so the text on them is always dark. */}
+        <NativeText
+          style={{
+            color: highlight ? '#17181c' : c.text,
+            backgroundColor: highlight,
+            textDecorationLine: selected ? 'underline' : 'none',
+            textDecorationColor: c.accent,
+          }}
+        >
+          {text}
+        </NativeText>
+      </NativeText>
+    </Pressable>
   );
+});
+
+// For a list's onScrollToIndexFailed: the row is not measured yet, so go to about
+// where it is and try again once the rows there have been drawn.
+export function scrollNearIndex(
+  list: RefObject<FlatList | null>,
+  { index, averageItemLength }: { index: number; averageItemLength: number },
+) {
+  list.current?.scrollToOffset({ offset: Math.max(0, averageItemLength * index - 80), animated: true });
+  setTimeout(() => {
+    // The page may have been turned meanwhile, and asking for a row that a shorter
+    // chapter does not have throws.
+    if (index < (list.current?.props.data?.length ?? 0)) {
+      list.current?.scrollToIndex({ index, animated: true, viewPosition: 0.15 });
+    }
+  }, 350);
 }
 
 // Accessibility sheet: pick the reader's body-text size.

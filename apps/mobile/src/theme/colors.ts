@@ -94,15 +94,24 @@ const SURFACES: Record<ThemeMode, Surfaces> = {
   },
 };
 
+const themes = new Map<string, AppTheme>();
+
+// The same choice gives the same object, so memoized components can depend on it.
 export function buildTheme(mode: ThemeMode, accentKey: AccentKey): AppTheme {
-  const { bright, deep } = ACCENTS[accentKey];
-  return {
-    ...SURFACES[mode],
-    mode,
-    accent: mode === 'light' ? deep : bright,
-    fill: bright,
-    onFill: '#17181c',
-  };
+  const key = `${mode}.${accentKey}`;
+  let theme = themes.get(key);
+  if (!theme) {
+    const { bright, deep } = ACCENTS[accentKey];
+    theme = {
+      ...SURFACES[mode],
+      mode,
+      accent: mode === 'light' ? deep : bright,
+      fill: bright,
+      onFill: '#17181c',
+    };
+    themes.set(key, theme);
+  }
+  return theme;
 }
 
 // The font families of tamagui.config.ts. Scripture, prayers and the Catechism
@@ -116,6 +125,7 @@ export const FONT = {
   body: 'Figtree_500Medium',
   bold: 'Figtree_700Bold',
   serif: 'SourceSerif4_400Regular',
+  serifBold: 'SourceSerif4_600SemiBold',
 } as const;
 
 // System monospace, for API keys: a secret is verified character by character,

@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
@@ -11,12 +11,12 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 import { fetchBooks, fetchChapter, fetchTranslations, searchBible } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
 import {
-  PassageText,
+  Passage,
   ReaderBar,
   ReaderMiniBar,
   ReaderSearchSheet,
   ReaderSettingsSheet,
-  superscript,
+  scrollNearIndex,
   useReaderChrome,
   type SearchItem,
 } from '@/components/ReaderChrome';
@@ -25,7 +25,6 @@ import { BottomFade, Chip, SectionLabel, Text } from '@/components/ui';
 import { adjacentChapter, type ChapterRef } from '@/lib/chapters';
 import { verseLines, verseProse } from '@/lib/verseText';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
-import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useReaderPrefs } from '@/store/readerPrefsStore';
 import { useReaderStore } from '@/store/readerStore';
@@ -33,7 +32,7 @@ import { useSelectionStore } from '@/store/selectionUiStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
-import type { Book, ChapterResponse, Translation } from '@/types/api';
+import type { Book, ChapterResponse, Translation, Verse } from '@/types/api';
 
 // ---------------------------------------------------------------------------
 // Book + chapter + translation picker (modal)
@@ -261,32 +260,8 @@ export function BibleScreen({ navigation }: Props) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Scroll-to-verse: onLayout records each verse's y offset; a search pick
-  // scrolls there and highlights it briefly.
-  const scrollRef = useRef<ScrollView>(null);
-  const verseY = useRef<Record<number, number>>({});
-  const targetRef = useRef<number | null>(null);
+  const listRef = useRef<FlatList<Verse>>(null);
   const [highlight, setHighlight] = useState<number | null>(null);
-
-  const doScroll = useCallback(
-    (num: number) => {
-      const y = verseY.current[num];
-      if (y == null) return;
-      scrollRef.current?.scrollTo({ y: Math.max(0, y - 16), animated: true });
-      setHighlight(num);
-      clearTarget();
-      targetRef.current = null;
-    },
-    [clearTarget],
-  );
-
-  const onVerseLayout = useCallback(
-    (num: number, y: number) => {
-      verseY.current[num] = y;
-      if (num === targetRef.current) doScroll(num);
-    },
-    [doScroll],
-  );
 
   const runSearch = useCallback(
     async (q: string): Promise<SearchItem[]> => {
@@ -307,7 +282,6 @@ export function BibleScreen({ navigation }: Props) {
   };
 
   const vFont = Math.round(19 * fontScale);
-  const vLine = Math.round(vFont * 1.55);
 
   const [books, setBooks] = useState<Book[]>([]);
   const [translations, setTranslations] = useState<Translation[]>([]);
@@ -316,13 +290,8 @@ export function BibleScreen({ navigation }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const highlightByEntity = useBookmarksStore((s) => s.highlightByEntity);
-
   // Selection lives in a global store so the sheet renders above the tab bar.
-  // Tapping a verse toggles it; the dotted underline marks selected verses.
-  const selectedItems = useSelectionStore((s) => s.items);
   const clearSelection = useSelectionStore((s) => s.clear);
-  const selectedIds = useMemo(() => new Set(selectedItems.map((i) => i.entityId)), [selectedItems]);
 
   // Drop the selection when the chapter changes or the reader loses focus, so
   // the global sheet never lingers over another screen.
@@ -376,17 +345,24 @@ export function BibleScreen({ navigation }: Props) {
     };
   }, [bookCode, chapter, translationId, language, t]);
 
-  // A new chapter invalidates the recorded verse offsets.
+  // A search or a citation asks for a verse: once its chapter is the one on
+  // screen, scroll to it and light it briefly.
   useEffect(() => {
-    verseY.current = {};
-  }, [bookCode, chapter]);
+    if (targetVerse == null || content?.book_code !== bookCode || content.chapter !== chapter) return;
+    const index = content.verses.findIndex((v) => v.number === targetVerse);
+    clearTarget();
+    if (index < 0) return;
+    setHighlight(targetVerse);
+    requestAnimationFrame(() => {
+      listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.15 });
+    });
+  }, [targetVerse, content, bookCode, chapter, clearTarget]);
 
-  // Handle a pending scroll target: jump now if the verse is already laid out
-  // (same chapter), else onVerseLayout catches it once the chapter renders.
+  // Have the next chapter ready, so turning the page does not wait for it.
   useEffect(() => {
-    targetRef.current = targetVerse;
-    if (targetVerse != null && verseY.current[targetVerse] != null) doScroll(targetVerse);
-  }, [targetVerse, content, doScroll]);
+    const next = content && adjacentChapter(books, content.book_code, content.chapter, 1);
+    if (next) fetchChapter(next.code, next.chapter).catch(() => {});
+  }, [content, books]);
 
   // Fade the highlight out after a moment.
   useEffect(() => {
@@ -399,6 +375,23 @@ export function BibleScreen({ navigation }: Props) {
   const bookName = content?.book_name ?? currentBook?.name ?? '';
   const chapterNo = content?.chapter ?? chapter;
   const title = bookName ? `${bookName} ${chapterNo}` : '…';
+
+  const toggleVerse = useCallback(
+    (number: number) => {
+      const verse = content?.verses.find((v) => v.number === number);
+      if (!verse) return;
+      useSelectionStore.getState().toggle(
+        {
+          entityId: verse.entity_id,
+          reference: `${bookName} ${chapterNo}:${number}`,
+          text: verseProse(verse.text),
+          number,
+        },
+        { headerPrefix: `${bookName} ${chapterNo}:`, share: { bookName, chapter: chapterNo } },
+      );
+    },
+    [content, bookName, chapterNo],
+  );
 
   return (
     <View flex={1} bg={c.bg} pt={compact ? insets.top : insets.top + 8}>
@@ -434,63 +427,48 @@ export function BibleScreen({ navigation }: Props) {
         </YStack>
       ) : (
         <View flex={1}>
-          <ScrollView
-            ref={scrollRef}
-            key={`${bookCode}.${chapter}.${translationId}`}
+          <FlatList
+            ref={listRef}
+            key={content && `${content.book_code}.${content.chapter}.${content.verses[0]?.translation_id}`}
+            data={content?.verses}
+            keyExtractor={(verse) => verse.entity_id}
+            // Draw as far as the verse asked for, so the jump to it is a single one.
+            initialNumToRender={(targetVerse ?? 0) + 10}
             onScroll={onScroll}
             scrollEventThrottle={16}
             contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: bottom + 12 }}
-          >
-            <YStack items="center" pt={4} pb={20}>
-              <Text color={c.muted} fontSize={16} fontWeight="600">
-                {bookName}
-              </Text>
-              <Text color={c.text} fontFamily={serif} fontWeight="600" fontSize={60} lineHeight={70}>
-                {chapterNo}
-              </Text>
-            </YStack>
-            {content?.verses.map((verse) => {
-              const hl = highlightByEntity[verse.entity_id];
-              const isSelected = selectedIds.has(verse.entity_id);
-              return (
-                <View
-                  key={verse.entity_id}
-                  onLayout={(e) => onVerseLayout(verse.number, e.nativeEvent.layout.y)}
-                  mb={14}
-                  mx={-8}
-                  px={8}
-                  rounded={10}
-                  bg={highlight === verse.number ? c.raised : 'transparent'}
-                  onPress={() =>
-                    useSelectionStore.getState().toggle(
-                      {
-                        entityId: verse.entity_id,
-                        reference: `${bookName} ${chapterNo}:${verse.number}`,
-                        text: verseProse(verse.text),
-                        number: verse.number,
-                      },
-                      { headerPrefix: `${bookName} ${chapterNo}:`, share: { bookName, chapter: chapterNo } },
-                    )
-                  }
-                  pressStyle={{ opacity: 0.85 }}
-                >
-                  <Text color={c.text} fontFamily={serif} fontSize={vFont} lineHeight={vLine}>
-                    <Text color={c.accent} fontFamily={serif} fontWeight="600">
-                      {superscript(verse.number)}{' '}
-                    </Text>
-                    <PassageText text={verseLines(verse.text)} highlight={hl} selected={isSelected} />
-                  </Text>
-                </View>
-              );
-            })}
-            <View minH={80} justify="flex-end">
-              <ChapterButton
-                to={adjacentChapter(books, bookCode, chapter, -1)}
-                icon="chevron-left"
-                testID="bible-prev-chapter"
+            onScrollToIndexFailed={(info) => scrollNearIndex(listRef, info)}
+            ListHeaderComponent={
+              <YStack items="center" pt={4} pb={20}>
+                <Text color={c.muted} fontSize={16} fontWeight="600">
+                  {bookName}
+                </Text>
+                <Text color={c.text} fontFamily={serif} fontWeight="600" fontSize={60} lineHeight={70}>
+                  {chapterNo}
+                </Text>
+              </YStack>
+            }
+            renderItem={({ item }) => (
+              <Passage
+                entityId={item.entity_id}
+                number={item.number}
+                text={verseLines(item.text)}
+                fontSize={vFont}
+                gap={14}
+                found={highlight === item.number}
+                onPress={toggleVerse}
               />
-            </View>
-          </ScrollView>
+            )}
+            ListFooterComponent={
+              <View minH={80} justify="flex-end">
+                <ChapterButton
+                  to={adjacentChapter(books, bookCode, chapter, -1)}
+                  icon="chevron-left"
+                  testID="bible-prev-chapter"
+                />
+              </View>
+            }
+          />
           <BottomFade height={bottom + 24} />
           <View position="absolute" b={bottom + 12} r={16}>
             <ChapterButton

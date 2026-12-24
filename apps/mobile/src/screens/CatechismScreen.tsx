@@ -1,8 +1,8 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Image, LayoutAnimation, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,12 +10,12 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 
 import { fetchCatechism, fetchRelated, searchCatechism } from '@/api/client';
 import {
-  PassageText,
+  Passage,
   ReaderBar,
   ReaderMiniBar,
   ReaderSearchSheet,
   ReaderSettingsSheet,
-  superscript,
+  scrollNearIndex,
   useReaderChrome,
   type SearchItem,
 } from '@/components/ReaderChrome';
@@ -25,7 +25,6 @@ import { BottomFade, Card, Check, Chevron, Segmented, Text } from '@/components/
 import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry } from '@/data/catechism';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
-import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useSelectionStore } from '@/store/selectionUiStore';
@@ -273,6 +272,75 @@ function SectionPicker({
   );
 }
 
+// A paragraph with the saints and works it cites.
+const Paragraph = memo(function Paragraph({
+  item,
+  fontSize,
+  found,
+  citations = [],
+  onPress,
+  onSaint,
+}: {
+  item: CatechismParagraph;
+  fontSize: number;
+  found: boolean;
+  citations?: RelatedNeighbor[];
+  onPress: (item: CatechismParagraph) => void;
+  onSaint: (id: string) => void;
+}) {
+  const c = useAppTheme();
+  const saints = citations.filter((n) => n.kind === 'Saint');
+  const works = citations.filter((n) => n.kind === 'Work');
+  return (
+    <View mb={16}>
+      <Passage
+        entityId={`CCC.${item.number}`}
+        number={item.number}
+        text={item.text}
+        fontSize={fontSize}
+        gap={0}
+        found={found}
+        onPress={() => onPress(item)}
+      />
+      {citations.length > 0 && (
+        <XStack flexWrap="wrap" gap={8} mt={10} items="center">
+          {saints.map((s) => (
+            <XStack
+              key={s.id}
+              items="center"
+              role="button"
+              gap={8}
+              height={44}
+              pl={6}
+              pr={16}
+              rounded={22}
+              bg={c.bgElevated}
+              onPress={() => onSaint(s.id)}
+              pressStyle={{ opacity: 0.7 }}
+            >
+              {s.image_url ? (
+                <Image source={{ uri: s.image_url }} style={{ width: 32, height: 32, borderRadius: 16 }} />
+              ) : (
+                <View width={32} height={32} rounded={16} bg={c.raised} items="center" justify="center">
+                  <MaterialCommunityIcons name="account" size={18} color={c.accent} />
+                </View>
+              )}
+              <Text color={c.text} fontSize={15} fontWeight="600">
+                {s.label}
+              </Text>
+            </XStack>
+          ))}
+          {works.map((w) => (
+            <Text key={w.id} color={c.muted} fontSize={14} fontStyle="italic">
+              {w.label}
+            </Text>
+          ))}
+        </XStack>
+      )}
+    </View>
+  );
+});
+
 // ---------------------------------------------------------------------------
 // Reader
 // ---------------------------------------------------------------------------
@@ -294,7 +362,6 @@ export function CatechismScreen({ navigation }: Props) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pFont = Math.round(18 * fontScale);
-  const pLine = Math.round(pFont * 1.55);
   const appLang = useLanguageStore((s) => s.language);
 
   const [lang, setLang] = useState<Lang>(
@@ -364,10 +431,21 @@ export function CatechismScreen({ navigation }: Props) {
   const [highlight, setHighlight] = useState<number | null>(null);
 
   // Verse-style selection (shared sheet, keyed by "CCC.<n>").
-  const highlightByEntity = useBookmarksStore((s) => s.highlightByEntity);
-  const selectedItems = useSelectionStore((s) => s.items);
   const clearSelection = useSelectionStore((s) => s.clear);
-  const selectedIds = useMemo(() => new Set(selectedItems.map((i) => i.entityId)), [selectedItems]);
+  const toggleParagraph = useCallback(
+    ({ number, text }: CatechismParagraph) => {
+      useSelectionStore.getState().toggle(
+        {
+          entityId: `CCC.${number}`,
+          reference: `${t('catechism.title')} ${number}`,
+          text,
+          number,
+        },
+        { headerPrefix: `${t('catechism.title')} `, share: null },
+      );
+    },
+    [t],
+  );
   useFocusEffect(
     useCallback(
       () => () => {
@@ -547,101 +625,17 @@ export function CatechismScreen({ navigation }: Props) {
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: space }}
           onEndReached={() => load(false)}
           onEndReachedThreshold={0.6}
-          onScrollToIndexFailed={(info) => {
-            // The target row isn't measured yet: approximate its offset, then
-            // retry once the list has settled.
-            listRef.current?.scrollToOffset({
-              offset: Math.max(0, info.averageItemLength * info.index - 80),
-              animated: true,
-            });
-            setTimeout(() => {
-              listRef.current?.scrollToIndex({
-                index: info.index,
-                animated: true,
-                viewPosition: 0.15,
-              });
-            }, 350);
-          }}
-          renderItem={({ item }) => {
-            const entityId = `CCC.${item.number}`;
-            const hl = highlightByEntity[entityId];
-            const isSelected = selectedIds.has(entityId);
-            return (
-              <View
-                mx={-8}
-                px={8}
-                mb={16}
-                rounded={10}
-                bg={highlight === item.number ? c.raised : 'transparent'}
-                onPress={() =>
-                  useSelectionStore.getState().toggle(
-                    {
-                      entityId,
-                      reference: `${t('catechism.title')} ${item.number}`,
-                      text: item.text,
-                      number: item.number,
-                    },
-                    { headerPrefix: `${t('catechism.title')} `, share: null },
-                  )
-                }
-                pressStyle={{ opacity: 0.85 }}
-              >
-                <Text color={c.text} fontFamily={serif} fontSize={pFont} lineHeight={pLine}>
-                  <Text color={c.accent} fontFamily={serif} fontWeight="600">
-                    {superscript(item.number)}{' '}
-                  </Text>
-                  <PassageText text={item.text} highlight={hl} selected={isSelected} />
-                </Text>
-                {(() => {
-                  const cit = citations[item.number];
-                  if (!cit || cit.length === 0) return null;
-                  const saints = cit.filter((n) => n.kind === 'Saint');
-                  const works = cit.filter((n) => n.kind === 'Work');
-                  return (
-                    <XStack flexWrap="wrap" gap={8} mt={10} items="center">
-                      {saints.map((s) => (
-                        <XStack
-                          key={s.id}
-                          items="center"
-                          role="button"
-                          gap={8}
-                          height={44}
-                          pl={6}
-                          pr={16}
-                          rounded={22}
-                          bg={c.bgElevated}
-                          onPress={(e) => {
-                            (e as { stopPropagation?: () => void }).stopPropagation?.();
-                            openSaint(s.id);
-                          }}
-                          pressStyle={{ opacity: 0.7 }}
-                        >
-                          {s.image_url ? (
-                            <Image
-                              source={{ uri: s.image_url }}
-                              style={{ width: 32, height: 32, borderRadius: 16 }}
-                            />
-                          ) : (
-                            <View width={32} height={32} rounded={16} bg={c.raised} items="center" justify="center">
-                              <MaterialCommunityIcons name="account" size={18} color={c.accent} />
-                            </View>
-                          )}
-                          <Text color={c.text} fontSize={15} fontWeight="600">
-                            {s.label}
-                          </Text>
-                        </XStack>
-                      ))}
-                      {works.map((w) => (
-                        <Text key={w.id} color={c.muted} fontSize={14} fontStyle="italic">
-                          {w.label}
-                        </Text>
-                      ))}
-                    </XStack>
-                  );
-                })()}
-              </View>
-            );
-          }}
+          onScrollToIndexFailed={(info) => scrollNearIndex(listRef, info)}
+          renderItem={({ item }) => (
+            <Paragraph
+              item={item}
+              fontSize={pFont}
+              found={highlight === item.number}
+              citations={citations[item.number]}
+              onPress={toggleParagraph}
+              onSaint={openSaint}
+            />
+          )}
           ListFooterComponent={
             loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <View height={56} />
           }

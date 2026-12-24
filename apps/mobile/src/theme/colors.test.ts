@@ -45,3 +45,9 @@ it.each(MODES)('the accent colour leaves the %s surfaces alone', (mode) => {
     expect({ ...other, accent: gold.accent, fill: gold.fill }).toEqual(gold);
   }
 });
+
+it('hands out the same theme for the same choice, so memoized rows stay still', () => {
+  expect(buildTheme('dark', 'gold')).toBe(buildTheme('dark', 'gold'));
+  expect(buildTheme('dark', 'gold')).not.toBe(buildTheme('light', 'gold'));
+  expect(buildTheme('dark', 'gold')).not.toBe(buildTheme('dark', 'olive'));
+});

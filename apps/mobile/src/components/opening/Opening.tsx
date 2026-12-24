@@ -15,14 +15,12 @@ import { useOpeningStore, type LandingPlace } from '@/store/openingStore';
 
 import { Burst, Fire } from './Fire';
 import { Ignis, IGNIS_PICTURES } from './Ignis';
-import { BORN, LEAP, SPREAD, type Motion } from './motion';
+import { BORN, LEAP, PATIENCE_MS, SPREAD, type Motion } from './motion';
 import { Trail } from './Trail';
 
 const FLIGHT_MS = 1200;
 // He has arrived by this part of the flight; the rest is the picture settling.
 const ARRIVAL = 0.8;
-// By then the app opens anyway: a picture that never loads must not keep it shut.
-const PATIENCE_MS = 7000;
 
 const finish = () => useOpeningStore.setState({ done: true });
 

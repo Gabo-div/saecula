@@ -13,3 +13,6 @@ export interface Motion {
 export const LEAP = 200;
 export const SPREAD = 720;
 export const BORN = 1500;
+
+// By then the app opens anyway: a picture that never loads must not keep it shut.
+export const PATIENCE_MS = 7000;

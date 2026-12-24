@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.opening'
+version = '1.0.0'
+
+expoModule {
+  canBePublished false
+}
+
+android {
+  namespace "expo.modules.opening"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  compileOnly 'host.exp.exponent:expo.modules.splashscreen:+'
+  implementation 'androidx.startup:startup-runtime:1.1.1'
+  implementation "com.facebook.react:react-android"
+  testImplementation 'junit:junit:4.13.2'
+}

@@ -19,3 +19,13 @@ interface OpeningState {
 }
 
 export const useOpeningStore = create<OpeningState>(() => ({ landing: null, done: false }));
+
+// What can wait for the opening does, so as not to take frames from it.
+export function afterOpening(work: () => void): void {
+  if (useOpeningStore.getState().done) return work();
+  const stop = useOpeningStore.subscribe(({ done }) => {
+    if (!done) return;
+    stop();
+    work();
+  });
+}

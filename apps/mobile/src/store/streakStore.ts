@@ -5,6 +5,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { checkinStreak, fetchStreak } from '@/api/client';
 import { todayLocalISO } from '@/lib/dates';
 import { syncScheduledNotifications } from '@/lib/notifications';
+import { afterOpening } from '@/store/openingStore';
 import type { ActivityType } from '@/types/api';
 
 interface StreakState {
@@ -50,7 +51,7 @@ export const useStreakStore = create<StreakState>()(
             doneOn: todayLocalISO(),
             lastActiveDay: s.lastActiveDay,
           });
-          void syncScheduledNotifications().catch(() => {});
+          afterOpening(() => void syncScheduledNotifications().catch(() => {}));
         } catch {
           // best-effort; keep cached values
         }

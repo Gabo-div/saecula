@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { AppState, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { Opening } from '@/components/opening/Opening';
+import { Opening } from '@/components/opening';
 import i18n from '@/i18n';
 import { syncScheduledNotifications } from '@/lib/notifications';
 import { endUserSession, startUserSession } from '@/lib/session';

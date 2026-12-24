@@ -2,6 +2,7 @@ import { registerForPushNotifications, syncScheduledNotifications } from '@/lib/
 import { hydrateAllPreferences } from '@/lib/preferences';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useOnboardingStore } from '@/store/onboardingStore';
+import { afterOpening } from '@/store/openingStore';
 import { useStreakStore } from '@/store/streakStore';
 
 // startUserSession loads what belongs to the signed-in user: the synced
@@ -10,9 +11,9 @@ import { useStreakStore } from '@/store/streakStore';
 // knows the app: signing out must not bring the onboarding.
 export async function startUserSession(): Promise<void> {
   useOnboardingStore.getState().finish();
-  void registerForPushNotifications();
+  afterOpening(() => void registerForPushNotifications());
   await Promise.all([
-    hydrateAllPreferences().then(() => syncScheduledNotifications().catch(() => {})),
+    hydrateAllPreferences().then(() => afterOpening(() => void syncScheduledNotifications().catch(() => {}))),
     useBookmarksStore.getState().load(),
   ]);
 }

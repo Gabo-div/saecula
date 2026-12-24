@@ -2,20 +2,20 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Image, LayoutAnimation, ScrollView } from 'react-native';
+import { Image, LayoutAnimation, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Spinner, View, XStack, YStack } from 'tamagui';
 
-import { fetchCatechism, fetchRelated, searchCatechism } from '@/api/client';
+import { searchCatechism } from '@/api/client';
 import {
   Passage,
   ReaderBar,
+  ReaderList,
   ReaderMiniBar,
   ReaderSearchSheet,
   ReaderSettingsSheet,
-  scrollNearIndex,
   useReaderChrome,
   type SearchItem,
 } from '@/components/ReaderChrome';
@@ -23,6 +23,8 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { BottomFade, Card, Check, Chevron, Segmented, Text } from '@/components/ui';
 import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry } from '@/data/catechism';
+import { fetchCitedParagraphs, type CitedParagraph } from '@/lib/citedParagraphs';
+import { joinPage, pageAfter, pageAround, pageBefore, type Range } from '@/lib/paragraphPages';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useCatechismStore } from '@/store/catechismStore';
@@ -32,17 +34,23 @@ import { useReaderPrefs } from '@/store/readerPrefsStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
-import type { CatechismParagraph, RelatedNeighbor } from '@/types/api';
+import type { CatechismParagraph } from '@/types/api';
 
-const PAGE = 50;
+const NONE: CitedParagraph[] = [];
 const LANGS = ['en', 'es', 'la'] as const;
 type Lang = (typeof LANGS)[number];
 const LANG_LABELS: Record<Lang, string> = { en: 'English', es: 'Español', la: 'Latina' };
 
-interface Section {
-  from: number;
-  to: number;
+interface Section extends Range {
   label: string;
+}
+
+// What the reader has open: a section and, when it was asked for by its number, the
+// paragraph to open it at.
+interface Place {
+  section: Section;
+  number: number | null;
+  lang: Lang;
 }
 
 // A chapter/section group: a header followed by its articles (or a headerless
@@ -277,20 +285,18 @@ const Paragraph = memo(function Paragraph({
   item,
   fontSize,
   found,
-  citations = [],
   onPress,
   onSaint,
 }: {
-  item: CatechismParagraph;
+  item: CitedParagraph;
   fontSize: number;
   found: boolean;
-  citations?: RelatedNeighbor[];
   onPress: (item: CatechismParagraph) => void;
   onSaint: (id: string) => void;
 }) {
   const c = useAppTheme();
-  const saints = citations.filter((n) => n.kind === 'Saint');
-  const works = citations.filter((n) => n.kind === 'Work');
+  const saints = item.citations.filter((n) => n.kind === 'Saint');
+  const works = item.citations.filter((n) => n.kind === 'Work');
   return (
     <View mb={16}>
       <Passage
@@ -302,7 +308,7 @@ const Paragraph = memo(function Paragraph({
         found={found}
         onPress={() => onPress(item)}
       />
-      {citations.length > 0 && (
+      {item.citations.length > 0 && (
         <XStack flexWrap="wrap" gap={8} mt={10} items="center">
           {saints.map((s) => (
             <XStack
@@ -363,52 +369,20 @@ export function CatechismScreen({ navigation }: Props) {
   const pFont = Math.round(18 * fontScale);
   const appLang = useLanguageStore((s) => s.language);
 
-  const [lang, setLang] = useState<Lang>(
-    (LANGS as readonly string[]).includes(appLang) ? (appLang as Lang) : 'en',
-  );
-  const [section, setSection] = useState<Section>({
-    from: CATECHISM_PROLOGUE.from,
-    to: CATECHISM_PROLOGUE.to,
-    label: CATECHISM_PROLOGUE.label[lang],
+  const [place, setPlace] = useState<Place>(() => {
+    const lang = (LANGS as readonly string[]).includes(appLang) ? (appLang as Lang) : 'en';
+    return { section: sectionForParagraph(CATECHISM_PROLOGUE.from, lang), number: null, lang };
   });
-  const page = `${section.from}.${lang}`;
-  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, page);
+  const { section, number, lang } = place;
+  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, place);
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const [items, setItems] = useState<CatechismParagraph[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loaded, setLoaded] = useState<{ place: Place; items: CitedParagraph[] } | null>(null);
+  // Never the paragraphs of the place that was open before.
+  const items = loaded?.place === place ? loaded.items : NONE;
+  const before = items.length > 0 ? pageBefore(section, items[0].number) : null;
+  const after = items.length > 0 ? pageAfter(section, items[items.length - 1].number) : null;
   const [error, setError] = useState<string | null>(null);
-  // Cited saints/works per paragraph number ([] means fetched, none found).
-  const [citations, setCitations] = useState<Record<number, RelatedNeighbor[]>>({});
-
-  // Labels are localized, so drop cached citations when the language changes.
-  useEffect(() => {
-    setCitations({});
-  }, [lang]);
-
-  // Annotate loaded paragraphs with their cited saints/works, one batched
-  // related() call per set of newly loaded numbers.
-  useEffect(() => {
-    const missing = items.map((p) => p.number).filter((n) => citations[n] === undefined);
-    if (missing.length === 0) return;
-    let cancelled = false;
-    fetchRelated(
-      missing.map((n) => `CCC.${n}`),
-      { kinds: ['Saint', 'Work'], lang },
-    )
-      .then((res) => {
-        if (cancelled) return;
-        setCitations((prev) => {
-          const next = { ...prev };
-          for (const n of missing) next[n] = res[`CCC.${n}`] ?? [];
-          return next;
-        });
-      })
-      .catch(() => { });
-    return () => {
-      cancelled = true;
-    };
-  }, [items, citations, lang]);
 
   // Saint profiles live on the Explore stack; jump there cross-tab.
   const openSaint = useCallback(
@@ -420,15 +394,6 @@ export function CatechismScreen({ navigation }: Props) {
     },
     [navigation],
   );
-  const hasMore = useRef(true);
-  const nextFrom = useRef(section.from);
-  const inFlight = useRef(false);
-  const gen = useRef(0); // bumped on every fresh load; stale results are ignored
-
-  // Focus a searched paragraph: scroll to it (paging until it's loaded) and
-  // highlight it briefly.
-  const listRef = useRef<FlatList<CatechismParagraph>>(null);
-  const pendingFocus = useRef<number | null>(null);
   const [highlight, setHighlight] = useState<number | null>(null);
 
   // Verse-style selection (shared sheet, keyed by "CCC.<n>").
@@ -456,78 +421,38 @@ export function CatechismScreen({ navigation }: Props) {
     ),
   );
 
-  const load = useCallback(
-    async (fresh: boolean) => {
-      if (!fresh && (inFlight.current || !hasMore.current)) return;
-      const myGen = fresh ? ++gen.current : gen.current;
-      if (fresh) {
-        hasMore.current = true;
-        nextFrom.current = section.from;
-      }
-      inFlight.current = true;
-      setLoading(true);
-      setError(null);
-      try {
-        const start = fresh ? section.from : nextFrom.current;
-        const res = await fetchCatechism(start, section.to, PAGE, lang);
-        if (myGen !== gen.current) return; // superseded by a newer fresh load
-        useStreakStore.getState().checkin('catechism');
-        setItems((prev) => {
-          const base = fresh ? [] : prev;
-          const seen = new Set(base.map((p) => p.number));
-          return [...base, ...res.paragraphs.filter((p) => !seen.has(p.number))];
-        });
-        hasMore.current = res.has_more;
-        if (res.paragraphs.length > 0) {
-          nextFrom.current = res.paragraphs[res.paragraphs.length - 1].number + 1;
-        }
-      } catch {
-        if (myGen === gen.current) setError(t('catechism.loadError'));
-      } finally {
-        if (myGen === gen.current) {
-          inFlight.current = false;
-          setLoading(false);
-        }
-      }
-    },
-    [section, lang, t],
-  );
-
-  // Re-scope whenever the section or translation changes.
   useEffect(() => {
-    void load(true);
-  }, [load]);
+    let current = true;
+    setError(null);
+    fetchCitedParagraphs(pageAround(section, number), lang)
+      .then((paragraphs) => {
+        if (!current) return;
+        setLoaded({ place, items: paragraphs });
+        setHighlight(number);
+        useStreakStore.getState().checkin('catechism');
+      })
+      .catch(() => {
+        if (current) setError(t('catechism.loadError'));
+      });
+    return () => {
+      current = false;
+    };
+  }, [place, section, number, lang, t]);
 
-  // jumpTo fetches straight to a focused paragraph: the section is fetched in
-  // parallel 200-paragraph chunks (the API's max page size) instead of paging
-  // forward one small page at a time, so deep targets scroll in ~1 round-trip.
-  const jumpTo = useCallback(
-    async (target: number) => {
-      if (inFlight.current) return;
-      inFlight.current = true;
-      const myGen = gen.current;
-      const chunk = 200;
-      const requests: number[] = [];
-      for (let f = section.from; f <= target; f += chunk) requests.push(f);
-      try {
-        const pages = await Promise.all(
-          requests.map((f) =>
-            fetchCatechism(f, Math.min(f + chunk - 1, section.to), chunk, lang),
-          ),
-        );
-        if (myGen !== gen.current) return; // section changed mid-jump
-        const merged = pages.flatMap((p) => p.paragraphs);
-        setItems(merged);
-        if (merged.length > 0) nextFrom.current = merged[merged.length - 1].number + 1;
-        hasMore.current = target < section.to;
-      } catch {
-        // keep whatever items are loaded; the focus effect will retry
-      } finally {
-        inFlight.current = false;
-      }
-    },
-    [section, lang],
-  );
+  const extend = async (range: Range | null) => {
+    if (!range) return;
+    try {
+      const paragraphs = await fetchCitedParagraphs(range, lang);
+      setLoaded((prev) => (prev?.place === place ? { place, items: joinPage(prev.items, paragraphs) } : prev));
+      useStreakStore.getState().checkin('catechism');
+    } catch {
+      // What is loaded stays; coming back to that end asks again.
+    }
+  };
+
+  const openParagraph = useCallback((n: number) => {
+    setPlace(({ lang }) => ({ section: sectionForParagraph(n, lang), number: n, lang }));
+  }, []);
 
   const runSearch = useCallback(
     async (q: string): Promise<SearchItem[]> => {
@@ -542,28 +467,9 @@ export function CatechismScreen({ navigation }: Props) {
   );
 
   const pickResult = (item: SearchItem) => {
-    const n = Number(item.key);
-    pendingFocus.current = n;
-    setSection(sectionForParagraph(n, lang));
+    openParagraph(Number(item.key));
     setSearchOpen(false);
   };
-
-  // Once the section (re)loads, scroll to the pending paragraph; if it isn't
-  // loaded yet, jump straight to it (parallel chunks) rather than paging.
-  useEffect(() => {
-    const n = pendingFocus.current;
-    if (n == null) return;
-    const index = items.findIndex((p) => p.number === n);
-    if (index < 0) {
-      if (!inFlight.current) void jumpTo(n);
-      return;
-    }
-    pendingFocus.current = null;
-    setHighlight(n);
-    requestAnimationFrame(() => {
-      listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.15 });
-    });
-  }, [items, jumpTo]);
 
   // Fade the highlight out after a moment.
   useEffect(() => {
@@ -572,16 +478,14 @@ export function CatechismScreen({ navigation }: Props) {
     return () => clearTimeout(id);
   }, [highlight]);
 
-  // A chat citation deep-link: open the paragraph's section and focus it,
-  // reusing the same section-resolution + scroll machinery as search.
+  // A chat citation or the day's paragraph, asked for from another screen.
   const focusParagraph = useCatechismStore((s) => s.focusParagraph);
   const clearFocus = useCatechismStore((s) => s.clearFocus);
   useEffect(() => {
     if (focusParagraph == null) return;
-    pendingFocus.current = focusParagraph;
-    setSection(sectionForParagraph(focusParagraph, lang));
+    openParagraph(focusParagraph);
     clearFocus();
-  }, [focusParagraph, lang, clearFocus]);
+  }, [focusParagraph, openParagraph, clearFocus]);
 
   return (
     <View flex={1} bg={c.bg} pt={compact ? insets.top : insets.top + 8}>
@@ -609,35 +513,45 @@ export function CatechismScreen({ navigation }: Props) {
             {error}
           </Text>
         </YStack>
+      ) : items.length === 0 ? (
+        <YStack flex={1} items="center" justify="center">
+          <Spinner size="large" color={c.accent} />
+        </YStack>
       ) : (
         <View flex={1}>
-        <FlatList
-          ref={listRef}
+        <ReaderList
+          start={Math.max(0, items.findIndex((p) => p.number === number))}
           data={items}
-          key={page}
           keyExtractor={(p) => String(p.number)}
           {...scroll}
           ListHeaderComponent={
-            <Text color={c.text} fontSize={26} lineHeight={32} fontWeight="700" letterSpacing={-0.3} pt={6} pb={16}>
-              {section.label}
-            </Text>
+            before ? (
+              <Spinner my="$4" size="large" color={c.accent} />
+            ) : (
+              <Text color={c.text} fontSize={26} lineHeight={32} fontWeight="700" letterSpacing={-0.3} pt={6} pb={16}>
+                {section.label}
+              </Text>
+            )
           }
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: space }}
-          onEndReached={() => load(false)}
+          onStartReached={() => void extend(before)}
+          onEndReached={() => void extend(after)}
           onEndReachedThreshold={0.6}
-          onScrollToIndexFailed={(info) => scrollNearIndex(listRef, info)}
           renderItem={({ item }) => (
             <Paragraph
               item={item}
               fontSize={pFont}
               found={highlight === item.number}
-              citations={citations[item.number]}
               onPress={toggleParagraph}
               onSaint={openSaint}
             />
           )}
           ListFooterComponent={
-            loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <View height={56} />
+            after ? (
+              <Spinner mt="$4" size="large" color={c.accent} />
+            ) : (
+              <View height={56} />
+            )
           }
         />
         <BottomFade height={bottom + 24} />
@@ -659,11 +573,9 @@ export function CatechismScreen({ navigation }: Props) {
         visible={pickerOpen}
         lang={lang}
         section={section}
-        onPickLang={setLang}
+        onPickLang={(l) => setPlace((prev) => ({ ...prev, lang: l }))}
         onPickSection={(s) => {
-          pendingFocus.current = null;
-          setHighlight(null);
-          setSection(s);
+          setPlace({ section: s, number: null, lang });
           setPickerOpen(false);
         }}
         onClose={() => setPickerOpen(false)}

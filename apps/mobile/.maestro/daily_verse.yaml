@@ -1,0 +1,17 @@
+appId: ${APP_ID || "com.saecula.app"}
+---
+# Home: the verse of the day opens in the Bible reader, which keeps its header and
+# the tab bar while it moves to the verse.
+- runFlow:
+    file: 00_launch.yaml
+- tapOn: "Versículo del día"
+- extendedWaitUntil:
+    visible:
+      id: "bible-next-chapter"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible:
+    id: "bible-location"
+- assertVisible:
+    id: "tab-home"

@@ -2,7 +2,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,10 +13,10 @@ import { Sheet } from '@/components/Sheet';
 import {
   Passage,
   ReaderBar,
+  ReaderList,
   ReaderMiniBar,
   ReaderSearchSheet,
   ReaderSettingsSheet,
-  scrollNearIndex,
   useReaderChrome,
   type SearchItem,
 } from '@/components/ReaderChrome';
@@ -32,7 +32,7 @@ import { useSelectionStore } from '@/store/selectionUiStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
-import type { Book, ChapterResponse, Translation, Verse } from '@/types/api';
+import type { Book, ChapterResponse, Translation } from '@/types/api';
 
 // ---------------------------------------------------------------------------
 // Book + chapter + translation picker (modal)
@@ -259,7 +259,6 @@ export function BibleScreen({ navigation }: Props) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const listRef = useRef<FlatList<Verse>>(null);
   const [highlight, setHighlight] = useState<number | null>(null);
 
   const runSearch = useCallback(
@@ -284,12 +283,12 @@ export function BibleScreen({ navigation }: Props) {
 
   const [books, setBooks] = useState<Book[]>([]);
   const [translations, setTranslations] = useState<Translation[]>([]);
-  const [content, setContent] = useState<ChapterResponse | null>(null);
-  const page = content
-    ? `${content.book_code}.${content.chapter}.${content.verses[0]?.translation_id}`
-    : '';
-  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, page);
-  const [loading, setLoading] = useState(false);
+  // The chapter on screen and the verse it opened at.
+  const [opened, setOpened] = useState<{ text: ChapterResponse; verse: number | null } | null>(null);
+  // Turning the page keeps the chapter until the next one arrives, but a verse
+  // asked for from elsewhere must not show the text read before.
+  const content = targetVerse == null ? opened?.text : null;
+  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, opened);
   const [error, setError] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -329,37 +328,29 @@ export function BibleScreen({ navigation }: Props) {
     // Turning pages quickly leaves several requests in flight; only the one for
     // the chapter on screen counts.
     let current = true;
-    setLoading(true);
     setError(null);
     fetchChapter(bookCode, chapter)
       .then((res) => {
         if (!current) return;
-        setContent(res);
+        setOpened({ text: res, verse: null });
         useStreakStore.getState().checkin('bible');
       })
       .catch(() => {
         if (current) setError(t('bible.loadError'));
-      })
-      .finally(() => {
-        if (current) setLoading(false);
       });
     return () => {
       current = false;
     };
   }, [bookCode, chapter, translationId, language, t]);
 
-  // A search or a citation asks for a verse: once its chapter is the one on
-  // screen, scroll to it and light it briefly.
+  // A search or a citation asks for a verse: once its chapter is here, open it
+  // there and light it briefly.
   useEffect(() => {
-    if (targetVerse == null || content?.book_code !== bookCode || content.chapter !== chapter) return;
-    const index = content.verses.findIndex((v) => v.number === targetVerse);
-    clearTarget();
-    if (index < 0) return;
+    if (targetVerse == null || opened?.text.book_code !== bookCode || opened.text.chapter !== chapter) return;
+    setOpened({ text: opened.text, verse: targetVerse });
     setHighlight(targetVerse);
-    requestAnimationFrame(() => {
-      listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.15 });
-    });
-  }, [targetVerse, content, bookCode, chapter, clearTarget]);
+    clearTarget();
+  }, [targetVerse, opened, bookCode, chapter, clearTarget]);
 
   // Have the next chapter ready, so turning the page does not wait for it.
   useEffect(() => {
@@ -417,29 +408,26 @@ export function BibleScreen({ navigation }: Props) {
       )}
 
       {/* Verse text */}
-      {loading && !content ? (
-        <YStack flex={1} items="center" justify="center">
-          <Spinner size="large" color={c.accent} />
-        </YStack>
-      ) : error ? (
+      {error ? (
         <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
           <MaterialCommunityIcons name="book-alert-outline" size={40} color={c.muted} />
           <Text color={c.muted} fontSize={16} text="center">
             {error}
           </Text>
         </YStack>
+      ) : !content ? (
+        <YStack flex={1} items="center" justify="center">
+          <Spinner size="large" color={c.accent} />
+        </YStack>
       ) : (
         <View flex={1}>
-          <FlatList
-            ref={listRef}
-            key={page}
-            data={content?.verses}
+          <ReaderList
+            key={`${content.book_code}.${content.chapter}.${content.verses[0]?.translation_id}`}
+            start={Math.max(0, content.verses.findIndex((v) => v.number === opened?.verse))}
+            data={content.verses}
             keyExtractor={(verse) => verse.entity_id}
-            // Draw as far as the verse asked for, so the jump to it is a single one.
-            initialNumToRender={(targetVerse ?? 0) + 10}
             {...scroll}
             contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: bottom + 12 }}
-            onScrollToIndexFailed={(info) => scrollNearIndex(listRef, info)}
             ListHeaderComponent={
               <YStack items="center" pt={4} pb={20}>
                 <Text color={c.muted} fontSize={16} fontWeight="600">

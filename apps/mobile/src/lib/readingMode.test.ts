@@ -87,3 +87,42 @@ test('keeps its place when the reader is left and opened again', () => {
   mode.scroll(1090, LONG);
   expect(onChange.mock.calls).toEqual([[true], [true]]);
 });
+
+test('stays as it is while the app itself jumps to a verse', () => {
+  const { mode, onChange } = setup();
+  mode.jump();
+  mode.scroll(60, LONG);
+  mode.scroll(900, LONG);
+  expect(onChange).not.toHaveBeenCalled();
+
+  mode.beginDrag();
+  mode.scroll(1000, LONG);
+  mode.endDrag(1000, LONG);
+  expect(onChange.mock.calls).toEqual([[true]]);
+
+  jest.advanceTimersByTime(500);
+  mode.jump();
+  mode.scroll(300, LONG);
+  expect(onChange).toHaveBeenCalledTimes(1);
+  mode.scroll(0, LONG);
+  expect(onChange.mock.calls).toEqual([[true], [false]]);
+});
+
+test('tells the text above growing from a scroll down', () => {
+  const { mode, onChange } = setup();
+  mode.beginDrag();
+  mode.scroll(500, LONG);
+  mode.endDrag(490, LONG);
+  // A page of 3000 is added above while the text still glides up.
+  mode.scroll(3480, LONG + 3000);
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+test('tells the text below growing from a scroll up', () => {
+  const { mode, onChange } = setup();
+  mode.scroll(120, LONG);
+  jest.advanceTimersByTime(500);
+  mode.scroll(200, LONG);
+  mode.scroll(210, LONG + 3000);
+  expect(onChange.mock.calls).toEqual([[true]]);
+});

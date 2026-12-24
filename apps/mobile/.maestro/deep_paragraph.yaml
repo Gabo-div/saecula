@@ -1,0 +1,26 @@
+appId: ${APP_ID || "com.saecula.app"}
+---
+# Catechism: the last paragraph of a long section opens in its place, and the text
+# before it can be read up from there.
+- runFlow:
+    file: 00_launch.yaml
+- tapOn:
+    id: "tab-catechism"
+- tapOn:
+    id: "catechism-search"
+- tapOn:
+    id: "reader-search-input"
+- inputText: "2865"
+- assertVisible: "Catecismo 2865"
+- tapOn:
+    id: "search-result"
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: ".*final expresamos nuestro.*"
+- swipe:
+    start: 50%, 40%
+    end: 50%, 70%
+    duration: 400
+- assertVisible: ".*el cristiano pide a Dios.*"
+- assertVisible:
+    id: "catechism-search"

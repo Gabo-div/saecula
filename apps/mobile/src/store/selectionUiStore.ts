@@ -44,7 +44,9 @@ export const useSelectionStore = create<SelectionState>((set) => ({
         share: ctx.share,
       };
     }),
-  clear: () => set({ items: [] }),
+  // Both readers clear it when they lose focus: with nothing selected, a new empty
+  // list would only make them render again.
+  clear: () => set((s) => (s.items.length > 0 ? { items: [] } : s)),
   setSharing: (sharing) => set({ sharing }),
 }));
 

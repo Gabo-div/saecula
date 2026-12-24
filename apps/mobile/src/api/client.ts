@@ -175,12 +175,22 @@ export async function fetchBooks(): Promise<BooksResponse> {
   return data;
 }
 
-export async function fetchChapter(bookCode: string, chapter: number): Promise<ChapterResponse> {
-  const { data } = await api.get<ChapterResponse>(
-    `/api/bible/${encodeURIComponent(bookCode)}/${chapter}`,
-    { params: bibleParams() },
-  );
-  return data;
+// The text of a chapter does not change while the app is open. Keeping the
+// request itself lets the reader ask for the next chapter ahead of time.
+const chapters = new Map<string, Promise<ChapterResponse>>();
+
+export function fetchChapter(bookCode: string, chapter: number): Promise<ChapterResponse> {
+  const params = bibleParams();
+  const key = [bookCode, chapter, params.lang, params.translation].join('.');
+  let request = chapters.get(key);
+  if (!request) {
+    request = api
+      .get<ChapterResponse>(`/api/bible/${encodeURIComponent(bookCode)}/${chapter}`, { params })
+      .then((res) => res.data);
+    chapters.set(key, request);
+    request.catch(() => chapters.delete(key));
+  }
+  return request;
 }
 
 export async function fetchTranslations(): Promise<TranslationsResponse> {

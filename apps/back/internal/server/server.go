@@ -63,6 +63,8 @@ func New(cfg Config) *Server {
 	r.Use(conditionalTimeout(30 * time.Second))
 	r.Use(corsMiddleware)
 	r.Use(middleware.RequestSize(maxBodyBytes))
+	// JSON only: a compressed event stream would hold the chat's words back.
+	r.Use(middleware.Compress(5, "application/json"))
 
 	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) {
 		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})

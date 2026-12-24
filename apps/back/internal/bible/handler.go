@@ -17,8 +17,10 @@ import (
 // API serves the Bible reading endpoints: book catalog, chapter text,
 // available translations and the verse of the day.
 type API struct {
-	texts TextRepository
-	now   func() time.Time // injected clock so the daily verse is testable
+	texts    TextRepository
+	now      func() time.Time // injected clock so the daily verse is testable
+	counts   cache[map[string]int64]
+	editions cache[[]Translation]
 }
 
 func NewAPI(texts TextRepository) *API {
@@ -61,7 +63,14 @@ func (a *API) Books(w http.ResponseWriter, r *http.Request) {
 	lang := httpx.Lang(r)
 	translation := r.URL.Query().Get("translation")
 
-	counts, err := a.texts.ChapterCounts(r.Context(), lang, translation)
+	edition := translation
+	if edition == "" {
+		edition = "lang:" + lang
+	}
+	counts, err := a.counts.get(edition, a.now(), func() (map[string]int64, bool, error) {
+		counts, err := a.texts.ChapterCounts(r.Context(), lang, translation)
+		return counts, len(counts) > 0, err
+	})
 	if err != nil {
 		slog.Error("bible: chapter counts", "error", err)
 		httpx.WriteError(w, http.StatusInternalServerError, "book lookup failed")
@@ -101,7 +110,10 @@ func (a *API) Books(w http.ResponseWriter, r *http.Request) {
 // ---------------------------------------------------------------------------
 
 func (a *API) Translations(w http.ResponseWriter, r *http.Request) {
-	translations, err := a.texts.Translations(r.Context())
+	translations, err := a.editions.get("", a.now(), func() ([]Translation, bool, error) {
+		translations, err := a.texts.Translations(r.Context())
+		return translations, len(translations) > 0, err
+	})
 	if err != nil {
 		slog.Error("bible: translations", "error", err)
 		httpx.WriteError(w, http.StatusInternalServerError, "translation lookup failed")

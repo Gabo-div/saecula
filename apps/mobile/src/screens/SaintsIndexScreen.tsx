@@ -11,6 +11,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Chevron, Chip, IconButton, SearchBox, Text } from '@/components/ui';
 import { capitalize } from '@/lib/text';
 import type { ExploreStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 import type { SaintListItem, SaintSort } from '@/types/api';
@@ -22,6 +23,7 @@ const PAGE_SIZE = 20;
 
 export function SaintsIndexScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -190,7 +192,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
           data={items}
           keyExtractor={(s) => s.id}
           renderItem={renderItem}
-          contentContainerStyle={{ padding: 16, paddingTop: 4, paddingBottom: 40 }}
+          contentContainerStyle={{ padding: 16, paddingTop: 4, paddingBottom: space }}
           onEndReached={loadMore}
           onEndReachedThreshold={0.5}
           keyboardShouldPersistTaps="handled"

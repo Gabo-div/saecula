@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Notifications from 'expo-notifications';
 import { useTranslation } from 'react-i18next';
+import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, YStack } from 'tamagui';
 
@@ -10,6 +11,7 @@ import { TinoAvatar } from '@/components/Tino';
 import { Card, Chevron, IconButton, ListRow, SectionLabel, Text } from '@/components/ui';
 import { getExpoPushToken } from '@/lib/notifications';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useAuthStore } from '@/store/authStore';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -17,6 +19,7 @@ type Props = NativeStackScreenProps<ProfileStackParamList, 'ProfileHome'>;
 
 export function ProfileScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
@@ -54,40 +57,42 @@ export function ProfileScreen({ navigation }: Props) {
         }
       />
 
-      <YStack items="center" pt="$5" pb="$6" gap="$3">
-        <TinoAvatar size={112} />
-        <Text color={c.text} fontSize={18} fontWeight="700">
-          {user?.email ?? ''}
-        </Text>
-      </YStack>
+      <ScrollView contentContainerStyle={{ paddingBottom: space }}>
+        <YStack items="center" pt="$5" pb="$6" gap="$3">
+          <TinoAvatar size={112} />
+          <Text color={c.text} fontSize={18} fontWeight="700">
+            {user?.email ?? ''}
+          </Text>
+        </YStack>
 
-      <YStack px="$4" gap={10}>
-        <SectionLabel>{t('profile.account')}</SectionLabel>
-        <Card>
-          <ListRow
-            first
-            icon="bookmark-outline"
-            title={t('bookmarks.title')}
-            right={<Chevron />}
-            onPress={() => navigation.navigate('SavedVerses')}
-          />
-          <ListRow
-            icon="key-outline"
-            title={t('apiKeys.title')}
-            right={<Chevron />}
-            onPress={() => navigation.navigate('ApiKeys')}
-          />
-          <ListRow
-            icon="tune-variant"
-            title={t('settings.title')}
-            right={<Chevron />}
-            onPress={() => navigation.navigate('Settings')}
-          />
-        </Card>
-        <Card>
-          <ListRow first danger icon="logout" title={t('profile.signOut')} onPress={signOut} />
-        </Card>
-      </YStack>
+        <YStack px="$4" gap={10}>
+          <SectionLabel>{t('profile.account')}</SectionLabel>
+          <Card>
+            <ListRow
+              first
+              icon="bookmark-outline"
+              title={t('bookmarks.title')}
+              right={<Chevron />}
+              onPress={() => navigation.navigate('SavedVerses')}
+            />
+            <ListRow
+              icon="key-outline"
+              title={t('apiKeys.title')}
+              right={<Chevron />}
+              onPress={() => navigation.navigate('ApiKeys')}
+            />
+            <ListRow
+              icon="tune-variant"
+              title={t('settings.title')}
+              right={<Chevron />}
+              onPress={() => navigation.navigate('Settings')}
+            />
+          </Card>
+          <Card>
+            <ListRow first danger icon="logout" title={t('profile.signOut')} onPress={signOut} />
+          </Card>
+        </YStack>
+      </ScrollView>
     </View>
   );
 }

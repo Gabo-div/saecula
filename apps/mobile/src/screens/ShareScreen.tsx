@@ -17,6 +17,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { AccentSwatches, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
 import { superscript } from '@/components/ReaderChrome';
 import { navigationRef } from '@/navigation/ref';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { dayImage, useDayStore } from '@/store/dayStore';
 import { selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme, useThemeStore } from '@/store/themeStore';
@@ -31,6 +32,7 @@ const RATIOS = [
 
 export function ShareScreen() {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
@@ -122,7 +124,7 @@ export function ShareScreen() {
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('bookmarks.share')} onBack={goBack} />
 
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 28, gap: 20 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: space, gap: 20 }}>
         {/* On-screen preview (scaled down). */}
         <View self="center" rounded={22} overflow="hidden">
           <ShareCard {...card} width={Math.min(width - 40, height * 0.42 * ratio)} />

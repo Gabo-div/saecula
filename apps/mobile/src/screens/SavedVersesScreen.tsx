@@ -13,6 +13,7 @@ import { groupLabel, parseEntity } from '@/lib/verseRange';
 import { verseProse } from '@/lib/verseText';
 import { navigationRef } from '@/navigation/ref';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useReaderStore } from '@/store/readerStore';
@@ -38,6 +39,7 @@ type Props = NativeStackScreenProps<ProfileStackParamList, 'SavedVerses'>;
 
 export function SavedVersesScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const { verses, loading, load, remove, deleteGroup } = useBookmarksStore();
@@ -97,7 +99,7 @@ export function SavedVersesScreen({ navigation }: Props) {
         </YStack>
       ) : (
         <ScrollView
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: 32, gap: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: space, gap: 10 }}
           refreshControl={
             <RefreshControl refreshing={loading} onRefresh={load} tintColor={c.accent} />
           }

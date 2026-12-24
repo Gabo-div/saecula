@@ -24,6 +24,7 @@ import { Sheet } from '@/components/Sheet';
 import { BottomFade, Card, Check, Chevron, Segmented, Text } from '@/components/ui';
 import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry } from '@/data/catechism';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useLanguageStore } from '@/store/languageStore';
@@ -287,7 +288,8 @@ export function CatechismScreen({ navigation }: Props) {
   const c = useAppTheme();
   const { t } = useTranslation();
   const inStack = navigation.getState().type === 'stack';
-  const { compact, onScroll } = useReaderChrome(navigation);
+  const { compact, onScroll, bottom } = useReaderChrome(navigation, inStack);
+  const space = useTabBarSpace();
   const fontScale = useReaderPrefs((s) => s.fontScale);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -542,7 +544,7 @@ export function CatechismScreen({ navigation }: Props) {
               {section.label}
             </Text>
           }
-          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 32 }}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: space }}
           onEndReached={() => load(false)}
           onEndReachedThreshold={0.6}
           onScrollToIndexFailed={(info) => {
@@ -644,7 +646,7 @@ export function CatechismScreen({ navigation }: Props) {
             loading ? <Spinner mt="$4" size="large" color={c.accent} /> : <View height={56} />
           }
         />
-        <BottomFade />
+        <BottomFade height={bottom + 24} />
         </View>
       )}
 

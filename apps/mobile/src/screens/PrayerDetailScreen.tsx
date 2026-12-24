@@ -9,6 +9,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Segmented, Text } from '@/components/ui';
 import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
@@ -20,6 +21,7 @@ const LANG_LABELS: Record<PrayerLang, string> = { en: 'English', es: 'Español',
 
 export function PrayerDetailScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const appLang = useLanguageStore((s) => s.language);
@@ -48,7 +50,7 @@ export function PrayerDetailScreen({ navigation, route }: Props) {
           onChange={setLang}
         />
       </View>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40 }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: space }}>
         <Text color={c.text} fontFamily={serif} fontSize={19} lineHeight={31}>
           {prayer.text[lang]}
         </Text>

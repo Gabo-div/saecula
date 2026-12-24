@@ -12,6 +12,7 @@ import { Card, PillButton, SectionLabel, Stepper, Text } from '@/components/ui';
 import { todayAsUTC } from '@/lib/dates';
 import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 import type { ThemeColor } from '@/theme/colors';
@@ -77,6 +78,7 @@ interface FeastEntry {
 // date order. The santoral (saints) lives on its own screen.
 export function CelebrationsScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -185,7 +187,7 @@ export function CelebrationsScreen({ navigation }: Props) {
       )}
 
       {days && !loading && (
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: 32 }}>
+        <ScrollView contentContainerStyle={{ padding: 16, gap: 24, paddingBottom: space }}>
           {seasons.length > 0 && (
             <YStack gap={10}>
               <SectionLabel>{t('calendar.seasons')}</SectionLabel>

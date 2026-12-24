@@ -198,13 +198,13 @@ export function Card(props: ComponentProps<typeof YStack>) {
 }
 
 // Lets scrolling text melt into the page at the bottom of its box.
-export function BottomFade() {
+export function BottomFade({ height }: { height: number }) {
   const c = useAppTheme();
   return (
     <LinearGradient
       colors={[`${c.bg}00`, c.bg]}
       locations={[0, 0.9]}
-      style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 72 }}
+      style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height }}
       pointerEvents="none"
     />
   );

@@ -15,7 +15,7 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 import { Sheet } from '@/components/Sheet';
 import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
 import { splitMatches } from '@/lib/matches';
-import { useTabBarStyle } from '@/navigation/tabBarStyle';
+import { TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/navigation/tabs';
 import { FONT_STEPS, useReaderPrefs } from '@/store/readerPrefsStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
@@ -45,12 +45,16 @@ export function superscript(n: number): string {
 // Large enough that small nudges don't toggle it.
 const THRESHOLD = 72;
 
+const MINI_BAR_HEIGHT = 36;
+
 // Scrolling down collapses a reader's chrome (top header + the bottom tab bar)
 // so the text takes over the screen; scrolling up or reaching the top brings it
 // back. Toggling needs sustained movement (see THRESHOLD) so a tiny scroll
 // won't flip modes. The tab bar is toggled through the navigator's own options.
-export function useReaderChrome(navigation: { setOptions: (o: object) => void }) {
-  const tabBarStyle = useTabBarStyle();
+// `bottom` is what floats over the end of the text: the tab bar, the mini bar
+// that replaces it, or nothing when the reader is on a stack.
+export function useReaderChrome(navigation: { setOptions: (o: object) => void }, inStack: boolean) {
+  const insets = useSafeAreaInsets();
   const [compact, setCompact] = useState(false);
   const compactRef = useRef(false);
   const lastY = useRef(0);
@@ -60,8 +64,8 @@ export function useReaderChrome(navigation: { setOptions: (o: object) => void })
   // Show/hide the tab bar and open a settle window as a side effect of the mode
   // change — never during render, which would update the navigator mid-render.
   useEffect(() => {
-    navigation.setOptions({ tabBarStyle: compact ? { display: 'none' } : tabBarStyle });
-  }, [compact, navigation, tabBarStyle]);
+    navigation.setOptions({ tabBarStyle: compact ? { display: 'none' } : undefined });
+  }, [compact, navigation]);
 
   useEffect(() => {
     settling.current = true;
@@ -117,13 +121,14 @@ export function useReaderChrome(navigation: { setOptions: (o: object) => void })
       () => () => {
         compactRef.current = false;
         setCompact(false);
-        navigation.setOptions({ tabBarStyle });
+        navigation.setOptions({ tabBarStyle: undefined });
       },
-      [navigation, tabBarStyle],
+      [navigation],
     ),
   );
 
-  return { compact, onScroll };
+  const floating = compact ? MINI_BAR_HEIGHT : inStack ? 0 : TAB_BAR_HEIGHT;
+  return { compact, onScroll, bottom: insets.bottom + (floating && TAB_BAR_GAP + floating) };
 }
 
 // What is open, as a button that changes it, plus the reader's tools.
@@ -366,20 +371,27 @@ export function ReaderSearchSheet({
   );
 }
 
-// The slim bar that stands in for the chrome while compact, naming what's read.
+// The small capsule that stands in for the tab bar while compact, naming what is
+// read.
 export function ReaderMiniBar({ title }: { title: string }) {
   const insets = useSafeAreaInsets();
   const c = useAppTheme();
   return (
     <View
-      bg={c.bg}
-      borderTopWidth={1}
-      borderTopColor={c.border}
-      pt="$3"
-      pb={insets.bottom + 10}
-      items="center"
+      position="absolute"
+      b={insets.bottom + TAB_BAR_GAP}
+      self="center"
+      maxW="80%"
+      height={MINI_BAR_HEIGHT}
+      px={18}
+      justify="center"
+      rounded={MINI_BAR_HEIGHT / 2}
+      bg={c.bgElevated}
+      borderWidth={1}
+      borderColor={c.border}
+      pointerEvents="none"
     >
-      <Text color={c.text} fontSize={15} fontWeight="700">
+      <Text color={c.text} fontSize={14} fontWeight="700" numberOfLines={1}>
         {title}
       </Text>
     </View>

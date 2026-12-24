@@ -12,6 +12,7 @@ import { Stepper, Text } from '@/components/ui';
 import { todayLocalISO } from '@/lib/dates';
 import { verseLines } from '@/lib/verseText';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
@@ -34,6 +35,7 @@ function shiftDate(iso: string, days: number): string {
 
 export function DailyReadingsScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -109,7 +111,7 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
       )}
 
       {data && !loading && (
-        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 32, gap: 24 }}>
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: space, gap: 24 }}>
           {data.readings.map((reading, i) => (
             <YStack key={`${reading.type}-${i}`} gap={10}>
               {i > 0 && <Separator borderColor={c.border} mb={14} />}

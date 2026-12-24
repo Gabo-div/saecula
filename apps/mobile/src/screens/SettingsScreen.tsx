@@ -11,6 +11,7 @@ import { AccentSwatches, Card, Check, ListRow, SectionLabel, Segmented, Text } f
 import { SUPPORTED_LANGUAGES } from '@/i18n';
 import { ensureNotificationPermission, syncScheduledNotifications } from '@/lib/notifications';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
+import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useNotificationsStore } from '@/store/notificationsStore';
 import type { NotificationType } from '@/store/notificationsStore';
@@ -32,6 +33,7 @@ type Props = NativeStackScreenProps<ProfileStackParamList, 'Settings'>;
 
 export function SettingsScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
+  const space = useTabBarSpace();
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
@@ -84,7 +86,7 @@ export function SettingsScreen({ navigation }: Props) {
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
       <ScreenHeader title={t('settings.title')} onBack={() => navigation.goBack()} backTestID="settings-back" />
 
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 24, gap: 24 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: space, gap: 24 }}>
         <YStack gap={10}>
           <SectionLabel>{t('settings.theme')}</SectionLabel>
           <Segmented<ThemeMode>

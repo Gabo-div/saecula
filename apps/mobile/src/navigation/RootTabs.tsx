@@ -1,12 +1,8 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { getFocusedRouteNameFromRoute, type NavigatorScreenParams } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import type { ComponentProps } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Text } from 'react-native';
 
-import { useTabBarStyle } from '@/navigation/tabBarStyle';
+import { TabBar } from '@/navigation/TabBar';
 import { BibleScreen } from '@/screens/BibleScreen';
 import { CalendarHubScreen } from '@/screens/CalendarHubScreen';
 import { CatechismScreen } from '@/screens/CatechismScreen';
@@ -31,7 +27,6 @@ import { ShareScreen } from '@/screens/ShareScreen';
 import { SelectionSheet } from '@/components/SelectionSheet';
 import { StreakCelebration } from '@/components/StreakCelebration';
 import { useAppTheme } from '@/store/themeStore';
-import { FONT } from '@/theme/colors';
 
 export type RootTabParamList = {
   Home: undefined;
@@ -90,23 +85,6 @@ export type ProfileStackParamList = {
   Settings: undefined;
   ApiKeys: undefined;
 };
-
-type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
-
-const TAB_ICONS: Record<keyof RootTabParamList, IconName> = {
-  Home: 'home-variant-outline',
-  Bible: 'book-cross',
-  Catechism: 'book-open-outline',
-  Explore: 'compass-outline',
-  Calendar: 'calendar-blank-outline',
-  Prayers: 'hands-pray',
-  Ask: 'star-four-points-outline',
-  Profile: 'account-circle-outline',
-  Streak: 'fire',
-  Share: 'share-variant-outline',
-};
-
-const HIDDEN_TABS: (keyof RootTabParamList)[] = ['Prayers', 'Ask', 'Profile', 'Streak'];
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 const CalendarStack = createNativeStackNavigator<CalendarStackParamList>();
@@ -185,111 +163,32 @@ function ProfileStackNavigator() {
 }
 
 export function RootTabs() {
-  const { t } = useTranslation();
-  const c = useAppTheme();
-
-  const tabBarStyle = useTabBarStyle();
-  const tabBarLabelStyle = { alignSelf: 'stretch', textAlign: 'center', fontFamily: FONT.bold, fontSize: 11 } as const;
-
   return (
     <>
       <Tab.Navigator
         backBehavior="history"
-        screenOptions={({ route }) => ({
-          headerShown: false,
-          tabBarActiveTintColor: c.accent,
-          tabBarInactiveTintColor: c.muted,
-          tabBarStyle,
-          tabBarLabelStyle,
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name={TAB_ICONS[route.name]} size={size} color={color} />
-          ),
-        })}
+        screenOptions={{ headerShown: false }}
+        tabBar={(props) => <TabBar {...props} />}
       >
-        <Tab.Screen
-          name="Home"
-          component={HomeScreen}
-          options={({ navigation }) => {
-            // Prayers, chat, profile and streak have no tab: they open from
-            // Home, so Home stays lit while one of them is up.
-            // The bar takes its inactive colour from the focused tab alone, so
-            // the icon and label carry their own.
-            const { routes, index } = navigation.getState();
-            const inside = HIDDEN_TABS.includes(routes[index].name);
-            return {
-              tabBarButtonTestID: 'tab-home',
-              tabBarIcon: ({ color, size }) => (
-                <MaterialCommunityIcons name={TAB_ICONS.Home} size={size} color={inside ? c.accent : color} />
-              ),
-              tabBarLabel: ({ color }) => (
-                <Text numberOfLines={1} style={[tabBarLabelStyle, { color: inside ? c.accent : color }]}>
-                  {t('tabs.home')}
-                </Text>
-              ),
-            };
-          }}
-        />
-        <Tab.Screen
-          name="Bible"
-          component={BibleScreen}
-          options={{ tabBarLabel: t('tabs.bible'), tabBarButtonTestID: 'tab-bible' }}
-        />
-        <Tab.Screen
-          name="Catechism"
-          component={CatechismScreen}
-          options={{ tabBarLabel: t('tabs.catechism'), tabBarButtonTestID: 'tab-catechism' }}
-        />
-        <Tab.Screen
-          name="Explore"
-          component={ExploreStackNavigator}
-          options={{ tabBarLabel: t('tabs.explore'), tabBarButtonTestID: 'tab-explore' }}
-        />
-        <Tab.Screen
-          name="Calendar"
-          component={CalendarStackNavigator}
-          options={{ tabBarLabel: t('tabs.calendar'), tabBarButtonTestID: 'tab-calendar' }}
-        />
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Bible" component={BibleScreen} />
+        <Tab.Screen name="Catechism" component={CatechismScreen} />
+        <Tab.Screen name="Explore" component={ExploreStackNavigator} />
+        <Tab.Screen name="Calendar" component={CalendarStackNavigator} />
         <Tab.Screen
           name="Prayers"
           component={PrayersStackNavigator}
           options={({ route }) => {
             // The guided prayer takes over the full screen — no tab bar.
-            const focused = getFocusedRouteNameFromRoute(route) ?? 'PrayersHome';
-            return {
-              tabBarButton: () => null,
-              tabBarItemStyle: { display: 'none' },
-              tabBarStyle:
-                focused === 'GuidedPrayer'
-                  ? { display: 'none' }
-                  : tabBarStyle,
-            };
+            const guided = getFocusedRouteNameFromRoute(route) === 'GuidedPrayer';
+            return { tabBarStyle: guided ? { display: 'none' } : undefined };
           }}
         />
-        <Tab.Screen
-          name="Ask"
-          component={AskStackNavigator}
-          options={{
-            tabBarButton: () => null,
-            tabBarItemStyle: { display: 'none' },
-            // Full-screen chat: no bottom tab bar while the Ask stack is focused.
-            tabBarStyle: { display: 'none' },
-          }}
-        />
-        <Tab.Screen
-          name="Profile"
-          component={ProfileStackNavigator}
-          options={{ tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }}
-        />
-        <Tab.Screen
-          name="Streak"
-          component={StreakScreen}
-          options={{ tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }}
-        />
-        <Tab.Screen
-          name="Share"
-          component={ShareScreen}
-          options={{ tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }}
-        />
+        {/* Full-screen chat: no tab bar while the Ask stack is focused. */}
+        <Tab.Screen name="Ask" component={AskStackNavigator} options={{ tabBarStyle: { display: 'none' } }} />
+        <Tab.Screen name="Profile" component={ProfileStackNavigator} />
+        <Tab.Screen name="Streak" component={StreakScreen} />
+        <Tab.Screen name="Share" component={ShareScreen} />
       </Tab.Navigator>
       <StreakCelebration />
       <SelectionSheet />

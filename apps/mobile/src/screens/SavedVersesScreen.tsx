@@ -1,11 +1,11 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Phoenix } from '@/components/Phoenix';
 import { Card, Chip, IconButton, Text, type IconName } from '@/components/ui';
@@ -165,7 +165,7 @@ function SavedCard({
         ))}
         {note && (
           <XStack gap={8} items="center">
-            <MaterialCommunityIcons name="note-text-outline" size={16} color={c.muted} />
+            <Icon name="note-text-outline" size={16} color={c.muted} />
             <Text color={c.muted} fontSize={15} flex={1} numberOfLines={3}>
               {note}
             </Text>

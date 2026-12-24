@@ -1,4 +1,3 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
@@ -6,8 +5,9 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, LayoutAnimation, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { searchCatechism } from '@/api/client';
 import {
   Passage,
@@ -328,7 +328,7 @@ const Paragraph = memo(function Paragraph({
                 <Image source={{ uri: s.image_url }} style={{ width: 32, height: 32, borderRadius: 16 }} />
               ) : (
                 <View width={32} height={32} rounded={16} bg={c.raised} items="center" justify="center">
-                  <MaterialCommunityIcons name="account" size={18} color={c.accent} />
+                  <Icon name="account" size={18} color={c.accent} />
                 </View>
               )}
               <Text color={c.text} fontSize={15} fontWeight="600">
@@ -508,7 +508,7 @@ export function CatechismScreen({ navigation }: Props) {
 
       {error && items.length === 0 ? (
         <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
-          <MaterialCommunityIcons name="book-alert-outline" size={40} color={c.muted} />
+          <Icon name="book-alert-outline" size={40} color={c.muted} />
           <Text color={c.muted} fontSize={16} text="center">
             {error}
           </Text>

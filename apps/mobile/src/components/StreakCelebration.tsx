@@ -1,8 +1,8 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XStack, YStack } from 'tamagui';
 
+import { XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { fetchStreakHistory } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
 import { Phoenix } from '@/components/Phoenix';
@@ -48,7 +48,7 @@ export function StreakCelebration() {
           </Text>
         </YStack>
         <XStack items="center" justify="center" gap={8}>
-          <MaterialCommunityIcons name="fire" size={34} color={EMBER} />
+          <Icon name="fire" size={34} color={EMBER} />
           <Text color={c.text} fontSize={48} lineHeight={54} fontWeight="800">
             {count ?? 0}
           </Text>

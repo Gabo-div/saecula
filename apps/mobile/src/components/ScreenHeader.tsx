@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { XStack } from 'tamagui';
 
+import { XStack } from '@/components/box';
 import { Landing } from '@/components/Landing';
 import { BIRD_IN_PORTRAIT, PhoenixAvatar } from '@/components/Phoenix';
 import { IconButton, Text } from '@/components/ui';

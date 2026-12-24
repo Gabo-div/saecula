@@ -4,8 +4,8 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, FlatList } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
 import { deleteConversation, listConversations } from '@/api/chat';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Phoenix } from '@/components/Phoenix';

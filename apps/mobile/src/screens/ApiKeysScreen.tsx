@@ -5,8 +5,8 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, YStack } from 'tamagui';
 
+import { Spinner, View, YStack } from '@/components/box';
 import { createApiKey, fetchApiKeys, revokeApiKey } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Card, Field, IconButton, PillButton, Text } from '@/components/ui';

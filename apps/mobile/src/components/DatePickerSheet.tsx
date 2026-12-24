@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
 import { Sheet } from '@/components/Sheet';
 import { PillButton, Stepper, Text } from '@/components/ui';
 import { monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';

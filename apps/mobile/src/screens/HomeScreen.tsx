@@ -1,10 +1,10 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView, useWindowDimensions } from 'react-native';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { DayScreen } from '@/components/DayScreen';
 import { StreakSheet } from '@/components/StreakSheet';
 import { Phoenix } from '@/components/Phoenix';
@@ -49,7 +49,7 @@ function QuickAction({
       onPress={onPress}
       pressStyle={{ opacity: 0.7 }}
     >
-      <MaterialCommunityIcons name={icon} size={26} color={c.accent} />
+      <Icon name={icon} size={26} color={c.accent} />
       <Text color={c.text} fontSize={13} fontWeight="700" numberOfLines={1}>
         {label}
       </Text>
@@ -79,7 +79,7 @@ function DailyCard({
   return (
     <YStack width={width} gap={9} items="flex-start" onPress={onPress}>
       <XStack height={28} pl={10} pr={12} rounded={14} items="center" gap={6} bg={light ? c.raised : c.glass}>
-        <MaterialCommunityIcons name={icon} size={15} color={c.accent} />
+        <Icon name={icon} size={15} color={c.accent} />
         <Text color={c.text} fontSize={13} fontWeight="700">
           {label}
         </Text>
@@ -205,7 +205,7 @@ export function HomeScreen({ navigation }: Props) {
               onPress={() => setStreakOpen(true)}
               pressStyle={{ opacity: 0.7 }}
             >
-              <MaterialCommunityIcons name="fire" size={20} color={EMBER} />
+              <Icon name="fire" size={20} color={EMBER} />
               <Text color={c.onGlass} fontSize={16} fontWeight="700">
                 {streakCurrent}
               </Text>
@@ -308,7 +308,7 @@ export function HomeScreen({ navigation }: Props) {
               width={136}
               height={136}
               rounded={68}
-              bg={'rgba(255,255,255,0.65)' as never}
+              bg="rgba(255,255,255,0.65)"
             />
             <View position="absolute" r={4} b={-10}>
               <Phoenix size={108} />

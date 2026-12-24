@@ -2,8 +2,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'react-native';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
 import { fetchSaints } from '@/api/client';
 import { DayScreen } from '@/components/DayScreen';
 import { Card, Chevron, Text } from '@/components/ui';

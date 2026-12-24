@@ -4,12 +4,13 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, type ReactElement, type ReactNode } from 'react';
 import { Image, ScrollView, StyleSheet, useWindowDimensions, type RefreshControlProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View } from 'tamagui';
 
+import { View } from '@/components/box';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Text } from '@/components/ui';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { dayImage, useDayStore } from '@/store/dayStore';
+import { useOpeningStore } from '@/store/openingStore';
 import { useAppTheme } from '@/store/themeStore';
 
 // Bundled picture, shown when neither the day's curated art nor the fetched
@@ -53,6 +54,9 @@ function DayPicture({ height, attribution }: { height: number; attribution?: str
         source={url && !failed ? { uri: url } : DEFAULT_PICTURE}
         style={StyleSheet.absoluteFill}
         resizeMode="cover"
+        // Decoded no bigger than the screen, and with its usual fade (-1) except under the opening.
+        resizeMethod="resize"
+        fadeDuration={useOpeningStore.getState().done ? -1 : 0}
         onError={() => setFailed(true)}
       />
       <HeaderShade />

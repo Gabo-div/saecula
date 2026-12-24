@@ -1,4 +1,3 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useIsFocused } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
@@ -6,8 +5,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, YStack } from 'tamagui';
 
+import { Spinner, View, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { fetchSaint } from '@/api/client';
 import { HeaderShade } from '@/components/DayScreen';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -127,7 +127,7 @@ export function SaintDetailScreen({ navigation, route }: Props) {
               />
             ) : (
               <View style={StyleSheet.absoluteFill} bg={c.raised} items="center" justify="center">
-                <MaterialCommunityIcons name="account" size={96} color={c.muted} />
+                <Icon name="account" size={96} color={c.muted} />
               </View>
             )}
             <HeaderShade />

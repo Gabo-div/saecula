@@ -1,4 +1,3 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useFocusEffect } from '@react-navigation/native';
 import { File, Paths } from 'expo-file-system';
 import * as Haptics from 'expo-haptics';
@@ -7,11 +6,12 @@ import * as Sharing from 'expo-sharing';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, BackHandler, Image as RNImage, PixelRatio, Platform, ScrollView, Share, Text as RNText, useWindowDimensions, View as RNView } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { runOnJS } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { DEFAULT_PICTURE } from '@/components/DayScreen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { AccentSwatches, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
@@ -121,7 +121,7 @@ export function ShareScreen() {
   const card = { ratio, items, label, c: cardTheme, imageUrl, attribution, bgOn, overlay };
 
   return (
-    <View flex={1} bg={c.bg} pt={insets.top + 8}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top + 8 }}>
       <ScreenHeader title={t('bookmarks.share')} onBack={goBack} />
 
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: space, gap: 20 }}>
@@ -204,7 +204,7 @@ export function ShareScreen() {
           />
           {bgOn && (
             <XStack items="center" gap={12} px={4}>
-              <MaterialCommunityIcons name="opacity" size={20} color={c.muted} />
+              <Icon name="opacity" size={20} color={c.muted} />
               <View flex={1}>
                 <Slider value={overlay} onChange={setOverlay} c={c} />
               </View>
@@ -217,7 +217,7 @@ export function ShareScreen() {
           <PillButton soft icon="text-box-outline" label={t('bookmarks.shareText')} onPress={shareTextOut} />
         </YStack>
       </ScrollView>
-    </View>
+    </GestureHandlerRootView>
   );
 }
 

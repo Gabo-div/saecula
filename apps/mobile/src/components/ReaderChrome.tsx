@@ -1,8 +1,9 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useFocusEffect } from '@react-navigation/native';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Animated,
+  Easing,
   FlatList,
   LayoutAnimation,
   Pressable,
@@ -13,11 +14,10 @@ import {
   type NativeSyntheticEvent,
   type TextInput,
 } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { scheduleOnRN } from 'react-native-worklets';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
 import { splitMatches } from '@/lib/matches';
@@ -148,7 +148,7 @@ export function ReaderBar({
         <Text color={c.text} fontSize={16} fontWeight="700" flex={1} numberOfLines={1}>
           {title}
         </Text>
-        <MaterialCommunityIcons name="chevron-down" size={20} color={c.muted} />
+        <Icon name="chevron-down" size={20} color={c.muted} />
       </XStack>
       <IconButton icon="book-open-outline" onPress={onPick} />
       <IconButton icon="magnify" testID={searchTestID} onPress={onSearch} />
@@ -241,8 +241,7 @@ export function ReaderList<T>({
   const [first, setFirst] = useState(Math.max(0, Math.min(start - ABOVE, data.length - BELOW)));
   const [open, setOpen] = useState(!partWay);
   const placed = useRef(!partWay);
-  const opacity = useSharedValue(partWay ? 0 : 1);
-  const fade = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  const opacity = useRef(new Animated.Value(partWay ? 0 : 1)).current;
 
   const addAbove = (info: { distanceFromStart: number }) => {
     if (first > 0) setFirst(Math.max(0, first - PAGE));
@@ -261,13 +260,13 @@ export function ReaderList<T>({
     placed.current = true;
     list.current?.scrollToIndex({ index: start - first, animated: false, viewOffset: PEEK });
     if (!placed.current) return;
-    opacity.value = withTiming(1, { duration: 220 }, (finished) => {
-      if (finished) scheduleOnRN(finishOpening);
-    });
+    Animated.timing(opacity, { toValue: 1, duration: 220, easing: Easing.inOut(Easing.quad), useNativeDriver: true }).start(
+      ({ finished }) => finished && finishOpening(),
+    );
   };
 
   return (
-    <Animated.View style={[{ flex: 1 }, fade]}>
+    <Animated.View style={{ flex: 1, opacity }}>
       <FlatList
         ref={list}
         data={first > 0 ? data.slice(first) : data}

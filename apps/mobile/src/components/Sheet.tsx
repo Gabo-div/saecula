@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
 import { IconButton, Text } from '@/components/ui';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import { useAppTheme } from '@/store/themeStore';

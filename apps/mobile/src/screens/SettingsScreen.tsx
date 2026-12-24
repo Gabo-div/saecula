@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, Switch } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
 import { fetchTranslations } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { AccentSwatches, Card, Check, ListRow, SectionLabel, Segmented, Text } from '@/components/ui';

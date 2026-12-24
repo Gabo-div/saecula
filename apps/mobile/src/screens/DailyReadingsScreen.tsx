@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Separator, Spinner, View, YStack } from 'tamagui';
 
+import { Spinner, View, YStack } from '@/components/box';
 import { fetchDailyReadings } from '@/api/client';
 import { DatePickerSheet } from '@/components/DatePickerSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -114,7 +114,7 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: space, gap: 24 }}>
           {data.readings.map((reading, i) => (
             <YStack key={`${reading.type}-${i}`} gap={10}>
-              {i > 0 && <Separator borderColor={c.border} mb={14} />}
+              {i > 0 && <View borderBottomWidth={1} borderColor={c.border} mb={14} />}
               <YStack gap={3}>
                 <Text color={c.accent} fontSize={14} fontWeight="600">
                   {reading.alternative

@@ -1,29 +1,40 @@
-import { Image } from 'expo-image';
-import { View } from 'tamagui';
+import { Image, type ImageStyle, type StyleProp } from 'react-native';
 
+import { View } from '@/components/box';
 import { Text } from '@/components/ui';
 import { useAppTheme } from '@/store/themeStore';
 
-/* eslint-disable @typescript-eslint/no-require-imports -- no *.svg module typings in this project */
+// Drawn from assets/phoenix/*.svg by scripts/phoenix.py.
+/* eslint-disable @typescript-eslint/no-require-imports -- no *.webp module typings in this project */
 const POSES = {
-  rest: require('../../assets/phoenix/rest.svg'),
-  hello: require('../../assets/phoenix/hello.svg'),
-  read: require('../../assets/phoenix/read.svg'),
-  pray: require('../../assets/phoenix/pray.svg'),
-  talk: require('../../assets/phoenix/talk.svg'),
-  rise: require('../../assets/phoenix/rise.svg'),
-  party: require('../../assets/phoenix/party.svg'),
+  rest: require('../../assets/phoenix/pictures/rest.webp'),
+  hello: require('../../assets/phoenix/pictures/hello.webp'),
+  read: require('../../assets/phoenix/pictures/read.webp'),
+  pray: require('../../assets/phoenix/pictures/pray.webp'),
+  talk: require('../../assets/phoenix/pictures/talk.webp'),
+  rise: require('../../assets/phoenix/pictures/rise.webp'),
+  party: require('../../assets/phoenix/pictures/party.webp'),
 };
-const HEAD = require('../../assets/phoenix/head.svg');
-const FLAME = require('../../assets/phoenix/day.svg');
+const SMALL: Partial<typeof POSES> = {
+  rest: require('../../assets/phoenix/pictures/rest-small.webp'),
+  hello: require('../../assets/phoenix/pictures/hello-small.webp'),
+};
+const HEAD = require('../../assets/phoenix/pictures/head.webp');
+const SMALL_HEAD = require('../../assets/phoenix/pictures/head-small.webp');
+const FLAME = require('../../assets/phoenix/pictures/day.webp');
 /* eslint-enable @typescript-eslint/no-require-imports */
+
+export function Picture({ source, style }: { source: number; style: StyleProp<ImageStyle> }) {
+  return <Image source={source} style={style} fadeDuration={0} />;
+}
 
 export type PhoenixPose = keyof typeof POSES;
 
 // Ignis, the phoenix whose body is the S of Saecula: for the early Church, the bird of
 // the Resurrection.
 export function Phoenix({ pose = 'rest', size }: { pose?: PhoenixPose; size: number }) {
-  return <Image source={POSES[pose]} style={{ width: size, height: size }} contentFit="contain" />;
+  const source = (size <= 128 && SMALL[pose]) || POSES[pose];
+  return <Picture source={source} style={{ width: size, height: size }} />;
 }
 
 // Where the whole bird would be, for his head to look out of a 44 point portrait:
@@ -39,17 +50,17 @@ export function PhoenixAvatar({ size = 44 }: { size?: number }) {
       height={size}
       rounded={size / 2}
       overflow="hidden"
-      bg={'#fdeed0' as never}
+      bg="#fdeed0"
       borderWidth={Math.max(2, Math.round(size / 32))}
       borderColor={c.fill}
     >
-      <Image source={HEAD} style={{ width: '100%', height: '100%' }} contentFit="cover" />
+      <Picture source={size <= 44 ? SMALL_HEAD : HEAD} style={{ width: '100%', height: '100%' }} />
     </View>
   );
 }
 
 export function Flame({ size }: { size: number }) {
-  return <Image source={FLAME} style={{ width: size, height: size }} contentFit="contain" />;
+  return <Picture source={FLAME} style={{ width: size, height: size }} />;
 }
 
 // A completed day is a flame; the other days are plain discs.
@@ -88,7 +99,7 @@ export function StreakDay({
       <View position="absolute">
         <Flame size={size} />
       </View>
-      <Text color={'#17181c' as never} fontSize={14} lineHeight={18} fontWeight="800">
+      <Text color="#17181c" fontSize={14} lineHeight={18} fontWeight="800">
         {day}
       </Text>
     </View>

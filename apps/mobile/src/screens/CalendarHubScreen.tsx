@@ -1,10 +1,10 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { DayScreen } from '@/components/DayScreen';
 import { Chevron, Text, type IconName } from '@/components/ui';
 import { useToday } from '@/lib/useToday';
@@ -48,7 +48,7 @@ function SectionCard({
       pressStyle={{ opacity: 0.75 }}
     >
       <View width={46} height={46} rounded={23} bg={c.raised} items="center" justify="center">
-        <MaterialCommunityIcons name={icon} size={24} color={c.accent} />
+        <Icon name={icon} size={24} color={c.accent} />
       </View>
       <YStack flex={1} gap={2}>
         <Text color={c.text} fontSize={18} fontWeight="700">

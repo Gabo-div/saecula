@@ -1,22 +1,10 @@
-import '@tamagui/sheet/setup-gesture-handler';
-
-import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
-import { Figtree_500Medium_Italic } from '@expo-google-fonts/figtree/500Medium_Italic';
-import { Figtree_600SemiBold } from '@expo-google-fonts/figtree/600SemiBold';
-import { Figtree_700Bold } from '@expo-google-fonts/figtree/700Bold';
-import { Figtree_800ExtraBold } from '@expo-google-fonts/figtree/800ExtraBold';
-import { SourceSerif4_400Regular } from '@expo-google-fonts/source-serif-4/400Regular';
-import { SourceSerif4_400Regular_Italic } from '@expo-google-fonts/source-serif-4/400Regular_Italic';
-import { SourceSerif4_600SemiBold } from '@expo-google-fonts/source-serif-4/600SemiBold';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { AppState } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { AppState, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { TamaguiProvider } from 'tamagui';
 
 import { Opening } from '@/components/opening/Opening';
 import i18n from '@/i18n';
@@ -31,7 +19,7 @@ import { useLanguageStore } from '@/store/languageStore';
 import { useOnboardingStore } from '@/store/onboardingStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
-import { tamaguiConfig } from './tamagui.config';
+import { FONT_FILES } from '@/theme/fonts';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -53,16 +41,7 @@ function Welcome() {
 }
 
 export default function App() {
-  const [fontsLoaded, fontsError] = useFonts({
-    Figtree_500Medium,
-    Figtree_500Medium_Italic,
-    Figtree_600SemiBold,
-    Figtree_700Bold,
-    Figtree_800ExtraBold,
-    SourceSerif4_400Regular,
-    SourceSerif4_400Regular_Italic,
-    SourceSerif4_600SemiBold,
-  });
+  const [fontsLoaded, fontsError] = useFonts(FONT_FILES);
 
   // Theme (mode + accent) comes from the persisted theme store; every
   // color below follows it live.
@@ -120,19 +99,17 @@ export default function App() {
   const signedIn = token && isAuthenticated();
 
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.bg }}>
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
       <SafeAreaProvider>
-        <TamaguiProvider config={tamaguiConfig} defaultTheme={isDark ? 'dark' : 'light'}>
-          <StatusBar style={isDark ? 'light' : 'dark'} />
-          {ready && signedIn && (
-            <NavigationContainer theme={navigationTheme} ref={navigationRef}>
-              <RootTabs />
-            </NavigationContainer>
-          )}
-          {ready && !signedIn && <Welcome />}
-          <Opening />
-        </TamaguiProvider>
+        <StatusBar style={isDark ? 'light' : 'dark'} />
+        {ready && signedIn && (
+          <NavigationContainer theme={navigationTheme} ref={navigationRef}>
+            <RootTabs />
+          </NavigationContainer>
+        )}
+        {ready && !signedIn && <Welcome />}
+        <Opening />
       </SafeAreaProvider>
-    </GestureHandlerRootView>
+    </View>
   );
 }

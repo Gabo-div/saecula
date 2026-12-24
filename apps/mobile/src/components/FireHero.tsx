@@ -1,15 +1,14 @@
-import { Image } from 'expo-image';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
+import { Animated, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View } from 'tamagui';
 
+import { View } from '@/components/box';
 import { Landing } from '@/components/Landing';
+import { Picture } from '@/components/Phoenix';
 
-/* eslint-disable @typescript-eslint/no-require-imports -- no *.svg module typings in this project */
-const FIRE = require('../../assets/phoenix/fire.svg');
-const EMBERS = require('../../assets/phoenix/embers.svg');
+/* eslint-disable @typescript-eslint/no-require-imports -- no *.webp module typings in this project */
+const FIRE = require('../../assets/phoenix/pictures/fire.webp');
+const EMBERS = require('../../assets/phoenix/pictures/embers.webp');
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 // Height over width of each drawing.
@@ -25,33 +24,31 @@ export function FireHero({
   heat,
   children,
 }: {
-  heat?: SharedValue<number>;
+  heat?: Animated.AnimatedInterpolation<number>;
   children: (size: number) => ReactNode;
 }) {
   const insets = useSafeAreaInsets();
   const [{ width, height }, setBox] = useState({ width: 0, height: 0 });
   const size = Math.max(0, Math.min(width * 0.74, height - PANEL_RADIUS - insets.top - 24));
 
-  const fire = useAnimatedStyle(() => ({
-    transform: [{ translateY: (1 - (heat?.value ?? 1)) * width * FIRE_RATIO * 0.5 }],
-  }));
-  const embers = useAnimatedStyle(() => ({
-    transform: [{ translateY: (1 - (heat?.value ?? 1)) * width * EMBERS_RATIO }],
-  }));
+  // Without heat it sinks this far.
+  const sink = (depth: number) => ({
+    transform: [{ translateY: heat?.interpolate({ inputRange: [0, 1], outputRange: [depth, 0] }) ?? 0 }],
+  });
 
   return (
-    <View flex={1} bg={'#0e0f12' as never} overflow="hidden" onLayout={(e) => setBox(e.nativeEvent.layout)}>
-      <Animated.View style={[styles.bottom, { height: width * FIRE_RATIO }, fire]}>
-        <Image source={FIRE} style={StyleSheet.absoluteFill} />
+    <View flex={1} bg="#0e0f12" overflow="hidden" onLayout={(e) => setBox(e.nativeEvent.layout)}>
+      <Animated.View style={[styles.bottom, { height: width * FIRE_RATIO }, sink(width * FIRE_RATIO * 0.5)]}>
+        <Picture source={FIRE} style={styles.whole} />
       </Animated.View>
       <View position="absolute" t={0} b={PANEL_RADIUS} l={0} r={0} items="center" justify="flex-end" overflow="hidden">
         <Landing size={size} bird={{ x: 0, y: 0, size }}>
-          <View position="absolute" b={0} width={size} height={size} rounded={size / 2} bg={'#fdeed0' as never} />
+          <View position="absolute" b={0} width={size} height={size} rounded={size / 2} bg="#fdeed0" />
           {children(size)}
         </Landing>
       </View>
-      <Animated.View style={[styles.bottom, { height: width * EMBERS_RATIO }, embers]}>
-        <Image source={EMBERS} style={StyleSheet.absoluteFill} />
+      <Animated.View style={[styles.bottom, { height: width * EMBERS_RATIO }, sink(width * EMBERS_RATIO)]}>
+        <Picture source={EMBERS} style={styles.whole} />
       </Animated.View>
     </View>
   );
@@ -59,4 +56,5 @@ export function FireHero({
 
 const styles = StyleSheet.create({
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  whole: { width: '100%', height: '100%' },
 });

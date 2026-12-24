@@ -1,18 +1,15 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { CommonActions } from '@react-navigation/native';
-import type { ComponentProps } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
+import { Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Icon, type IconName } from '@/components/Icon';
 import { BottomFade } from '@/components/ui';
 import type { RootTabParamList } from '@/navigation/RootTabs';
 import { litTab, TAB_BAR_GAP, TAB_BAR_HEIGHT, TABS, useTabBarSpace, type TabName } from '@/navigation/tabs';
 import { useAppTheme } from '@/store/themeStore';
-
-type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
 const ICONS: Record<TabName, { idle: IconName; lit: IconName }> = {
   Home: { idle: 'home-variant-outline', lit: 'home-variant' },
@@ -24,7 +21,19 @@ const ICONS: Record<TabName, { idle: IconName; lit: IconName }> = {
 
 const SIDE = 16;
 const PAD = 5;
-const TIMING = { duration: 260, easing: Easing.out(Easing.cubic) };
+const TIMING = { duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true };
+
+// Glides to every new value.
+function useGlide(value: number) {
+  const glide = useRef(new Animated.Value(value)).current;
+  const last = useRef(value);
+  useEffect(() => {
+    if (last.current === value) return;
+    last.current = value;
+    Animated.timing(glide, { ...TIMING, toValue: value }).start();
+  }, [glide, value]);
+  return glide;
+}
 
 // A capsule floating over the screens; a mark slides to the tab that is open. A
 // screen sends it away with `tabBarStyle: { display: 'none' }`.
@@ -44,13 +53,11 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const itemWidth = (barWidth - (PAD + 1) * 2) / TABS.length;
   const index = lit ? TABS.indexOf(lit) : -1;
 
-  const barStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: withTiming(hidden ? space + 40 : 0, TIMING) }],
-  }));
-  const markStyle = useAnimatedStyle(() => ({
-    opacity: withTiming(index < 0 ? 0 : 1, TIMING),
-    transform: [{ translateX: withTiming(Math.max(index, 0) * itemWidth, TIMING) }],
-  }));
+  const barStyle = { transform: [{ translateY: useGlide(hidden ? space + 40 : 0) }] };
+  const markStyle = {
+    opacity: useGlide(index < 0 ? 0 : 1),
+    transform: [{ translateX: useGlide(Math.max(index, 0) * itemWidth) }],
+  };
 
   return (
     <Animated.View style={[styles.overlay, barStyle]} pointerEvents={hidden ? 'none' : 'box-none'}>
@@ -86,7 +93,7 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                 }
               }}
             >
-              <MaterialCommunityIcons
+              <Icon
                 name={ICONS[name][on ? 'lit' : 'idle']}
                 size={26}
                 color={on ? c.accent : c.muted}

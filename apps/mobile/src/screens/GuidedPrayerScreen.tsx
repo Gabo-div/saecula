@@ -1,11 +1,11 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Phoenix } from '@/components/Phoenix';
 import { Card, Chip, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
@@ -304,7 +304,7 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
           onPress={back}
           pressStyle={{ opacity: 0.7 }}
         >
-          <MaterialCommunityIcons name="chevron-left" size={28} color={c.text} />
+          <Icon name="chevron-left" size={28} color={c.text} />
         </View>
         <View
           testID="prayer-next"
@@ -318,7 +318,7 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
           onPress={advance}
           pressStyle={{ opacity: 0.85 }}
         >
-          <MaterialCommunityIcons name="chevron-right" size={32} color={c.onFill} />
+          <Icon name="chevron-right" size={32} color={c.onFill} />
         </View>
       </XStack>
     </View>

@@ -27,9 +27,7 @@ export const EMBER: ThemeColor = '#ec6324';
 
 export const ACCENT_KEYS = Object.keys(ACCENTS) as AccentKey[];
 
-// Tamagui color props are typed against theme tokens; raw hex/rgba values
-// need a loose type to pass through (same trick as `serif` below).
-export type ThemeColor = any;
+export type ThemeColor = string;
 
 export interface AppTheme {
   mode: ThemeMode;
@@ -117,12 +115,11 @@ export function buildTheme(mode: ThemeMode, accentKey: AccentKey): AppTheme {
   return theme;
 }
 
-// The font families of tamagui.config.ts. Scripture, prayers and the Catechism
-// are set in the serif; everything else is Figtree, the default of
-// components/ui's Text. Loosely typed because Tamagui only accepts its tokens.
-export const serif: any = '$serif';
+// Scripture, prayers and the Catechism are set in the serif; everything else is
+// Figtree, the default of components/ui's Text.
+export const serif = '$serif';
 
-// Tamagui picks the font file from the weight; React Native's own Text and
+// Our Text picks the font file from the weight; React Native's own Text and
 // TextInput need the file's name.
 export const FONT = {
   body: 'Figtree_500Medium',
@@ -132,6 +129,5 @@ export const FONT = {
 } as const;
 
 // System monospace, for API keys: a secret is verified character by character,
-// which a fixed-width face makes possible. Loosely typed for the same reason
-// as `serif` above.
-export const mono: any = Platform.select({ ios: 'Menlo', default: 'monospace' });
+// which a fixed-width face makes possible.
+export const mono = Platform.select({ ios: 'Menlo', default: 'monospace' });

@@ -1,11 +1,11 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Image, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { fetchSaints } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Chevron, Chip, IconButton, SearchBox, Text } from '@/components/ui';
@@ -116,7 +116,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
             />
           ) : (
             <View width={58} height={58} rounded={29} bg={c.raised} items="center" justify="center">
-              <MaterialCommunityIcons name="account" size={30} color={c.muted} />
+              <Icon name="account" size={30} color={c.muted} />
             </View>
           )}
           <YStack flex={1} gap={2}>
@@ -156,7 +156,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
           placeholder={t('saints.searchPlaceholder')}
           right={
             query.length > 0 && (
-              <MaterialCommunityIcons name="close-circle" size={20} color={c.muted} onPress={() => setQuery('')} />
+              <Icon name="close-circle" size={20} color={c.muted} onPress={() => setQuery('')} />
             )
           }
         />

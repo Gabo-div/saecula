@@ -1,4 +1,3 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Clipboard from 'expo-clipboard';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -6,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { ChatError, getConversation, streamChat, type ToolCall } from '@/api/chat';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
@@ -774,7 +774,7 @@ export function ChatScreen({ navigation, route }: Props) {
               onPress={send}
               pressStyle={{ opacity: 0.8 }}
             >
-              <MaterialCommunityIcons name="arrow-up" size={24} color={canSend ? c.onFill : c.muted} />
+              <Icon name="arrow-up" size={24} color={canSend ? c.onFill : c.muted} />
             </View>
           </XStack>
         )}

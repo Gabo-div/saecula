@@ -3,8 +3,8 @@ import * as Notifications from 'expo-notifications';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, YStack } from 'tamagui';
 
+import { View, YStack } from '@/components/box';
 import { unregisterDeviceToken } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { PhoenixAvatar } from '@/components/Phoenix';

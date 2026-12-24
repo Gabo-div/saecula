@@ -1,16 +1,14 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ComponentProps, ReactNode, Ref } from 'react';
 import { TextInput, type TextInputProps } from 'react-native';
-import { Spinner, styled, Text as TamaguiText, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, Text, View, XStack, YStack } from '@/components/box';
+import { Icon, type IconName } from '@/components/Icon';
 import { capitalize } from '@/lib/text';
 import { useAppTheme } from '@/store/themeStore';
 import { EMBER, FONT, type ThemeColor } from '@/theme/colors';
 
-export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
-
-export const Text = styled(TamaguiText, { fontFamily: '$body', fontWeight: '500' });
+export { Text, type IconName };
 
 export function IconButton({
   icon,
@@ -40,7 +38,7 @@ export function IconButton({
       onPress={onPress}
       pressStyle={{ opacity: 0.7 }}
     >
-      <MaterialCommunityIcons name={icon} size={22} color={color ?? (tone === 'glass' ? c.onGlass : c.text)} />
+      <Icon name={icon} size={22} color={color ?? (tone === 'glass' ? c.onGlass : c.text)} />
     </View>
   );
 }
@@ -80,7 +78,7 @@ export function PillButton({
       {busy ? (
         <Spinner color={ink} />
       ) : icon ? (
-        <MaterialCommunityIcons name={icon} size={20} color={ink} />
+        <Icon name={icon} size={20} color={ink} />
       ) : null}
       <Text color={ink} fontSize={17} fontWeight="700" text="center">
         {label}
@@ -137,7 +135,7 @@ export function Chip({
       onPress={onPress}
       pressStyle={{ opacity: 0.7 }}
     >
-      {icon && <MaterialCommunityIcons name={icon} size={17} color={ink} />}
+      {icon && <Icon name={icon} size={17} color={ink} />}
       <Text color={ink} fontSize={15} fontWeight="600">
         {label}
       </Text>
@@ -250,7 +248,7 @@ export function ListRow({
       onPress={onPress}
       pressStyle={onPress ? { opacity: 0.7 } : undefined}
     >
-      {left ?? (icon && <MaterialCommunityIcons name={icon} size={22} color={danger ? c.error : c.accent} />)}
+      {left ?? (icon && <Icon name={icon} size={22} color={danger ? c.error : c.accent} />)}
       <YStack flex={1} gap={2}>
         <Text color={ink} fontSize={17} fontWeight={active ? '700' : '600'}>
           {title}
@@ -268,12 +266,12 @@ export function ListRow({
 
 export function Chevron({ down = false }: { down?: boolean }) {
   const c = useAppTheme();
-  return <MaterialCommunityIcons name={down ? 'chevron-down' : 'chevron-right'} size={22} color={c.muted} />;
+  return <Icon name={down ? 'chevron-down' : 'chevron-right'} size={22} color={c.muted} />;
 }
 
 export function Check() {
   const c = useAppTheme();
-  return <MaterialCommunityIcons name="check" size={20} color={c.accent} />;
+  return <Icon name="check" size={20} color={c.accent} />;
 }
 
 export function Field({ label, style, ...input }: { label: string } & TextInputProps) {
@@ -312,7 +310,7 @@ export function SearchBox({ right, ...input }: { right?: ReactNode; ref?: Ref<Te
   const c = useAppTheme();
   return (
     <XStack items="center" gap={10} height={48} px={16} rounded={24} bg={c.bgElevated}>
-      <MaterialCommunityIcons name="magnify" size={22} color={c.muted} />
+      <Icon name="magnify" size={22} color={c.muted} />
       <TextInput
         placeholderTextColor={c.muted}
         selectionColor={c.accent}
@@ -366,7 +364,7 @@ export function Stepper({
         >
           {capitalize(label)}
         </Text>
-        {onLabel && <MaterialCommunityIcons name="calendar-month-outline" size={18} color={c.accent} />}
+        {onLabel && <Icon name="calendar-month-outline" size={18} color={c.accent} />}
       </XStack>
       <IconButton icon="chevron-right" testID={testID?.next} onPress={onNext} />
     </XStack>
@@ -404,8 +402,8 @@ export function AccentSwatches({
         >
           {key === 'gold' && <View position="absolute" t={0} b={0} l={0} width={22} bg={EMBER} />}
           {key === value && (
-            <View width={26} height={26} rounded={13} bg={'#ffffff' as never} items="center" justify="center">
-              <MaterialCommunityIcons name="check" size={18} color="#14162b" />
+            <View width={26} height={26} rounded={13} bg="#ffffff" items="center" justify="center">
+              <Icon name="check" size={18} color="#14162b" />
             </View>
           )}
         </View>

@@ -1,8 +1,7 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, BackHandler, Image, Modal, ScrollView, StyleSheet, TextInput, useWindowDimensions } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   interpolate,
   runOnJS,
@@ -11,8 +10,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { fetchRelated } from '@/api/client';
 import { Card, Chevron, IconButton, ListRow, PillButton, Text, TextLink, type IconName } from '@/components/ui';
 import { groupLabel } from '@/lib/verseRange';
@@ -213,151 +213,152 @@ export function SelectionSheet() {
         onTouchEnd={expanded ? () => snapTo(false) : undefined}
       />
 
-      <GestureDetector gesture={pan}>
-        <Animated.View
-          style={[
-            {
-              position: 'absolute',
-              overflow: 'hidden',
-              backgroundColor: c.sheet,
-              borderTopLeftRadius: 30,
-              borderTopRightRadius: 30,
-              borderWidth: 1,
-              borderColor: c.border,
-              paddingTop: 12,
-              paddingHorizontal: 14,
-              gap: 10,
-            },
-            panelStyle,
-          ]}
-        >
-          <XStack items="center" pl={6} gap={12}>
-            <Text color={c.text} fontSize={20} fontWeight="700" flex={1} numberOfLines={1}>
-              {label}
-            </Text>
-            <View px={6}>
-              <TextLink label={t('common.cancel')} onPress={onCancel} />
-            </View>
-          </XStack>
+      <Animated.View
+        style={[
+          {
+            position: 'absolute',
+            overflow: 'hidden',
+            backgroundColor: c.sheet,
+            borderTopLeftRadius: 30,
+            borderTopRightRadius: 30,
+            borderWidth: 1,
+            borderColor: c.border,
+          },
+          panelStyle,
+        ]}
+      >
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <GestureDetector gesture={pan}>
+            <View flex={1} pt={12} px={14} gap={10}>
+              <XStack items="center" pl={6} gap={12}>
+                <Text color={c.text} fontSize={20} fontWeight="700" flex={1} numberOfLines={1}>
+                  {label}
+                </Text>
+                <View px={6}>
+                  <TextLink label={t('common.cancel')} onPress={onCancel} />
+                </View>
+              </XStack>
 
-          {/* Highlight: colours speak for themselves. */}
-          <XStack justify="space-between" items="center" px={16} height={68} rounded={22} bg={c.bgElevated}>
-            {HIGHLIGHT_COLORS.map((hc) => (
-              <View
-                key={hc}
-                role="button"
-                width={44}
-                height={44}
-                rounded={22}
-                style={{ backgroundColor: hc }}
-                onPress={() => applyHighlight(hc)}
-                pressStyle={{ opacity: 0.7 }}
-              />
-            ))}
-          </XStack>
-
-          <XStack gap={8}>
-            <View flex={1}>
-              <PillButton
-                soft
-                icon="note-text-outline"
-                label={t('bookmarks.note')}
-                onPress={() => {
-                  setNoteText('');
-                  setNoteMode(true);
-                }}
-              />
-            </View>
-            <View flex={1}>
-              <PillButton
-                soft
-                icon="share-variant-outline"
-                label={t('bookmarks.share')}
-                onPress={() => {
-                  // Set before navigating so the reader's blur handler
-                  // doesn't clear the selection out from under the page.
-                  setSharing(true);
-                  navigationRef.navigate('Share');
-                }}
-              />
-            </View>
-          </XStack>
-
-          {!expanded ? (
-            <TextLink
-              quiet
-              label={t('bookmarks.seeRelated')}
-              onPress={() => {
-                setTab('related');
-                snapTo(true);
-              }}
-            />
-          ) : (
-            <YStack flex={1}>
-              <XStack px={6} gap={24}>
-                {(['saved', 'related'] as const).map((k) => (
-                  <YStack
-                    key={k}
-                    role="tab"
-                    aria-selected={tab === k}
+              {/* Highlight: colours speak for themselves. */}
+              <XStack justify="space-between" items="center" px={16} height={68} rounded={22} bg={c.bgElevated}>
+                {HIGHLIGHT_COLORS.map((hc) => (
+                  <View
+                    key={hc}
+                    role="button"
+                    width={44}
                     height={44}
-                    justify="flex-end"
-                    gap={7}
-                    onPress={() => setTab(k)}
-                  >
-                    <Text color={tab === k ? c.text : c.muted} fontSize={16} fontWeight={tab === k ? '700' : '600'}>
-                      {k === 'saved' ? t('bookmarks.title') : t('bookmarks.related')}
-                    </Text>
-                    <View height={3} rounded={2} bg={tab === k ? c.accent : 'transparent'} />
-                  </YStack>
+                    rounded={22}
+                    style={{ backgroundColor: hc }}
+                    onPress={() => applyHighlight(hc)}
+                    pressStyle={{ opacity: 0.7 }}
+                  />
                 ))}
               </XStack>
-              <ScrollView contentContainerStyle={{ paddingTop: 12, paddingBottom: insets.bottom + 24 }}>
-                {tab === 'related' ? (
-                  related === null ? (
-                    <Spinner mt="$6" color={c.accent} />
-                  ) : related.length === 0 ? (
-                    <Text color={c.muted} fontSize={16} text="center" mt="$6">
-                      {t('bookmarks.relatedEmpty')}
-                    </Text>
-                  ) : (
-                    <Card>
-                      {related.map((n, i) => (
-                        <ListRow
-                          key={`${n.relation}-${n.id}`}
-                          first={i === 0}
-                          title={n.label}
-                          icon={KIND_ICON[n.kind] ?? 'link-variant'}
-                          left={
-                            n.kind === 'Saint' && n.image_url ? (
-                              <Image
-                                source={{ uri: n.image_url }}
-                                style={{ width: 36, height: 36, borderRadius: 18 }}
-                              />
-                            ) : undefined
-                          }
-                          right={isTappable(n.kind) ? <Chevron /> : undefined}
-                          onPress={isTappable(n.kind) ? () => openNeighbor(n) : undefined}
-                        />
-                      ))}
-                    </Card>
-                  )
-                ) : savedEntries.length === 0 ? (
-                  <Text color={c.muted} fontSize={16} lineHeight={23} text="center" mt="$6">
-                    {t('bookmarks.empty')}
-                  </Text>
-                ) : (
-                  <Card>
-                    {savedEntries.map((e, i) => (
-                      <SavedRow key={e.key} rows={e.rows} first={i === 0} />
+
+              <XStack gap={8}>
+                <View flex={1}>
+                  <PillButton
+                    soft
+                    icon="note-text-outline"
+                    label={t('bookmarks.note')}
+                    onPress={() => {
+                      setNoteText('');
+                      setNoteMode(true);
+                    }}
+                  />
+                </View>
+                <View flex={1}>
+                  <PillButton
+                    soft
+                    icon="share-variant-outline"
+                    label={t('bookmarks.share')}
+                    onPress={() => {
+                      // Set before navigating so the reader's blur handler
+                      // doesn't clear the selection out from under the page.
+                      setSharing(true);
+                      navigationRef.navigate('Share');
+                    }}
+                  />
+                </View>
+              </XStack>
+
+              {!expanded ? (
+                <TextLink
+                  quiet
+                  label={t('bookmarks.seeRelated')}
+                  onPress={() => {
+                    setTab('related');
+                    snapTo(true);
+                  }}
+                />
+              ) : (
+                <YStack flex={1}>
+                  <XStack px={6} gap={24}>
+                    {(['saved', 'related'] as const).map((k) => (
+                      <YStack
+                        key={k}
+                        role="tab"
+                        aria-selected={tab === k}
+                        height={44}
+                        justify="flex-end"
+                        gap={7}
+                        onPress={() => setTab(k)}
+                      >
+                        <Text color={tab === k ? c.text : c.muted} fontSize={16} fontWeight={tab === k ? '700' : '600'}>
+                          {k === 'saved' ? t('bookmarks.title') : t('bookmarks.related')}
+                        </Text>
+                        <View height={3} rounded={2} bg={tab === k ? c.accent : 'transparent'} />
+                      </YStack>
                     ))}
-                  </Card>
-                )}
-              </ScrollView>
-            </YStack>
-          )}
-        </Animated.View>
-      </GestureDetector>
+                  </XStack>
+                  <ScrollView contentContainerStyle={{ paddingTop: 12, paddingBottom: insets.bottom + 24 }}>
+                    {tab === 'related' ? (
+                      related === null ? (
+                        <Spinner mt="$6" color={c.accent} />
+                      ) : related.length === 0 ? (
+                        <Text color={c.muted} fontSize={16} text="center" mt="$6">
+                          {t('bookmarks.relatedEmpty')}
+                        </Text>
+                      ) : (
+                        <Card>
+                          {related.map((n, i) => (
+                            <ListRow
+                              key={`${n.relation}-${n.id}`}
+                              first={i === 0}
+                              title={n.label}
+                              icon={KIND_ICON[n.kind] ?? 'link-variant'}
+                              left={
+                                n.kind === 'Saint' && n.image_url ? (
+                                  <Image
+                                    source={{ uri: n.image_url }}
+                                    style={{ width: 36, height: 36, borderRadius: 18 }}
+                                  />
+                                ) : undefined
+                              }
+                              right={isTappable(n.kind) ? <Chevron /> : undefined}
+                              onPress={isTappable(n.kind) ? () => openNeighbor(n) : undefined}
+                            />
+                          ))}
+                        </Card>
+                      )
+                    ) : savedEntries.length === 0 ? (
+                      <Text color={c.muted} fontSize={16} lineHeight={23} text="center" mt="$6">
+                        {t('bookmarks.empty')}
+                      </Text>
+                    ) : (
+                      <Card>
+                        {savedEntries.map((e, i) => (
+                          <SavedRow key={e.key} rows={e.rows} first={i === 0} />
+                        ))}
+                      </Card>
+                    )}
+                  </ScrollView>
+                </YStack>
+              )}
+            </View>
+          </GestureDetector>
+        </GestureHandlerRootView>
+      </Animated.View>
 
       {/* The note opens at the top of the screen, clear of the keyboard. */}
       <Modal
@@ -439,7 +440,7 @@ function SavedRow({ rows, first }: { rows: SavedVerse[]; first: boolean }) {
       </Text>
       {note && (
         <XStack gap={8} items="center">
-          <MaterialCommunityIcons name="note-text-outline" size={16} color={c.muted} />
+          <Icon name="note-text-outline" size={16} color={c.muted} />
           <Text color={c.muted} fontSize={15} flex={1} numberOfLines={2}>
             {note}
           </Text>

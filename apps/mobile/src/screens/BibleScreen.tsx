@@ -1,4 +1,3 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
@@ -6,8 +5,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spinner, View, XStack, YStack } from 'tamagui';
 
+import { Spinner, View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { fetchBooks, fetchChapter, fetchTranslations, searchBible } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
 import {
@@ -229,7 +229,7 @@ function ChapterButton({
       onPress={() => setLocation(to.code, to.chapter)}
       pressStyle={{ opacity: 0.8 }}
     >
-      <MaterialCommunityIcons name={icon} size={22} color={c.text} />
+      <Icon name={icon} size={22} color={c.text} />
       <Text color={c.text} fontSize={15} fontWeight="700">
         {to.name} {to.chapter}
       </Text>
@@ -410,7 +410,7 @@ export function BibleScreen({ navigation }: Props) {
       {/* Verse text */}
       {error ? (
         <YStack flex={1} items="center" justify="center" px="$6" gap="$3">
-          <MaterialCommunityIcons name="book-alert-outline" size={40} color={c.muted} />
+          <Icon name="book-alert-outline" size={40} color={c.muted} />
           <Text color={c.muted} fontSize={16} text="center">
             {error}
           </Text>

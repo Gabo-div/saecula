@@ -1,20 +1,11 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions } from 'react-native';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useDerivedValue,
-  useSharedValue,
-  type SharedValue,
-} from 'react-native-reanimated';
+import { Animated, useWindowDimensions, type ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { FireHero, PANEL_RADIUS } from '@/components/FireHero';
 import { Flame, Phoenix, type PhoenixPose } from '@/components/Phoenix';
 import { PillButton, Text, TextLink, type IconName } from '@/components/ui';
@@ -29,14 +20,24 @@ const LAST = POSES.length - 1;
 const PARTY_SCALE = 752 / 580;
 
 // The phoenix sinks into the fire as its page leaves, and rises again with the next.
-function Reborn({ pose, index, page, size }: { pose: PhoenixPose; index: number; page: SharedValue<number>; size: number }) {
-  const style = useAnimatedStyle(() => ({
-    transform: [
-      { translateY: interpolate(Math.abs(page.value - index), [0, 0.5], [0, size * 1.1], Extrapolation.CLAMP) },
-    ],
-  }));
+function Reborn({
+  pose,
+  index,
+  page,
+  size,
+}: {
+  pose: PhoenixPose;
+  index: number;
+  page: Animated.AnimatedDivision<number>;
+  size: number;
+}) {
+  const translateY = page.interpolate({
+    inputRange: [index - 0.5, index, index + 0.5],
+    outputRange: [size * 1.1, 0, size * 1.1],
+    extrapolate: 'clamp',
+  });
   return (
-    <Animated.View style={[{ position: 'absolute', bottom: 0 }, style]}>
+    <Animated.View style={{ position: 'absolute', bottom: 0, transform: [{ translateY }] }}>
       <Phoenix pose={pose} size={pose === 'party' ? size * PARTY_SCALE : size} />
     </Animated.View>
   );
@@ -83,15 +84,17 @@ export function OnboardingScreen({ onDone }: { onDone: (next: 'login' | 'registe
   const c = useAppTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const pager = useRef<Animated.ScrollView>(null);
+  const pager = useRef<ScrollView>(null);
   const [step, setStep] = useState(0);
   const [panel, setPanel] = useState(250);
 
-  const page = useSharedValue(0);
-  const onScroll = useAnimatedScrollHandler((e) => {
-    page.value = e.contentOffset.x / width;
-  });
-  const heat = useDerivedValue(() => interpolate(page.value, [0, LAST], [0.25, 1], Extrapolation.CLAMP));
+  const scroll = useRef(new Animated.Value(0)).current;
+  const onScroll = useMemo(
+    () => Animated.event([{ nativeEvent: { contentOffset: { x: scroll } } }], { useNativeDriver: true }),
+    [scroll],
+  );
+  const page = useMemo(() => Animated.divide<number>(scroll, width), [scroll, width]);
+  const heat = page.interpolate({ inputRange: [0, LAST], outputRange: [0.25, 1], extrapolate: 'clamp' });
 
   const next = () => {
     pager.current?.scrollTo({ x: (step + 1) * width });
@@ -115,7 +118,7 @@ export function OnboardingScreen({ onDone }: { onDone: (next: 'login' | 'registe
       <YStack self="center" gap={12} pt={4}>
         {features.map(([icon, label]) => (
           <XStack key={icon} items="center" gap={14}>
-            <MaterialCommunityIcons name={icon} size={24} color={c.accent} />
+            <Icon name={icon} size={24} color={c.accent} />
             <Text shrink={1} color={c.text} fontSize={17} lineHeight={24} fontWeight="600">
               {label}
             </Text>

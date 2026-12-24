@@ -1,8 +1,8 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
+import { Icon } from '@/components/Icon';
 import { fetchStreakHistory } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
 import { Phoenix } from '@/components/Phoenix';
@@ -48,7 +48,7 @@ export function StreakNumbers() {
       ].map((s) => (
         <YStack key={s.label} gap={2}>
           <XStack items="center" gap={8}>
-            <MaterialCommunityIcons name="fire" size={30} color={s.color} />
+            <Icon name="fire" size={30} color={s.color} />
             <Text color={c.text} fontSize={44} lineHeight={50} fontWeight="800">
               {s.value}
             </Text>

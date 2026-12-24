@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View } from 'tamagui';
 
+import { View } from '@/components/box';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Segmented, Text } from '@/components/ui';
 import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';

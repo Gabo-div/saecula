@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, XStack, YStack } from 'tamagui';
 
+import { View, XStack, YStack } from '@/components/box';
 import { fetchStreakHistory } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StreakNumbers } from '@/components/StreakSheet';

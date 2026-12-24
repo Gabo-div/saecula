@@ -255,7 +255,6 @@ export function BibleScreen({ navigation }: Props) {
   const language = useLanguageStore((s) => s.language);
   const { bookCode, chapter, translationId, targetVerse, setLocation, clearTarget } =
     useReaderStore();
-  const { compact, onScroll, bottom } = useReaderChrome(navigation, inStack);
   const fontScale = useReaderPrefs((s) => s.fontScale);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -286,6 +285,10 @@ export function BibleScreen({ navigation }: Props) {
   const [books, setBooks] = useState<Book[]>([]);
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [content, setContent] = useState<ChapterResponse | null>(null);
+  const page = content
+    ? `${content.book_code}.${content.chapter}.${content.verses[0]?.translation_id}`
+    : '';
+  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, page);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -429,13 +432,12 @@ export function BibleScreen({ navigation }: Props) {
         <View flex={1}>
           <FlatList
             ref={listRef}
-            key={content && `${content.book_code}.${content.chapter}.${content.verses[0]?.translation_id}`}
+            key={page}
             data={content?.verses}
             keyExtractor={(verse) => verse.entity_id}
             // Draw as far as the verse asked for, so the jump to it is a single one.
             initialNumToRender={(targetVerse ?? 0) + 10}
-            onScroll={onScroll}
-            scrollEventThrottle={16}
+            {...scroll}
             contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: bottom + 12 }}
             onScrollToIndexFailed={(info) => scrollNearIndex(listRef, info)}
             ListHeaderComponent={

@@ -18,6 +18,7 @@ import { Spinner, View, XStack, YStack } from 'tamagui';
 import { Sheet } from '@/components/Sheet';
 import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
 import { splitMatches } from '@/lib/matches';
+import { readingMode } from '@/lib/readingMode';
 import { TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/navigation/tabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { FONT_STEPS, useReaderPrefs } from '@/store/readerPrefsStore';
@@ -46,94 +47,63 @@ export function superscript(n: number): string {
     .join('');
 }
 
-// Distance (px) the user must scroll in one direction before the chrome flips.
-// Large enough that small nudges don't toggle it.
-const THRESHOLD = 72;
-
 const MINI_BAR_HEIGHT = 36;
 
-// Scrolling down collapses a reader's chrome (top header + the bottom tab bar)
-// so the text takes over the screen; scrolling up or reaching the top brings it
-// back. Toggling needs sustained movement (see THRESHOLD) so a tiny scroll
-// won't flip modes. The tab bar is toggled through the navigator's own options.
-// `bottom` is what floats over the end of the text: the tab bar, the mini bar
-// that replaces it, or nothing when the reader is on a stack.
-export function useReaderChrome(navigation: { setOptions: (o: object) => void }, inStack: boolean) {
+// Where a reader stands in reading mode (see lib/readingMode), for the chrome it
+// draws itself; the tab bar is toggled through the navigator's own options. The
+// list takes `scroll` as props. `page` names the text on screen: another one opens
+// with its chrome. `bottom` is what floats over the end of the text, the tab bar or
+// the mini bar; it stays the same in both modes, so nothing moves under a thumb.
+export function useReaderChrome(
+  navigation: { setOptions: (o: object) => void },
+  inStack: boolean,
+  page: string,
+) {
   const insets = useSafeAreaInsets();
   const [compact, setCompact] = useState(false);
-  const compactRef = useRef(false);
-  const lastY = useRef(0);
-  const acc = useRef(0); // signed distance accumulated since the last flip
-  const settling = useRef(false); // true briefly after a flip while layout resettles
+  const [mode] = useState(() =>
+    readingMode((hidden) => {
+      LayoutAnimation.configureNext(ANIM);
+      setCompact(hidden);
+    }),
+  );
+  const [scroll] = useState(() => {
+    type ScrollEvent = NativeSyntheticEvent<NativeScrollEvent>;
+    const at = ({ nativeEvent: e }: ScrollEvent) =>
+      [e.contentOffset.y, e.contentSize.height - e.layoutMeasurement.height] as const;
+    return {
+      onScroll: (e: ScrollEvent) => mode.scroll(...at(e)),
+      onScrollBeginDrag: mode.beginDrag,
+      onScrollEndDrag: (e: ScrollEvent) => mode.endDrag(...at(e)),
+      scrollEventThrottle: 16,
+    };
+  });
 
-  // Show/hide the tab bar and open a settle window as a side effect of the mode
-  // change — never during render, which would update the navigator mid-render.
+  // As a side effect of the mode change — never during render, which would update
+  // the navigator mid-render.
   useEffect(() => {
     navigation.setOptions({ tabBarStyle: compact ? { display: 'none' } : undefined });
   }, [compact, navigation]);
 
   useEffect(() => {
-    settling.current = true;
-    const id = setTimeout(() => {
-      settling.current = false;
-    }, 400);
-    return () => clearTimeout(id);
-  }, [compact]);
-
-  const apply = useCallback((next: boolean) => {
-    if (compactRef.current === next) return;
-    compactRef.current = next;
-    LayoutAnimation.configureNext(ANIM);
-    setCompact(next);
-  }, []);
-
-  const onScroll = useCallback(
-    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const y = e.nativeEvent.contentOffset.y;
-      // Just flipped: swallow the layout-shift scroll event and re-baseline.
-      if (settling.current) {
-        lastY.current = y;
-        acc.current = 0;
-        return;
-      }
-      const dy = y - lastY.current;
-      lastY.current = y;
-
-      // Near the top, always show the chrome.
-      if (y < 24) {
-        acc.current = 0;
-        apply(false);
-        return;
-      }
-      // Reset the streak when the scroll direction reverses.
-      if ((dy > 0 && acc.current < 0) || (dy < 0 && acc.current > 0)) acc.current = 0;
-      acc.current += dy;
-
-      if (acc.current > THRESHOLD) {
-        apply(true);
-        acc.current = 0;
-      } else if (acc.current < -THRESHOLD) {
-        apply(false);
-        acc.current = 0;
-      }
-    },
-    [apply],
-  );
+    mode.reset();
+    setCompact(false);
+  }, [page, mode]);
 
   // Reset to full chrome when leaving the screen.
   useFocusEffect(
     useCallback(
       () => () => {
-        compactRef.current = false;
+        mode.show();
         setCompact(false);
         navigation.setOptions({ tabBarStyle: undefined });
       },
-      [navigation],
+      [navigation, mode],
     ),
   );
 
-  const floating = compact ? MINI_BAR_HEIGHT : inStack ? 0 : TAB_BAR_HEIGHT;
-  return { compact, onScroll, bottom: insets.bottom + (floating && TAB_BAR_GAP + floating) };
+  const bottom = insets.bottom + TAB_BAR_GAP + (inStack ? MINI_BAR_HEIGHT : TAB_BAR_HEIGHT);
+  return { compact, scroll, bottom };
 }
 
 // What is open, as a button that changes it, plus the reader's tools.

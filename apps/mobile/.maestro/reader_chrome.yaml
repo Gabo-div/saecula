@@ -1,0 +1,70 @@
+appId: ${APP_ID || "com.saecula.app"}
+---
+# Reading mode: a flick down hides the header and the tab bar without throwing
+# the text back to its top, and opening another chapter brings them back, even one
+# too short to scroll (Salmo 117).
+# They stay when hiding them would leave nothing to scroll (Salmo 123).
+- runFlow:
+    file: 00_launch.yaml
+- tapOn:
+    id: "tab-bible"
+- tapOn:
+    id: "bible-location"
+- scrollUntilVisible:
+    element:
+      id: "book-PSA"
+    direction: DOWN
+- tapOn:
+    id: "book-PSA"
+- scrollUntilVisible:
+    element:
+      id: "chapter-116"
+    direction: DOWN
+- tapOn:
+    id: "chapter-116"
+- extendedWaitUntil:
+    visible: "Salmos 116"
+    timeout: 20000
+- swipe:
+    start: 50%, 75%
+    end: 50%, 45%
+    duration: 150
+- extendedWaitUntil:
+    notVisible:
+      id: "bible-location"
+    timeout: 5000
+- assertNotVisible: ".*Amo al Señor.*"
+- tapOn:
+    id: "bible-next-chapter"
+- extendedWaitUntil:
+    visible: ".*Alabad al Señor todas las naciones.*"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "bible-location"
+    timeout: 5000
+- assertVisible:
+    id: "tab-bible"
+- tapOn:
+    id: "bible-location"
+- scrollUntilVisible:
+    element:
+      id: "book-PSA"
+    direction: DOWN
+- tapOn:
+    id: "book-PSA"
+- scrollUntilVisible:
+    element:
+      id: "chapter-123"
+    direction: DOWN
+- tapOn:
+    id: "chapter-123"
+- extendedWaitUntil:
+    visible: "Salmos 123"
+    timeout: 20000
+- swipe:
+    start: 50%, 75%
+    end: 50%, 45%
+    duration: 150
+- assertVisible:
+    id: "bible-location"

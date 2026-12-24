@@ -356,7 +356,6 @@ export function CatechismScreen({ navigation }: Props) {
   const c = useAppTheme();
   const { t } = useTranslation();
   const inStack = navigation.getState().type === 'stack';
-  const { compact, onScroll, bottom } = useReaderChrome(navigation, inStack);
   const space = useTabBarSpace();
   const fontScale = useReaderPrefs((s) => s.fontScale);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -372,6 +371,8 @@ export function CatechismScreen({ navigation }: Props) {
     to: CATECHISM_PROLOGUE.to,
     label: CATECHISM_PROLOGUE.label[lang],
   });
+  const page = `${section.from}.${lang}`;
+  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, page);
   const [pickerOpen, setPickerOpen] = useState(false);
 
   const [items, setItems] = useState<CatechismParagraph[]>([]);
@@ -613,10 +614,9 @@ export function CatechismScreen({ navigation }: Props) {
         <FlatList
           ref={listRef}
           data={items}
-          key={`${section.from}.${lang}`}
+          key={page}
           keyExtractor={(p) => String(p.number)}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
+          {...scroll}
           ListHeaderComponent={
             <Text color={c.text} fontSize={26} lineHeight={32} fontWeight="700" letterSpacing={-0.3} pt={6} pb={16}>
               {section.label}

@@ -7,4 +7,5 @@ use (
 	./libs/canon
 	./libs/db
 	./libs/env
+	./libs/images
 )

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "go test ./...",
+    "test": "go test ./... saecula/canon saecula/images",
     "lint": "golangci-lint run ./...",
     "format": "gofmt -w ."
   }

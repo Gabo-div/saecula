@@ -9,7 +9,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/spf13/cobra"
 
-	"saecula/cli/internal/images"
+	"saecula/images"
 )
 
 var imagesSeedOpts struct {
@@ -79,7 +79,7 @@ func runImagesPublish(cmd *cobra.Command, _ []string) error {
 		Secret:    os.Getenv("R2_SECRET"),
 		Bucket:    os.Getenv("R2_BUCKET"),
 	}
-	if cfg.Endpoint == "" || cfg.AccessKey == "" || cfg.Secret == "" || cfg.Bucket == "" {
+	if !cfg.Complete() {
 		return fmt.Errorf("set R2_ENDPOINT, R2_ACCESS_KEY, R2_SECRET, R2_BUCKET")
 	}
 	return images.Publish(cmd.Context(), cfg, imagesPublishOpts.file)

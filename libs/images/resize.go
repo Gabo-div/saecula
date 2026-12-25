@@ -34,6 +34,8 @@ func resizeJPEG(src []byte, width int) ([]byte, error) {
 	}
 	height := b.Dy() * width / b.Dx()
 	dst := image.NewRGBA(image.Rect(0, 0, width, height))
+	// JPEG has no transparency, and what is empty would come out black.
+	draw.Draw(dst, dst.Bounds(), image.White, image.Point{}, draw.Src)
 	draw.CatmullRom.Scale(dst, dst.Bounds(), img, b, draw.Over, nil)
 
 	var buf bytes.Buffer
@@ -43,14 +45,18 @@ func resizeJPEG(src []byte, width int) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// imageWidth returns the pixel width of an encoded image without fully
-// decoding the pixels.
-func imageWidth(src []byte) (int, error) {
+// Size reads how large an encoded image is without decoding its pixels.
+func Size(src []byte) (width, height int, err error) {
 	cfg, _, err := image.DecodeConfig(bytes.NewReader(src))
 	if err != nil {
-		return 0, fmt.Errorf("decode image config: %w", err)
+		return 0, 0, fmt.Errorf("decode image config: %w", err)
 	}
-	return cfg.Width, nil
+	return cfg.Width, cfg.Height, nil
+}
+
+func imageWidth(src []byte) (int, error) {
+	width, _, err := Size(src)
+	return width, err
 }
 
 // maxVariantWidth is the largest width we generate. A source narrower than

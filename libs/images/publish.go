@@ -1,7 +1,6 @@
 package images
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -9,18 +8,7 @@ import (
 	"net/http"
 	"os"
 	"strconv"
-
-	"github.com/minio/minio-go/v7"
-	"github.com/minio/minio-go/v7/pkg/credentials"
 )
-
-// R2Config holds the curator-only credentials + public base. All from env.
-type R2Config struct {
-	Endpoint  string // e.g. <accountid>.r2.cloudflarestorage.com
-	AccessKey string
-	Secret    string
-	Bucket    string
-}
 
 // category chooses the R2 key prefix from an asset's role flags.
 func category(a Asset) string {
@@ -67,12 +55,9 @@ func Publish(ctx context.Context, cfg R2Config, manifestPath string) error {
 	if err != nil {
 		return err
 	}
-	client, err := minio.New(cfg.Endpoint, &minio.Options{
-		Creds:  credentials.NewStaticV4(cfg.AccessKey, cfg.Secret, ""),
-		Secure: true,
-	})
+	r2, err := NewR2(cfg)
 	if err != nil {
-		return fmt.Errorf("r2 client: %w", err)
+		return err
 	}
 
 	for i := range assets {
@@ -103,25 +88,9 @@ func Publish(ctx context.Context, cfg R2Config, manifestPath string) error {
 			return fmt.Errorf("%s: source width %dpx is below the %dpx minimum for its role — use a larger source",
 				a.ID, srcW, minW)
 		}
-		variants := map[string]string{}
-		for _, w := range variantWidths {
-			if w > srcW {
-				continue // never upscale
-			}
-			data, err := resizeJPEG(original, w)
-			if err != nil {
-				return fmt.Errorf("%s @%d: %w", a.ID, w, err)
-			}
-			key := objectKey(category(*a), a.ID, w)
-			if _, err := client.PutObject(ctx, cfg.Bucket, key,
-				bytes.NewReader(data), int64(len(data)),
-				minio.PutObjectOptions{ContentType: "image/jpeg"}); err != nil {
-				return fmt.Errorf("%s: put %s: %w", a.ID, key, err)
-			}
-			variants[strconv.Itoa(w)] = key // relative key; the base is prepended at read time
-		}
-		if len(variants) == 0 {
-			return fmt.Errorf("%s: source width %dpx fits no variant", a.ID, srcW)
+		variants, err := r2.Publish(ctx, category(*a), a.ID, original)
+		if err != nil {
+			return fmt.Errorf("%s: %w", a.ID, err)
 		}
 		a.Variants = variants
 		if err := writeManifest(manifestPath, assets); err != nil {

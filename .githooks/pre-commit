@@ -6,7 +6,7 @@ set -e
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 
-staged() { git diff --cached --name-only --diff-filter=ACMR -z -- "$@"; }
+staged() { git -C "$root" diff --cached --name-only --diff-filter=ACMR -z -- "$@"; }
 have()   { [ -n "$(staged "$@" | tr -d '\0')" ]; }
 
 fail=0

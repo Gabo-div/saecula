@@ -104,7 +104,13 @@ times a year (see the README).
   Catechism paragraph and painting for each day. The verse comes from the day's readings or feast.
 - **Names of the celebrations** (`apps/back/internal/calendar/data`) — from romcal. The `NAMES` table of
   `apps/back/internal/calendar/gen/gen.mjs` corrects the ones it has wrong in Spanish and Latin.
-- **Prayers** — seeded from `libs/canon`; wording follows common liturgical form (public/traditional texts).
+- **Prayers** (`packages/contracts/src/prayers.ts`) — common liturgical wording. Most come from the
+  [Compendium of the Catechism](https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html)
+  (© **LEV**), the Mass texts from the Roman Missal (© **ICEL** in English) and the morning and night
+  prayers from the Liturgy of the Hours. The **Latin of the Spiritual Communion is our own translation**: that
+  prayer has no official text.
+- **Confession and Communion guides** (`apps/mobile/src/data/guided.ts`) — the instructions and the examination
+  of conscience are our own words; the absolution is the one in Catechism 1449.
 
 ## Summary
 

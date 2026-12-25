@@ -730,7 +730,326 @@ export const DIVINE_MERCY: GuidedPrayer = {
   ],
 };
 
-export const GUIDED: GuidedPrayer[] = [ROSARY, ANGELUS, STATIONS, DIVINE_MERCY];
+export const CONFESSION: GuidedPrayer = {
+  id: 'confession',
+  title: {
+    en: 'Confession',
+    es: 'La Confesión',
+    la: 'Confessio',
+  },
+  subtitle: {
+    en: 'Preparing for the sacrament',
+    es: 'Preparación para el sacramento',
+    la: 'Praeparatio ad sacramentum',
+  },
+  intro: {
+    en: 'A guide to examine your conscience and make a good confession. Sins are confessed to a priest, who gives you God’s forgiveness in the sacrament: this guide does not take its place.',
+    es: 'Una guía para examinar tu conciencia y hacer una buena confesión. Los pecados se confiesan a un sacerdote, que te da el perdón de Dios en el sacramento: esta guía no lo sustituye.',
+    la: 'Adiumentum ad conscientiam examinandam et ad bene confitendum. Peccata sacerdoti confitenda sunt, qui in sacramento Dei veniam tribuit: hoc adiumentum eius locum non tenet.',
+  },
+  sections: [
+    {
+      title: {
+        en: 'Examination of conscience',
+        es: 'Examen de conciencia',
+        la: 'Examen conscientiae',
+      },
+      steps: [
+        {
+          label: {
+            en: 'Sign of the Cross',
+            es: 'Señal de la Cruz',
+            la: 'Signum Crucis',
+          },
+          prayerId: 'sign-of-the-cross',
+        },
+        {
+          label: {
+            en: 'Come, Holy Spirit',
+            es: 'Ven, Espíritu Santo',
+            la: 'Veni, Sancte Spiritus',
+          },
+          prayerId: 'come-holy-spirit',
+        },
+        {
+          label: {
+            en: 'God first',
+            es: 'Dios, lo primero',
+            la: 'Deus ante omnia',
+          },
+          body: {
+            en: 'Do I love God above all things, or does something else hold his place?\n\nDo I set aside time to pray?\n\nHave I used his name without respect?\n\nHave I missed Mass on a Sunday or a holy day through my own fault?',
+            es: '¿Amo a Dios sobre todas las cosas, o hay algo que ocupa su lugar?\n\n¿Dedico tiempo a la oración?\n\n¿He usado su nombre sin respeto?\n\n¿He faltado a misa por mi culpa un domingo o un día de precepto?',
+            la: 'Amone Deum super omnia, an aliquid aliud locum eius tenet?\n\nTempusne orationi tribuo?\n\nNomenne eius sine reverentia adhibui?\n\nMissamne die dominica vel festo de praecepto mea culpa omisi?',
+          },
+        },
+        {
+          label: {
+            en: 'Family and life',
+            es: 'La familia y la vida',
+            la: 'Familia et vita',
+          },
+          body: {
+            en: 'Do I honor my parents and care for my family?\n\nHave I hated, insulted, or hurt anyone?\n\nIs there someone I refuse to forgive?\n\nHave I harmed life or health, my own or another’s?',
+            es: '¿Honro a mis padres y cuido de mi familia?\n\n¿He odiado, insultado o herido a alguien?\n\n¿Hay alguien a quien no quiero perdonar?\n\n¿He dañado la vida o la salud, la mía o la de otros?',
+            la: 'Honorone parentes meos et familiam meam curo?\n\nOdine aliquem, aut contumelia vel vulnere affeci?\n\nEstne aliquis cui ignoscere nolo?\n\nVitaene vel valetudini, meae aut alterius, nocui?',
+          },
+        },
+        {
+          label: {
+            en: 'Purity and faithfulness',
+            es: 'Pureza y fidelidad',
+            la: 'Castitas et fidelitas',
+          },
+          body: {
+            en: 'Have I been faithful to my husband, my wife, or my promises?\n\nHave I respected my body and the bodies of others in what I look at, think, and do?',
+            es: '¿He sido fiel a mi esposo, a mi esposa o a mis promesas?\n\n¿He respetado mi cuerpo y el de los demás en lo que miro, pienso y hago?',
+            la: 'Fuine fidelis coniugi meo vel promissis meis?\n\nCorpusne meum et aliorum reveritus sum aspectu, cogitatione, opere?',
+          },
+        },
+        {
+          label: {
+            en: 'What belongs to others',
+            es: 'Los bienes ajenos',
+            la: 'Bona aliena',
+          },
+          body: {
+            en: 'Have I stolen, cheated, or kept what is not mine, without giving it back?\n\nAm I fair in my work and in what I pay?\n\nDo I let envy or greed rule me?\n\nDo I share with those in need?',
+            es: '¿He robado, engañado o retenido lo que no es mío, sin devolverlo?\n\n¿Soy justo en mi trabajo y en lo que pago?\n\n¿Me dejo llevar por la envidia o la avaricia?\n\n¿Comparto con quien pasa necesidad?',
+            la: 'Furatusne sum, aut fefelli, aut rem alienam retinui neque reddidi?\n\nSumne iustus in labore meo et in solvendo?\n\nInvidiane vel avaritia me regit?\n\nCommunicone bona mea cum egentibus?',
+          },
+        },
+        {
+          label: {
+            en: 'The truth',
+            es: 'La verdad',
+            la: 'Veritas',
+          },
+          body: {
+            en: 'Have I lied?\n\nHave I spoken ill of someone, or judged without knowing?\n\nHave I damaged the good name of another and left it so?',
+            es: '¿He mentido?\n\n¿He hablado mal de alguien, o he juzgado sin saber?\n\n¿He dañado la fama de otro sin repararla?',
+            la: 'Mentitusne sum?\n\nMalene de aliquo locutus sum, aut temere iudicavi?\n\nFamamne alterius laesi neque reparavi?',
+          },
+        },
+        {
+          label: {
+            en: 'The good left undone',
+            es: 'El bien que no hice',
+            la: 'Bonum omissum',
+          },
+          body: {
+            en: 'What good could I have done, and did not do?\n\nAm I sorry, and do I want to change with God’s help?',
+            es: '¿Qué bien pude hacer y no hice?\n\n¿Me arrepiento, y quiero cambiar con la ayuda de Dios?',
+            la: 'Quid boni facere potui neque feci?\n\nPaenitetne me, et volone Deo adiuvante mutari?',
+          },
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'With the priest',
+        es: 'Con el sacerdote',
+        la: 'Coram sacerdote',
+      },
+      steps: [
+        {
+          label: {
+            en: 'Greeting',
+            es: 'Saludo',
+            la: 'Salutatio',
+          },
+          body: {
+            en: 'Make the sign of the cross and say:\n\nBless me, Father, for I have sinned. It has been (how long) since my last confession.',
+            es: 'Haz la señal de la cruz y di:\n\nAve María Purísima.\n\n(Sin pecado concebida.)\n\nBendígame, Padre, porque he pecado. Hace (cuánto tiempo) que no me confieso.',
+            la: 'Signum crucis fac et dic:\n\nBenedic mihi, Pater, quia peccavi. Ab ultima confessione (quantum temporis) praeteriit.',
+          },
+        },
+        {
+          label: {
+            en: 'Tell your sins',
+            es: 'Di tus pecados',
+            la: 'Confitere peccata tua',
+          },
+          body: {
+            en: 'Say them simply. Tell every grave sin you remember, what it was and about how many times. The others are good to tell too.\n\nEnd with:\n\nFor these sins, and for those I do not remember, I ask forgiveness.',
+            es: 'Dilos con sencillez. Confiesa todos los pecados graves que recuerdes, cuáles fueron y más o menos cuántas veces. También es bueno decir los demás.\n\nTermina con:\n\nDe estos pecados, y de los que no recuerdo, pido perdón.',
+            la: 'Simpliciter ea dic. Omnia peccata gravia quorum memor es confitere, qualia fuerint et fere quoties. Cetera quoque confiteri bonum est.\n\nConclude:\n\nDe his peccatis, et de iis quorum memor non sum, veniam peto.',
+          },
+        },
+        {
+          label: {
+            en: 'Listen',
+            es: 'Escucha',
+            la: 'Audi',
+          },
+          body: {
+            en: 'The priest may give you advice, and he gives you a penance. If you do not understand something, ask him.',
+            es: 'El sacerdote puede darte un consejo y te pone una penitencia. Si no entiendes algo, pregúntale.',
+            la: 'Sacerdos consilium dare potest et paenitentiam tibi imponit. Si quid non intellegis, eum interroga.',
+          },
+        },
+        {
+          label: {
+            en: 'Act of Contrition',
+            es: 'Acto de Contrición',
+            la: 'Actus Contritionis',
+          },
+          prayerId: 'act-of-contrition',
+        },
+        {
+          label: {
+            en: 'Absolution',
+            es: 'Absolución',
+            la: 'Absolutio',
+          },
+          body: {
+            en: 'The priest says:\n\nGod, the Father of mercies, through the death and the resurrection of his Son has reconciled the world to himself and sent the Holy Spirit among us for the forgiveness of sins; through the ministry of the Church may God give you pardon and peace, and I absolve you from your sins in the name of the Father, and of the Son, and of the Holy Spirit.\n\nAnswer: Amen.',
+            es: 'El sacerdote dice:\n\nDios, Padre misericordioso, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz. Y yo te absuelvo de tus pecados en el nombre del Padre, y del Hijo, y del Espíritu Santo.\n\nResponde: Amén.',
+            la: 'Sacerdos dicit:\n\nDeus, Pater misericordiarum, qui per mortem et resurrectionem Filii sui mundum sibi reconciliavit et Spiritum Sanctum effudit in remissionem peccatorum, per ministerium Ecclesiae indulgentiam tibi tribuat et pacem. Et ego te absolvo a peccatis tuis in nomine Patris, et Filii, et Spiritus Sancti.\n\nResponde: Amen.',
+          },
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'Afterwards',
+        es: 'Después',
+        la: 'Postea',
+      },
+      steps: [
+        {
+          label: {
+            en: 'Your penance',
+            es: 'Tu penitencia',
+            la: 'Paenitentia tua',
+          },
+          body: {
+            en: 'Do the penance the priest gave you, today if you can. If you harmed someone, think how you can repair it.',
+            es: 'Cumple la penitencia que te puso el sacerdote, hoy mismo si puedes. Si hiciste daño a alguien, piensa cómo repararlo.',
+            la: 'Paenitentiam a sacerdote impositam, hodie si potes, perfice. Si cui nocuisti, cogita quomodo damnum repares.',
+          },
+        },
+        {
+          label: {
+            en: 'Thanksgiving: Psalm 103',
+            es: 'Acción de gracias: Salmo 103',
+            la: 'Gratiarum actio: Psalmus 103',
+          },
+          body: {
+            en: 'Praise the LORD, my soul,\nand don’t forget all his benefits,\nwho forgives all your sins,\nwho heals all your diseases.\nThe LORD is merciful and gracious,\nslow to anger, and abundant in loving kindness.\nAs far as the east is from the west,\nso far has he removed our transgressions from us.',
+            es: 'Bendice, alma mía, al Señor,\ny no olvides sus beneficios.\nÉl perdona todas tus culpas\ny cura todas tus enfermedades.\nEl Señor es compasivo y misericordioso,\nlento a la ira y rico en clemencia.\nComo dista el oriente del ocaso,\nasí aleja de nosotros nuestros delitos.',
+            la: 'Benedic, anima mea, Domino\net noli oblivisci omnes retributiones eius.\nQui propitiatur omnibus iniquitatibus tuis,\nqui sanat omnes infirmitates tuas.\nMiserator et misericors Dominus,\nlonganimis et multae misericordiae.\nQuantum distat ortus ab occidente,\nlonge fecit a nobis iniquitates nostras.',
+          },
+        },
+      ],
+    },
+  ],
+};
+
+export const COMMUNION: GuidedPrayer = {
+  id: 'communion',
+  title: {
+    en: 'Holy Communion',
+    es: 'La Comunión',
+    la: 'Sancta Communio',
+  },
+  subtitle: {
+    en: 'Before and after receiving',
+    es: 'Antes y después de comulgar',
+    la: 'Ante et post Communionem',
+  },
+  intro: {
+    en: 'Prayers to prepare for Communion and to give thanks for it. To receive, one must be in the grace of God and have fasted for an hour. Anyone aware of a grave sin goes to confession first.',
+    es: 'Oraciones para prepararse a comulgar y para dar gracias. Para recibir la Comunión hay que estar en gracia de Dios y guardar una hora de ayuno. Quien tenga conciencia de un pecado grave debe confesarse antes.',
+    la: 'Orationes ad Communionem praeparandam et ad gratias agendas. Ad communicandum oportet in Dei gratia esse et unam horam ieiunare. Qui peccati gravis conscius est, prius confiteatur.',
+  },
+  sections: [
+    {
+      title: {
+        en: 'Before Communion',
+        es: 'Antes de comulgar',
+        la: 'Ante Communionem',
+      },
+      steps: [
+        {
+          label: {
+            en: 'Act of Faith',
+            es: 'Acto de Fe',
+            la: 'Actus Fidei',
+          },
+          prayerId: 'act-of-faith',
+        },
+        {
+          label: {
+            en: 'Act of Hope',
+            es: 'Acto de Esperanza',
+            la: 'Actus Spei',
+          },
+          prayerId: 'act-of-hope',
+        },
+        {
+          label: {
+            en: 'Act of Love',
+            es: 'Acto de Caridad',
+            la: 'Actus Caritatis',
+          },
+          prayerId: 'act-of-love',
+        },
+        {
+          label: {
+            en: 'Lord, I am not worthy',
+            es: 'Señor, no soy digno',
+            la: 'Domine, non sum dignus',
+          },
+          body: {
+            en: 'Lord, I am not worthy\nthat you should enter under my roof,\nbut only say the word\nand my soul shall be healed.',
+            es: 'Señor, no soy digno\nde que entres en mi casa,\npero una palabra tuya\nbastará para sanarme.',
+            la: 'Domine, non sum dignus,\nut intres sub tectum meum,\nsed tantum dic verbo\net sanabitur anima mea.',
+          },
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'After Communion',
+        es: 'Después de comulgar',
+        la: 'Post Communionem',
+      },
+      steps: [
+        {
+          label: {
+            en: 'In silence',
+            es: 'En silencio',
+            la: 'In silentio',
+          },
+          body: {
+            en: 'Jesus is with you. Stay with him for a while without hurrying: thank him, tell him what you carry in your heart, and pray to him for others.',
+            es: 'Jesús está contigo. Quédate un rato con él, sin prisa: dale gracias, cuéntale lo que llevas en el corazón y pídele por los demás.',
+            la: 'Iesus tecum est. Mane cum eo paulisper sine festinatione: gratias ei age, dic ei quae in corde geris, et pro aliis eum ora.',
+          },
+        },
+        {
+          label: {
+            en: 'Soul of Christ',
+            es: 'Alma de Cristo',
+            la: 'Anima Christi',
+          },
+          prayerId: 'anima-christi',
+        },
+        {
+          label: {
+            en: 'Suscipe of Saint Ignatius',
+            es: 'Tomad, Señor, y Recibid',
+            la: 'Suscipe',
+          },
+          prayerId: 'suscipe',
+        },
+      ],
+    },
+  ],
+};
+
+export const GUIDED: GuidedPrayer[] = [ROSARY, ANGELUS, STATIONS, DIVINE_MERCY, CONFESSION, COMMUNION];
 
 // mysterySetFor is the set of mysteries prayed on a date, by the phone's own
 // weekday: the Rosary is an evening prayer, when UTC is already on tomorrow.

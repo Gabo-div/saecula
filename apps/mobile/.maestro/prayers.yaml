@@ -8,6 +8,9 @@ appId: ${APP_ID || "com.saecula.app"}
 - tapOn: "Oración"
 - assertVisible: "ORACIONES GUIADAS"
 # Individual prayer: switch the body text EN → LA.
+- scrollUntilVisible:
+    element: "Padre Nuestro"
+    centerElement: true
 - tapOn: "Padre Nuestro"
 - assertVisible: "Español"
 - tapOn: "English"
@@ -17,6 +20,9 @@ appId: ${APP_ID || "com.saecula.app"}
 - tapOn:
     id: "screen-back"
 # Guided Rosary: overview → first step.
+- scrollUntilVisible:
+    element: "El Santo Rosario"
+    direction: UP
 - tapOn: "El Santo Rosario"
 - assertVisible: "Comenzar"
 - tapOn: "Comenzar"

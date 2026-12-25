@@ -19,12 +19,14 @@ type Props = NativeStackScreenProps<PrayersStackParamList, 'PrayersHome'>;
 const LANGS: PrayerLang[] = ['en', 'es', 'la'];
 
 /* eslint-disable @typescript-eslint/no-require-imports -- no *.jpg module typings in this project */
-// Public domain: Sassoferrato, Leonardo, Velázquez and Raphael.
+// Public domain: Sassoferrato, Leonardo, Velázquez, Raphael, Rembrandt and Caravaggio.
 const ART: Record<string, number> = {
   rosary: require('../../assets/prayers/rosary.jpg'),
   angelus: require('../../assets/prayers/angelus.jpg'),
   stations: require('../../assets/prayers/stations.jpg'),
   'divine-mercy': require('../../assets/prayers/divine-mercy.jpg'),
+  confession: require('../../assets/prayers/confession.jpg'),
+  communion: require('../../assets/prayers/communion.jpg'),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */
 

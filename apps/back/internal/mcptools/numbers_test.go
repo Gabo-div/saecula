@@ -37,3 +37,17 @@ func TestVersesHaveTheirIDAndTheirPrintedPlace(t *testing.T) {
 		t.Errorf("searchScripture = %+v, %v, want %+v", got, err, want)
 	}
 }
+
+type esther4 struct{ ScriptureRepo }
+
+func (esther4) ChapterVerses(context.Context, string, int, string, string) ([]bible.Verse, error) {
+	return []bible.Verse{{EntityID: "EST.4.112", Text: "Y la reina Ester", Chapter: 4, Number: 17, Label: "17k"}}, nil
+}
+
+func TestLetteredVersesHaveTheirLabel(t *testing.T) {
+	got, err := Deps{Scripture: esther4{}}.getVerses(tc(), getVersesIn{Book: "EST", Chapter: 4, Lang: "es"})
+	want := []verseOut{{EntityID: "EST.4.112", Chapter: 4, Number: 17, Label: "17k", Text: "Y la reina Ester"}}
+	if err != nil || !slices.Equal(got, want) {
+		t.Errorf("getVerses = %+v, %v, want %+v", got, err, want)
+	}
+}

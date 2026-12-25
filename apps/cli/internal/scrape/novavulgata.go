@@ -24,10 +24,10 @@ import (
 //	<br />2 Terra autem erat inanis...                       ← verse 2
 //
 // Chapter anchors are numeric ("1") for most books and "PSALMUS N" for the
-// Psalms; other name-anchors ("LIBER I …", section headers) are not pure
-// numbers and are ignored. Verses are <br />-delimited lines that open with
-// their number; poetry lines with no leading number continue the current
-// verse. The versification is modern (Hebrew), aligning with the CEE Spanish.
+// Psalms, where "LIBER I …" anchors head each of the five books and a menu of its
+// psalms. Verses are <br />-delimited lines that open with their number; lines with
+// no leading number continue the current verse, and a few hold the number of the
+// next one. The versification is modern (Hebrew), aligning with the CEE Spanish.
 const (
 	NVBaseURL       = "https://www.vatican.va/archive/bible/nova_vulgata/documents/"
 	NVLanguageCode  = "la"
@@ -48,6 +48,11 @@ var (
 	// Start of the bottom chapter-nav that follows the last chapter.
 	nvNavStart      = regexp.MustCompile(`(?i)<a[^>]*href="#`)
 	nvTrailingDigit = regexp.MustCompile(`\d+`)
+	nvPsalmsBook    = regexp.MustCompile(`(?i)<a\s+name="(LIBER [^"]*)"`)
+	// The numbers of the verses that the edition leaves out: "(21)", "(10. 11)".
+	nvLeftOut = regexp.MustCompile(`\(\s*\d+(?:[\s.]+\d+)*\s*\)`)
+	// A verse's number. Daniel 3 has a second one, of the Hebrew: "91 24 Tunc".
+	nvNumber = regexp.MustCompile(`(?:^|\s)\(?(\d+)([a-z]{1,2}\b)?(?:\s+\d+\b)?`)
 	// Book title lives in the page's meta description:
 	// "LIBER GENESIS - Nova Vulgata, Vetus Testamentum".
 	nvMetaDesc = regexp.MustCompile(`(?i)<meta\s+name="description"\s+content="([^"]*)"`)
@@ -161,9 +166,7 @@ func (s *NovaVulgataScraper) ScrapeBible(ctx context.Context, progress func(stri
 }
 
 // fetchBook downloads one book page and parses its chapters. Returns the
-// chapters and the count of duplicate verse numbers dropped (the LXX
-// addition sub-verses, e.g. Esther's 1a/1b, are kept-first like the CEE
-// scraper, so entity IDs never collide).
+// chapters and the count of duplicate verse numbers dropped.
 func (s *NovaVulgataScraper) fetchBook(ctx context.Context, stem string) (string, []model.ChapterPayload, int, error) {
 	url := NVBookURL(stem)
 	body, err := fetchWithRetry(ctx, s.fetcher, url, cccFetchAttempts, cccRetryDelay)
@@ -213,7 +216,7 @@ func parseNVBook(page, url string) ([]model.ChapterPayload, int, error) {
 		if i := strings.LastIndex(body, "<!--FINE TESTO-->"); i >= 0 {
 			body = body[i:]
 		}
-		verses, dropped := parseNVChapter(body)
+		verses, dropped := fileVerses(1, parseNVChapter(body), nil)
 		if len(verses) == 0 {
 			return nil, 0, fmt.Errorf("no verses parsed at %s — page layout may have changed", url)
 		}
@@ -225,10 +228,18 @@ func parseNVBook(page, url string) ([]model.ChapterPayload, int, error) {
 		page = page[:lastStart+loc[0]]
 	}
 
+	var esther estherIDs
+	if url == NVBookURL(nvStemByCode["EST"]) {
+		esther = estherNovaVulgata
+	}
 	var (
 		chapters []model.ChapterPayload
 		skipped  int
+		title    string
 	)
+	if m := nvPsalmsBook.FindStringSubmatch(page[:marks[0][0]]); m != nil {
+		title = m[1]
+	}
 	for i, m := range marks {
 		chNum, _ := strconv.Atoi(nvTrailingDigit.FindString(page[m[2]:m[3]]))
 		start := m[1]
@@ -237,7 +248,17 @@ func parseNVBook(page, url string) ([]model.ChapterPayload, int, error) {
 			end = marks[i+1][0]
 		}
 
-		verses, dropped := parseNVChapter(page[start:end])
+		body, heading, next := page[start:end], title, ""
+		if m := nvPsalmsBook.FindStringSubmatchIndex(body); m != nil {
+			next = body[m[2]:m[3]]
+			body = body[:m[0]]
+		}
+		title = next
+		parsed := parseNVChapter(body)
+		if len(parsed) > 0 {
+			parsed[0].title = heading
+		}
+		verses, dropped := fileVerses(chNum, parsed, esther)
 		skipped += dropped
 		if len(verses) == 0 {
 			continue
@@ -250,43 +271,64 @@ func parseNVBook(page, url string) ([]model.ChapterPayload, int, error) {
 	return chapters, skipped, nil
 }
 
-// parseNVChapter turns one chapter's HTML slice into verses. Each <br />
-// segment that opens with a number starts a verse; segments without a
-// leading number continue the current verse (poetry). Duplicate verse
-// numbers (LXX addition sub-verses) keep the first and are counted.
-func parseNVChapter(body string) ([]model.Verse, int) {
-	var (
-		verses  []model.Verse
-		seen    = map[int]bool{}
-		cur     *model.Verse
-		dropped int
-	)
-	for _, seg := range nvBR.Split(body, -1) {
-		text := nvWS.ReplaceAllString(html.UnescapeString(nvTag.ReplaceAllString(seg, "")), " ")
-		text = strings.TrimSpace(text)
-		if text == "" {
-			continue
+// parseNVChapter turns one chapter's HTML slice into verses. Each <br /> segment
+// that opens with a number starts a verse, and so does the next number inside a
+// segment; the text without one continues the current verse.
+func parseNVChapter(body string) []verseMark {
+	var marks []verseMark
+	preface := "" // what stands before the first number, but the end of the chapter's own marker
+	add := func(text string) {
+		if len(marks) > 0 {
+			last := &marks[len(marks)-1]
+			last.text = strings.TrimSpace(last.text + " " + text)
+		} else if !strings.HasPrefix(text, ">") {
+			preface = strings.TrimSpace(preface + " " + text)
 		}
-		num, rest, ok := splitLeadingNumber(text)
-		if !ok {
-			if cur != nil {
-				cur.Text = strings.TrimSpace(cur.Text + " " + text)
-			}
-			continue
-		}
-		if rest == "" {
-			// Bare number (the chapter marker's own digit) — not a verse.
-			continue
-		}
-		if seen[num] {
-			dropped++
-			continue
-		}
-		seen[num] = true
-		verses = append(verses, model.Verse{Number: num, Text: rest})
-		cur = &verses[len(verses)-1]
 	}
-	return verses, dropped
+	for _, seg := range nvBR.Split(body, -1) {
+		text := nvLeftOut.ReplaceAllString(html.UnescapeString(nvTag.ReplaceAllString(seg, "")), " ")
+		text = strings.TrimSpace(nvWS.ReplaceAllString(text, " "))
+		for text != "" {
+			at := nextNVNumber(text, marks)
+			if at == nil {
+				add(text)
+				break
+			}
+			add(text[:at[0]])
+			number, _ := strconv.Atoi(text[at[2]:at[3]])
+			if n := len(marks); number == 0 && n > 0 {
+				number = marks[n-1].number + 1 // "0 Hira": the page lost a digit
+			}
+			suffix := ""
+			if at[4] >= 0 {
+				suffix = text[at[4]:at[5]]
+			}
+			text = strings.TrimSpace(text[at[1]:])
+			if text == "" {
+				break // a bare number is the chapter's own
+			}
+			if len(marks) == 0 && number == 2 && preface != "" {
+				marks = append(marks, verseMark{number: 1, text: preface}) // Numbers 1 has no 1
+			}
+			marks = append(marks, verseMark{number: number, suffix: suffix})
+		}
+	}
+	return marks
+}
+
+// nextNVNumber finds the number that opens the text, or the one of the next verse or
+// letter inside it.
+func nextNVNumber(text string, marks []verseMark) []int {
+	for _, at := range nvNumber.FindAllStringSubmatchIndex(text, -1) {
+		if at[0] == 0 {
+			return at
+		}
+		number, _ := strconv.Atoi(text[at[2]:at[3]])
+		if n := len(marks); n > 0 && (number == marks[n-1].number+1 || number == marks[n-1].number && at[4] >= 0) {
+			return at
+		}
+	}
+	return nil
 }
 
 // splitLeadingNumber splits "3 Dixitque Deus" into (3, "Dixitque Deus").

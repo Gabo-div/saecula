@@ -24,7 +24,8 @@ func ChapterLengthsFromBible(doc *model.Document) ChapterLengths {
 		for _, ch := range b.Chapters {
 			last := 0
 			for _, v := range ch.Verses {
-				if v.Number > last {
+				id := fmt.Sprintf("%s.%d.%d", b.Code, ch.Number, v.Number)
+				if v.Number > last && !canon.Lettered(id) {
 					last = v.Number
 				}
 			}

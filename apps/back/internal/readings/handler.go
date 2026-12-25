@@ -4,7 +4,9 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -47,6 +49,7 @@ type verseResponse struct {
 	BookCode string `json:"book_code"`
 	Chapter  int    `json:"chapter"`
 	Number   int    `json:"number"`
+	Label    string `json:"label,omitempty"` // what is printed, when it is more than the number: "17a"
 	Text     string `json:"text,omitempty"`
 }
 
@@ -112,15 +115,26 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 			continue // the gospel acclamation (Alleluia) is not served
 		}
 		verses := make([]verseResponse, 0, len(rd.VerseIDs))
-		printed := make([]string, 0, len(rd.VerseIDs))
 		for _, id := range rd.VerseIDs {
 			book, chapter, number, _ := canon.ParseVerseID(id)
 			v := verseResponse{EntityID: id, BookCode: book, Chapter: chapter, Number: number}
 			if t, ok := texts[id]; ok {
-				v.Text, v.Chapter, v.Number = t.Text, t.Chapter, t.Number
+				v.Text, v.Chapter, v.Number, v.Label = t.Text, t.Chapter, t.Number, t.Label
+			} else if len(texts) > 0 && canon.Lettered(id) {
+				continue // each edition divides the Greek parts of Esther in its own way
 			}
 			verses = append(verses, v)
-			printed = append(printed, fmt.Sprintf("%s.%d.%d", v.BookCode, v.Chapter, v.Number))
+		}
+		slices.SortStableFunc(verses, func(a, b verseResponse) int {
+			at, bt := texts[a.EntityID].Position, texts[b.EntityID].Position
+			if a.Chapter != b.Chapter || at == 0 || bt == 0 {
+				return 0
+			}
+			return at - bt
+		})
+		printed := make([]string, len(verses))
+		for i, v := range verses {
+			printed[i] = fmt.Sprintf("%s.%d.%s", v.BookCode, v.Chapter, canon.Label(v.Number, v.Label))
 		}
 		readings = append(readings, readingResponse{
 			Type:        rd.Type,
@@ -148,62 +162,85 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 // ---------------------------------------------------------------------------
 
 // buildReference reconstructs a human citation from ordered verses, written as
-// BOOK.CHAPTER.VERSE with the numbers of the edition, collapsing consecutive verses into ranges: [WIS.12.13, WIS.12.16,
-// WIS.12.17, WIS.12.18, WIS.12.19] → "Wisdom 12:13, 16-19". Verses are
-// assumed pre-sorted by (chapter, verse).
+// BOOK.CHAPTER.LABEL as the edition prints them, collapsing consecutive verses into
+// ranges: [WIS.12.13, WIS.12.16, WIS.12.17, WIS.12.18, WIS.12.19] → "Wisdom 12:13,
+// 16-19".
 func buildReference(ids []string, lang string) string {
 	if len(ids) == 0 {
 		return ""
 	}
-	bookCode, _, _, _ := canon.ParseVerseID(ids[0])
-	name := bookCode
-	if b, ok := canon.ByCode(bookCode); ok {
+	name, _, _ := strings.Cut(ids[0], ".")
+	if b, ok := canon.ByCode(name); ok {
 		name = b.Name(lang)
 	}
 
 	var chapters []string // "12:13, 16-19" per chapter, in order
-	curChapter := -1
+	curChapter := ""
 	var parts []string
-	rangeStart, rangeEnd := -1, -1
+	rangeStart, rangeEnd := "", ""
 
 	flushRange := func() {
-		if rangeStart < 0 {
+		if rangeStart == "" {
 			return
 		}
 		if rangeStart == rangeEnd {
-			parts = append(parts, fmt.Sprintf("%d", rangeStart))
+			parts = append(parts, rangeStart)
 		} else {
-			parts = append(parts, fmt.Sprintf("%d-%d", rangeStart, rangeEnd))
+			parts = append(parts, rangeStart+"-"+rangeEnd)
 		}
-		rangeStart, rangeEnd = -1, -1
+		rangeStart, rangeEnd = "", ""
 	}
 	flushChapter := func() {
 		flushRange()
-		if curChapter >= 0 && len(parts) > 0 {
-			chapters = append(chapters, fmt.Sprintf("%d:%s", curChapter, strings.Join(parts, ", ")))
+		if len(parts) > 0 {
+			chapters = append(chapters, curChapter+":"+strings.Join(parts, ", "))
 		}
 		parts = nil
 	}
 
 	for _, id := range ids {
-		_, ch, v, _ := canon.ParseVerseID(id)
-		if ch != curChapter {
+		place := strings.SplitN(id, ".", 3)
+		chapter, label := place[1], place[2]
+		if chapter != curChapter {
 			flushChapter()
-			curChapter = ch
+			curChapter = chapter
 		}
-		switch {
-		case rangeStart < 0:
-			rangeStart, rangeEnd = v, v
-		case v == rangeEnd+1:
-			rangeEnd = v
-		default:
-			flushRange()
-			rangeStart, rangeEnd = v, v
+		if label == "" {
+			continue // the title of a psalm
 		}
+		if rangeStart != "" && consecutive(rangeEnd, label) {
+			rangeEnd = label
+			continue
+		}
+		flushRange()
+		rangeStart, rangeEnd = label, label
 	}
 	flushChapter()
 
 	return strings.TrimSpace(name + " " + strings.Join(chapters, "; "))
+}
+
+// consecutive tells whether nothing is printed between two verses: 16 and 17, or 17a
+// and 17b.
+func consecutive(label, next string) bool {
+	number, letter := verseLetter(label)
+	nextNumber, nextLetter := verseLetter(next)
+	if letter == 0 && nextLetter == 0 {
+		return nextNumber == number+1
+	}
+	return nextNumber == number && nextLetter == letter+1
+}
+
+// verseLetter reads "17aa" as verse 17 and its letter 25. The editions of Esther use
+// neither j nor w.
+func verseLetter(label string) (number, letter int) {
+	const letters = "abcdefghiklmnopqrstuvxyz"
+	digits := strings.TrimRight(label, letters)
+	number, _ = strconv.Atoi(digits)
+	if s := label[len(digits):]; s != "" {
+		letter = (len(s)-1)*len(letters) + strings.Index(letters, s[:1]) + 1
+	}
+	return number, letter
 }
 
 // readingOrder ranks reading types into the sequence a Mass proclaims them, for

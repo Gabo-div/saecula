@@ -45,6 +45,9 @@ type VerseText struct {
 	Text          string `json:"text"`
 	Chapter       int    `json:"chapter"`
 	Number        int    `json:"number"`
+	Label         string `json:"label,omitempty"`
+	// Position is its order in the chapter, 0 when it is the one of the numbers.
+	Position int `json:"position,omitempty"`
 }
 
 // GraphRepository abstracts the concept graph for liturgical days.
@@ -205,6 +208,8 @@ func (repo *PostgresTextRepository) VerseTexts(ctx context.Context, entityIDs []
 			Text:          r.RawContent,
 			Chapter:       int(r.Chapter),
 			Number:        int(r.Verse),
+			Label:         r.Label,
+			Position:      int(r.Position),
 		}
 	}
 	return texts, nil

@@ -125,8 +125,8 @@ func TestEnglishVersesHaveTheSharedIDs(t *testing.T) {
 	en, es := loadBible(t, "bible_web_ce.json"), loadBible(t, "bible_cee.json")
 	// Verses the English edition does not have, or joins to the one before.
 	missing := []string{
-		"NUM.25.19", "1SA.21.1", "1KI.22.44", "1CH.12.5", "JDT.16.7", "2MA.12.46", "BAR.3.35", "BAR.6.16", "BAR.6.43", "BAR.6.56",
-		"LUK.17.36", "ACT.8.37", "ACT.15.34", "ACT.24.7", "3JN.1.15", "REV.12.18",
+		"NUM.25.19", "1SA.21.1", "1KI.11.125", "1KI.22.44", "1CH.12.5", "JDT.16.7", "2MA.12.46", "BAR.3.35", "BAR.6.16", "BAR.6.43", "BAR.6.56",
+		"EZK.40.142", "EZK.40.143", "LUK.17.36", "ACT.8.37", "ACT.15.34", "ACT.24.7", "3JN.1.15", "REV.12.18",
 	}
 	// Translated from another ancient text, with its own division.
 	otherText := []string{"TOB", "EST", "SIR"}

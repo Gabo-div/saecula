@@ -1,16 +1,18 @@
 package bible
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"saecula/canon"
 	"saecula/db/gen"
 )
 
@@ -21,6 +23,8 @@ type Verse struct {
 	EntityID      string `json:"entity_id"`
 	Chapter       int    `json:"-"`
 	Number        int    `json:"number"`
+	Label         string `json:"label,omitempty"` // what is printed, when it is more than the number: "17a"
+	Title         string `json:"title,omitempty"` // the heading over the verse
 	Text          string `json:"text"`
 	LanguageCode  string `json:"language_code"`
 	TranslationID string `json:"translation_id"`
@@ -33,6 +37,7 @@ type SearchHit struct {
 	Text     string
 	Chapter  int
 	Number   int
+	Label    string
 }
 
 // Translation is one Bible edition present in the translation store.
@@ -64,7 +69,7 @@ type TextRepository interface {
 	// code, in one edition (translationID) or language.
 	ChapterCounts(ctx context.Context, lang, translationID string) (map[string]int64, error)
 	// ChapterVerses returns every verse that the edition prints in book/chapter,
-	// ordered by verse number. Empty translationID picks a default edition per verse.
+	// in its order. Empty translationID picks a default edition per verse.
 	ChapterVerses(ctx context.Context, bookCode string, chapter int, lang, translationID string) ([]Verse, error)
 	// VerseText returns a single verse by entity ID, or nil when absent.
 	VerseText(ctx context.Context, entityID, lang, translationID string) (*Verse, error)
@@ -115,6 +120,7 @@ func (repo *PostgresTextRepository) ChapterVerses(ctx context.Context, bookCode 
 	}
 
 	verses := make([]Verse, len(rows))
+	position := make(map[string]int32, len(rows))
 	for i, r := range rows {
 		verses[i] = Verse{
 			EntityID:      r.EntityID,
@@ -123,12 +129,20 @@ func (repo *PostgresTextRepository) ChapterVerses(ctx context.Context, bookCode 
 			Text:          r.RawContent,
 			Chapter:       int(r.Chapter),
 			Number:        int(r.Verse),
+			Label:         r.Label,
+			Title:         r.Title,
 		}
+		position[r.EntityID] = r.Position
 	}
 
-	// entity_id sorts lexicographically (JHN.3.10 < JHN.3.2), so order by
-	// the number instead. The titles of a psalm share it and keep their order.
-	sort.SliceStable(verses, func(i, j int) bool { return verses[i].Number < verses[j].Number })
+	// A chapter printed in another order than the one of its numbers has the position
+	// of each verse. The verses that share a number, the titles of a psalm and the
+	// ones with letters, follow the number of their id.
+	slices.SortFunc(verses, func(a, b Verse) int {
+		_, _, idA, _ := canon.ParseVerseID(a.EntityID)
+		_, _, idB, _ := canon.ParseVerseID(b.EntityID)
+		return cmp.Or(cmp.Compare(position[a.EntityID], position[b.EntityID]), a.Number-b.Number, idA-idB)
+	})
 	return verses, nil
 }
 
@@ -245,7 +259,7 @@ func (repo *PostgresTextRepository) SearchVerses(ctx context.Context, query, lan
 	}
 	hits := make([]SearchHit, len(rows))
 	for i, r := range rows {
-		hits[i] = SearchHit{EntityID: r.EntityID, Text: r.RawContent, Chapter: int(r.Chapter), Number: int(r.Verse)}
+		hits[i] = SearchHit{EntityID: r.EntityID, Text: r.RawContent, Chapter: int(r.Chapter), Number: int(r.Verse), Label: r.Label}
 	}
 	return hits, nil
 }

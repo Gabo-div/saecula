@@ -79,6 +79,8 @@ export interface BooksResponse {
 export interface Verse {
   entity_id: string;
   number: number; // 0 for a psalm title that the edition does not count
+  label?: string; // what is printed, when it is more than the number: "17a"
+  title?: string; // the heading over the verse
   text: string;
   language_code: string;
   translation_id: string;
@@ -130,6 +132,7 @@ export interface ReadingVerse {
   book_code: string;
   chapter: number;
   number: number;
+  label?: string;
   text?: string;
 }
 

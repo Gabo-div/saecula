@@ -198,7 +198,10 @@ func (q *Queries) ChapterCounts(ctx context.Context, arg ChapterCountsParams) ([
 
 const chapterVerses = `-- name: ChapterVerses :many
 SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content,
-       chapter::int AS chapter, verse::int AS verse
+       chapter::int AS chapter, verse::int AS verse,
+       COALESCE(metadata ->> 'label', '')::text AS label,
+       COALESCE(metadata ->> 'title', '')::text AS title,
+       COALESCE((metadata ->> 'position')::int, 0)::int AS position
 FROM text_documents
 WHERE entity_id LIKE $1::text || '%'
   AND chapter = $2::int
@@ -221,6 +224,9 @@ type ChapterVersesRow struct {
 	RawContent    string
 	Chapter       int32
 	Verse         int32
+	Label         string
+	Title         string
+	Position      int32
 }
 
 // A chapter as the edition prints it, which can hold verses whose id is of another.
@@ -245,6 +251,9 @@ func (q *Queries) ChapterVerses(ctx context.Context, arg ChapterVersesParams) ([
 			&i.RawContent,
 			&i.Chapter,
 			&i.Verse,
+			&i.Label,
+			&i.Title,
+			&i.Position,
 		); err != nil {
 			return nil, err
 		}
@@ -288,7 +297,8 @@ func (q *Queries) DailyFeature(ctx context.Context, featureDate time.Time) (Dail
 }
 
 const searchVerses = `-- name: SearchVerses :many
-SELECT entity_id, raw_content, chapter::int AS chapter, verse::int AS verse
+SELECT entity_id, raw_content, chapter::int AS chapter, verse::int AS verse,
+       COALESCE(metadata ->> 'label', '')::text AS label
 FROM text_documents
 WHERE chapter IS NOT NULL
   AND CASE
@@ -312,6 +322,7 @@ type SearchVersesRow struct {
 	RawContent string
 	Chapter    int32
 	Verse      int32
+	Label      string
 }
 
 func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]SearchVersesRow, error) {
@@ -333,6 +344,7 @@ func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]S
 			&i.RawContent,
 			&i.Chapter,
 			&i.Verse,
+			&i.Label,
 		); err != nil {
 			return nil, err
 		}
@@ -346,7 +358,8 @@ func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]S
 
 const verseText = `-- name: VerseText :one
 SELECT entity_id, language_code, translation_id, raw_content,
-       COALESCE(chapter, 0)::int AS chapter, COALESCE(verse, 0)::int AS verse
+       COALESCE(chapter, 0)::int AS chapter, COALESCE(verse, 0)::int AS verse,
+       COALESCE(metadata ->> 'label', '')::text AS label
 FROM text_documents
 WHERE entity_id = $1::text
   AND (($2::text <> '' AND translation_id = $2::text)
@@ -368,6 +381,7 @@ type VerseTextRow struct {
 	RawContent    string
 	Chapter       int32
 	Verse         int32
+	Label         string
 }
 
 func (q *Queries) VerseText(ctx context.Context, arg VerseTextParams) (VerseTextRow, error) {
@@ -380,6 +394,7 @@ func (q *Queries) VerseText(ctx context.Context, arg VerseTextParams) (VerseText
 		&i.RawContent,
 		&i.Chapter,
 		&i.Verse,
+		&i.Label,
 	)
 	return i, err
 }

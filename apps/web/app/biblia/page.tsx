@@ -173,7 +173,8 @@ export default function BiblePage() {
         <div className="reader-chapter">
           {chapter.verses.map((v) => (
             <span key={v.entity_id} className="reader-verse">
-              {v.number > 0 && <span className="reader-verse-num">{v.number}</span>}
+              {v.title && <strong style={{ display: 'block', whiteSpace: 'pre-line' }}>{v.title}</strong>}
+              {v.number > 0 && <span className="reader-verse-num">{v.label ?? v.number}</span>}
               {v.text}{' '}
             </span>
           ))}

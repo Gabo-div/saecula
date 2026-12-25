@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { collapseVerses } from '@/lib/verseRange';
+
 // A selectable item (a Bible verse or a Catechism paragraph). It carries
 // everything the sheet needs so the sheet stays content-agnostic.
 export interface SelectionItem {
@@ -7,6 +9,7 @@ export interface SelectionItem {
   reference: string; // per-item label: "John 3:16", "CCC 123"
   text: string;
   number: number; // builds the collapsed header range (3–5, 7)
+  label?: string; // in its place, when the edition prints more than the number: "17a"
 }
 
 export interface SelectionContext {
@@ -53,21 +56,6 @@ export const useSelectionStore = create<SelectionState>((set) => ({
 // Compact header/reference label: "3–5, 7" collapsed and prefixed, e.g.
 // "John 3:3–5, 7" or "Catecismo 123, 125".
 export function selectionRangeLabel(items: SelectionItem[], headerPrefix: string): string {
-  const s = items.map((i) => i.number).sort((a, b) => a - b);
-  if (s.length === 0) return '';
-  const parts: string[] = [];
-  let start = s[0];
-  let prev = s[0];
-  for (let i = 1; i <= s.length; i++) {
-    if (i < s.length && s[i] === prev + 1) {
-      prev = s[i];
-      continue;
-    }
-    parts.push(start === prev ? `${start}` : `${start}–${prev}`);
-    if (i < s.length) {
-      start = s[i];
-      prev = s[i];
-    }
-  }
-  return `${headerPrefix}${parts.join(', ')}`;
+  if (items.length === 0) return '';
+  return `${headerPrefix}${collapseVerses(items.map((i) => i.label ?? String(i.number)))}`;
 }

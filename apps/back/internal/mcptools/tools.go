@@ -79,7 +79,7 @@ func (d Deps) searchScripture(ctx *ai.ToolContext, in searchScriptureIn) ([]vers
 	}
 	out := make([]verseOut, 0, len(rows))
 	for _, r := range rows {
-		out = append(out, verseOut{EntityID: r.EntityID, Chapter: r.Chapter, Number: r.Number, Text: r.Text})
+		out = append(out, verseOut{EntityID: r.EntityID, Chapter: r.Chapter, Number: r.Number, Label: r.Label, Text: r.Text})
 	}
 	return out, nil
 }
@@ -98,6 +98,7 @@ type verseOut struct {
 	EntityID string `json:"entity_id"`
 	Chapter  int    `json:"chapter"`
 	Number   int    `json:"number"`
+	Label    string `json:"label,omitempty"` // "17a", when the edition prints more than the number
 	Text     string `json:"text"`
 }
 
@@ -122,7 +123,7 @@ func (d Deps) getVerses(ctx *ai.ToolContext, in getVersesIn) ([]verseOut, error)
 		if in.VerseTo > 0 && v.Number > in.VerseTo {
 			continue
 		}
-		out = append(out, verseOut{EntityID: v.EntityID, Chapter: v.Chapter, Number: v.Number, Text: v.Text})
+		out = append(out, verseOut{EntityID: v.EntityID, Chapter: v.Chapter, Number: v.Number, Label: v.Label, Text: v.Text})
 	}
 	return out, nil
 }

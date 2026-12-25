@@ -10,6 +10,7 @@ import { DatePickerSheet } from '@/components/DatePickerSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Stepper, Text } from '@/components/ui';
 import { formatDate, todayLocalISO } from '@/lib/dates';
+import { follows } from '@/lib/verseRange';
 import { verseLines } from '@/lib/verseText';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
@@ -127,7 +128,9 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
               </YStack>
               {reading.verses.map((v, n) => {
                 const before = reading.verses[n - 1];
-                const skipped = before && before.chapter === v.chapter && v.number > before.number + 1;
+                const skipped =
+                  before?.chapter === v.chapter &&
+                  !follows(before.label ?? `${before.number}`, v.label ?? `${v.number}`);
                 return (
                   <YStack key={v.entity_id} gap={10}>
                     {skipped && (

@@ -25,3 +25,8 @@ it('reads the place in the id when the answer did not look the verse up', () => 
   expect(citationLabel('1CO.13.4', {})).toBe('1CO 13:4');
   expect(citationLabel('CCC.2077', places)).toBe('CCC 2077');
 });
+
+it('names a verse that the edition prints with a letter', () => {
+  const places = printedPlaces([tool([{ entity_id: 'EST.4.112', chapter: 4, number: 17, label: '17k', text: '' }])]);
+  expect(citationLabel('EST.4.112', places)).toBe('EST 4:17k');
+});

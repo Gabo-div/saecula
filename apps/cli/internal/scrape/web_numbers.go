@@ -1,8 +1,6 @@
 package scrape
 
 import (
-	"encoding/json"
-	"fmt"
 	"slices"
 	"strings"
 
@@ -40,6 +38,7 @@ var webMoves = []struct {
 	{"2CH", 2, 1, 1, 1, 18}, {"2CH", 2, 2, 18, 2, 1}, {"2CH", 14, 1, 1, 13, 23}, {"2CH", 14, 2, 15, 14, 1},
 	{"NEH", 4, 1, 6, 3, 33}, {"NEH", 4, 7, 23, 4, 1}, {"NEH", 7, 69, 69, 7, 73}, {"NEH", 7, 70, 73, 7, 69},
 	{"NEH", 9, 38, 38, 10, 1}, {"NEH", 10, 1, 39, 10, 2},
+	{"EST", 4, 18, 47, 4, 101}, {"EST", 10, 4, 14, 10, 101}, // the Greek parts, see estherIDs
 	{"JDT", 16, 1, 1, 15, 14}, {"JDT", 16, 2, 7, 16, 1},
 	{"JOB", 41, 1, 8, 40, 25}, {"JOB", 41, 9, 34, 41, 1},
 	{"ECC", 5, 1, 1, 4, 17}, {"ECC", 5, 2, 20, 5, 1},
@@ -118,6 +117,7 @@ func hebrewVerse(psalm, verse int) int {
 type usfmVerse struct {
 	chapter, number int
 	text            string
+	title           string // the heading over it
 }
 
 // shareNumbers files the verses of a book under the chapter and the number of
@@ -136,16 +136,20 @@ func shareNumbers(book string, verses []usfmVerse) []model.ChapterPayload {
 			return
 		}
 		verse := model.Verse{Number: number, Text: v.text}
-		if chapter != v.chapter || number != v.number {
-			verse.Metadata = json.RawMessage(fmt.Sprintf(`{"chapter":%d,"verse":%d}`, v.chapter, v.number))
+		if chapter != v.chapter || number != v.number || v.title != "" {
+			verse.Metadata = printedPlace{Chapter: v.chapter, Verse: v.number, Title: v.title}.json()
 		}
 		c.Verses = append(c.Verses, verse)
 	}
 
 	for _, v := range verses {
 		if v.number == 0 {
-			for _, t := range titleAsVerses(v.chapter, v.text) {
-				add(v.chapter, t.Number, usfmVerse{v.chapter, 0, t.Text})
+			for i, t := range titleAsVerses(v.chapter, v.text) {
+				title := v.title
+				if i > 0 {
+					title = ""
+				}
+				add(v.chapter, t.Number, usfmVerse{v.chapter, 0, t.Text, title})
 			}
 			continue
 		}

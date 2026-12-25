@@ -4,7 +4,7 @@
   "translation_id": "web_ce",
   "start_year": 0,
   "source_url": "https://ebible.org/Scriptures/eng-web-c_usfm.zip",
-  "scraped_at": "2026-12-25T05:43:56Z",
+  "scraped_at": "2026-12-25T18:30:29Z",
   "books": [
     {
       "code": "GEN",
@@ -58462,124 +58462,244 @@
               "text": "So Mordecai went and did all that Esther commanded him."
             },
             {
-              "number": 18,
-              "text": "[He prayed to the Lord, making mention of all the works of the Lord."
+              "number": 101,
+              "text": "[He prayed to the Lord, making mention of all the works of the Lord.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 18
+              }
             },
             {
-              "number": 19,
-              "text": "He said, “Lord God, you are king ruling over all, for all things are in your power, and there is no one who can oppose you in your purpose to save Israel;"
+              "number": 102,
+              "text": "He said, “Lord God, you are king ruling over all, for all things are in your power, and there is no one who can oppose you in your purpose to save Israel;",
+              "metadata": {
+                "chapter": 4,
+                "verse": 19
+              }
             },
             {
-              "number": 20,
-              "text": "for you have made the sky and the earth and every wonderful thing under the sky."
+              "number": 103,
+              "text": "for you have made the sky and the earth and every wonderful thing under the sky.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 20
+              }
             },
             {
-              "number": 21,
-              "text": "You are Lord of all, and there is no one who can resist you, Lord."
+              "number": 104,
+              "text": "You are Lord of all, and there is no one who can resist you, Lord.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 21
+              }
             },
             {
-              "number": 22,
-              "text": "You know all things. You know, Lord, that it is not in insolence, nor arrogance, nor love of glory, that I have done this, to refuse to bow down to the arrogant Haman."
+              "number": 105,
+              "text": "You know all things. You know, Lord, that it is not in insolence, nor arrogance, nor love of glory, that I have done this, to refuse to bow down to the arrogant Haman.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 22
+              }
             },
             {
-              "number": 23,
-              "text": "For I would gladly have kissed the soles of his feet for the safety of Israel."
+              "number": 106,
+              "text": "For I would gladly have kissed the soles of his feet for the safety of Israel.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 23
+              }
             },
             {
-              "number": 24,
-              "text": "But I have done this that I might not set the glory of man above the glory of God. I will not worship anyone except you, my Lord, and I will not do these things in arrogance."
+              "number": 107,
+              "text": "But I have done this that I might not set the glory of man above the glory of God. I will not worship anyone except you, my Lord, and I will not do these things in arrogance.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 24
+              }
             },
             {
-              "number": 25,
-              "text": "And now, O Lord God, the King, the God of Abraham, spare your people, for our enemies are planning our destruction, and they have desired to destroy your ancient inheritance."
+              "number": 108,
+              "text": "And now, O Lord God, the King, the God of Abraham, spare your people, for our enemies are planning our destruction, and they have desired to destroy your ancient inheritance.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 25
+              }
             },
             {
-              "number": 26,
-              "text": "Do not overlook your people, whom you have redeemed for yourself out of the land of Egypt."
+              "number": 109,
+              "text": "Do not overlook your people, whom you have redeemed for yourself out of the land of Egypt.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 26
+              }
             },
             {
-              "number": 27,
-              "text": "Listen to my prayer. Have mercy on your inheritance and turn our mourning into gladness, that we may live and sing praise to your name, O Lord. Don’t utterly destroy the mouth of those who praise you, O Lord.”"
+              "number": 110,
+              "text": "Listen to my prayer. Have mercy on your inheritance and turn our mourning into gladness, that we may live and sing praise to your name, O Lord. Don’t utterly destroy the mouth of those who praise you, O Lord.”",
+              "metadata": {
+                "chapter": 4,
+                "verse": 27
+              }
             },
             {
-              "number": 28,
-              "text": "All Israel cried with all their might, for death was before their eyes."
+              "number": 111,
+              "text": "All Israel cried with all their might, for death was before their eyes.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 28
+              }
             },
             {
-              "number": 29,
-              "text": "And queen Esther took refuge in the Lord, being taken as it were in the agony of death."
+              "number": 112,
+              "text": "And queen Esther took refuge in the Lord, being taken as it were in the agony of death.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 29
+              }
             },
             {
-              "number": 30,
-              "text": "Having taken off her glorious apparel, she put on garments of distress and mourning. Instead of grand perfumes she filled her head with ashes and dung. She greatly humbled her body, and she filled every place of her glad adorning with her tangled hair."
+              "number": 113,
+              "text": "Having taken off her glorious apparel, she put on garments of distress and mourning. Instead of grand perfumes she filled her head with ashes and dung. She greatly humbled her body, and she filled every place of her glad adorning with her tangled hair.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 30
+              }
             },
             {
-              "number": 31,
-              "text": "She implored the Lord God of Israel, and said, “O my Lord, you alone are our king. Help me. I am destitute, and have no helper but you,"
+              "number": 114,
+              "text": "She implored the Lord God of Israel, and said, “O my Lord, you alone are our king. Help me. I am destitute, and have no helper but you,",
+              "metadata": {
+                "chapter": 4,
+                "verse": 31
+              }
             },
             {
-              "number": 32,
-              "text": "for my danger is near at hand."
+              "number": 115,
+              "text": "for my danger is near at hand.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 32
+              }
             },
             {
-              "number": 33,
-              "text": "I have heard from my birth in the tribe of my kindred that you, Lord, took Israel out of all the nations, and our fathers out of all their kindred for a perpetual inheritance, and have done for them all that you have said."
+              "number": 116,
+              "text": "I have heard from my birth in the tribe of my kindred that you, Lord, took Israel out of all the nations, and our fathers out of all their kindred for a perpetual inheritance, and have done for them all that you have said.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 33
+              }
             },
             {
-              "number": 34,
-              "text": "And now we have sinned before you, and you have delivered us into the hands of our enemies,"
+              "number": 117,
+              "text": "And now we have sinned before you, and you have delivered us into the hands of our enemies,",
+              "metadata": {
+                "chapter": 4,
+                "verse": 34
+              }
             },
             {
-              "number": 35,
-              "text": "because we honored their gods. You are righteous, O Lord."
+              "number": 118,
+              "text": "because we honored their gods. You are righteous, O Lord.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 35
+              }
             },
             {
-              "number": 36,
-              "text": "But now they have not been content with the bitterness of our slavery, but have laid their hands on the hands of their idols"
+              "number": 119,
+              "text": "But now they have not been content with the bitterness of our slavery, but have laid their hands on the hands of their idols",
+              "metadata": {
+                "chapter": 4,
+                "verse": 36
+              }
             },
             {
-              "number": 37,
-              "text": "to abolish the decree of your mouth, and utterly to destroy your inheritance, and to stop the mouth of those who praise you, and to extinguish the glory of your house and your altar,"
+              "number": 120,
+              "text": "to abolish the decree of your mouth, and utterly to destroy your inheritance, and to stop the mouth of those who praise you, and to extinguish the glory of your house and your altar,",
+              "metadata": {
+                "chapter": 4,
+                "verse": 37
+              }
             },
             {
-              "number": 38,
-              "text": "and to open the mouth of the Gentiles to speak the praises of vanities, and that a mortal king should be admired forever."
+              "number": 121,
+              "text": "and to open the mouth of the Gentiles to speak the praises of vanities, and that a mortal king should be admired forever.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 38
+              }
             },
             {
-              "number": 39,
-              "text": "O Lord, don’t surrender your scepter to those who don’t exist, and don’t let them laugh at our fall, but turn their counsel against themselves, and make an example of him who has begun to injure us."
+              "number": 122,
+              "text": "O Lord, don’t surrender your scepter to those who don’t exist, and don’t let them laugh at our fall, but turn their counsel against themselves, and make an example of him who has begun to injure us.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 39
+              }
             },
             {
-              "number": 40,
-              "text": "Remember us, O Lord! Manifest yourself in the time of our affliction. Encourage me, O King of gods, and ruler of all dominion!"
+              "number": 123,
+              "text": "Remember us, O Lord! Manifest yourself in the time of our affliction. Encourage me, O King of gods, and ruler of all dominion!",
+              "metadata": {
+                "chapter": 4,
+                "verse": 40
+              }
             },
             {
-              "number": 41,
-              "text": "Put harmonious speech into my mouth before the lion, and turn his heart to hate him who fights against us, to the utter destruction of those who agree with him."
+              "number": 124,
+              "text": "Put harmonious speech into my mouth before the lion, and turn his heart to hate him who fights against us, to the utter destruction of those who agree with him.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 41
+              }
             },
             {
-              "number": 42,
-              "text": "But deliver us by your hand, and help me who am alone and have no one but you, O Lord."
+              "number": 125,
+              "text": "But deliver us by your hand, and help me who am alone and have no one but you, O Lord.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 42
+              }
             },
             {
-              "number": 43,
-              "text": "You know all things, and know that I hate the glory of transgressors, and that I abhor the bed of the uncircumcised and of every stranger."
+              "number": 126,
+              "text": "You know all things, and know that I hate the glory of transgressors, and that I abhor the bed of the uncircumcised and of every stranger.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 43
+              }
             },
             {
-              "number": 44,
-              "text": "You know my necessity, for I abhor the symbol of my proud station, which is upon my head in the days of my splendor. I abhor it as a menstruous cloth, and I don’t wear it in the days of my tranquility."
+              "number": 127,
+              "text": "You know my necessity, for I abhor the symbol of my proud station, which is upon my head in the days of my splendor. I abhor it as a menstruous cloth, and I don’t wear it in the days of my tranquility.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 44
+              }
             },
             {
-              "number": 45,
-              "text": "Your handmaid has not eaten at Haman’s table, and I have not honored the banquet of the king, neither have I drunk wine of libations."
+              "number": 128,
+              "text": "Your handmaid has not eaten at Haman’s table, and I have not honored the banquet of the king, neither have I drunk wine of libations.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 45
+              }
             },
             {
-              "number": 46,
-              "text": "Neither has your handmaid rejoiced since the day of my promotion until now, except in you, O Lord God of Abraham."
+              "number": 129,
+              "text": "Neither has your handmaid rejoiced since the day of my promotion until now, except in you, O Lord God of Abraham.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 46
+              }
             },
             {
-              "number": 47,
-              "text": "O god, who has power over all, listen to the voice of the desperate, and deliver us from the hand of those who devise mischief. Deliver me from my fear.”]"
+              "number": 130,
+              "text": "O god, who has power over all, listen to the voice of the desperate, and deliver us from the hand of those who devise mischief. Deliver me from my fear.”]",
+              "metadata": {
+                "chapter": 4,
+                "verse": 47
+              }
             }
           ]
         },
@@ -58964,48 +59084,92 @@
               "text": "Mordecai was viceroy to King Ahasuerus, and was a great man in the kingdom, honored by the Jews, and lived his life loved by all his nation."
             },
             {
-              "number": 4,
-              "text": "[Mordecai said, “These things have come from God."
+              "number": 101,
+              "text": "[Mordecai said, “These things have come from God.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 4
+              }
             },
             {
-              "number": 5,
-              "text": "For I remember the dream which I had concerning these matters; for not one detail of them has failed."
+              "number": 102,
+              "text": "For I remember the dream which I had concerning these matters; for not one detail of them has failed.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 5
+              }
             },
             {
-              "number": 6,
-              "text": "There was the little spring which became a river, and there was light, and the sun and much water. The river is Esther, whom the king married and made queen."
+              "number": 103,
+              "text": "There was the little spring which became a river, and there was light, and the sun and much water. The river is Esther, whom the king married and made queen.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 6
+              }
             },
             {
-              "number": 7,
-              "text": "The two serpents are Haman and me."
+              "number": 104,
+              "text": "The two serpents are Haman and me.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 7
+              }
             },
             {
-              "number": 8,
-              "text": "The nations are those which combined to destroy the name of the Jews."
+              "number": 105,
+              "text": "The nations are those which combined to destroy the name of the Jews.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 8
+              }
             },
             {
-              "number": 9,
-              "text": "But as for my nation, this is Israel, even those who cried to God and were delivered; for the Lord delivered his people. The Lord rescued us out of all these calamities; and God worked such signs and great wonders as have not been done among the nations."
+              "number": 106,
+              "text": "But as for my nation, this is Israel, even those who cried to God and were delivered; for the Lord delivered his people. The Lord rescued us out of all these calamities; and God worked such signs and great wonders as have not been done among the nations.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 9
+              }
             },
             {
-              "number": 10,
-              "text": "Therefore he ordained two lots. One for the people of God, and one for all the other nations."
+              "number": 107,
+              "text": "Therefore he ordained two lots. One for the people of God, and one for all the other nations.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 10
+              }
             },
             {
-              "number": 11,
-              "text": "And these two lots came for an appointed season, and for a day of judgment, before God, and for all the nations."
+              "number": 108,
+              "text": "And these two lots came for an appointed season, and for a day of judgment, before God, and for all the nations.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 11
+              }
             },
             {
-              "number": 12,
-              "text": "God remembered his people and vindicated his inheritance."
+              "number": 109,
+              "text": "God remembered his people and vindicated his inheritance.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 12
+              }
             },
             {
-              "number": 13,
-              "text": "They shall observe these days in the month Adar, on the fourteenth and on the fifteenth day of the month, with an assembly, joy, and gladness before God, throughout the generations forever among his people Israel.”"
+              "number": 110,
+              "text": "They shall observe these days in the month Adar, on the fourteenth and on the fifteenth day of the month, with an assembly, joy, and gladness before God, throughout the generations forever among his people Israel.”",
+              "metadata": {
+                "chapter": 10,
+                "verse": 13
+              }
             },
             {
-              "number": 14,
-              "text": "In the fourth year of the reign of Ptolemeus and Cleopatra, Dositheus, who said he was a priest and Levite, and Ptolemeus his son brought this letter of Purim, which they said was authentic, and that Lysimachus the son of Ptolemeus, who was in Jerusalem, had interpreted.]"
+              "number": 111,
+              "text": "In the fourth year of the reign of Ptolemeus and Cleopatra, Dositheus, who said he was a priest and Levite, and Ptolemeus his son brought this letter of Purim, which they said was authentic, and that Lysimachus the son of Ptolemeus, who was in Jerusalem, had interpreted.]",
+              "metadata": {
+                "chapter": 10,
+                "verse": 14
+              }
             }
           ]
         }
@@ -63033,7 +63197,7 @@
             },
             {
               "number": 18,
-              "text": "even as he promised through the law—in God have we hope, that he will soon have mercy upon us, and gather us together out of everywhere under heaven into his holy place; for he delivered us out of great evils, and purified the place. ———————"
+              "text": "even as he promised through the law—in God have we hope, that he will soon have mercy upon us, and gather us together out of everywhere under heaven into his holy place; for he delivered us out of great evils, and purified the place."
             },
             {
               "number": 19,
@@ -69763,7 +69927,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Blessed is the man who doesn’t walk in the counsel of the wicked, nor stand on the path of sinners, nor sit in the seat of scoffers;"
+              "text": "Blessed is the man who doesn’t walk in the counsel of the wicked, nor stand on the path of sinners, nor sit in the seat of scoffers;",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "title": "BOOK 1"
+              }
             },
             {
               "number": 2,
@@ -70685,7 +70854,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "In the LORD, I take refuge. How can you say to my soul, “Flee as a bird to your mountain”?"
+              "text": "In the LORD, I take refuge. How can you say to my soul, “Flee as a bird to your mountain”?",
+              "metadata": {
+                "chapter": 11,
+                "verse": 1,
+                "title": "For the Chief Musician. By David."
+              }
             },
             {
               "number": 2,
@@ -70848,7 +71022,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "The fool has said in his heart, “There is no God.” They are corrupt. They have done abominable deeds. There is no one who does good."
+              "text": "The fool has said in his heart, “There is no God.” They are corrupt. They have done abominable deeds. There is no one who does good.",
+              "metadata": {
+                "chapter": 14,
+                "verse": 1,
+                "title": "For the Chief Musician. By David."
+              }
             },
             {
               "number": 2,
@@ -70881,7 +71060,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "LORD, who shall dwell in your sanctuary? Who shall live on your holy hill?"
+              "text": "LORD, who shall dwell in your sanctuary? Who shall live on your holy hill?",
+              "metadata": {
+                "chapter": 15,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -70906,7 +71090,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Preserve me, God, for I take refuge in you."
+              "text": "Preserve me, God, for I take refuge in you.",
+              "metadata": {
+                "chapter": 16,
+                "verse": 1,
+                "title": "A Poem by David."
+              }
             },
             {
               "number": 2,
@@ -70955,7 +71144,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Hear, LORD, my righteous plea. Give ear to my prayer that doesn’t go out of deceitful lips."
+              "text": "Hear, LORD, my righteous plea. Give ear to my prayer that doesn’t go out of deceitful lips.",
+              "metadata": {
+                "chapter": 17,
+                "verse": 1,
+                "title": "A Prayer by David."
+              }
             },
             {
               "number": 2,
@@ -72021,7 +72215,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "The LORD is my shepherd; I shall lack nothing."
+              "text": "The LORD is my shepherd; I shall lack nothing.",
+              "metadata": {
+                "chapter": 23,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -72050,7 +72249,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "The earth is the LORD’s, with its fullness; the world, and those who dwell in it."
+              "text": "The earth is the LORD’s, with its fullness; the world, and those who dwell in it.",
+              "metadata": {
+                "chapter": 24,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -72095,7 +72299,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "To you, LORD, I lift up my soul."
+              "text": "To you, LORD, I lift up my soul.",
+              "metadata": {
+                "chapter": 25,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -72188,7 +72397,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Judge me, LORD, for I have walked in my integrity. I have trusted also in the LORD without wavering."
+              "text": "Judge me, LORD, for I have walked in my integrity. I have trusted also in the LORD without wavering.",
+              "metadata": {
+                "chapter": 26,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -72241,7 +72455,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "The LORD is my light and my salvation. Whom shall I fear? The LORD is the strength of my life. Of whom shall I be afraid?"
+              "text": "The LORD is my light and my salvation. Whom shall I fear? The LORD is the strength of my life. Of whom shall I be afraid?",
+              "metadata": {
+                "chapter": 27,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -72302,7 +72521,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "To you, LORD, I call. My rock, don’t be deaf to me, lest, if you are silent to me, I would become like those who go down into the pit."
+              "text": "To you, LORD, I call. My rock, don’t be deaf to me, lest, if you are silent to me, I would become like those who go down into the pit.",
+              "metadata": {
+                "chapter": 28,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -72343,7 +72567,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Ascribe to the LORD, you sons of the mighty, ascribe to the LORD glory and strength."
+              "text": "Ascribe to the LORD, you sons of the mighty, ascribe to the LORD glory and strength.",
+              "metadata": {
+                "chapter": 29,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -72706,7 +72935,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Blessed is he whose disobedience is forgiven, whose sin is covered."
+              "text": "Blessed is he whose disobedience is forgiven, whose sin is covered.",
+              "metadata": {
+                "chapter": 32,
+                "verse": 1,
+                "title": "By David. A contemplative psalm."
+              }
             },
             {
               "number": 2,
@@ -73037,7 +73271,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Contend, LORD, with those who contend with me. Fight against those who fight against me."
+              "text": "Contend, LORD, with those who contend with me. Fight against those who fight against me.",
+              "metadata": {
+                "chapter": 35,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -73263,7 +73502,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Don’t fret because of evildoers, neither be envious against those who work unrighteousness."
+              "text": "Don’t fret because of evildoers, neither be envious against those who work unrighteousness.",
+              "metadata": {
+                "chapter": 37,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -74003,7 +74247,8 @@
               "text": "For the Chief Musician. A contemplation by the sons of Korah.",
               "metadata": {
                 "chapter": 42,
-                "verse": 0
+                "verse": 0,
+                "title": "BOOK 2"
               }
             },
             {
@@ -74980,7 +75225,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "The Mighty One, God, the LORD, speaks, and calls the earth from sunrise to sunset."
+              "text": "The Mighty One, God, the LORD, speaks, and calls the earth from sunrise to sunset.",
+              "metadata": {
+                "chapter": 50,
+                "verse": 1,
+                "title": "A Psalm by Asaph."
+              }
             },
             {
               "number": 2,
@@ -76760,7 +77010,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Make a joyful shout to God, all the earth!"
+              "text": "Make a joyful shout to God, all the earth!",
+              "metadata": {
+                "chapter": 66,
+                "verse": 1,
+                "title": "For the Chief Musician. A song. A Psalm."
+              }
             },
             {
               "number": 2,
@@ -77662,7 +77917,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "God, give the king your justice; your righteousness to the royal son."
+              "text": "God, give the king your justice; your righteousness to the royal son.",
+              "metadata": {
+                "chapter": 72,
+                "verse": 1,
+                "title": "By Solomon."
+              }
             },
             {
               "number": 2,
@@ -77747,7 +78007,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Surely God is good to Israel, to those who are pure in heart."
+              "text": "Surely God is good to Israel, to those who are pure in heart.",
+              "metadata": {
+                "chapter": 73,
+                "verse": 1,
+                "title": "BOOK 3\nA Psalm by Asaph."
+              }
             },
             {
               "number": 2,
@@ -77864,7 +78129,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "God, why have you rejected us forever? Why does your anger smolder against the sheep of your pasture?"
+              "text": "God, why have you rejected us forever? Why does your anger smolder against the sheep of your pasture?",
+              "metadata": {
+                "chapter": 74,
+                "verse": 1,
+                "title": "A contemplation by Asaph."
+              }
             },
             {
               "number": 2,
@@ -78336,7 +78606,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Hear my teaching, my people. Turn your ears to the words of my mouth."
+              "text": "Hear my teaching, my people. Turn your ears to the words of my mouth.",
+              "metadata": {
+                "chapter": 78,
+                "verse": 1,
+                "title": "A contemplation by Asaph."
+              }
             },
             {
               "number": 2,
@@ -78629,7 +78904,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "God, the nations have come into your inheritance. They have defiled your holy temple. They have laid Jerusalem in heaps."
+              "text": "God, the nations have come into your inheritance. They have defiled your holy temple. They have laid Jerusalem in heaps.",
+              "metadata": {
+                "chapter": 79,
+                "verse": 1,
+                "title": "A Psalm by Asaph."
+              }
             },
             {
               "number": 2,
@@ -78992,7 +79272,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "God presides in the great assembly. He judges among the gods."
+              "text": "God presides in the great assembly. He judges among the gods.",
+              "metadata": {
+                "chapter": 82,
+                "verse": 1,
+                "title": "A Psalm by Asaph."
+              }
             },
             {
               "number": 2,
@@ -79412,7 +79697,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Hear, LORD, and answer me, for I am poor and needy."
+              "text": "Hear, LORD, and answer me, for I am poor and needy.",
+              "metadata": {
+                "chapter": 86,
+                "verse": 1,
+                "title": "A Prayer by David."
+              }
             },
             {
               "number": 2,
@@ -79485,7 +79775,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "His foundation is in the holy mountains."
+              "text": "His foundation is in the holy mountains.",
+              "metadata": {
+                "chapter": 87,
+                "verse": 1,
+                "title": "A Psalm by the sons of Korah; a Song."
+              }
             },
             {
               "number": 2,
@@ -80104,7 +80399,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Lord, you have been our dwelling place for all generations."
+              "text": "Lord, you have been our dwelling place for all generations.",
+              "metadata": {
+                "chapter": 90,
+                "verse": 1,
+                "title": "BOOK 4\nA Prayer by Moses, the man of God."
+              }
             },
             {
               "number": 2,
@@ -80660,7 +80960,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Sing to the LORD a new song, for he has done marvelous things! His right hand and his holy arm have worked salvation for him."
+              "text": "Sing to the LORD a new song, for he has done marvelous things! His right hand and his holy arm have worked salvation for him.",
+              "metadata": {
+                "chapter": 98,
+                "verse": 1,
+                "title": "A Psalm."
+              }
             },
             {
               "number": 2,
@@ -80742,7 +81047,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Shout for joy to the LORD, all you lands!"
+              "text": "Shout for joy to the LORD, all you lands!",
+              "metadata": {
+                "chapter": 100,
+                "verse": 1,
+                "title": "A Psalm of thanksgiving."
+              }
             },
             {
               "number": 2,
@@ -80767,7 +81077,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "I will sing of loving kindness and justice. To you, LORD, I will sing praises."
+              "text": "I will sing of loving kindness and justice. To you, LORD, I will sing praises.",
+              "metadata": {
+                "chapter": 101,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -81041,7 +81356,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Praise the LORD, my soul! All that is within me, praise his holy name!"
+              "text": "Praise the LORD, my soul! All that is within me, praise his holy name!",
+              "metadata": {
+                "chapter": 103,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -81661,7 +81981,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Give thanks to the LORD, for he is good, for his loving kindness endures forever."
+              "text": "Give thanks to the LORD, for he is good, for his loving kindness endures forever.",
+              "metadata": {
+                "chapter": 107,
+                "verse": 1,
+                "title": "BOOK 5"
+              }
             },
             {
               "number": 2,
@@ -81955,7 +82280,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "God of my praise, don’t remain silent,"
+              "text": "God of my praise, don’t remain silent,",
+              "metadata": {
+                "chapter": 109,
+                "verse": 1,
+                "title": "For the Chief Musician. A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -82084,7 +82414,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "The LORD says to my Lord, “Sit at my right hand, until I make your enemies your footstool for your feet.”"
+              "text": "The LORD says to my Lord, “Sit at my right hand, until I make your enemies your footstool for your feet.”",
+              "metadata": {
+                "chapter": 110,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -82577,7 +82912,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Blessed are those whose ways are blameless, who walk according to the LORD’s law."
+              "text": "Blessed are those whose ways are blameless, who walk according to the LORD’s law.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 1,
+                "title": "ALEPH"
+              }
             },
             {
               "number": 2,
@@ -82609,7 +82949,12 @@
             },
             {
               "number": 9,
-              "text": "How can a young man keep his way pure? By living according to your word."
+              "text": "How can a young man keep his way pure? By living according to your word.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 9,
+                "title": "BETH"
+              }
             },
             {
               "number": 10,
@@ -82641,7 +82986,12 @@
             },
             {
               "number": 17,
-              "text": "Do good to your servant. I will live and I will obey your word."
+              "text": "Do good to your servant. I will live and I will obey your word.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 17,
+                "title": "GIMEL"
+              }
             },
             {
               "number": 18,
@@ -82673,7 +83023,12 @@
             },
             {
               "number": 25,
-              "text": "My soul is laid low in the dust. Revive me according to your word!"
+              "text": "My soul is laid low in the dust. Revive me according to your word!",
+              "metadata": {
+                "chapter": 119,
+                "verse": 25,
+                "title": "DALETH"
+              }
             },
             {
               "number": 26,
@@ -82705,7 +83060,12 @@
             },
             {
               "number": 33,
-              "text": "Teach me, LORD, the way of your statutes. I will keep them to the end."
+              "text": "Teach me, LORD, the way of your statutes. I will keep them to the end.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 33,
+                "title": "HE"
+              }
             },
             {
               "number": 34,
@@ -82737,7 +83097,12 @@
             },
             {
               "number": 41,
-              "text": "Let your loving kindness also come to me, LORD, your salvation, according to your word."
+              "text": "Let your loving kindness also come to me, LORD, your salvation, according to your word.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 41,
+                "title": "VAV"
+              }
             },
             {
               "number": 42,
@@ -82769,7 +83134,12 @@
             },
             {
               "number": 49,
-              "text": "Remember your word to your servant, because you gave me hope."
+              "text": "Remember your word to your servant, because you gave me hope.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 49,
+                "title": "ZAYIN"
+              }
             },
             {
               "number": 50,
@@ -82801,7 +83171,12 @@
             },
             {
               "number": 57,
-              "text": "The LORD is my portion. I promised to obey your words."
+              "text": "The LORD is my portion. I promised to obey your words.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 57,
+                "title": "HETH"
+              }
             },
             {
               "number": 58,
@@ -82833,7 +83208,12 @@
             },
             {
               "number": 65,
-              "text": "You have treated your servant well, according to your word, LORD."
+              "text": "You have treated your servant well, according to your word, LORD.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 65,
+                "title": "TETH"
+              }
             },
             {
               "number": 66,
@@ -82865,7 +83245,12 @@
             },
             {
               "number": 73,
-              "text": "Your hands have made me and formed me. Give me understanding, that I may learn your commandments."
+              "text": "Your hands have made me and formed me. Give me understanding, that I may learn your commandments.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 73,
+                "title": "YODH"
+              }
             },
             {
               "number": 74,
@@ -82897,7 +83282,12 @@
             },
             {
               "number": 81,
-              "text": "My soul faints for your salvation. I hope in your word."
+              "text": "My soul faints for your salvation. I hope in your word.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 81,
+                "title": "KAPH"
+              }
             },
             {
               "number": 82,
@@ -82929,7 +83319,12 @@
             },
             {
               "number": 89,
-              "text": "LORD, your word is settled in heaven forever."
+              "text": "LORD, your word is settled in heaven forever.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 89,
+                "title": "LAMEDH"
+              }
             },
             {
               "number": 90,
@@ -82961,7 +83356,12 @@
             },
             {
               "number": 97,
-              "text": "How I love your law! It is my meditation all day."
+              "text": "How I love your law! It is my meditation all day.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 97,
+                "title": "MEM"
+              }
             },
             {
               "number": 98,
@@ -82993,7 +83393,12 @@
             },
             {
               "number": 105,
-              "text": "Your word is a lamp to my feet, and a light for my path."
+              "text": "Your word is a lamp to my feet, and a light for my path.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 105,
+                "title": "NUN"
+              }
             },
             {
               "number": 106,
@@ -83025,7 +83430,12 @@
             },
             {
               "number": 113,
-              "text": "I hate double-minded men, but I love your law."
+              "text": "I hate double-minded men, but I love your law.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 113,
+                "title": "SAMEKH"
+              }
             },
             {
               "number": 114,
@@ -83057,7 +83467,12 @@
             },
             {
               "number": 121,
-              "text": "I have done what is just and righteous. Don’t leave me to my oppressors."
+              "text": "I have done what is just and righteous. Don’t leave me to my oppressors.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 121,
+                "title": "AYIN"
+              }
             },
             {
               "number": 122,
@@ -83089,7 +83504,12 @@
             },
             {
               "number": 129,
-              "text": "Your testimonies are wonderful, therefore my soul keeps them."
+              "text": "Your testimonies are wonderful, therefore my soul keeps them.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 129,
+                "title": "PE"
+              }
             },
             {
               "number": 130,
@@ -83121,7 +83541,12 @@
             },
             {
               "number": 137,
-              "text": "You are righteous, LORD. Your judgments are upright."
+              "text": "You are righteous, LORD. Your judgments are upright.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 137,
+                "title": "TZADHE"
+              }
             },
             {
               "number": 138,
@@ -83153,7 +83578,12 @@
             },
             {
               "number": 145,
-              "text": "I have called with my whole heart. Answer me, LORD! I will keep your statutes."
+              "text": "I have called with my whole heart. Answer me, LORD! I will keep your statutes.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 145,
+                "title": "QOPH"
+              }
             },
             {
               "number": 146,
@@ -83185,7 +83615,12 @@
             },
             {
               "number": 153,
-              "text": "Consider my affliction, and deliver me, for I don’t forget your law."
+              "text": "Consider my affliction, and deliver me, for I don’t forget your law.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 153,
+                "title": "RESH"
+              }
             },
             {
               "number": 154,
@@ -83217,7 +83652,12 @@
             },
             {
               "number": 161,
-              "text": "Princes have persecuted me without a cause, but my heart stands in awe of your words."
+              "text": "Princes have persecuted me without a cause, but my heart stands in awe of your words.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 161,
+                "title": "SIN AND SHIN"
+              }
             },
             {
               "number": 162,
@@ -83249,7 +83689,12 @@
             },
             {
               "number": 169,
-              "text": "Let my cry come before you, LORD. Give me understanding according to your word."
+              "text": "Let my cry come before you, LORD. Give me understanding according to your word.",
+              "metadata": {
+                "chapter": 119,
+                "verse": 169,
+                "title": "TAV"
+              }
             },
             {
               "number": 170,
@@ -83286,7 +83731,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "In my distress, I cried to the LORD. He answered me."
+              "text": "In my distress, I cried to the LORD. He answered me.",
+              "metadata": {
+                "chapter": 120,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83319,7 +83769,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "I will lift up my eyes to the hills. Where does my help come from?"
+              "text": "I will lift up my eyes to the hills. Where does my help come from?",
+              "metadata": {
+                "chapter": 121,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83356,7 +83811,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "I was glad when they said to me, “Let’s go to the LORD’s house!”"
+              "text": "I was glad when they said to me, “Let’s go to the LORD’s house!”",
+              "metadata": {
+                "chapter": 122,
+                "verse": 1,
+                "title": "A Song of Ascents. By David."
+              }
             },
             {
               "number": 2,
@@ -83397,7 +83857,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "I lift up my eyes to you, you who sit in the heavens."
+              "text": "I lift up my eyes to you, you who sit in the heavens.",
+              "metadata": {
+                "chapter": 123,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83418,7 +83883,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "If it had not been the LORD who was on our side, let Israel now say,"
+              "text": "If it had not been the LORD who was on our side, let Israel now say,",
+              "metadata": {
+                "chapter": 124,
+                "verse": 1,
+                "title": "A Song of Ascents. By David."
+              }
             },
             {
               "number": 2,
@@ -83455,7 +83925,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Those who trust in the LORD are as Mount Zion, which can’t be moved, but remains forever."
+              "text": "Those who trust in the LORD are as Mount Zion, which can’t be moved, but remains forever.",
+              "metadata": {
+                "chapter": 125,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83480,7 +83955,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "When the LORD brought back those who returned to Zion, we were like those who dream."
+              "text": "When the LORD brought back those who returned to Zion, we were like those who dream.",
+              "metadata": {
+                "chapter": 126,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83509,7 +83989,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Unless the LORD builds the house, they who build it labor in vain. Unless the LORD watches over the city, the watchman guards it in vain."
+              "text": "Unless the LORD builds the house, they who build it labor in vain. Unless the LORD watches over the city, the watchman guards it in vain.",
+              "metadata": {
+                "chapter": 127,
+                "verse": 1,
+                "title": "A Song of Ascents. By Solomon."
+              }
             },
             {
               "number": 2,
@@ -83534,7 +84019,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Blessed is everyone who fears the LORD, who walks in his ways."
+              "text": "Blessed is everyone who fears the LORD, who walks in his ways.",
+              "metadata": {
+                "chapter": 128,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83563,7 +84053,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Many times they have afflicted me from my youth up. Let Israel now say:"
+              "text": "Many times they have afflicted me from my youth up. Let Israel now say:",
+              "metadata": {
+                "chapter": 129,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83600,7 +84095,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Out of the depths I have cried to you, LORD."
+              "text": "Out of the depths I have cried to you, LORD.",
+              "metadata": {
+                "chapter": 130,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83637,7 +84137,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "LORD, my heart isn’t arrogant, nor my eyes lofty; nor do I concern myself with great matters, or things too wonderful for me."
+              "text": "LORD, my heart isn’t arrogant, nor my eyes lofty; nor do I concern myself with great matters, or things too wonderful for me.",
+              "metadata": {
+                "chapter": 131,
+                "verse": 1,
+                "title": "A Song of Ascents. By David."
+              }
             },
             {
               "number": 2,
@@ -83654,7 +84159,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "LORD, remember David and all his affliction,"
+              "text": "LORD, remember David and all his affliction,",
+              "metadata": {
+                "chapter": 132,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -83731,7 +84241,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "See how good and how pleasant it is for brothers to live together in unity!"
+              "text": "See how good and how pleasant it is for brothers to live together in unity!",
+              "metadata": {
+                "chapter": 133,
+                "verse": 1,
+                "title": "A Song of Ascents. By David."
+              }
             },
             {
               "number": 2,
@@ -83748,7 +84263,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Look! Praise the LORD, all you servants of the LORD, who stand by night in the LORD’s house!"
+              "text": "Look! Praise the LORD, all you servants of the LORD, who stand by night in the LORD’s house!",
+              "metadata": {
+                "chapter": 134,
+                "verse": 1,
+                "title": "A Song of Ascents."
+              }
             },
             {
               "number": 2,
@@ -84004,7 +84524,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "I will give you thanks with my whole heart. Before the gods, I will sing praises to you."
+              "text": "I will give you thanks with my whole heart. Before the gods, I will sing praises to you.",
+              "metadata": {
+                "chapter": 138,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -84041,7 +84566,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "LORD, you have searched me, and you know me."
+              "text": "LORD, you have searched me, and you know me.",
+              "metadata": {
+                "chapter": 139,
+                "verse": 1,
+                "title": "For the Chief Musician. A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -84259,7 +84789,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "LORD, I have called on you. Come to me quickly! Listen to my voice when I call to you."
+              "text": "LORD, I have called on you. Come to me quickly! Listen to my voice when I call to you.",
+              "metadata": {
+                "chapter": 141,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -84373,7 +84908,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Hear my prayer, LORD. Listen to my petitions. In your faithfulness and righteousness, relieve me."
+              "text": "Hear my prayer, LORD. Listen to my petitions. In your faithfulness and righteousness, relieve me.",
+              "metadata": {
+                "chapter": 143,
+                "verse": 1,
+                "title": "A Psalm by David."
+              }
             },
             {
               "number": 2,
@@ -84426,7 +84966,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Blessed be the LORD, my rock, who trains my hands to war, and my fingers to battle—"
+              "text": "Blessed be the LORD, my rock, who trains my hands to war, and my fingers to battle—",
+              "metadata": {
+                "chapter": 144,
+                "verse": 1,
+                "title": "By David."
+              }
             },
             {
               "number": 2,
@@ -84491,7 +85036,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "I will exalt you, my God, the King. I will praise your name forever and ever."
+              "text": "I will exalt you, my God, the King. I will praise your name forever and ever.",
+              "metadata": {
+                "chapter": 145,
+                "verse": 1,
+                "title": "A praise psalm by David."
+              }
             },
             {
               "number": 2,
@@ -89723,11 +90273,16 @@
           "verses": [
             {
               "number": 1,
-              "text": "The Song of songs, which is Solomon’s. Beloved"
+              "text": "The Song of songs, which is Solomon’s."
             },
             {
               "number": 2,
-              "text": "Let him kiss me with the kisses of his mouth; for your love is better than wine."
+              "text": "Let him kiss me with the kisses of his mouth; for your love is better than wine.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 2,
+                "title": "Beloved"
+              }
             },
             {
               "number": 3,
@@ -89735,7 +90290,7 @@
             },
             {
               "number": 4,
-              "text": "Take me away with you. Let’s hurry. The king has brought me into his rooms. Friends We will be glad and rejoice in you. We will praise your love more than wine! Beloved They are right to love you."
+              "text": "Take me away with you. Let’s hurry. The king has brought me into his rooms. We will be glad and rejoice in you. We will praise your love more than wine! They are right to love you."
             },
             {
               "number": 5,
@@ -89747,11 +90302,16 @@
             },
             {
               "number": 7,
-              "text": "Tell me, you whom my soul loves, where you graze your flock, where you rest them at noon; for why should I be as one who is veiled beside the flocks of your companions? Lover"
+              "text": "Tell me, you whom my soul loves, where you graze your flock, where you rest them at noon; for why should I be as one who is veiled beside the flocks of your companions?"
             },
             {
               "number": 8,
-              "text": "If you don’t know, most beautiful among women, follow the tracks of the sheep. Graze your young goats beside the shepherds’ tents."
+              "text": "If you don’t know, most beautiful among women, follow the tracks of the sheep. Graze your young goats beside the shepherds’ tents.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 8,
+                "title": "Lover"
+              }
             },
             {
               "number": 9,
@@ -89759,15 +90319,25 @@
             },
             {
               "number": 10,
-              "text": "Your cheeks are beautiful with earrings, your neck with strings of jewels. Friends"
+              "text": "Your cheeks are beautiful with earrings, your neck with strings of jewels."
             },
             {
               "number": 11,
-              "text": "We will make you earrings of gold, with studs of silver. Beloved"
+              "text": "We will make you earrings of gold, with studs of silver.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 11,
+                "title": "Friends"
+              }
             },
             {
               "number": 12,
-              "text": "While the king sat at his table, my perfume spread its fragrance."
+              "text": "While the king sat at his table, my perfume spread its fragrance.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 12,
+                "title": "Beloved"
+              }
             },
             {
               "number": 13,
@@ -89775,19 +90345,34 @@
             },
             {
               "number": 14,
-              "text": "My beloved is to me a cluster of henna blossoms from the vineyards of En Gedi. Lover"
+              "text": "My beloved is to me a cluster of henna blossoms from the vineyards of En Gedi."
             },
             {
               "number": 15,
-              "text": "Behold, you are beautiful, my love. Behold, you are beautiful. Your eyes are like doves. Beloved"
+              "text": "Behold, you are beautiful, my love. Behold, you are beautiful. Your eyes are like doves.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 15,
+                "title": "Lover"
+              }
             },
             {
               "number": 16,
-              "text": "Behold, you are beautiful, my beloved, yes, pleasant; and our couch is verdant. Lover"
+              "text": "Behold, you are beautiful, my beloved, yes, pleasant; and our couch is verdant.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 16,
+                "title": "Beloved"
+              }
             },
             {
               "number": 17,
-              "text": "The beams of our house are cedars. Our rafters are firs."
+              "text": "The beams of our house are cedars. Our rafters are firs.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 17,
+                "title": "Lover"
+              }
             }
           ]
         },
@@ -89796,15 +90381,30 @@
           "verses": [
             {
               "number": 1,
-              "text": "I am a rose of Sharon, a lily of the valleys. Lover"
+              "text": "I am a rose of Sharon, a lily of the valleys.",
+              "metadata": {
+                "chapter": 2,
+                "verse": 1,
+                "title": "Beloved"
+              }
             },
             {
               "number": 2,
-              "text": "As a lily among thorns, so is my love among the daughters. Beloved"
+              "text": "As a lily among thorns, so is my love among the daughters.",
+              "metadata": {
+                "chapter": 2,
+                "verse": 2,
+                "title": "Lover"
+              }
             },
             {
               "number": 3,
-              "text": "As the apple tree among the trees of the wood, so is my beloved among the sons. I sat down under his shadow with great delight, his fruit was sweet to my taste."
+              "text": "As the apple tree among the trees of the wood, so is my beloved among the sons. I sat down under his shadow with great delight, his fruit was sweet to my taste.",
+              "metadata": {
+                "chapter": 2,
+                "verse": 3,
+                "title": "Beloved"
+              }
             },
             {
               "number": 4,
@@ -89844,19 +90444,29 @@
             },
             {
               "number": 13,
-              "text": "The fig tree ripens her green figs. The vines are in blossom. They give out their fragrance. Arise, my love, my beautiful one, and come away.” Lover"
+              "text": "The fig tree ripens her green figs. The vines are in blossom. They give out their fragrance. Arise, my love, my beautiful one, and come away.”"
             },
             {
               "number": 14,
-              "text": "My dove in the clefts of the rock, in the hiding places of the mountainside, let me see your face. Let me hear your voice; for your voice is sweet and your face is lovely."
+              "text": "My dove in the clefts of the rock, in the hiding places of the mountainside, let me see your face. Let me hear your voice; for your voice is sweet and your face is lovely.",
+              "metadata": {
+                "chapter": 2,
+                "verse": 14,
+                "title": "Lover"
+              }
             },
             {
               "number": 15,
-              "text": "Catch for us the foxes, the little foxes that plunder the vineyards; for our vineyards are in blossom. Beloved"
+              "text": "Catch for us the foxes, the little foxes that plunder the vineyards; for our vineyards are in blossom."
             },
             {
               "number": 16,
-              "text": "My beloved is mine, and I am his. He browses among the lilies."
+              "text": "My beloved is mine, and I am his. He browses among the lilies.",
+              "metadata": {
+                "chapter": 2,
+                "verse": 16,
+                "title": "Beloved"
+              }
             },
             {
               "number": 17,
@@ -89918,7 +90528,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Behold, you are beautiful, my love. Behold, you are beautiful. Your eyes are like doves behind your veil. Your hair is as a flock of goats, that descend from Mount Gilead."
+              "text": "Behold, you are beautiful, my love. Behold, you are beautiful. Your eyes are like doves behind your veil. Your hair is as a flock of goats, that descend from Mount Gilead.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 1,
+                "title": "Lover"
+              }
             },
             {
               "number": 2,
@@ -89974,11 +90589,16 @@
             },
             {
               "number": 15,
-              "text": "a fountain of gardens, a well of living waters, flowing streams from Lebanon. Beloved"
+              "text": "a fountain of gardens, a well of living waters, flowing streams from Lebanon."
             },
             {
               "number": 16,
-              "text": "Awake, north wind, and come, you south! Blow on my garden, that its spices may flow out. Let my beloved come into his garden, and taste his precious fruits."
+              "text": "Awake, north wind, and come, you south! Blow on my garden, that its spices may flow out. Let my beloved come into his garden, and taste his precious fruits.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 16,
+                "title": "Beloved"
+              }
             }
           ]
         },
@@ -89987,11 +90607,21 @@
           "verses": [
             {
               "number": 1,
-              "text": "I have come into my garden, my sister, my bride. I have gathered my myrrh with my spice; I have eaten my honeycomb with my honey; I have drunk my wine with my milk. Friends Eat, friends! Drink, yes, drink abundantly, beloved. Beloved"
+              "text": "I have come into my garden, my sister, my bride. I have gathered my myrrh with my spice; I have eaten my honeycomb with my honey; I have drunk my wine with my milk. Eat, friends! Drink, yes, drink abundantly, beloved.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "title": "Lover"
+              }
             },
             {
               "number": 2,
-              "text": "I was asleep, but my heart was awake. It is the voice of my beloved who knocks: “Open to me, my sister, my love, my dove, my undefiled; for my head is filled with dew, and my hair with the dampness of the night.”"
+              "text": "I was asleep, but my heart was awake. It is the voice of my beloved who knocks: “Open to me, my sister, my love, my dove, my undefiled; for my head is filled with dew, and my hair with the dampness of the night.”",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "title": "Beloved"
+              }
             },
             {
               "number": 3,
@@ -90015,15 +90645,25 @@
             },
             {
               "number": 8,
-              "text": "I adjure you, daughters of Jerusalem, If you find my beloved, that you tell him that I am faint with love. Friends"
+              "text": "I adjure you, daughters of Jerusalem, If you find my beloved, that you tell him that I am faint with love."
             },
             {
               "number": 9,
-              "text": "How is your beloved better than another beloved, you fairest among women? How is your beloved better than another beloved, that you do so adjure us? Beloved"
+              "text": "How is your beloved better than another beloved, you fairest among women? How is your beloved better than another beloved, that you do so adjure us?",
+              "metadata": {
+                "chapter": 5,
+                "verse": 9,
+                "title": "Friends"
+              }
             },
             {
               "number": 10,
-              "text": "My beloved is white and ruddy. The best among ten thousand."
+              "text": "My beloved is white and ruddy. The best among ten thousand.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 10,
+                "title": "Beloved"
+              }
             },
             {
               "number": 11,
@@ -90056,19 +90696,34 @@
           "verses": [
             {
               "number": 1,
-              "text": "Where has your beloved gone, you fairest among women? Where has your beloved turned, that we may seek him with you? Beloved"
+              "text": "Where has your beloved gone, you fairest among women? Where has your beloved turned, that we may seek him with you?",
+              "metadata": {
+                "chapter": 6,
+                "verse": 1,
+                "title": "Friends"
+              }
             },
             {
               "number": 2,
-              "text": "My beloved has gone down to his garden, to the beds of spices, to pasture his flock in the gardens, and to gather lilies."
+              "text": "My beloved has gone down to his garden, to the beds of spices, to pasture his flock in the gardens, and to gather lilies.",
+              "metadata": {
+                "chapter": 6,
+                "verse": 2,
+                "title": "Beloved"
+              }
             },
             {
               "number": 3,
-              "text": "I am my beloved’s, and my beloved is mine. He browses among the lilies. Lover"
+              "text": "I am my beloved’s, and my beloved is mine. He browses among the lilies."
             },
             {
               "number": 4,
-              "text": "You are beautiful, my love, as Tirzah, lovely as Jerusalem, awesome as an army with banners."
+              "text": "You are beautiful, my love, as Tirzah, lovely as Jerusalem, awesome as an army with banners.",
+              "metadata": {
+                "chapter": 6,
+                "verse": 4,
+                "title": "Lover"
+              }
             },
             {
               "number": 5,
@@ -90100,7 +90755,7 @@
             },
             {
               "number": 12,
-              "text": "Without realizing it, my desire set me with my royal people’s chariots. Friends"
+              "text": "Without realizing it, my desire set me with my royal people’s chariots."
             }
           ]
         },
@@ -90109,10 +90764,11 @@
           "verses": [
             {
               "number": 1,
-              "text": "Return, return, Shulammite! Return, return, that we may gaze at you. Lover Why do you desire to gaze at the Shulammite, as at the dance of Mahanaim?",
+              "text": "Return, return, Shulammite! Return, return, that we may gaze at you. Why do you desire to gaze at the Shulammite, as at the dance of Mahanaim?",
               "metadata": {
                 "chapter": 6,
-                "verse": 13
+                "verse": 13,
+                "title": "Friends"
               }
             },
             {
@@ -90181,7 +90837,7 @@
             },
             {
               "number": 10,
-              "text": "Your mouth is like the best wine, that goes down smoothly for my beloved, gliding through the lips of those who are asleep. Beloved",
+              "text": "Your mouth is like the best wine, that goes down smoothly for my beloved, gliding through the lips of those who are asleep.",
               "metadata": {
                 "chapter": 7,
                 "verse": 9
@@ -90192,7 +90848,8 @@
               "text": "I am my beloved’s. His desire is toward me.",
               "metadata": {
                 "chapter": 7,
-                "verse": 10
+                "verse": 10,
+                "title": "Beloved"
               }
             },
             {
@@ -90238,11 +90895,16 @@
             },
             {
               "number": 4,
-              "text": "I adjure you, daughters of Jerusalem, that you not stir up, nor awaken love, until it so desires. Friends"
+              "text": "I adjure you, daughters of Jerusalem, that you not stir up, nor awaken love, until it so desires."
             },
             {
               "number": 5,
-              "text": "Who is this who comes up from the wilderness, leaning on her beloved? Beloved Under the apple tree I awakened you. There your mother conceived you. There she was in labor and bore you."
+              "text": "Who is this who comes up from the wilderness, leaning on her beloved? Under the apple tree I awakened you. There your mother conceived you. There she was in labor and bore you.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 5,
+                "title": "Friends"
+              }
             },
             {
               "number": 6,
@@ -90250,19 +90912,29 @@
             },
             {
               "number": 7,
-              "text": "Many waters can’t quench love, neither can floods drown it. If a man would give all the wealth of his house for love, he would be utterly scorned. Brothers"
+              "text": "Many waters can’t quench love, neither can floods drown it. If a man would give all the wealth of his house for love, he would be utterly scorned."
             },
             {
               "number": 8,
-              "text": "We have a little sister. She has no breasts. What shall we do for our sister in the day when she is to be spoken for?"
+              "text": "We have a little sister. She has no breasts. What shall we do for our sister in the day when she is to be spoken for?",
+              "metadata": {
+                "chapter": 8,
+                "verse": 8,
+                "title": "Brothers"
+              }
             },
             {
               "number": 9,
-              "text": "If she is a wall, we will build on her a turret of silver. If she is a door, we will enclose her with boards of cedar. Beloved"
+              "text": "If she is a wall, we will build on her a turret of silver. If she is a door, we will enclose her with boards of cedar."
             },
             {
               "number": 10,
-              "text": "I am a wall, and my breasts like towers, then I was in his eyes like one who found peace."
+              "text": "I am a wall, and my breasts like towers, then I was in his eyes like one who found peace.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 10,
+                "title": "Beloved"
+              }
             },
             {
               "number": 11,
@@ -90270,15 +90942,25 @@
             },
             {
               "number": 12,
-              "text": "My own vineyard is before me. The thousand are for you, Solomon, two hundred for those who tend its fruit. Lover"
+              "text": "My own vineyard is before me. The thousand are for you, Solomon, two hundred for those who tend its fruit."
             },
             {
               "number": 13,
-              "text": "You who dwell in the gardens, with friends in attendance, let me hear your voice! Beloved"
+              "text": "You who dwell in the gardens, with friends in attendance, let me hear your voice!",
+              "metadata": {
+                "chapter": 8,
+                "verse": 13,
+                "title": "Lover"
+              }
             },
             {
               "number": 14,
-              "text": "Come away, my beloved! Be like a gazelle or a young stag on the mountains of spices!"
+              "text": "Come away, my beloved! Be like a gazelle or a young stag on the mountains of spices!",
+              "metadata": {
+                "chapter": 8,
+                "verse": 14,
+                "title": "Beloved"
+              }
             }
           ]
         }
@@ -93301,10 +93983,6 @@
               "text": "Good things and bad, life and death, poverty and riches, are from the Lord."
             },
             {
-              "number": 15,
-              "text": "-16"
-            },
-            {
               "number": 17,
               "text": "The Lord’s gift remains with the godly. His good pleasure will prosper forever."
             },
@@ -93818,10 +94496,6 @@
               "text": "He will make room for every work of mercy. Each man will receive according to his works."
             },
             {
-              "number": 15,
-              "text": "-16"
-            },
-            {
               "number": 17,
               "text": "Don’t say, “I will be hidden from the Lord,” and “Who will remember me from on high?” I will not be known among so many people, for what is my soul in a boundless creation?"
             },
@@ -94197,10 +94871,6 @@
               "text": "Reprove your neighbor before you threaten him; and give place to the law of the Most High."
             },
             {
-              "number": 18,
-              "text": "-19"
-            },
-            {
               "number": 20,
               "text": "All wisdom is the fear of the Lord. In all wisdom is the doing of the law."
             },
@@ -94518,10 +95188,6 @@
             {
               "number": 8,
               "text": "He who teaches a fool is as one who teaches a man who slumbers. In the end he will say, “What is it?”"
-            },
-            {
-              "number": 9,
-              "text": "-10"
             },
             {
               "number": 11,
@@ -95018,10 +95684,6 @@
             {
               "number": 18,
               "text": "As the golden pillars are upon a base of silver, so are beautiful feet with the breasts of one who is steadfast."
-            },
-            {
-              "number": 19,
-              "text": "-27"
             },
             {
               "number": 28,
@@ -111130,7 +111792,8 @@
               "text": "A copy of a letter that Jeremy sent to those who were to be led captives into Babylon by the king of the Babylonians, to give them the message that God commanded him.",
               "metadata": {
                 "chapter": 6,
-                "verse": 1
+                "verse": 1,
+                "title": "The Letter of Jeremy (Jeremiah)"
               }
             },
             {
@@ -117048,11 +117711,16 @@
             },
             {
               "number": 23,
-              "text": "These three men, Shadrach, Meshach, and Abednego, fell down bound into the middle of the burning fiery furnace. THE SONG OF THE THREE HOLY CHILDREN"
+              "text": "These three men, Shadrach, Meshach, and Abednego, fell down bound into the middle of the burning fiery furnace."
             },
             {
               "number": 24,
-              "text": "They walked in the midst of the fire, praising God, and blessing the Lord."
+              "text": "They walked in the midst of the fire, praising God, and blessing the Lord.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 24,
+                "title": "THE SONG OF THE THREE HOLY CHILDREN"
+              }
             },
             {
               "number": 25,
@@ -117316,11 +117984,16 @@
             },
             {
               "number": 90,
-              "text": "O all you who worship the Lord, bless the God of gods, praise him, and give him thanks; for his mercy is forever!” Deliverance from the Furnace"
+              "text": "O all you who worship the Lord, bless the God of gods, praise him, and give him thanks; for his mercy is forever!”"
             },
             {
               "number": 91,
-              "text": "Then Nebuchadnezzar the king was astonished and rose up in haste. He spoke and said to his counselors, “Didn’t we cast three men bound into the middle of the fire?” They answered the king, “True, O king.”"
+              "text": "Then Nebuchadnezzar the king was astonished and rose up in haste. He spoke and said to his counselors, “Didn’t we cast three men bound into the middle of the fire?” They answered the king, “True, O king.”",
+              "metadata": {
+                "chapter": 3,
+                "verse": 91,
+                "title": "Deliverance from the Furnace"
+              }
             },
             {
               "number": 92,
@@ -118690,7 +119363,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "A man lived in Babylon, and his name was Joakim."
+              "text": "A man lived in Babylon, and his name was Joakim.",
+              "metadata": {
+                "chapter": 13,
+                "verse": 1,
+                "title": "THE HISTORY OF SUSANNA"
+              }
             },
             {
               "number": 2,
@@ -118951,7 +119629,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "King Astyages was gathered to his fathers, and Cyrus the Persian received his kingdom."
+              "text": "King Astyages was gathered to his fathers, and Cyrus the Persian received his kingdom.",
+              "metadata": {
+                "chapter": 14,
+                "verse": 1,
+                "title": "Bel and the Dragon"
+              }
             },
             {
               "number": 2,

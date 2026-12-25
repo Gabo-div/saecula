@@ -18,7 +18,7 @@ across languages).
 |---|---|---|---|---|---|
 | ES | CEE 2011 (`cee_2011`) | conferenciaepiscopal.es (`--source cee`) | modern (Hebrew) | © **Conferencia Episcopal Española / BAC** — all rights reserved | Scraped + seeded |
 | EN | World English Bible, Catholic Edition (`web_ce`) | ebible.org USFM zip (`--source web`) | modern (Hebrew) → aligns with CEE | **Public domain** (PD dedication) | Scraped + seeded |
-| LA | Nova Vulgata (`nova_vulgata`) | vatican.va/archive/bible/nova_vulgata (`--source nova`) | modern (Hebrew) → aligns with CEE | © **Libreria Editrice Vaticana** — no open license | Scraper ready (not seeded) |
+| LA | Nova Vulgata (`nova_vulgata`) | vatican.va/archive/bible/nova_vulgata (`--source nova`) | modern (Hebrew) → aligns with CEE | © **Libreria Editrice Vaticana** — no open license | Scraped + seeded |
 
 **Book names** are scraped from each edition and persisted per translation
 (`text_documents` rows keyed `BOOK.<code>`), so the reader shows each version's
@@ -46,12 +46,22 @@ the id.
 - Psalm 13:5-6 of WEB-CE is one verse in CEE, so both are shown under 5. A few
   verses that only WEB-CE counts apart have a free id at the end of the chapter:
   `BAR.6.73` to `BAR.6.76`, `ISA.63.20`, `NEH.7.73`, `2CO.13.14` and `ACT.19.41`.
-- **Not aligned:** **Tobit**, **Esther** and **Sirach** are translated from another
-  ancient text in WEB-CE, so the same id can be another sentence there.
-- The Greek additions to **Esther** and **Daniel** use their own sub-verse
-  lettering; NV keeps the first marker per verse number (like the CEE scraper),
-  and WEB-CE ships them as USFM `ESG`/`DAG`, mapped onto `EST`/`DAN`. Those
-  specific books may not align verse-for-verse across the three.
+- **Not aligned:** **Tobit**, **Sirach** and the Hebrew part of **Esther** are
+  translated from another ancient text in WEB-CE, so the same id can be another
+  sentence there.
+- **Greek parts of Esther:** CEE and NV print them with letters (4:17a, 4:17b…), not
+  the same ones, and WEB-CE counts on after the last verse (4:18…). They share ids
+  from 101 on: verse *n* of the prayers of chapter 4 is `EST.4.(100 + n)`. What only
+  one edition has is numbered from 150. The tables are `estherCEE` and
+  `estherNovaVulgata` in `apps/cli/internal/scrape/verse_marks.go`. WEB-CE has the
+  parts of chapters 1, 3, 5 and 8 inside its long verses, and **CEE's page lacks the
+  dream of Mordecai** (chapter 1).
+- `metadata` also holds a `label` when an edition prints more than a number (`17a`,
+  `30-31`), a `title` for a heading over the verse (the speakers of the Song of Songs,
+  the books of the psalms) and the `position` of every verse in the chapters that are
+  not printed in the order of their numbers (Isaiah 38 of CEE).
+- Two verses of CEE's page have text pasted twice by mistake (Numbers 10:35 and Ruth
+  2:2, with the whole chapter inside). The scraper takes the copy out.
 
 **PD fallbacks for Latin/English** if LEV licensing can't be cleared: Vulgata
 Clementina + Douay-Rheims (Challoner), both public domain (drbo.org). Caveat:

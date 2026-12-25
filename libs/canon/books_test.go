@@ -43,3 +43,24 @@ func TestDailyRotation(t *testing.T) {
 		t.Fatalf("only %d different verses in a year", len(seen))
 	}
 }
+
+func TestPrintedReference(t *testing.T) {
+	esther, _ := ByCode("EST")
+	for want, labels := range map[string][2]string{
+		"Ester 4:17k":     {"17k", "17k"},
+		"Ester 4:17k-17m": {"17k", "17m"},
+		"Ester 4":         {"", ""},
+	} {
+		if got := esther.PrintedReference("es", 4, labels[0], labels[1]); got != want {
+			t.Errorf("%v = %q, want %q", labels, got, want)
+		}
+	}
+}
+
+func TestLettered(t *testing.T) {
+	for id, want := range map[string]bool{"EST.4.101": true, "1KI.11.125": true, "EST.4.17": false, "PSA.119.105": false, "CCC.101": false} {
+		if got := Lettered(id); got != want {
+			t.Errorf("Lettered(%q) = %v", id, got)
+		}
+	}
+}

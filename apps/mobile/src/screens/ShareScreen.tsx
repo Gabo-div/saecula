@@ -237,7 +237,7 @@ function ShareCard({
 }: {
   width: number;
   ratio: number;
-  items: { number: number; text: string }[];
+  items: { number: number; label?: string; text: string }[];
   label: string;
   c: AppTheme;
   cardRef?: React.RefObject<any>;
@@ -291,7 +291,7 @@ function ShareCard({
         >
           {items.map((it, idx) => (
             <RNText key={idx}>
-              {items.length > 1 && <RNText style={{ color: c.accent }}>{superscript(it.number)} </RNText>}
+              {items.length > 1 && <RNText style={{ color: c.accent }}>{superscript(it.label ?? it.number)} </RNText>}
               {it.text}
               {idx < items.length - 1 ? ' ' : ''}
             </RNText>

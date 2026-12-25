@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"reflect"
 	"testing"
+
+	"saecula/cli/internal/model"
 )
 
 func TestExpandReference(t *testing.T) {
@@ -213,5 +215,14 @@ func TestExpandReferenceESVariants(t *testing.T) {
 		if ids, err := ExpandReferenceES(raw, nil); err == nil {
 			t.Errorf("%q resolved to %v, want an error", raw, ids)
 		}
+	}
+}
+
+// The verses printed with letters have ids over 100: they are not the last ones.
+func TestChapterLengthsLeaveLettersOut(t *testing.T) {
+	doc := &model.Document{Books: []model.BookPayload{{Code: "EST", Chapters: []model.ChapterPayload{{Number: 4, Verses: []model.Verse{{Number: 16}, {Number: 17}, {Number: 164}}}}}, {Code: "PSA", Chapters: []model.ChapterPayload{{Number: 119, Verses: []model.Verse{{Number: 176}}}}}}}
+	lengths := ChapterLengthsFromBible(doc)
+	if lengths["EST"][4] != 17 || lengths["PSA"][119] != 176 {
+		t.Errorf("lengths = %v, want 17 and 176", lengths)
 	}
 }

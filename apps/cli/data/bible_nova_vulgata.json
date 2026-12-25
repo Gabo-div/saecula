@@ -4,7 +4,7 @@
   "translation_id": "nova_vulgata",
   "start_year": 0,
   "source_url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/",
-  "scraped_at": "2026-08-20T23:23:15Z",
+  "scraped_at": "2026-12-25T18:30:29Z",
   "books": [
     {
       "code": "GEN",
@@ -1503,7 +1503,11 @@
             },
             {
               "number": 18,
-              "text": "At vero Melchisedech rex Salem proferens panem et vinum ­ erat enim sacerdos Dei altissimi ­ 19 benedixit ei et ait: “Benedictus Abram a Deo excelso, qui creavit caelum et terram"
+              "text": "At vero Melchisedech rex Salem proferens panem et vinum ­ erat enim sacerdos Dei altissimi ­"
+            },
+            {
+              "number": 19,
+              "text": "benedixit ei et ait: “Benedictus Abram a Deo excelso, qui creavit caelum et terram"
             },
             {
               "number": 20,
@@ -13844,7 +13848,11 @@
             },
             {
               "number": 35,
-              "text": "Nolite facere iniquum aliquid in iudicio, in regula, in pondere, in mensura. 36 Statera iusta, aequa pondera, iustum ephi aequumque hin sint vobis. Ego Dominus Deus vester, qui eduxi vos de terra Aegypti."
+              "text": "Nolite facere iniquum aliquid in iudicio, in regula, in pondere, in mensura."
+            },
+            {
+              "number": 36,
+              "text": "Statera iusta, aequa pondera, iustum ephi aequumque hin sint vobis. Ego Dominus Deus vester, qui eduxi vos de terra Aegypti."
             },
             {
               "number": 37,
@@ -15053,6 +15061,10 @@
           "number": 1,
           "verses": [
             {
+              "number": 1,
+              "text": "Locutusque est Dominus ad Moysen in deserto Sinai in tabernaculo conventus, prima die mensis secundi, anno altero egressionis eorum ex Aegypto, dicens:"
+            },
+            {
               "number": 2,
               "text": "“ Tollite summam universae congregationis filiorum Israel per cognationes et domos suas et nomina singulorum, quidquid sexus est masculini"
             },
@@ -15226,7 +15238,11 @@
             },
             {
               "number": 45,
-              "text": "Fueruntque omnis numerus filiorum Israel per domos patrum suorum a vicesimo anno et supra, qui poterant ad bella procedere, 46 sescenta tria milia virorum quingenti quinquaginta."
+              "text": "Fueruntque omnis numerus filiorum Israel per domos patrum suorum a vicesimo anno et supra, qui poterant ad bella procedere,"
+            },
+            {
+              "number": 46,
+              "text": "sescenta tria milia virorum quingenti quinquaginta."
             },
             {
               "number": 47,
@@ -15440,7 +15456,11 @@
             },
             {
               "number": 9,
-              "text": "Dabisque dono Levitas Aaron et filiis eius, quibus traditi sunt a filiis Israel; 10 Aaron autem et filios eius constitues super cultum sacerdotii. Externus, qui ad ministrandum accesserit, morietur ”."
+              "text": "Dabisque dono Levitas Aaron et filiis eius, quibus traditi sunt a filiis Israel;"
+            },
+            {
+              "number": 10,
+              "text": "Aaron autem et filios eius constitues super cultum sacerdotii. Externus, qui ad ministrandum accesserit, morietur ”."
             },
             {
               "number": 11,
@@ -15801,7 +15821,11 @@
             },
             {
               "number": 48,
-              "text": "fuerunt simul octo milia quingenti octoginta. 49 Iuxta verbum Domini per manum Moysi recensuit eos unumquemque iuxta officium et onera sua, sicut praeceperat ei Dominus."
+              "text": "fuerunt simul octo milia quingenti octoginta."
+            },
+            {
+              "number": 49,
+              "text": "Iuxta verbum Domini per manum Moysi recensuit eos unumquemque iuxta officium et onera sua, sicut praeceperat ei Dominus."
             }
           ]
         },
@@ -27731,7 +27755,11 @@
             },
             {
               "number": 22,
-              "text": "Tunc calcaverunt ungulae equorum in cursu praecipiti fortium suorum. 23 Maledicite, Meroz, dixit angelus Domini, maledicite habitatoribus eius, quia non venerunt ad auxilium Domini, in adiutorium Domini in fortibus."
+              "text": "Tunc calcaverunt ungulae equorum in cursu praecipiti fortium suorum."
+            },
+            {
+              "number": 23,
+              "text": "Maledicite, Meroz, dixit angelus Domini, maledicite habitatoribus eius, quia non venerunt ad auxilium Domini, in adiutorium Domini in fortibus."
             },
             {
               "number": 24,
@@ -38669,7 +38697,7 @@
             },
             {
               "number": 5,
-              "text": "eo quod fecisset David rectum in oculis Domini et non declinasset ab omnibus, quae praeceperat ei, cunctis diebus vitae suae, excepta re Uriae Hetthaei. ( 6 )"
+              "text": "eo quod fecisset David rectum in oculis Domini et non declinasset ab omnibus, quae praeceperat ei, cunctis diebus vitae suae, excepta re Uriae Hetthaei."
             },
             {
               "number": 7,
@@ -40890,7 +40918,11 @@
             },
             {
               "number": 30,
-              "text": "Venit Iehu Iezrahel. Porro Iezabel, introitu eius audito, depinxit oculos suos stibio et ornavit caput suum et respexit per fenestram 31 ingredientem Iehu per portam et ait: “ Numquid pax esse potest Zamri, qui interfecit dominum suum? ”."
+              "text": "Venit Iehu Iezrahel. Porro Iezabel, introitu eius audito, depinxit oculos suos stibio et ornavit caput suum et respexit per fenestram"
+            },
+            {
+              "number": 31,
+              "text": "ingredientem Iehu per portam et ait: “ Numquid pax esse potest Zamri, qui interfecit dominum suum? ”."
             },
             {
               "number": 32,
@@ -43467,7 +43499,7 @@
             },
             {
               "number": 18,
-              "text": "a Hi autem sunt filii Bethiae filiae pharaonis, quam accepit Mered:"
+              "text": "Hi autem sunt filii Bethiae filiae pharaonis, quam accepit Mered: peperit Iared patrem Gedor et Heber patrem Socho et Iecuthiel patrem Zanoa."
             },
             {
               "number": 19,
@@ -44741,7 +44773,7 @@
               "text": "Selec Ammonites, Naharai Berothites armiger Ioab filii Sarviae,"
             },
             {
-              "number": 0,
+              "number": 40,
               "text": "Hira Iethraeus, Gareb Iethraeus,"
             },
             {
@@ -45347,7 +45379,11 @@
             },
             {
               "number": 37,
-              "text": "Dereliquit itaque ibi coram arca foederis Domini Asaph et fratres eius, ut ministrarent in conspectu arcae iugiter secundum ritum singulorum dierum. 38 Porro Obededom et fratres eius sexaginta octo et Obededom filium Idithun et Hosa constituit ianitores."
+              "text": "Dereliquit itaque ibi coram arca foederis Domini Asaph et fratres eius, ut ministrarent in conspectu arcae iugiter secundum ritum singulorum dierum."
+            },
+            {
+              "number": 38,
+              "text": "Porro Obededom et fratres eius sexaginta octo et Obededom filium Idithun et Hosa constituit ianitores."
             },
             {
               "number": 39,
@@ -46454,7 +46490,11 @@
             },
             {
               "number": 13,
-              "text": "Decimus, mense decimo, Maharai Netophathites de stirpe Zara, et in turma eius viginti quattuor milia. 14 Undecimus, mense undecimo, Banaias Pharathonites de filiis Ephraim, et in turma eius viginti quattuor milia."
+              "text": "Decimus, mense decimo, Maharai Netophathites de stirpe Zara, et in turma eius viginti quattuor milia."
+            },
+            {
+              "number": 14,
+              "text": "Undecimus, mense undecimo, Banaias Pharathonites de filiis Ephraim, et in turma eius viginti quattuor milia."
             },
             {
               "number": 15,
@@ -46466,7 +46506,11 @@
             },
             {
               "number": 17,
-              "text": "Levitis Hasabias filius Camuel; Aaronitis Sadoc; 18 Iudae Eliu de fratribus David; Issachar Amri filius Michael;"
+              "text": "Levitis Hasabias filius Camuel; Aaronitis Sadoc;"
+            },
+            {
+              "number": 18,
+              "text": "Iudae Eliu de fratribus David; Issachar Amri filius Michael;"
             },
             {
               "number": 19,
@@ -49075,7 +49119,11 @@
             },
             {
               "number": 9,
-              "text": "Aedificavitque Ozias turres in Ierusalem super portam Anguli et super portam Vallis et super Angulum firmavitque eas. 10 Exstruxit etiam turres in solitudine et fodit cisternas plurimas, eo quod haberet multa pecora tam in Sephela quam in planitie; agricolas quoque habuit et vinitores in montibus et in campis fertilibus; erat quippe homo agriculturae deditus."
+              "text": "Aedificavitque Ozias turres in Ierusalem super portam Anguli et super portam Vallis et super Angulum firmavitque eas."
+            },
+            {
+              "number": 10,
+              "text": "Exstruxit etiam turres in solitudine et fodit cisternas plurimas, eo quod haberet multa pecora tam in Sephela quam in planitie; agricolas quoque habuit et vinitores in montibus et in campis fertilibus; erat quippe homo agriculturae deditus."
             },
             {
               "number": 11,
@@ -50279,7 +50327,11 @@
             },
             {
               "number": 10,
-              "text": "scyphi quoque argentei quadringenti decem, vasa alia plurima; 11 omnia vasa aurea et argentea quinque milia quadringenta. Universa tulit Sasabassar cum his, qui ascendebant de transmigratione Babylonis in Ierusalem."
+              "text": "scyphi quoque argentei quadringenti decem, vasa alia plurima;"
+            },
+            {
+              "number": 11,
+              "text": "omnia vasa aurea et argentea quinque milia quadringenta. Universa tulit Sasabassar cum his, qui ascendebant de transmigratione Babylonis in Ierusalem."
             }
           ]
         },
@@ -50300,7 +50352,11 @@
             },
             {
               "number": 4,
-              "text": "filii Saphatia trecenti septuaginta duo; 5 filii Area septingenti septuaginta quinque;"
+              "text": "filii Saphatia trecenti septuaginta duo;"
+            },
+            {
+              "number": 5,
+              "text": "filii Area septingenti septuaginta quinque;"
             },
             {
               "number": 6,
@@ -52889,7 +52945,11 @@
             },
             {
               "number": 28,
-              "text": "Congregati sunt autem cantores de campestribus circa Ierusalem et de villis Netophathitarum 29 et de Bethgalgala et de regionibus Gabaa et Azmaveth, quoniam villas aedificaverunt sibi cantores in circuitu Ierusalem."
+              "text": "Congregati sunt autem cantores de campestribus circa Ierusalem et de villis Netophathitarum"
+            },
+            {
+              "number": 29,
+              "text": "et de Bethgalgala et de regionibus Gabaa et Azmaveth, quoniam villas aedificaverunt sibi cantores in circuitu Ierusalem."
             },
             {
               "number": 30,
@@ -55623,92 +55683,302 @@
           "number": 1,
           "verses": [
             {
+              "number": 101,
+              "text": "Anno secundo, regnante Artaxerxe rege magno, prima die mensis Nisan vidit somnium Mardochaeus filius Iair filii Semei filii Cis de tribu Beniamin,",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1a",
+                "position": 1
+              }
+            },
+            {
+              "number": 102,
+              "text": "vir magnus, qui ministrabat in aula regia.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1b",
+                "position": 2
+              }
+            },
+            {
+              "number": 103,
+              "text": "Et hoc eius somnium fuit. Apparuerunt voces et tumultus et tonitrua et terraemotus et conturbatio magna super terram.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1c",
+                "position": 3
+              }
+            },
+            {
+              "number": 104,
+              "text": "Et ecce duo dracones magni parati prodierunt uterque luctari;",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1d",
+                "position": 4
+              }
+            },
+            {
+              "number": 105,
+              "text": "et facta est illorum magna pugna, et dominabantur, et congregatae sunt nationes",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1e",
+                "position": 5
+              }
+            },
+            {
+              "number": 106,
+              "text": "in die tenebroso et malo, et fuit perturbatio magna in habitantibus super terram.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1f",
+                "position": 6
+              }
+            },
+            {
+              "number": 107,
+              "text": "Et timuerunt perditionem",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1g",
+                "position": 7
+              }
+            },
+            {
+              "number": 108,
+              "text": "clamaveruntque ad Deum. Et a voce clamoris eorum factus est fons parvus, qui crevit in fluvium maximum et in aquas plurimas redundavit.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1h",
+                "position": 8
+              }
+            },
+            {
+              "number": 109,
+              "text": "Lux et sol ortus est, et humiles exaltati sunt et devoraverunt inclitos.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1i",
+                "position": 9
+              }
+            },
+            {
+              "number": 110,
+              "text": "Quod cum vidisset somnium Mardochaeus et surrexisset de strato, cogitabat quid Deus facere vellet; et fixum habebat in animo, quousque revelaretur.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "label": "1k",
+                "position": 10
+              }
+            },
+            {
               "number": 1,
-              "text": "a Anno secundo, regnante Artaxerxe rege magno, prima die mensis Nisan vidit somnium Mardochaeus filius Iair filii Semei filii Cis de tribu Beniamin,"
+              "text": "Et fuit in diebus Asueri, qui regnavit ab India usque Aethiopiam super centum viginti septem provincias,",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "position": 11
+              }
             },
             {
               "number": 2,
-              "text": "quando sedit in solio regni sui in castris Susan,"
+              "text": "quando sedit in solio regni sui in castris Susan,",
+              "metadata": {
+                "chapter": 1,
+                "verse": 2,
+                "position": 12
+              }
             },
             {
               "number": 3,
-              "text": "tertio igitur anno imperii sui, fecit grande convivium cunctis principibus et pueris suis, fortissimis Persarum et Medorum, inclitis et praefectis provinciarum coram se,"
+              "text": "tertio igitur anno imperii sui, fecit grande convivium cunctis principibus et pueris suis, fortissimis Persarum et Medorum, inclitis et praefectis provinciarum coram se,",
+              "metadata": {
+                "chapter": 1,
+                "verse": 3,
+                "position": 13
+              }
             },
             {
               "number": 4,
-              "text": "ut ostenderet divitias gloriae regni sui ac splendorem atque iactantiam magnitudinis suae multo tempore, centum videlicet et octoginta diebus."
+              "text": "ut ostenderet divitias gloriae regni sui ac splendorem atque iactantiam magnitudinis suae multo tempore, centum videlicet et octoginta diebus.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 4,
+                "position": 14
+              }
             },
             {
               "number": 5,
-              "text": "Cumque implerentur dies convivii, invitavit omnem populum, qui inventus est in Susan, a maximo usque ad minimum; et septem diebus iussit convivium praeparari in vestibulo horti palatii regis."
+              "text": "Cumque implerentur dies convivii, invitavit omnem populum, qui inventus est in Susan, a maximo usque ad minimum; et septem diebus iussit convivium praeparari in vestibulo horti palatii regis.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 5,
+                "position": 15
+              }
             },
             {
               "number": 6,
-              "text": "Et pendebant ex omni parte tentoria lintea et carbasina ac hyacinthina sustentata funibus byssinis atque purpureis, qui argenteis circulis inserti erant et columnis marmoreis fulciebantur; lectuli quoque aurei et argentei dispositi erant super pavimentum smaragdino et pario stratum lapide aliisque varii coloris."
+              "text": "Et pendebant ex omni parte tentoria lintea et carbasina ac hyacinthina sustentata funibus byssinis atque purpureis, qui argenteis circulis inserti erant et columnis marmoreis fulciebantur; lectuli quoque aurei et argentei dispositi erant super pavimentum smaragdino et pario stratum lapide aliisque varii coloris.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 6,
+                "position": 16
+              }
             },
             {
               "number": 7,
-              "text": "Bibebant autem, qui invitati erant, aureis poculis, aliis atque aliis; vinum quoque, ut magnificentia regia dignum erat, abundans et praecipuum ponebatur."
+              "text": "Bibebant autem, qui invitati erant, aureis poculis, aliis atque aliis; vinum quoque, ut magnificentia regia dignum erat, abundans et praecipuum ponebatur.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 7,
+                "position": 17
+              }
             },
             {
               "number": 8,
-              "text": "Nec erat qui cogeret ad bibendum, quoniam sic rex statuerat omnibus praepositis domus suae, ut facerent secundum uniuscuiusque voluntatem."
+              "text": "Nec erat qui cogeret ad bibendum, quoniam sic rex statuerat omnibus praepositis domus suae, ut facerent secundum uniuscuiusque voluntatem.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 8,
+                "position": 18
+              }
             },
             {
               "number": 9,
-              "text": "Vasthi quoque regina fecit convivium feminarum in palatio regio, ubi rex Asuerus manere consueverat."
+              "text": "Vasthi quoque regina fecit convivium feminarum in palatio regio, ubi rex Asuerus manere consueverat.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 9,
+                "position": 19
+              }
             },
             {
               "number": 10,
-              "text": "Itaque die septimo, cum rex esset hilarior potione meri, praecepit Mauman et Bazatha et Harbona et Bagatha et Abgatha et Zethar et Charchas, septem eunuchis, qui in conspectu eius ministrabant,"
+              "text": "Itaque die septimo, cum rex esset hilarior potione meri, praecepit Mauman et Bazatha et Harbona et Bagatha et Abgatha et Zethar et Charchas, septem eunuchis, qui in conspectu eius ministrabant,",
+              "metadata": {
+                "chapter": 1,
+                "verse": 10,
+                "position": 20
+              }
             },
             {
               "number": 11,
-              "text": "ut introducerent reginam Vasthi coram rege, posito super caput eius diademate regni, ut ostenderet cunctis populis et principibus pulchritudinem illius; erat enim pulchra valde."
+              "text": "ut introducerent reginam Vasthi coram rege, posito super caput eius diademate regni, ut ostenderet cunctis populis et principibus pulchritudinem illius; erat enim pulchra valde.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 11,
+                "position": 21
+              }
             },
             {
               "number": 12,
-              "text": "Quae renuit et ad regis imperium, quod per eunuchos mandaverat, venire contempsit; unde iratus rex et nimio furore succensus"
+              "text": "Quae renuit et ad regis imperium, quod per eunuchos mandaverat, venire contempsit; unde iratus rex et nimio furore succensus",
+              "metadata": {
+                "chapter": 1,
+                "verse": 12,
+                "position": 22
+              }
             },
             {
               "number": 13,
-              "text": "interrogavit sapientes, qui tempora noverant, et illorum faciebat cuncta consilio scientium leges ac iura maiorum —"
+              "text": "interrogavit sapientes, qui tempora noverant, et illorum faciebat cuncta consilio scientium leges ac iura maiorum —",
+              "metadata": {
+                "chapter": 1,
+                "verse": 13,
+                "position": 23
+              }
             },
             {
               "number": 14,
-              "text": "erant autem ei proximi Charsena et Sethar et Admatha et Tharsis et Mares et Marsana et Mamuchan, septem duces Persarum atque Medorum, qui videbant faciem regis et primi sedebant in regno C:"
+              "text": "erant autem ei proximi Charsena et Sethar et Admatha et Tharsis et Mares et Marsana et Mamuchan, septem duces Persarum atque Medorum, qui videbant faciem regis et primi sedebant in regno C:",
+              "metadata": {
+                "chapter": 1,
+                "verse": 14,
+                "position": 24
+              }
             },
             {
               "number": 15,
-              "text": "“ Secundum legem quid oportet fieri Vasthi reginae, quae Asueri regis imperium, quod per eunuchos mandaverat, facere noluit? ”."
+              "text": "“ Secundum legem quid oportet fieri Vasthi reginae, quae Asueri regis imperium, quod per eunuchos mandaverat, facere noluit? ”.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 15,
+                "position": 25
+              }
             },
             {
               "number": 16,
-              "text": "Responditque Mamuchan, audiente rege atque principibus: “ Non solum regem laesit regina Vasthi, sed et omnes principes et populos, qui sunt in cunctis provinciis regis Asueri."
+              "text": "Responditque Mamuchan, audiente rege atque principibus: “ Non solum regem laesit regina Vasthi, sed et omnes principes et populos, qui sunt in cunctis provinciis regis Asueri.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 16,
+                "position": 26
+              }
             },
             {
               "number": 17,
-              "text": "Egredietur enim sermo reginae ad omnes mulieres, ut contemnant viros suos et dicant: “Rex Asuerus iussit, ut regina Vasthi intraret ad eum, et illa noluit”."
+              "text": "Egredietur enim sermo reginae ad omnes mulieres, ut contemnant viros suos et dicant: “Rex Asuerus iussit, ut regina Vasthi intraret ad eum, et illa noluit”.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 17,
+                "position": 27
+              }
             },
             {
               "number": 18,
-              "text": "Atque hac ipsa die dicent omnes principum coniuges Persarum atque Medorum quem audierint sermonem reginae principibus regis; unde despectio et indignatio."
+              "text": "Atque hac ipsa die dicent omnes principum coniuges Persarum atque Medorum quem audierint sermonem reginae principibus regis; unde despectio et indignatio.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 18,
+                "position": 28
+              }
             },
             {
               "number": 19,
-              "text": "Si tibi, rex, placet, egrediatur edictum a facie tua et scribatur inter leges Persarum atque Medorum, quas immutari illicitum est, ut nequaquam ultra Vasthi ingrediatur ad regem, sed regnum illius altera, quae melior illa est, accipiat."
+              "text": "Si tibi, rex, placet, egrediatur edictum a facie tua et scribatur inter leges Persarum atque Medorum, quas immutari illicitum est, ut nequaquam ultra Vasthi ingrediatur ad regem, sed regnum illius altera, quae melior illa est, accipiat.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 19,
+                "position": 29
+              }
             },
             {
               "number": 20,
-              "text": "Et hoc in omne, quod latissimum est, provinciarum tuarum divulgetur imperium, et cunctae uxores, tam maiorum quam minorum, deferent maritis suis honorem ”."
+              "text": "Et hoc in omne, quod latissimum est, provinciarum tuarum divulgetur imperium, et cunctae uxores, tam maiorum quam minorum, deferent maritis suis honorem ”.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 20,
+                "position": 30
+              }
             },
             {
               "number": 21,
-              "text": "Placuit consilium eius regi et principibus, fecitque rex iuxta consilium Mamuchan."
+              "text": "Placuit consilium eius regi et principibus, fecitque rex iuxta consilium Mamuchan.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 21,
+                "position": 31
+              }
             },
             {
               "number": 22,
-              "text": "Et misit epistulas ad universas provincias regni sui, ut quaeque gens audire et legere poterat, diversis linguis et litteris, esse viros principes ac maiores in domibus suis et subditas habere omnes mulieres, quae essent cum eis."
+              "text": "Et misit epistulas ad universas provincias regni sui, ut quaeque gens audire et legere poterat, diversis linguis et litteris, esse viros principes ac maiores in domibus suis et subditas habere omnes mulieres, quae essent cum eis.",
+              "metadata": {
+                "chapter": 1,
+                "verse": 22,
+                "position": 32
+              }
             }
           ]
         },
@@ -55862,7 +56132,79 @@
             },
             {
               "number": 13,
-              "text": "Missae sunt epistulae per cursores ad universas provincias regis, ut perderent, occiderent atque delerent omnes Iudaeos, a puero usque ad senem, parvulos et mulieres uno die, hoc est tertio decimo mensis duodecimi, qui vocatur Adar, et bona eorum diriperent. “ Rex magnus Artaxerxes centum viginti septem ab India usque Aethiopiam provinciarum satrapis et ducibus, qui eius imperio subiecti sunt, haec scribit:"
+              "text": "Missae sunt epistulae per cursores ad universas provincias regis, ut perderent, occiderent atque delerent omnes Iudaeos, a puero usque ad senem, parvulos et mulieres uno die, hoc est tertio decimo mensis duodecimi, qui vocatur Adar, et bona eorum diriperent."
+            },
+            {
+              "number": 101,
+              "text": "Epistulae autem hoc exemplar fuit: “ Rex magnus Artaxerxes centum viginti septem ab India usque Aethiopiam provinciarum satrapis et ducibus, qui eius imperio subiecti sunt, haec scribit:",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13a"
+              }
+            },
+            {
+              "number": 102,
+              "text": "Cum plurimis gentibus imperarem et universum orbem meae dicioni subiugassem, volui nequaquam abuti potentiae magnitudine, sed semper clementer et leniter agens gubernare subiectorum vitam absque ullo terrore, regnumque quietum et usque ad fines pervium praestans, optatam cunctis mortalibus pacem renovare.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13b"
+              }
+            },
+            {
+              "number": 103,
+              "text": "Quaerente autem me a consiliariis meis, quomodo hoc posset impleri, unus qui prudentia, bona voluntate et fide stabili ceteros praecellit et est post regem secundus, Aman nomine,",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13c"
+              }
+            },
+            {
+              "number": 104,
+              "text": "indicavit mihi in totius orbis terrarum tribubus populum hostilem esse dispersum, qui, legibus suis contra omnium gentium faciens consuetudinem, regum iussa in perpetuum contemnat, ne consistat concordia nationum a nobis consolidata.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13d"
+              }
+            },
+            {
+              "number": 105,
+              "text": "Quod cum didicissemus, videntes unam hanc gentem rebellem adversus omne hominum genus perversis uti legibus nostrisque negotiis contraire, pessima conficere et regni impedire pacem,",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13e"
+              }
+            },
+            {
+              "number": 106,
+              "text": "iussimus, ut quoscumque Aman, qui negotiis publicis praepositus est et quem patris loco colimus, per litteras monstraverit, cum coniugibus ac liberis radicitus deleantur inimicorum gladiis, nullusque eorum misereatur, quarta decima die duodecimi mensis Adar anni praesentis;",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13f"
+              }
+            },
+            {
+              "number": 107,
+              "text": "ut, qui iam olim sunt nefarii homines, uno die violenter ad inferos descendentes stabiles in posterum et quietas reddant nobis plene res publicas.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13g"
+              }
+            },
+            {
+              "number": 108,
+              "text": "Qui autem celaverit genus eorum, inhabitabilis erit non solum inter homines, sed nec inter aves, et igne sancto comburetur; et substantia eorum in regnum conferetur. Valete ”.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13h"
+              }
             },
             {
               "number": 14,
@@ -55870,7 +56212,88 @@
             },
             {
               "number": 15,
-              "text": "Festinabant cursores, qui missi erant, regis imperium explere; statimque in Susan pependit edictum, rege et Aman celebrante convivium, dum civitas ipsa esset conturbata. et non est alius Deus praeter te. habitassemus cum securitate et pace per omne tempus vitae nostrae. venit super nos omnis tribulatio ista. et omnes viae tuae iudicia. neque uxores nostras in violationem neque in perditionem, qui factus es nobis propitius ab Aegypto usque nunc. et non tradas in infamiam hereditatem tuam, ut hostes dominentur nostri ”."
+              "text": "Festinabant cursores, qui missi erant, regis imperium explere; statimque in Susan pependit edictum, rege et Aman celebrante convivium, dum civitas ipsa esset conturbata."
+            },
+            {
+              "number": 151,
+              "text": "Et convivium fecerunt omnes gentes; rex autem et Aman, cum introisset regiam, cum amicis luxuriabatur.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15a"
+              }
+            },
+            {
+              "number": 152,
+              "text": "Ubicumque igitur proponebatur exemplum epistulae, ploratio et luctus ingens fiebat apud omnes Iudaeos.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15b"
+              }
+            },
+            {
+              "number": 153,
+              "text": "Et invocabant Iudaei Deum patrum suorum et dicebant:",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15c"
+              }
+            },
+            {
+              "number": 154,
+              "text": "“ Domine Deus, tu solus Deus in caelo sursum, et non est alius Deus praeter te.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15d"
+              }
+            },
+            {
+              "number": 155,
+              "text": "Si enim fecissemus legem tuam et praecepta, habitassemus cum securitate et pace per omne tempus vitae nostrae.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15e"
+              }
+            },
+            {
+              "number": 156,
+              "text": "Nunc autem, quoniam non fecimus praecepta tua, venit super nos omnis tribulatio ista.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15f"
+              }
+            },
+            {
+              "number": 157,
+              "text": "Iustus es et clemens et excelsus et magnus, Domine, et omnes viae tuae iudicia.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15g"
+              }
+            },
+            {
+              "number": 158,
+              "text": "Et nunc, Domine, non des filios tuos in captivitatem neque uxores nostras in violationem neque in perditionem, qui factus es nobis propitius ab Aegypto usque nunc.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15h"
+              }
+            },
+            {
+              "number": 159,
+              "text": "Miserere principali tuae parti et non tradas in infamiam hereditatem tuam, ut hostes dominentur nostri ”.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 15,
+                "label": "15i"
+              }
             }
           ]
         },
@@ -55879,71 +56302,506 @@
           "verses": [
             {
               "number": 1,
-              "text": "Cum comperisset Mardochaeus omnia, quae acciderant, scidit vestimenta sua et indutus est sacco spargens cinerem capiti. Et in platea mediae civitatis voce magna et amara clamabat"
+              "text": "Cum comperisset Mardochaeus omnia, quae acciderant, scidit vestimenta sua et indutus est sacco spargens cinerem capiti. Et in platea mediae civitatis voce magna et amara clamabat",
+              "metadata": {
+                "chapter": 4,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "usque ad fores palatii gradiens; non enim erat licitum indutum sacco aulam regis intrare."
+              "text": "usque ad fores palatii gradiens; non enim erat licitum indutum sacco aulam regis intrare.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "In omnibus quoque provinciis, quocumque edictum et dogma regis pervenerat, planctus ingens erat apud Iudaeos, ieiunium, ululatus et fletus, sacco et cinere multis pro strato utentibus."
+              "text": "In omnibus quoque provinciis, quocumque edictum et dogma regis pervenerat, planctus ingens erat apud Iudaeos, ieiunium, ululatus et fletus, sacco et cinere multis pro strato utentibus.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "Ingressae sunt autem puellae Esther et eunuchi nuntiaveruntque ei. Quod audiens consternata est valde et misit vestem, ut, ablato sacco, induerent eum; quam accipere noluit."
+              "text": "Ingressae sunt autem puellae Esther et eunuchi nuntiaveruntque ei. Quod audiens consternata est valde et misit vestem, ut, ablato sacco, induerent eum; quam accipere noluit.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "Accitoque Athach eunucho, quem rex ministrum ei dederat, praecepit ei, ut iret ad Mardochaeum et disceret ab eo cur hoc faceret."
+              "text": "Accitoque Athach eunucho, quem rex ministrum ei dederat, praecepit ei, ut iret ad Mardochaeum et disceret ab eo cur hoc faceret.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "Egressusque Athach ivit ad Mardochaeum stantem in platea civitatis ante ostium palatii."
+              "text": "Egressusque Athach ivit ad Mardochaeum stantem in platea civitatis ante ostium palatii.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 7,
-              "text": "Qui indicavit ei omnia, quae ei acciderant, quantum Aman promisisset, ut in thesauros regis pro Iudaeorum nece inferret argentum."
+              "text": "Qui indicavit ei omnia, quae ei acciderant, quantum Aman promisisset, ut in thesauros regis pro Iudaeorum nece inferret argentum.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 7,
+                "position": 7
+              }
             },
             {
               "number": 8,
-              "text": "Exemplar quoque edicti, quod pendebat in Susan ad perdendum eos, dedit ei, ut reginae ostenderet et moneret eam, ut intraret ad regem et deprecaretur eum et rogaret pro populo suo. 8a “ Memor, inquit, dierum humilitatis tuae, quando nutrita sis in manu mea, quia Aman secundus a rege locutus est contra nos in mortem. Et tu, invoca Dominum et loquere regi pro nobis et libera nos de morte ”."
+              "text": "Exemplar quoque edicti, quod pendebat in Susan ad perdendum eos, dedit ei, ut reginae ostenderet et moneret eam, ut intraret ad regem et deprecaretur eum et rogaret pro populo suo.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 8,
+                "position": 8
+              }
+            },
+            {
+              "number": 165,
+              "text": "“ Memor, inquit, dierum humilitatis tuae, quando nutrita sis in manu mea, quia Aman secundus a rege locutus est contra nos in mortem. Et tu, invoca Dominum et loquere regi pro nobis et libera nos de morte ”.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 8,
+                "label": "8a",
+                "position": 9
+              }
             },
             {
               "number": 9,
-              "text": "Regressus Athach nuntiavit Esther omnia, quae Mardochaeus dixerat."
+              "text": "Regressus Athach nuntiavit Esther omnia, quae Mardochaeus dixerat.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 9,
+                "position": 10
+              }
             },
             {
               "number": 10,
-              "text": "Quae respondit ei et iussit, ut diceret Mardochaeo:"
+              "text": "Quae respondit ei et iussit, ut diceret Mardochaeo:",
+              "metadata": {
+                "chapter": 4,
+                "verse": 10,
+                "position": 11
+              }
             },
             {
               "number": 11,
-              "text": "“ Omnes servi regis et cunctae, quae sub dicione eius sunt, norunt provinciae, quod cuique sive viro sive mulieri, qui non vocatus interius atrium regis intraverit, una lex sit, ut statim interficiatur, nisi forte rex auream virgam ad eum tetenderit, ut possit vivere; ego autem triginta iam diebus non sum vocata ad regem ”."
+              "text": "“ Omnes servi regis et cunctae, quae sub dicione eius sunt, norunt provinciae, quod cuique sive viro sive mulieri, qui non vocatus interius atrium regis intraverit, una lex sit, ut statim interficiatur, nisi forte rex auream virgam ad eum tetenderit, ut possit vivere; ego autem triginta iam diebus non sum vocata ad regem ”.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 11,
+                "position": 12
+              }
             },
             {
               "number": 12,
-              "text": "Quod cum audisset Mardochaeus,"
+              "text": "Quod cum audisset Mardochaeus,",
+              "metadata": {
+                "chapter": 4,
+                "verse": 12,
+                "position": 13
+              }
             },
             {
               "number": 13,
-              "text": "rursum mandavit Esther dicens: “ Ne putes quod animam tuam tantum liberes, quia in domo regis es, prae cunctis Iudaeis."
+              "text": "rursum mandavit Esther dicens: “ Ne putes quod animam tuam tantum liberes, quia in domo regis es, prae cunctis Iudaeis.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 13,
+                "position": 14
+              }
             },
             {
               "number": 14,
-              "text": "Si enim nunc silueris, aliunde Iudaeis liberatio et salvatio exsurget, et tu et domus patris tui peribitis; et quis novit utrum idcirco ad regnum veneris, ut in tali tempore parareris? ”."
+              "text": "Si enim nunc silueris, aliunde Iudaeis liberatio et salvatio exsurget, et tu et domus patris tui peribitis; et quis novit utrum idcirco ad regnum veneris, ut in tali tempore parareris? ”.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 14,
+                "position": 15
+              }
             },
             {
               "number": 15,
-              "text": "Rursumque Esther haec Mardochaeo verba mandavit:"
+              "text": "Rursumque Esther haec Mardochaeo verba mandavit:",
+              "metadata": {
+                "chapter": 4,
+                "verse": 15,
+                "position": 16
+              }
             },
             {
               "number": 16,
-              "text": "“ Vade et congrega omnes Iudaeos, qui in Susan reperiuntur; et ieiunate pro me. Non comedatis et non bibatis tribus diebus et tribus noctibus, et ego cum ancillis meis similiter ieiunabo; et tunc ingrediar ad regem contra legem faciens; si pereo, pereo ”."
+              "text": "“ Vade et congrega omnes Iudaeos, qui in Susan reperiuntur; et ieiunate pro me. Non comedatis et non bibatis tribus diebus et tribus noctibus, et ego cum ancillis meis similiter ieiunabo; et tunc ingrediar ad regem contra legem faciens; si pereo, pereo ”.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 16,
+                "position": 17
+              }
             },
             {
               "number": 17,
-              "text": "Ivit itaque Mardochaeus et fecit omnia, quae ei Esther mandaverat. “ Deus Abraham et Deus Isaac et Deus Iacob, benedictus es. in dicione enim tua cuncta sunt posita, et non est qui possit tuae resistere voluntati, si decreveris salvare Israel. et quidquid mirabile caeli ambitu continetur; nec est qui resistat maiestati tuae. plantas pedum Aman pro salute Israel; ne gloriam hominis ponerem super gloriam Dei mei, et alium non adorabo nisi te, Domine, Deus meus. neque in gloriae cupiditate, Domine. Appare, Domine; manifestare, Domine! parce populo tuo, quia volunt nos inimici nostri perdere et delere hereditatem tuam. quam redemisti tibi de terra Aegypti. et propitius esto sorti tuae; et converte luctum nostrum in gaudium, ut viventes laudemus nomen tuum, Domine, et ne claudas ora te canentium ”. Suffraga mihi soli et non habenti defensorem praeter te, Domine, quoniam tu Noe in aqua diluvii conservasti. quoniam tu Abrahae in trecentis et decem octo viris novem reges tradidisti. quoniam tu Ionam de ventre ceti liberasti. quoniam tu Ananiam, Azariam et Misael de camino ignis liberasti. quoniam tu Daniel de lacu leonum eruisti. quoniam tu Ezechiae, regi Iudaeorum, morte damnato et oranti pro vita misertus es et donasti ei vitae annos quindecim. quoniam tu Annae petenti in desiderio animae filii generationem donasti. quoniam tu omnes complacentes tibi liberas, Domine, usque in finem. et neminem habentem nisi te, Domine, Deus meus. quoniam abominata est ancilla tua concubitum incircumcisorum. quoniam non manducavi de mensa exsecrationum et vinum libationum eorum non bibi. quoniam a die translationis meae non sum laetata, Domine, nisi in te solo. quoniam, ex quo vestimentum hoc super caput meum est, exsecror illud tamquam pannum menstruatae et non indui illud in die bona. et verbum concinnum da in os meum in conspectu leonis et gratam me fac coram eo et converte cor eius in odium oppugnantis nos, in perditionem eius et eorum, qui consentiunt ei. converte luctum nostrum in laetitiam et dolores nostros in sanitatem. fac in exemplum."
+              "text": "Ivit itaque Mardochaeus et fecit omnia, quae ei Esther mandaverat.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "position": 18
+              }
+            },
+            {
+              "number": 151,
+              "text": "Mardochaeus autem scidit vestimenta sua et substravit cilicium et cecidit super faciem suam in terram, et seniores populi, a mane usque ad vesperam",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17a",
+                "position": 19
+              }
+            },
+            {
+              "number": 152,
+              "text": "et dixit: “ Deus Abraham et Deus Isaac et Deus Iacob, benedictus es.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17b",
+                "position": 20
+              }
+            },
+            {
+              "number": 102,
+              "text": "Domine, Domine, rex omnipotens, in dicione enim tua cuncta sunt posita, et non est qui possit tuae resistere voluntati, si decreveris salvare Israel.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17c",
+                "position": 21
+              }
+            },
+            {
+              "number": 103,
+              "text": "Tu enim fecisti caelum et terram et quidquid mirabile caeli ambitu continetur;",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17d",
+                "position": 22
+              }
+            },
+            {
+              "number": 104,
+              "text": "Dominus omnium es, nec est qui resistat maiestati tuae.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17e",
+                "position": 23
+              }
+            },
+            {
+              "number": 106,
+              "text": "Tu scis, Domine, quia libenter adorarem plantas pedum Aman pro salute Israel;",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17f",
+                "position": 24
+              }
+            },
+            {
+              "number": 107,
+              "text": "hoc autem non feci, ne gloriam hominis ponerem super gloriam Dei mei, et alium non adorabo nisi te, Domine, Deus meus.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17g",
+                "position": 25
+              }
+            },
+            {
+              "number": 153,
+              "text": "Et non facio ea in arrogantia neque in gloriae cupiditate, Domine. Appare, Domine; manifestare, Domine!",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17h",
+                "position": 26
+              }
+            },
+            {
+              "number": 108,
+              "text": "Et nunc, Domine rex, Deus Abraham et Deus Isaac et Deus Iacob, parce populo tuo, quia volunt nos inimici nostri perdere et delere hereditatem tuam.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17i",
+                "position": 27
+              }
+            },
+            {
+              "number": 109,
+              "text": "Ne despicias partem tuam, quam redemisti tibi de terra Aegypti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17k",
+                "position": 28
+              }
+            },
+            {
+              "number": 110,
+              "text": "Exaudi deprecationem meam et propitius esto sorti tuae; et converte luctum nostrum in gaudium, ut viventes laudemus nomen tuum, Domine, et ne claudas ora te canentium ”.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17l",
+                "position": 29
+              }
+            },
+            {
+              "number": 111,
+              "text": "Omnis quoque Israel ex totis viribus clamavit ad Dominum, eo quod eis certa mors impenderet.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17m",
+                "position": 30
+              }
+            },
+            {
+              "number": 112,
+              "text": "Esther quoque regina confugit ad Dominum pavens periculum mortis, quod imminebat.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17n",
+                "position": 31
+              }
+            },
+            {
+              "number": 113,
+              "text": "Cumque deposuisset vestes gloriae, suscepit indumenta luctus et pro unguentis superbiae implevit caput suum cinere et corpus suum humiliavit ieiuniis valde.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17o",
+                "position": 32
+              }
+            },
+            {
+              "number": 154,
+              "text": "Et cecidit super terram cum ancillis suis a mane usque ad vesperam et dixit:",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17p",
+                "position": 33
+              }
+            },
+            {
+              "number": 114,
+              "text": "“ Deus Abraham et Deus Isaac et Deus Iacob, benedictus es. Suffraga mihi soli et non habenti defensorem praeter te, Domine,",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17q",
+                "position": 34
+              }
+            },
+            {
+              "number": 115,
+              "text": "quoniam periculum in manu mea est.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17r",
+                "position": 35
+              }
+            },
+            {
+              "number": 155,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Noe in aqua diluvii conservasti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17s",
+                "position": 36
+              }
+            },
+            {
+              "number": 156,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Abrahae in trecentis et decem octo viris novem reges tradidisti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17t",
+                "position": 37
+              }
+            },
+            {
+              "number": 157,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Ionam de ventre ceti liberasti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17u",
+                "position": 38
+              }
+            },
+            {
+              "number": 158,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Ananiam, Azariam et Misael de camino ignis liberasti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17v",
+                "position": 39
+              }
+            },
+            {
+              "number": 159,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Daniel de lacu leonum eruisti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17x",
+                "position": 40
+              }
+            },
+            {
+              "number": 160,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Ezechiae, regi Iudaeorum, morte damnato et oranti pro vita misertus es et donasti ei vitae annos quindecim.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17y",
+                "position": 41
+              }
+            },
+            {
+              "number": 161,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu Annae petenti in desiderio animae filii generationem donasti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17z",
+                "position": 42
+              }
+            },
+            {
+              "number": 116,
+              "text": "Ego audivi ex libris maiorum meorum, Domine, quoniam tu omnes complacentes tibi liberas, Domine, usque in finem.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17aa",
+                "position": 43
+              }
+            },
+            {
+              "number": 162,
+              "text": "Et nunc adiuva me solitariam et neminem habentem nisi te, Domine, Deus meus.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17bb",
+                "position": 44
+              }
+            },
+            {
+              "number": 126,
+              "text": "Tu nosti quoniam abominata est ancilla tua concubitum incircumcisorum.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17cc",
+                "position": 45
+              }
+            },
+            {
+              "number": 128,
+              "text": "Deus, tu nosti quoniam non manducavi de mensa exsecrationum et vinum libationum eorum non bibi.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17dd",
+                "position": 46
+              }
+            },
+            {
+              "number": 129,
+              "text": "Tu nosti quoniam a die translationis meae non sum laetata, Domine, nisi in te solo.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17ee",
+                "position": 47
+              }
+            },
+            {
+              "number": 127,
+              "text": "Tu scis, Deus, quoniam, ex quo vestimentum hoc super caput meum est, exsecror illud tamquam pannum menstruatae et non indui illud in die bona.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17ff",
+                "position": 48
+              }
+            },
+            {
+              "number": 124,
+              "text": "Et nunc subveni orphanae mihi et verbum concinnum da in os meum in conspectu leonis et gratam me fac coram eo et converte cor eius in odium oppugnantis nos, in perditionem eius et eorum, qui consentiunt ei.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17gg",
+                "position": 49
+              }
+            },
+            {
+              "number": 125,
+              "text": "Nos autem libera de manu inimicorum nostrorum; converte luctum nostrum in laetitiam et dolores nostros in sanitatem.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17hh",
+                "position": 50
+              }
+            },
+            {
+              "number": 163,
+              "text": "Surgentes autem supra partem tuam, Deus, fac in exemplum.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17ii",
+                "position": 51
+              }
+            },
+            {
+              "number": 164,
+              "text": "Appare, Domine; manifestare, Domine! ”.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17kk",
+                "position": 52
+              }
             }
           ]
         },
@@ -55957,6 +56815,141 @@
             {
               "number": 2,
               "text": "Et factum est, cum vidisset Esther reginam stantem, placuit oculis eius, et extendit contra eam virgam auream, quam tenebat manu; quae accedens tetigit summitatem virgae eius."
+            },
+            {
+              "number": 102,
+              "text": "Cumque regio fulgeret habitu et invocasset omnium rectorem et salvatorem Deum, assumpsit duas famulas",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2a"
+              }
+            },
+            {
+              "number": 103,
+              "text": "et super unam quidem innitebatur, quasi in deliciis;",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2b"
+              }
+            },
+            {
+              "number": 104,
+              "text": "altera autem sequebatur dominam defluentia in humum indumenta sustentans.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2c"
+              }
+            },
+            {
+              "number": 105,
+              "text": "Ipsa autem roseo vultu colore perfusa et gratis ac nitentibus oculis tristem celabat animum et mortis timore contractum.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2d"
+              }
+            },
+            {
+              "number": 106,
+              "text": "Ingressa igitur cuncta per ordinem ostia, stetit in aula interiore contra regem, ubi ille residebat super solium regni sui indutus vestibus regiis auroque fulgens et pretiosis lapidibus; eratque terribilis aspectu, et virga aurea in manu eius.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2e"
+              }
+            },
+            {
+              "number": 107,
+              "text": "Cumque elevasset faciem, vidit eam sicut taurus in impetu irae suae et cogitans eam perdere clamavit ambiguus: “ Quis ausus est introire in aulam non vocatus? ”. Et regina corruit et, in pallorem colore mutato, lassa se reclinavit super caput ancillulae, quae antecedebat.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2f"
+              }
+            },
+            {
+              "number": 108,
+              "text": "Convertitque Iudaeorum Deus et universae creaturae Dominus spiritum regis in mansuetudinem, et festinus ac metuens exilivit de solio; et sustentans eam ulnis suis, donec rediret ad se, verbis pacificis ei blandiebatur:",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2g"
+              }
+            },
+            {
+              "number": 109,
+              "text": "“ Quid habes, Esther regina, soror mea et consors regni? Ego sum frater tuus, noli metuere.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2h"
+              }
+            },
+            {
+              "number": 110,
+              "text": "Non morieris; non enim pro te, sed pro omnibus haec lex constituta est.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2i"
+              }
+            },
+            {
+              "number": 111,
+              "text": "Accede! ”.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2k"
+              }
+            },
+            {
+              "number": 112,
+              "text": "Et elevans auream virgam posuit super collum eius et osculatus est eam et ait: “ Loquere mihi ”.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2l"
+              }
+            },
+            {
+              "number": 113,
+              "text": "Quae respondit: “ Vidi te, domine, quasi angelum Dei, et conturbatum est cor meum prae timore gloriae tuae;",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2m"
+              }
+            },
+            {
+              "number": 114,
+              "text": "valde enim mirabilis es, domine, et facies tua plena est gratiarum ”.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2n"
+              }
+            },
+            {
+              "number": 115,
+              "text": "Cumque loqueretur, rursus corruit et paene exanimata est.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2o"
+              }
+            },
+            {
+              "number": 116,
+              "text": "Rex autem turbabatur, et omnes ministri eius.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2p"
+              }
             },
             {
               "number": 3,
@@ -56119,71 +57112,426 @@
           "verses": [
             {
               "number": 1,
-              "text": "Die illo dedit rex Asuerus Esther reginae domum Aman adversarii Iudaeorum, et Mardochaeus ingressus est ante faciem regis; confessa est enim ei Esther quid esset sibi."
+              "text": "Die illo dedit rex Asuerus Esther reginae domum Aman adversarii Iudaeorum, et Mardochaeus ingressus est ante faciem regis; confessa est enim ei Esther quid esset sibi.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "Tulitque rex anulum suum, quem ab Aman recipi iusserat, et tradidit Mardochaeo; Esther autem constituit Mardochaeum super domum Aman."
+              "text": "Tulitque rex anulum suum, quem ab Aman recipi iusserat, et tradidit Mardochaeo; Esther autem constituit Mardochaeum super domum Aman.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "Et adiecit Esther loqui coram rege et procidit ad pedes eius flevitque et locuta ad eum oravit, ut malitiam Aman Agagitae et machinationes eius pessimas, quas excogitaverat contra Iudaeos, iuberet irritas fieri."
+              "text": "Et adiecit Esther loqui coram rege et procidit ad pedes eius flevitque et locuta ad eum oravit, ut malitiam Aman Agagitae et machinationes eius pessimas, quas excogitaverat contra Iudaeos, iuberet irritas fieri.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "At ille ex more sceptrum aureum protendit manu; illaque consurgens stetit ante eum"
+              "text": "At ille ex more sceptrum aureum protendit manu; illaque consurgens stetit ante eum",
+              "metadata": {
+                "chapter": 8,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "et ait: “ Si placet regi, et si inveni gratiam coram eo, et deprecatio mea non ei videtur esse contraria, et accepta sum in oculis eius, obsecro, ut novis epistulis veteres litterae Aman filii Amadathi, Agagitae, insidiatoris et hostis Iudaeorum, quibus eos in cunctis regis provinciis perire praeceperat, corrigantur."
+              "text": "et ait: “ Si placet regi, et si inveni gratiam coram eo, et deprecatio mea non ei videtur esse contraria, et accepta sum in oculis eius, obsecro, ut novis epistulis veteres litterae Aman filii Amadathi, Agagitae, insidiatoris et hostis Iudaeorum, quibus eos in cunctis regis provinciis perire praeceperat, corrigantur.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "Quomodo enim potero sustinere malum, quod passurus est populus meus, et interitum cognationis meae? ”."
+              "text": "Quomodo enim potero sustinere malum, quod passurus est populus meus, et interitum cognationis meae? ”.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 7,
-              "text": "Responditque rex Asuerus Esther reginae et Mardochaeo Iudaeo: “ Domum Aman concessi Esther et ipsum iussi appendi in patibulo, quia ausus est manum in Iudaeos mittere."
+              "text": "Responditque rex Asuerus Esther reginae et Mardochaeo Iudaeo: “ Domum Aman concessi Esther et ipsum iussi appendi in patibulo, quia ausus est manum in Iudaeos mittere.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 7,
+                "position": 7
+              }
             },
             {
               "number": 8,
-              "text": "Scribite ergo Iudaeis sicut vobis placet, ex regis nomine, signantes litteras anulo meo, quia epistulae ex regis nomine scriptae et illius anulo signatae non possunt immutari ”."
+              "text": "Scribite ergo Iudaeis sicut vobis placet, ex regis nomine, signantes litteras anulo meo, quia epistulae ex regis nomine scriptae et illius anulo signatae non possunt immutari ”.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 8,
+                "position": 8
+              }
             },
             {
               "number": 9,
-              "text": "Accitisque scribis regis — erat autem tempus tertii mensis, qui appellatur Sivan, vicesima et tertia illius die — scriptae sunt epistulae, ut Mardochaeus voluerat, ad Iudaeos et ad satrapas procuratoresque et principes, qui centum viginti septem provinciis ab India usque ad Aethiopiam praesidebant, provinciae atque provinciae, populo et populo, iuxta linguas et litteras suas, et Iudaeis iuxta linguam et litteras suas."
+              "text": "Accitisque scribis regis — erat autem tempus tertii mensis, qui appellatur Sivan, vicesima et tertia illius die — scriptae sunt epistulae, ut Mardochaeus voluerat, ad Iudaeos et ad satrapas procuratoresque et principes, qui centum viginti septem provinciis ab India usque ad Aethiopiam praesidebant, provinciae atque provinciae, populo et populo, iuxta linguas et litteras suas, et Iudaeis iuxta linguam et litteras suas.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 9,
+                "position": 9
+              }
             },
             {
               "number": 10,
-              "text": "Ipsaeque epistulae, quae ex regis nomine mittebantur, anulo ipsius obsignatae sunt et missae per veredarios electis equis regiis discurrentes."
+              "text": "Ipsaeque epistulae, quae ex regis nomine mittebantur, anulo ipsius obsignatae sunt et missae per veredarios electis equis regiis discurrentes.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 10,
+                "position": 10
+              }
             },
             {
               "number": 11,
-              "text": "Quibus permisit rex Iudaeis in singulis civitatibus, ut in unum congregarentur et starent pro animabus suis et omnes inimicos suos cum coniugibus ac liberis interficerent atque delerent et spolia eorum diriperent;"
+              "text": "Quibus permisit rex Iudaeis in singulis civitatibus, ut in unum congregarentur et starent pro animabus suis et omnes inimicos suos cum coniugibus ac liberis interficerent atque delerent et spolia eorum diriperent;",
+              "metadata": {
+                "chapter": 8,
+                "verse": 11,
+                "position": 11
+              }
             },
             {
               "number": 12,
-              "text": "et constituta est per omnes provincias una ultionis dies, id est tertia decima mensis duodecimi, qui vocatur Adar."
+              "text": "et constituta est per omnes provincias una ultionis dies, id est tertia decima mensis duodecimi, qui vocatur Adar.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "position": 12
+              }
+            },
+            {
+              "number": 151,
+              "text": "Quomodo praecepit eis uti suis legibus in omni civitate et auxiliari illis et uti inimicis et adversariis ipsorum, sicut vellent, in uno die,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12a",
+                "position": 13
+              }
+            },
+            {
+              "number": 152,
+              "text": "in omni regno Artaxerxis, quarta decima die duodecimi mensis, id est Adar.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12b",
+                "position": 14
+              }
+            },
+            {
+              "number": 150,
+              "text": "Hoc est exemplar epistulae:",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12c",
+                "position": 15
+              }
+            },
+            {
+              "number": 101,
+              "text": "“ Rex magnus Artaxerxes ab India usque Aethiopiam centum viginti septem provinciarum satrapis ac omnibus, qui nostrae iussioni oboediunt, salutem dicit.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12d",
+                "position": 16
+              }
+            },
+            {
+              "number": 102,
+              "text": "Multi nimia bonitate principum et honore, qui in eos collatus est, abusi sunt in superbiam;",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12e",
+                "position": 17
+              }
+            },
+            {
+              "number": 103,
+              "text": "et non solum subiectos regibus nituntur opprimere, sed datam sibi gloriam non ferentes in ipsos, qui dederunt, moliuntur insidias.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12f",
+                "position": 18
+              }
+            },
+            {
+              "number": 104,
+              "text": "Nec contenti sunt gratiarum actionem ex hominibus auferre, sed etiam vaniloquiis eorum, qui bono imperiti sunt inflati, Dei quoque cuncta cernentis et malum odientis arbitrantur se posse fugere sententiam.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12g",
+                "position": 19
+              }
+            },
+            {
+              "number": 105,
+              "text": "Saepe autem et multi in potestate constituti, amicorum, quibus credita erant officia consilio, participes facti sunt effusionis sanguinis innocentis et implicati calamitatibus insanabilibus,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12h",
+                "position": 20
+              }
+            },
+            {
+              "number": 106,
+              "text": "cum isti perversis et mendacibus cuniculis deciperent sinceram principum benignitatem.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12i",
+                "position": 21
+              }
+            },
+            {
+              "number": 107,
+              "text": "Quae res non tam ex veteribus probatur historiis quam ex his, quae in promptu sunt, intuentibus, quae pestilentia indigne dominantium perpetrata sunt.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12k",
+                "position": 22
+              }
+            },
+            {
+              "number": 108,
+              "text": "Unde in posterum providendum est paci omnium provinciarum.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12l",
+                "position": 23
+              }
+            },
+            {
+              "number": 109,
+              "text": "Si diversa iubeamus, quae sub oculis veniunt, discernimus semper cum clementissima attentione.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12m",
+                "position": 24
+              }
+            },
+            {
+              "number": 110,
+              "text": "Aman enim filius Amadathi, Macedo, alienusque a Persarum sanguine et a pietate nostra multum distans, a nobis hospitio susceptus est.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12n",
+                "position": 25
+              }
+            },
+            {
+              "number": 111,
+              "text": "Et tantam in se expertus humanitatem, quam erga omnem gentem habemus, ut pater noster publice vocaretur et adoraretur ab omnibus post regem semper secundus.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12o",
+                "position": 26
+              }
+            },
+            {
+              "number": 112,
+              "text": "Qui in tantum arrogantiae tumorem sublatus est, ut regno nos privare niteretur et spiritu.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12p",
+                "position": 27
+              }
+            },
+            {
+              "number": 113,
+              "text": "Nam nostrum servatorem et permanentem benefactorem Mardochaeum et irreprehensibilem consortem regni nostri Esther cum omni gente ipsorum tortuosis quibusdam atque fallacibus machinis expetivit in mortem;",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12q",
+                "position": 28
+              }
+            },
+            {
+              "number": 114,
+              "text": "hoc cogitans, ut, illis interfectis, insidiaretur nostrae solitudini et regnum Persarum transferret in Macedonas.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12r",
+                "position": 29
+              }
+            },
+            {
+              "number": 115,
+              "text": "Nos autem a pessimo mortalium Iudaeos neci destinatos in nulla penitus culpa repperimus; sed e contrario iustissimis utentes legibus",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12s",
+                "position": 30
+              }
+            },
+            {
+              "number": 116,
+              "text": "et filios altissimi et maximi semperque viventis Dei, cuius beneficio et nobis et patribus nostris regnum est optima dispositione directum.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12t",
+                "position": 31
+              }
+            },
+            {
+              "number": 117,
+              "text": "Bene igitur facietis non utentes litteris, quas Aman filius Amadathi direxerat.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12u",
+                "position": 32
+              }
+            },
+            {
+              "number": 118,
+              "text": "Pro quo scelere ante portas huius urbis, id est Susan, ipse, qui machinatus est cum omni cognatione sua, pendet in patibulo, Deo, qui gubernat omnia, celeriter ei reddente quod meruit.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12v",
+                "position": 33
+              }
+            },
+            {
+              "number": 119,
+              "text": "Exemplar autem huius edicti, quod nunc mittimus, in cunctis urbibus proponatur, ut liceat Iudaeis uti legibus suis.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12x",
+                "position": 34
+              }
+            },
+            {
+              "number": 120,
+              "text": "Quibus debetis esse adminiculo, ut contra eos, qui in tempore tribulationis eos aggrediuntur, se possint defendere quarta decima die mensis duodecimi, qui vocatur Adar.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12y",
+                "position": 35
+              }
+            },
+            {
+              "number": 121,
+              "text": "Hanc enim diem omnipotens Deus destinatam in interitum electi generis eis vertit in gaudium.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12z",
+                "position": 36
+              }
+            },
+            {
+              "number": 122,
+              "text": "Unde et vos inter sollemnes vestros dies hanc habetote diem insignem et celebrate eam cum omni laetitia,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12aa",
+                "position": 37
+              }
+            },
+            {
+              "number": 123,
+              "text": "ut nunc et in posterum illa nobis et benevolis Persis sit salus, illis autem, qui nobis insidiantur, memoria perditionis.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12bb",
+                "position": 38
+              }
+            },
+            {
+              "number": 124,
+              "text": "Omnis autem civitas et provincia, quae noluerit sollemnitatis huius esse particeps, gladio et igne in ira pereat; et sic deleatur, ut non solum hominibus invia, sed etiam bestiis et volatilibus in sempiternum abominabilis relinquatur. Valete ”.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12cc",
+                "position": 39
+              }
             },
             {
               "number": 13,
-              "text": "Exemplar epistulae in forma legis in omnibus provinciis promulgandum erat, ut omnibus populis notum fieret paratos esse Iudaeos in diem illam ad capiendam vindictam de hostibus suis."
+              "text": "Exemplar epistulae in forma legis in omnibus provinciis promulgandum erat, ut omnibus populis notum fieret paratos esse Iudaeos in diem illam ad capiendam vindictam de hostibus suis.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 13,
+                "position": 40
+              }
             },
             {
               "number": 14,
-              "text": "Egressique sunt veredarii celeres nuntios perferentes, et edictum regis pependit in Susan."
+              "text": "Egressique sunt veredarii celeres nuntios perferentes, et edictum regis pependit in Susan.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 14,
+                "position": 41
+              }
             },
             {
               "number": 15,
-              "text": "Mardochaeus autem de palatio et de conspectu regis egrediens fulgebat vestibus regiis, hyacinthinis videlicet et albis, coronam magnam auream portans in capite et amictus pallio serico atque purpureo; omnisque civitas exsultavit atque laetata est."
+              "text": "Mardochaeus autem de palatio et de conspectu regis egrediens fulgebat vestibus regiis, hyacinthinis videlicet et albis, coronam magnam auream portans in capite et amictus pallio serico atque purpureo; omnisque civitas exsultavit atque laetata est.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 15,
+                "position": 42
+              }
             },
             {
               "number": 16,
-              "text": "Iudaeis autem nova lux oriri visa est, gaudium, honor et tripudium."
+              "text": "Iudaeis autem nova lux oriri visa est, gaudium, honor et tripudium.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 16,
+                "position": 43
+              }
             },
             {
               "number": 17,
-              "text": "Apud omnes populos, urbes atque provincias, quocumque regis iussa veniebant, Iudaeis fuit exsultatio, epulae atque convivia et festus dies, in tantum ut plures alterius gentis et sectae eorum religioni et caeremoniis iungerentur; grandis enim cunctos Iudaici nominis terror invaserat."
+              "text": "Apud omnes populos, urbes atque provincias, quocumque regis iussa veniebant, Iudaeis fuit exsultatio, epulae atque convivia et festus dies, in tantum ut plures alterius gentis et sectae eorum religioni et caeremoniis iungerentur; grandis enim cunctos Iudaici nominis terror invaserat.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 17,
+                "position": 44
+              }
             }
           ]
         },
@@ -56267,6 +57615,15 @@
               "text": "Hi vero Iudaei, qui in oppidis non muratis ac villis morabantur, quartum decimum diem mensis Adar conviviorum et gaudii decreverunt, ita ut exsultent in eo et mittant sibi mutuo partes epularum. Illi autem, qui in urbibus habitant, agunt etiam quintum decimum diem mensis Adar cum gaudio et convivio et ut diem festum, in quo mittunt sibi mutuo partes epularum."
             },
             {
+              "number": 120,
+              "text": "Et satrapae provinciarum et principes et scribae regis honorificabant Deum, quia timor Mardochaei eos invaserat. Factum erat enim, ut praeceptum regis in toto regno nominaretur.",
+              "metadata": {
+                "chapter": 9,
+                "verse": 19,
+                "label": "19a"
+              }
+            },
+            {
               "number": 20,
               "text": "Scripsit itaque Mardochaeus omnia haec et litteris comprehensa misit ad omnes Iudaeos, qui in omnibus regis provinciis morabantur, tam in vicino positis quam procul,"
             },
@@ -56334,6 +57691,96 @@
             {
               "number": 3,
               "text": "et quomodo Mardochaeus Iudaici generis secundus a rege Asuero fuerit et magnus apud Iudaeos et acceptabilis plebi fratrum suorum, quaerens bona populo suo et loquens ea, quae ad pacem seminis sui pertinerent."
+            },
+            {
+              "number": 101,
+              "text": "Dixitque Mardochaeus ad omnes: “ A Deo facta sunt ista! ”.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3a"
+              }
+            },
+            {
+              "number": 102,
+              "text": "Recordatus est enim Mardochaeus somnii, quod viderat, haec eadem significantis; nec eorum quidquam irritum fuit.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3b"
+              }
+            },
+            {
+              "number": 103,
+              "text": "“ Quod parvus fons crevit in fluvium, et erat lux et sol et aqua plurima: fons et flumen est Esther, quam rex accepit uxorem et voluit esse reginam;",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3c"
+              }
+            },
+            {
+              "number": 104,
+              "text": "duo autem dracones, ego sum et Aman;",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3d"
+              }
+            },
+            {
+              "number": 105,
+              "text": "gentes, quae convenerant, hi sunt, qui conati sunt delere nomen Iudaeorum;",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3e"
+              }
+            },
+            {
+              "number": 106,
+              "text": "gens autem mea, id est Israel, sunt illi, qui clamaverunt ad Dominum; et salvum fecit Dominus populum suum liberavitque nos de omnibus malis et fecit signa magna atque portenta, quae non sunt facta inter gentes.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3f"
+              }
+            },
+            {
+              "number": 107,
+              "text": "Et duas sortes esse praecepit, unam populi Dei et alteram cunctarum gentium.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3g"
+              }
+            },
+            {
+              "number": 108,
+              "text": "Venitque utraque sors in statutum tempus et in diem iudicii coram Deo universis gentibus.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3h"
+              }
+            },
+            {
+              "number": 109,
+              "text": "Et recordatus est Deus populi sui ac iustificavit hereditatem suam.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3i"
+              }
+            },
+            {
+              "number": 110,
+              "text": "Et observabuntur dies isti in mense Adar, quarta decima et quinta decima die eiusdem mensis, dies congregationis et hilaritatis et gaudii coram Deo per vestras deinceps generationes in populo Israel ”.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3k"
+              }
             }
           ]
         }
@@ -59696,7 +61143,11 @@
             },
             {
               "number": 8,
-              "text": "Et unusquisque colebat terram suam cum pace; et terra dabat fructus suos, et ligna camporum fructum suum. 9 Seniores in plateis sedebant, omnes de bonis communiter tractabant, et iuvenes induebant se gloriam et stolas belli."
+              "text": "Et unusquisque colebat terram suam cum pace; et terra dabat fructus suos, et ligna camporum fructum suum."
+            },
+            {
+              "number": 9,
+              "text": "Seniores in plateis sedebant, omnes de bonis communiter tractabant, et iuvenes induebant se gloriam et stolas belli."
             },
             {
               "number": 10,
@@ -62233,7 +63684,11 @@
             },
             {
               "number": 35,
-              "text": "“ Tu, Domine universorum, qui nullius indiges, voluisti templum habitationis tuae fieri in nobis; 36 et nunc, Sancte, omnis sanctificationis Domine, conserva in aeternum impollutam domum istam, quae nuper mundata est ”."
+              "text": "“ Tu, Domine universorum, qui nullius indiges, voluisti templum habitationis tuae fieri in nobis;"
+            },
+            {
+              "number": 36,
+              "text": "et nunc, Sancte, omnis sanctificationis Domine, conserva in aeternum impollutam domum istam, quae nuper mundata est ”."
             },
             {
               "number": 37,
@@ -62929,7 +64384,11 @@
             },
             {
               "number": 4,
-              "text": "Quia sagittae Omnipotentis in me sunt, quarum venenum ebibit spiritus meus; et terrores Dei militant contra me. 5 Numquid rugiet onager, cum habuerit herbam? Aut mugiet bos, cum ante praesepe plenum steterit?"
+              "text": "Quia sagittae Omnipotentis in me sunt, quarum venenum ebibit spiritus meus; et terrores Dei militant contra me."
+            },
+            {
+              "number": 5,
+              "text": "Numquid rugiet onager, cum habuerit herbam? Aut mugiet bos, cum ante praesepe plenum steterit?"
             },
             {
               "number": 6,
@@ -66951,7 +68410,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Beatus vir, qui non abiit in consilio impiorum et in via peccatorum non stetit et in conventu derisorum non sedit,"
+              "text": "Beatus vir, qui non abiit in consilio impiorum et in via peccatorum non stetit et in conventu derisorum non sedit,",
+              "metadata": {
+                "chapter": 1,
+                "verse": 1,
+                "title": "LIBER I (Psalmi 1-41)"
+              }
             },
             {
               "number": 2,
@@ -69691,15 +71155,7 @@
             },
             {
               "number": 14,
-              "text": "Benedictus Dominus, Deus Israel, a saeculo et usque in saeculum. Fiat, fiat. LIBER II (Psalmi 42-72)"
-            },
-            {
-              "number": 42,
-              "text": "43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59"
-            },
-            {
-              "number": 60,
-              "text": "61 62 63 64 65 66 67 68 69 70 71 72"
+              "text": "Benedictus Dominus, Deus Israel, a saeculo et usque in saeculum. Fiat, fiat."
             }
           ]
         },
@@ -69708,7 +71164,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Magistro chori. Maskil. Filiorum Core."
+              "text": "Magistro chori. Maskil. Filiorum Core.",
+              "metadata": {
+                "chapter": 42,
+                "verse": 1,
+                "title": "LIBER II (Psalmi 42-72)"
+              }
             },
             {
               "number": 2,
@@ -71822,11 +73283,7 @@
             },
             {
               "number": 19,
-              "text": "Et benedictum nomen maiestatis eius in aeternum; et replebitur maiestate eius omnis terra. Fiat, fiat. LIBER III (Psalmi 73-89)"
-            },
-            {
-              "number": 73,
-              "text": "74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89"
+              "text": "Et benedictum nomen maiestatis eius in aeternum; et replebitur maiestate eius omnis terra. Fiat, fiat."
             }
           ]
         },
@@ -71835,7 +73292,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "PSALMUS. Asaph. Quam bonus rectis est Deus, Deus his, qui mundo sunt corde!"
+              "text": "PSALMUS. Asaph. Quam bonus rectis est Deus, Deus his, qui mundo sunt corde!",
+              "metadata": {
+                "chapter": 73,
+                "verse": 1,
+                "title": "LIBER III (Psalmi 73-89)"
+              }
             },
             {
               "number": 2,
@@ -73383,11 +74845,7 @@
             },
             {
               "number": 53,
-              "text": "Benedictus Dominus in aeternum. Fiat, fiat. LIBER IV (Psalmi 90-106)"
-            },
-            {
-              "number": 90,
-              "text": "91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106"
+              "text": "Benedictus Dominus in aeternum. Fiat, fiat."
             }
           ]
         },
@@ -73396,7 +74854,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "Precatio. Moysis viri Dei. Domine, refugium factus es nobis a generatione in generationem."
+              "text": "Precatio. Moysis viri Dei. Domine, refugium factus es nobis a generatione in generationem.",
+              "metadata": {
+                "chapter": 90,
+                "verse": 1,
+                "title": "LIBER IV (Psalmi 90-106)"
+              }
             },
             {
               "number": 2,
@@ -74768,19 +76231,7 @@
             },
             {
               "number": 48,
-              "text": "Benedictus Dominus, Deus Israel, a saeculo et usque in saeculum. Et dicet omnis populus: “ Fiat, fiat ”. LIBER V (Psalmi 107-150)"
-            },
-            {
-              "number": 107,
-              "text": "108 109 110 111 112 113 114 115 116 117 118 119 120 121 122"
-            },
-            {
-              "number": 123,
-              "text": "124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139"
-            },
-            {
-              "number": 140,
-              "text": "141 142 143 144 145 146 147 148 149 150"
+              "text": "Benedictus Dominus, Deus Israel, a saeculo et usque in saeculum. Et dicet omnis populus: “ Fiat, fiat ”."
             }
           ]
         },
@@ -74789,7 +76240,12 @@
           "verses": [
             {
               "number": 1,
-              "text": "ALLELUIA. Confitemini Domino, quoniam bonus, quoniam in saeculum misericordia eius."
+              "text": "ALLELUIA. Confitemini Domino, quoniam bonus, quoniam in saeculum misericordia eius.",
+              "metadata": {
+                "chapter": 107,
+                "verse": 1,
+                "title": "LIBER V (Psalmi 107-150)"
+              }
             },
             {
               "number": 2,
@@ -76688,7 +78144,11 @@
             },
             {
               "number": 5,
-              "text": "Sustinui te, Domine, sustinuit anima mea in verbo eius; speravit 6 anima mea in Domino magis quam custodes auroram. Magis quam custodes auroram"
+              "text": "Sustinui te, Domine, sustinuit anima mea in verbo eius; speravit"
+            },
+            {
+              "number": 6,
+              "text": "anima mea in Domino magis quam custodes auroram. Magis quam custodes auroram"
             },
             {
               "number": 7,
@@ -77242,7 +78702,11 @@
             },
             {
               "number": 9,
-              "text": "Ne concedas, Domine, desideria impii; consilia eius ne perficias. Exaltant 10 caput, qui circumdant me; malitia labiorum ipsorum operiat eos."
+              "text": "Ne concedas, Domine, desideria impii; consilia eius ne perficias. Exaltant"
+            },
+            {
+              "number": 10,
+              "text": "caput, qui circumdant me; malitia labiorum ipsorum operiat eos."
             },
             {
               "number": 11,
@@ -81989,7 +83453,11 @@
             },
             {
               "number": 15,
-              "text": "Vidi cunctos viventes, qui ambulant sub sole, cum adulescente illo secundo, qui consurgebat pro eo. 16 Infinitus numerus erat populi, omnium, quos ipse praecedebat; sed qui postea futuri sunt, non laetabuntur in eo. Et hoc vanitas et afflictio spiritus."
+              "text": "Vidi cunctos viventes, qui ambulant sub sole, cum adulescente illo secundo, qui consurgebat pro eo."
+            },
+            {
+              "number": 16,
+              "text": "Infinitus numerus erat populi, omnium, quos ipse praecedebat; sed qui postea futuri sunt, non laetabuntur in eo. Et hoc vanitas et afflictio spiritus."
             },
             {
               "number": 17,
@@ -85048,7 +86516,11 @@
             },
             {
               "number": 18,
-              "text": "religiositas custodiet et iustificabit cor, iucunditatem atque gaudium dabit.(19) (20 Plenitudo sapientiae est timere Deum; et inebriat eos fructibus suis."
+              "text": "religiositas custodiet et iustificabit cor, iucunditatem atque gaudium dabit."
+            },
+            {
+              "number": 20,
+              "text": "Plenitudo sapientiae est timere Deum; et inebriat eos fructibus suis."
             },
             {
               "number": 21,
@@ -86040,7 +87512,7 @@
             },
             {
               "number": 9,
-              "text": "Propter speciem mulieris multi perierunt, et ex hoc concupiscentia quasi ignis exardescit. (10. 11)"
+              "text": "Propter speciem mulieris multi perierunt, et ex hoc concupiscentia quasi ignis exardescit."
             },
             {
               "number": 12,
@@ -87226,7 +88698,7 @@
             },
             {
               "number": 5,
-              "text": "Qui gaudet iniquitate, denotabitur, et, qui odit correptionem, minuetur vita, et, qui odit loquacitatem, exstinguit malitiam. (6)"
+              "text": "Qui gaudet iniquitate, denotabitur, et, qui odit correptionem, minuetur vita, et, qui odit loquacitatem, exstinguit malitiam."
             },
             {
               "number": 7,
@@ -87673,7 +89145,7 @@
             },
             {
               "number": 22,
-              "text": "sic et cor timidum in cogitatione stulti contra impetum timoris non resistet. (23)"
+              "text": "sic et cor timidum in cogitatione stulti contra impetum timoris non resistet."
             },
             {
               "number": 24,
@@ -88342,7 +89814,7 @@
             },
             {
               "number": 2,
-              "text": "Sicut in medio compaginis lapidum palus figitur, sic et inter medium venditionis et emptionis constringitur peccatum.(3)"
+              "text": "Sicut in medio compaginis lapidum palus figitur, sic et inter medium venditionis et emptionis constringitur peccatum."
             },
             {
               "number": 4,
@@ -88652,7 +90124,7 @@
             },
             {
               "number": 15,
-              "text": "Conclude eleemosynam in corde pauperis, et haec pro te exorabit ab omni malo. (16 17)"
+              "text": "Conclude eleemosynam in corde pauperis, et haec pro te exorabit ab omni malo."
             },
             {
               "number": 18,
@@ -88664,11 +90136,11 @@
             },
             {
               "number": 20,
-              "text": "Gratiam fideiussoris ne obliviscaris: dedit enim pro te animam suam. (21)"
+              "text": "Gratiam fideiussoris ne obliviscaris: dedit enim pro te animam suam."
             },
             {
               "number": 22,
-              "text": "Bona repromissoris dissipabit peccator, et ingratus sensu derelinquet liberantem se. (23)"
+              "text": "Bona repromissoris dissipabit peccator, et ingratus sensu derelinquet liberantem se."
             },
             {
               "number": 24,
@@ -89095,7 +90567,7 @@
             },
             {
               "number": 22,
-              "text": "Vir consilii non despiciet intellegentiam; alienus et superbus non pertimescet timorem. (23)"
+              "text": "Vir consilii non despiciet intellegentiam; alienus et superbus non pertimescet timorem."
             },
             {
               "number": 24,
@@ -89297,7 +90769,7 @@
             },
             {
               "number": 10,
-              "text": "Qui non est expertus, pauca recognoscit, qui autem peregrinatus est, multiplicat astutiam. (11)"
+              "text": "Qui non est expertus, pauca recognoscit, qui autem peregrinatus est, multiplicat astutiam."
             },
             {
               "number": 12,
@@ -89390,7 +90862,7 @@
             },
             {
               "number": 2,
-              "text": "sacrificium salutare est attendere mandatis. (3)"
+              "text": "sacrificium salutare est attendere mandatis."
             },
             {
               "number": 4,
@@ -90562,7 +92034,7 @@
             },
             {
               "number": 32,
-              "text": "Glorificantes Dominum exaltate, quantumcumque potueritis: supervalebit enim adhuc, et admirabilis magnificentia eius.(33)"
+              "text": "Glorificantes Dominum exaltate, quantumcumque potueritis: supervalebit enim adhuc, et admirabilis magnificentia eius."
             },
             {
               "number": 34,
@@ -94005,7 +95477,11 @@
             },
             {
               "number": 15,
-              "text": "Quia haec dixit Dominus Deus, Sanctus Israel: “ In conversione et quiete salvi eritis; in silentio et in spe erit fortitudo vestra ”. Et noluistis 16 et dixistis: “ Nequaquam, sed super equis fugiemus ”, ideo fugietis; et: “ Super veloces ascendemus ”, ideo veloces erunt, qui persequentur vos."
+              "text": "Quia haec dixit Dominus Deus, Sanctus Israel: “ In conversione et quiete salvi eritis; in silentio et in spe erit fortitudo vestra ”. Et noluistis"
+            },
+            {
+              "number": 16,
+              "text": "et dixistis: “ Nequaquam, sed super equis fugiemus ”, ideo fugietis; et: “ Super veloces ascendemus ”, ideo veloces erunt, qui persequentur vos."
             },
             {
               "number": 17,
@@ -99583,7 +101059,11 @@
             },
             {
               "number": 15,
-              "text": "Quia sic dicit Dominus, Deus Israel, ad me: “ Sume calicem vini furoris huius de manu mea et propinabis de illo cunctis gentibus, ad quas ego mittam te; 16 et bibent et turbabuntur et insanient a facie gladii, quem ego mittam inter eos ”."
+              "text": "Quia sic dicit Dominus, Deus Israel, ad me: “ Sume calicem vini furoris huius de manu mea et propinabis de illo cunctis gentibus, ad quas ego mittam te;"
+            },
+            {
+              "number": 16,
+              "text": "et bibent et turbabuntur et insanient a facie gladii, quem ego mittam inter eos ”."
             },
             {
               "number": 17,
@@ -102577,7 +104057,11 @@
             },
             {
               "number": 54,
-              "text": "Vox clamoris de Babylone et contritio magna de terra Chaldaeorum, 55 quoniam vastavit Dominus Babylonem et perdidit ex ea vocem magnam; et sonabunt fluctus eorum quasi aquae multae, dedit sonitum vox eorum."
+              "text": "Vox clamoris de Babylone et contritio magna de terra Chaldaeorum,"
+            },
+            {
+              "number": 55,
+              "text": "quoniam vastavit Dominus Babylonem et perdidit ex ea vocem magnam; et sonabunt fluctus eorum quasi aquae multae, dedit sonitum vox eorum."
             },
             {
               "number": 56,
@@ -105413,7 +106897,11 @@
             },
             {
               "number": 15,
-              "text": "Et complebo indignationem meam in pariete et in his, qui leverunt eum calce, dicamque vobis: Non est paries, et non sunt qui leverunt eum; 16 prophetae Israel, qui prophetant ad Ierusalem et vident ei visionem pacis, et non est pax, ait Dominus Deus."
+              "text": "Et complebo indignationem meam in pariete et in his, qui leverunt eum calce, dicamque vobis: Non est paries, et non sunt qui leverunt eum;"
+            },
+            {
+              "number": 16,
+              "text": "prophetae Israel, qui prophetant ad Ierusalem et vident ei visionem pacis, et non est pax, ait Dominus Deus."
             },
             {
               "number": 17,
@@ -108564,183 +110052,448 @@
           "verses": [
             {
               "number": 1,
-              "text": "In vicesimo et quinto anno transmigrationis nostrae, in exordio anni, decima mensis, quarto decimo anno, postquam percussa est civitas, in ipsa hac die facta est super me manus Domini et adduxit me illuc."
+              "text": "In vicesimo et quinto anno transmigrationis nostrae, in exordio anni, decima mensis, quarto decimo anno, postquam percussa est civitas, in ipsa hac die facta est super me manus Domini et adduxit me illuc.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "In visionibus Dei adduxit me in terram Israel et posuit me super montem excelsum nimis, super quem erat quasi aedificium civitatis ad austrum."
+              "text": "In visionibus Dei adduxit me in terram Israel et posuit me super montem excelsum nimis, super quem erat quasi aedificium civitatis ad austrum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "Et introduxit me illuc; et ecce vir, cuius erat species quasi species aeris, et funiculus lineus in manu eius, et calamus mensurae in manu eius, stabat autem in porta."
+              "text": "Et introduxit me illuc; et ecce vir, cuius erat species quasi species aeris, et funiculus lineus in manu eius, et calamus mensurae in manu eius, stabat autem in porta.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "Et locutus est ad me idem vir: “ Fili hominis, vide oculis tuis et auribus tuis audi et pone cor tuum in omnia, quae ego ostendam tibi, quia ut ostendantur tibi, adductus es huc; annuntia omnia, quae tu vides, domui Israel ”."
+              "text": "Et locutus est ad me idem vir: “ Fili hominis, vide oculis tuis et auribus tuis audi et pone cor tuum in omnia, quae ego ostendam tibi, quia ut ostendantur tibi, adductus es huc; annuntia omnia, quae tu vides, domui Israel ”.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "Et ecce murus forinsecus in circuitu domus undique, et in manu viri calamus mensurae sex cubitorum, qui habebant cubitum et palmum; et mensus est latitudinem aedificii calamo uno, altitudinem quoque calamo uno."
+              "text": "Et ecce murus forinsecus in circuitu domus undique, et in manu viri calamus mensurae sex cubitorum, qui habebant cubitum et palmum; et mensus est latitudinem aedificii calamo uno, altitudinem quoque calamo uno.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "Et venit ad portam, quae respiciebat viam orientalem, et ascendit per gradus eius et mensus est limen portae calamo uno latitudinem"
+              "text": "Et venit ad portam, quae respiciebat viam orientalem, et ascendit per gradus eius et mensus est limen portae calamo uno latitudinem",
+              "metadata": {
+                "chapter": 40,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 7,
-              "text": "et cubiculum uno calamo in longum et uno calamo in latum et inter cubicula quinque cubitos et limen portae iuxta vestibulum portae intrinsecus calamo uno."
+              "text": "et cubiculum uno calamo in longum et uno calamo in latum et inter cubicula quinque cubitos et limen portae iuxta vestibulum portae intrinsecus calamo uno.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 7,
+                "position": 7
+              }
             },
             {
               "number": 8,
-              "text": "Et mensus est vestibulum portae"
+              "text": "Et mensus est vestibulum portae",
+              "metadata": {
+                "chapter": 40,
+                "verse": 8,
+                "position": 8
+              }
             },
             {
               "number": 9,
-              "text": "octo cubitorum et postem eius duobus cubitis; vestibulum autem portae erat intrinsecus."
+              "text": "octo cubitorum et postem eius duobus cubitis; vestibulum autem portae erat intrinsecus.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 9,
+                "position": 9
+              }
             },
             {
               "number": 10,
-              "text": "Porro cubicula portae ad viam orientalem, tria hinc et tria inde, mensura una trium et mensura una postium ex utraque parte."
+              "text": "Porro cubicula portae ad viam orientalem, tria hinc et tria inde, mensura una trium et mensura una postium ex utraque parte.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 10,
+                "position": 10
+              }
             },
             {
               "number": 11,
-              "text": "Et mensus est latitudinem ostii portae decem cubitorum et longitudinem portae tredecim cubitorum,"
+              "text": "Et mensus est latitudinem ostii portae decem cubitorum et longitudinem portae tredecim cubitorum,",
+              "metadata": {
+                "chapter": 40,
+                "verse": 11,
+                "position": 11
+              }
             },
             {
               "number": 12,
-              "text": "et saeptum ante cubicula cubiti unius utrimque; cubicula autem sex cubitorum erant hinc et inde."
+              "text": "et saeptum ante cubicula cubiti unius utrimque; cubicula autem sex cubitorum erant hinc et inde.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 12,
+                "position": 12
+              }
             },
             {
               "number": 13,
-              "text": "Et mensus est portam a tecto cubiculi usque ad tectum eius a contra, latitudinem viginti et quinque cubitorum, ostium contra ostium, (14) 15 et a facie ingressus portae usque ad faciem vestibuli portae intrinsecus, quinquaginta cubitos."
+              "text": "Et mensus est portam a tecto cubiculi usque ad tectum eius a contra, latitudinem viginti et quinque cubitorum, ostium contra ostium,",
+              "metadata": {
+                "chapter": 40,
+                "verse": 13,
+                "position": 13
+              }
+            },
+            {
+              "number": 15,
+              "text": "et a facie ingressus portae usque ad faciem vestibuli portae intrinsecus, quinquaginta cubitos.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 15,
+                "position": 14
+              }
             },
             {
               "number": 16,
-              "text": "Et erant fenestrae marginatae in cubiculis et in postibus intra portam undique per circuitum; similiter autem erant et in vestibulo fenestrae per gyrum intrinsecus, et ante postes pictura palmarum."
+              "text": "Et erant fenestrae marginatae in cubiculis et in postibus intra portam undique per circuitum; similiter autem erant et in vestibulo fenestrae per gyrum intrinsecus, et ante postes pictura palmarum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 16,
+                "position": 15
+              }
             },
             {
               "number": 17,
-              "text": "Et eduxit me ad atrium exterius, et ecce exedrae et pavimentum stratum lapide in atrio per circuitum, triginta exedrae in circuitu pavimenti;"
+              "text": "Et eduxit me ad atrium exterius, et ecce exedrae et pavimentum stratum lapide in atrio per circuitum, triginta exedrae in circuitu pavimenti;",
+              "metadata": {
+                "chapter": 40,
+                "verse": 17,
+                "position": 16
+              }
             },
             {
               "number": 18,
-              "text": "et pavimentum ad latus portarum secundum longitudinem portarum; hoc erat pavimentum inferius."
+              "text": "et pavimentum ad latus portarum secundum longitudinem portarum; hoc erat pavimentum inferius.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 18,
+                "position": 17
+              }
             },
             {
               "number": 19,
-              "text": "Et mensus est latitudinem a facie portae inferioris usque ad frontem portae interioris extrinsecus, centum cubitos. Sic oriens. Et sic aquilo."
+              "text": "Et mensus est latitudinem a facie portae inferioris usque ad frontem portae interioris extrinsecus, centum cubitos. Sic oriens. Et sic aquilo.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 19,
+                "position": 18
+              }
             },
             {
               "number": 20,
-              "text": "Portam quoque, quae respiciebat viam aquilonis atrii exterioris, mensus est, tam in longitudine quam in latitudine;"
+              "text": "Portam quoque, quae respiciebat viam aquilonis atrii exterioris, mensus est, tam in longitudine quam in latitudine;",
+              "metadata": {
+                "chapter": 40,
+                "verse": 20,
+                "position": 19
+              }
             },
             {
               "number": 21,
-              "text": "et cubicula eius, tria hinc et tria inde, et postes eius et vestibulum eius secundum mensuram portae prioris; quinquaginta cubitorum longitudo eius et latitudo viginti quinque cubitorum."
+              "text": "et cubicula eius, tria hinc et tria inde, et postes eius et vestibulum eius secundum mensuram portae prioris; quinquaginta cubitorum longitudo eius et latitudo viginti quinque cubitorum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 21,
+                "position": 20
+              }
             },
             {
               "number": 22,
-              "text": "Et fenestrae vestibuli eius et sculpturae palmarum secundum mensuram portae, quae respiciebat ad orientem; et septem graduum erat ascensus eius, et vestibulum intrinsecus."
+              "text": "Et fenestrae vestibuli eius et sculpturae palmarum secundum mensuram portae, quae respiciebat ad orientem; et septem graduum erat ascensus eius, et vestibulum intrinsecus.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 22,
+                "position": 21
+              }
             },
             {
               "number": 23,
-              "text": "Et porta atrii interioris contra portam aquilonis sicut in porta orientali; et mensus est a porta usque ad portam centum cubitos."
+              "text": "Et porta atrii interioris contra portam aquilonis sicut in porta orientali; et mensus est a porta usque ad portam centum cubitos.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 23,
+                "position": 22
+              }
             },
             {
               "number": 24,
-              "text": "Et duxit me ad viam australem, et ecce porta, quae respiciebat ad austrum; et mensus est postes eius et vestibulum eius iuxta mensuras superiores."
+              "text": "Et duxit me ad viam australem, et ecce porta, quae respiciebat ad austrum; et mensus est postes eius et vestibulum eius iuxta mensuras superiores.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 24,
+                "position": 23
+              }
             },
             {
               "number": 25,
-              "text": "Et fenestrae eius et vestibuli in circuitu sicut fenestrae ceterae; quinquaginta cubitorum longitudo erat et latitudo viginti quinque cubitorum."
+              "text": "Et fenestrae eius et vestibuli in circuitu sicut fenestrae ceterae; quinquaginta cubitorum longitudo erat et latitudo viginti quinque cubitorum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 25,
+                "position": 24
+              }
             },
             {
               "number": 26,
-              "text": "Et in gradibus septem ascendebatur ad eam, et vestibulum erat intrinsecus, et caelatae palmae erant, una hinc et altera inde, in postibus eius."
+              "text": "Et in gradibus septem ascendebatur ad eam, et vestibulum erat intrinsecus, et caelatae palmae erant, una hinc et altera inde, in postibus eius.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 26,
+                "position": 25
+              }
             },
             {
               "number": 27,
-              "text": "Et porta erat atrio interiori in via australi, et mensus est a porta usque ad portam in via australi centum cubitos."
+              "text": "Et porta erat atrio interiori in via australi, et mensus est a porta usque ad portam in via australi centum cubitos.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 27,
+                "position": 26
+              }
             },
             {
               "number": 28,
-              "text": "Et introduxit me in atrium interius per portam australem et mensus est portam iuxta mensuras superiores;"
+              "text": "Et introduxit me in atrium interius per portam australem et mensus est portam iuxta mensuras superiores;",
+              "metadata": {
+                "chapter": 40,
+                "verse": 28,
+                "position": 27
+              }
             },
             {
               "number": 29,
-              "text": "cubicula eius et postes eius, et vestibulum eius eisdem mensuris; et fenestrae erant ei et vestibulo eius in circuitu. Quinquaginta cubitorum longitudo erat et latitudo viginti quinque cubitorum. (30) 31 Et vestibulum eius respiciebat ad atrium exterius, et palmae in postibus eius, et octo gradus erant, quibus ascendebatur ad eam."
+              "text": "cubicula eius et postes eius, et vestibulum eius eisdem mensuris; et fenestrae erant ei et vestibulo eius in circuitu. Quinquaginta cubitorum longitudo erat et latitudo viginti quinque cubitorum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 29,
+                "position": 28
+              }
+            },
+            {
+              "number": 31,
+              "text": "Et vestibulum eius respiciebat ad atrium exterius, et palmae in postibus eius, et octo gradus erant, quibus ascendebatur ad eam.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 31,
+                "position": 29
+              }
             },
             {
               "number": 32,
-              "text": "Et introduxit me in atrium interius per viam orientalem et mensus est portam secundum mensuras superiores;"
+              "text": "Et introduxit me in atrium interius per viam orientalem et mensus est portam secundum mensuras superiores;",
+              "metadata": {
+                "chapter": 40,
+                "verse": 32,
+                "position": 30
+              }
             },
             {
               "number": 33,
-              "text": "cubicula eius et postes eius et vestibulum eius sicut supra; et fenestrae erant ei et vestibulo eius in circuitu. Longitudo erat quinquaginta cubitorum et latitudo viginti quinque cubitorum."
+              "text": "cubicula eius et postes eius et vestibulum eius sicut supra; et fenestrae erant ei et vestibulo eius in circuitu. Longitudo erat quinquaginta cubitorum et latitudo viginti quinque cubitorum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 33,
+                "position": 31
+              }
             },
             {
               "number": 34,
-              "text": "Et vestibulum eius respiciebat ad atrium exterius, et palmae caelatae in postibus eius hinc et inde et in octo gradibus ascensus eius."
+              "text": "Et vestibulum eius respiciebat ad atrium exterius, et palmae caelatae in postibus eius hinc et inde et in octo gradibus ascensus eius.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 34,
+                "position": 32
+              }
             },
             {
               "number": 35,
-              "text": "Et introduxit me ad portam, quae respiciebat ad aquilonem, et mensus est secundum mensuras superiores"
+              "text": "Et introduxit me ad portam, quae respiciebat ad aquilonem, et mensus est secundum mensuras superiores",
+              "metadata": {
+                "chapter": 40,
+                "verse": 35,
+                "position": 33
+              }
             },
             {
               "number": 36,
-              "text": "cubicula eius et postes eius et vestibulum eius; et fenestrae ei erant per circuitum. Longitudo quinquaginta cubitorum erat et latitudo viginti quinque cubitorum."
+              "text": "cubicula eius et postes eius et vestibulum eius; et fenestrae ei erant per circuitum. Longitudo quinquaginta cubitorum erat et latitudo viginti quinque cubitorum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 36,
+                "position": 34
+              }
             },
             {
               "number": 37,
-              "text": "Et vestibulum eius respiciebat ad atrium exterius, et caelatura palmarum in postibus illius hinc et inde et in octo gradibus ascensus eius."
+              "text": "Et vestibulum eius respiciebat ad atrium exterius, et caelatura palmarum in postibus illius hinc et inde et in octo gradibus ascensus eius.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 37,
+                "position": 35
+              }
             },
             {
               "number": 38,
-              "text": "Et erat exedra, cuius ostium in vestibulo portae; ibi lavabunt holocaustum."
+              "text": "Et erat exedra, cuius ostium in vestibulo portae; ibi lavabunt holocaustum.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 38,
+                "position": 36
+              }
             },
             {
               "number": 39,
-              "text": "Et in vestibulo portae duae mensae hinc et duae mensae inde, ut mactetur super eas holocaustum et pro peccato et pro delicto."
+              "text": "Et in vestibulo portae duae mensae hinc et duae mensae inde, ut mactetur super eas holocaustum et pro peccato et pro delicto.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 39,
+                "position": 37
+              }
             },
             {
               "number": 40,
-              "text": "Et ad latus extra vestibulum ad ostium portae, quae respicit ad aquilonem, duae mensae; et ad la tus alterum vestibuli portae duae mensae."
+              "text": "Et ad latus extra vestibulum ad ostium portae, quae respicit ad aquilonem, duae mensae; et ad la tus alterum vestibuli portae duae mensae.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 40,
+                "position": 38
+              }
             },
             {
               "number": 41,
-              "text": "Quattuor mensae hinc et quattuor mensae inde ad latus portae: octo mensae erant, super quas mactabunt."
+              "text": "Quattuor mensae hinc et quattuor mensae inde ad latus portae: octo mensae erant, super quas mactabunt.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 41,
+                "position": 39
+              }
             },
             {
               "number": 42,
-              "text": "a Quattuor autem mensae ad holocaustum de lapidibus quadris exstructae longitudine cubiti unius et dimidii et latitudine cubiti unius et dimidii et altitudine cubiti unius,"
+              "text": "Quattuor autem mensae ad holocaustum de lapidibus quadris exstructae longitudine cubiti unius et dimidii et latitudine cubiti unius et dimidii et altitudine cubiti unius,",
+              "metadata": {
+                "chapter": 40,
+                "verse": 42,
+                "label": "42a",
+                "position": 40
+              }
             },
             {
               "number": 43,
-              "text": "a et labia palmi unius reflexa intrinsecus per circuitum;"
+              "text": "et labia palmi unius reflexa intrinsecus per circuitum;",
+              "metadata": {
+                "chapter": 40,
+                "verse": 43,
+                "label": "43a",
+                "position": 41
+              }
+            },
+            {
+              "number": 142,
+              "text": "super ista ponant vasa, quibus mactetur holocaustum et victima,",
+              "metadata": {
+                "chapter": 40,
+                "verse": 42,
+                "label": "42b",
+                "position": 42
+              }
+            },
+            {
+              "number": 143,
+              "text": "super mensas autem carnes oblationis.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 43,
+                "label": "43b",
+                "position": 43
+              }
             },
             {
               "number": 44,
-              "text": "Et extra portam interiorem exedrae duae, in atrio interiori; una erat in latere portae respicientis ad aquilonem, et facies eius contra viam australem, et una ex latere portae australis, quae respiciebat ad viam aquilonis."
+              "text": "Et extra portam interiorem exedrae duae, in atrio interiori; una erat in latere portae respicientis ad aquilonem, et facies eius contra viam australem, et una ex latere portae australis, quae respiciebat ad viam aquilonis.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 44,
+                "position": 44
+              }
             },
             {
               "number": 45,
-              "text": "Et dixit ad me: “ Haec est exedra, quae respicit viam meridianam; sacerdotum erit, qui excubant in custodiis templi."
+              "text": "Et dixit ad me: “ Haec est exedra, quae respicit viam meridianam; sacerdotum erit, qui excubant in custodiis templi.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 45,
+                "position": 45
+              }
             },
             {
               "number": 46,
-              "text": "Porro exedra, quae respicit ad viam aquilonis, sacerdotum erit, qui excubant ad ministerium altaris: isti sunt filii Sadoc, qui accedunt de filiis Levi ad Dominum, ut ministrent ei ”."
+              "text": "Porro exedra, quae respicit ad viam aquilonis, sacerdotum erit, qui excubant ad ministerium altaris: isti sunt filii Sadoc, qui accedunt de filiis Levi ad Dominum, ut ministrent ei ”.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 46,
+                "position": 46
+              }
             },
             {
               "number": 47,
-              "text": "Et mensus est atrium longitudine centum cubitorum et latitudine centum cubitorum per quadrum. Altare autem erat ante faciem templi."
+              "text": "Et mensus est atrium longitudine centum cubitorum et latitudine centum cubitorum per quadrum. Altare autem erat ante faciem templi.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 47,
+                "position": 47
+              }
             },
             {
               "number": 48,
-              "text": "Et introduxit me in vestibulum templi; et mensus est postes vestibuli quinque cubitis hinc et quinque cubitis inde et latitudinem portae quattuordecim cubitorum et latera portae trium cubitorum hinc et trium cubitorum inde;"
+              "text": "Et introduxit me in vestibulum templi; et mensus est postes vestibuli quinque cubitis hinc et quinque cubitis inde et latitudinem portae quattuordecim cubitorum et latera portae trium cubitorum hinc et trium cubitorum inde;",
+              "metadata": {
+                "chapter": 40,
+                "verse": 48,
+                "position": 48
+              }
             },
             {
               "number": 49,
-              "text": "longitudinem autem vestibuli viginti cubitorum et latitudinem duodecim cubitorum, et decem gradibus ascendebatur ad illud, et columnae erant in postibus, una hinc et altera inde."
+              "text": "longitudinem autem vestibuli viginti cubitorum et latitudinem duodecim cubitorum, et decem gradibus ascendebatur ad illud, et columnae erant in postibus, una hinc et altera inde.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 49,
+                "position": 49
+              }
             }
           ]
         },
@@ -110296,43 +112049,43 @@
             },
             {
               "number": 91,
-              "text": "24 Tunc Nabuchodonosor rex obstupuit et surrexit propere; respondens ait optimatibus suis: “ Nonne tres viros misimus in medium ignis compeditos?”. Qui respondentes dixerunt regi: “ Vere, rex ”."
+              "text": "Tunc Nabuchodonosor rex obstupuit et surrexit propere; respondens ait optimatibus suis: “ Nonne tres viros misimus in medium ignis compeditos?”. Qui respondentes dixerunt regi: “ Vere, rex ”."
             },
             {
               "number": 92,
-              "text": "25 Respondit et ait: “ Ecce ego video viros quattuor solutos et ambulantes in medio ignis, et nihil corruptionis in eis est, et species quarti similis filio deorum ”."
+              "text": "Respondit et ait: “ Ecce ego video viros quattuor solutos et ambulantes in medio ignis, et nihil corruptionis in eis est, et species quarti similis filio deorum ”."
             },
             {
               "number": 93,
-              "text": "26 Tunc accessit Nabuchodonosor ad ostium fornacis ignis ardentis et ait: “ Sedrac, Misac et Abdenago, servi Dei excelsi, egredimini et venite ”. Statimque egressi sunt Sedrac, Misac et Abdenago de medio ignis."
+              "text": "Tunc accessit Nabuchodonosor ad ostium fornacis ignis ardentis et ait: “ Sedrac, Misac et Abdenago, servi Dei excelsi, egredimini et venite ”. Statimque egressi sunt Sedrac, Misac et Abdenago de medio ignis."
             },
             {
               "number": 94,
-              "text": "27 Et congregati satrapae, magistratus et iudices et potentes regis contemplabantur viros illos, quoniam nihil potestatis habuisset ignis in corporibus eorum, et capillus capitis eorum non esset adustus, et sarabara eorum non fuissent immutata, et odor ignis non transisset per eos."
+              "text": "Et congregati satrapae, magistratus et iudices et potentes regis contemplabantur viros illos, quoniam nihil potestatis habuisset ignis in corporibus eorum, et capillus capitis eorum non esset adustus, et sarabara eorum non fuissent immutata, et odor ignis non transisset per eos."
             },
             {
               "number": 95,
-              "text": "28 Et erumpens Nabuchodonosor ait: “ Benedictus Deus eorum, Sedrac, Misac et Abdenago, qui misit angelum suum et eruit servos suos, qui crediderunt in eo, et verbum regis immutaverunt et tradiderunt corpora sua, ne servirent et ne adorarent omnem deum, excepto Deo suo."
+              "text": "Et erumpens Nabuchodonosor ait: “ Benedictus Deus eorum, Sedrac, Misac et Abdenago, qui misit angelum suum et eruit servos suos, qui crediderunt in eo, et verbum regis immutaverunt et tradiderunt corpora sua, ne servirent et ne adorarent omnem deum, excepto Deo suo."
             },
             {
               "number": 96,
-              "text": "29 A me ergo positum est decretum, ut omnis populus, tribus et lingua quaecumque locuta fuerit blasphemiam contra Deum Sedrac, Misac et Abdenago, in frusta concidatur, et domus eius in sterquilinium fiat, eo quod non est Deus alius, qui possit ita salvare ”."
+              "text": "A me ergo positum est decretum, ut omnis populus, tribus et lingua quaecumque locuta fuerit blasphemiam contra Deum Sedrac, Misac et Abdenago, in frusta concidatur, et domus eius in sterquilinium fiat, eo quod non est Deus alius, qui possit ita salvare ”."
             },
             {
               "number": 97,
-              "text": "30 Tunc rex promovit Sedrac, Misac et Abdenago in provincia Babylonis."
+              "text": "Tunc rex promovit Sedrac, Misac et Abdenago in provincia Babylonis."
             },
             {
               "number": 98,
-              "text": "31 Nabuchodonosor rex omnibus populis, gentibus et linguis, quae habitant in universa terra: “ Pax vobis multiplicetur."
+              "text": "Nabuchodonosor rex omnibus populis, gentibus et linguis, quae habitant in universa terra: “ Pax vobis multiplicetur."
             },
             {
               "number": 99,
-              "text": "32 Signa et mirabilia, quae fecit apud me Deus excelsus, placuit mihi praedicare:"
+              "text": "Signa et mirabilia, quae fecit apud me Deus excelsus, placuit mihi praedicare:"
             },
             {
               "number": 100,
-              "text": "33 Signa eius quam magna sunt, et mirabilia eius quam fortia! Et regnum eius regnum sempiternum, et potestas eius in generationem et generationem ”."
+              "text": "Signa eius quam magna sunt, et mirabilia eius quam fortia! Et regnum eius regnum sempiternum, et potestas eius in generationem et generationem ”."
             }
           ]
         },
@@ -116067,7 +117820,11 @@
             },
             {
               "number": 13,
-              "text": "Et dixit Dominus ad me: “ Proice illud in thesaurum, decorum pretium, quo appretiatus sum ab eis ”. Et tuli triginta siclos argenteos et proieci illos in domum Domini in thesaurum. 14 Et praecidi virgam meam secundam, quae appellabatur Funiculus, ut dissolverem germanitatem inter Iudam et Israel."
+              "text": "Et dixit Dominus ad me: “ Proice illud in thesaurum, decorum pretium, quo appretiatus sum ab eis ”. Et tuli triginta siclos argenteos et proieci illos in domum Domini in thesaurum."
+            },
+            {
+              "number": 14,
+              "text": "Et praecidi virgam meam secundam, quae appellabatur Funiculus, ut dissolverem germanitatem inter Iudam et Israel."
             },
             {
               "number": 15,
@@ -118920,7 +120677,11 @@
             },
             {
               "number": 20,
-              "text": "Ille autem dicit illis: “ Propter modicam fidem vestram. Amen quippe dico vobis: Si habueritis fidem sicut granum sinapis, dicetis monti huic: “Transi hinc illuc!”, et transibit, et nihil impossibile erit vobis ”. (21) 22 Conversantibus autem eis in Galilaea, dixit illis Iesus: “ Filius hominis tradendus est in manus hominum,"
+              "text": "Ille autem dicit illis: “ Propter modicam fidem vestram. Amen quippe dico vobis: Si habueritis fidem sicut granum sinapis, dicetis monti huic: “Transi hinc illuc!”, et transibit, et nihil impossibile erit vobis ”."
+            },
+            {
+              "number": 22,
+              "text": "Conversantibus autem eis in Galilaea, dixit illis Iesus: “ Filius hominis tradendus est in manus hominum,"
             },
             {
               "number": 23,
@@ -118985,7 +120746,11 @@
             },
             {
               "number": 10,
-              "text": "Videte, ne contemnatis unum ex his pusillis; dico enim vobis quia angeli eorum in caelis semper vident faciem Patris mei, qui in caelis est. (11) 12 Quid vobis videtur? Si fuerint alicui centum oves, et erraverit una ex eis, nonne relinquet nonaginta novem in montibus et vadit quaerere eam, quae erravit?"
+              "text": "Videte, ne contemnatis unum ex his pusillis; dico enim vobis quia angeli eorum in caelis semper vident faciem Patris mei, qui in caelis est."
+            },
+            {
+              "number": 12,
+              "text": "Quid vobis videtur? Si fuerint alicui centum oves, et erraverit una ex eis, nonne relinquet nonaginta novem in montibus et vadit quaerere eam, quae erravit?"
             },
             {
               "number": 13,
@@ -119778,7 +121543,11 @@
             },
             {
               "number": 13,
-              "text": "Vae autem vobis, scribae et pharisaei hypocritae, quia clauditis regnum caelorum ante homines! Vos enim non intratis nec introeuntes sinitis intrare. (14) 15 Vae vobis, scribae et pharisaei hypocritae, quia circuitis mare et aridam, ut faciatis unum proselytum, et cum fuerit factus, facitis eum filium gehennae duplo quam vos!"
+              "text": "Vae autem vobis, scribae et pharisaei hypocritae, quia clauditis regnum caelorum ante homines! Vos enim non intratis nec introeuntes sinitis intrare."
+            },
+            {
+              "number": 15,
+              "text": "Vae vobis, scribae et pharisaei hypocritae, quia circuitis mare et aridam, ut faciatis unum proselytum, et cum fuerit factus, facitis eum filium gehennae duplo quam vos!"
             },
             {
               "number": 16,
@@ -122031,7 +123800,11 @@
             },
             {
               "number": 15,
-              "text": "Nihil est extra hominem introiens in eum, quod possit eum coinquinare; sed quae de homine procedunt, illa sunt, quae coinquinant hominem! ”. (16) 17 Et cum introisset in domum a turba, interrogabant eum discipuli eius parabolam."
+              "text": "Nihil est extra hominem introiens in eum, quod possit eum coinquinare; sed quae de homine procedunt, illa sunt, quae coinquinant hominem! ”."
+            },
+            {
+              "number": 17,
+              "text": "Et cum introisset in domum a turba, interrogabant eum discipuli eius parabolam."
             },
             {
               "number": 18,
@@ -122228,7 +124001,7 @@
             },
             {
               "number": 28,
-              "text": "Qui responderunt illi dicentcs: “ Ioannem Baptistam, alii Eliam, alii vero unum de prophetis ”."
+              "text": "Qui responderunt illi dicentes: “ Ioannem Baptistam, alii Eliam, alii vero unum de prophetis ”."
             },
             {
               "number": 29,
@@ -122445,7 +124218,15 @@
             },
             {
               "number": 43,
-              "text": "Et si scandalizaverit te manus tua, abscide illam: bonum est tibi debilem introire in vitam, quam duas manus habentem ire in gehennam, in ignem inexstinguibilem. (44) 45 Et si pes tuus te scandalizat, amputa illum: bonum est tibi claudum introire in vitam, quam duos pedes habentem mitti in gehennam. (46) 47 Et si oculus tuus scandalizat te, eice eum: bonum est tibi luscum introire in regnum Dei, quam duos oculos habentem mitti in gehennam,"
+              "text": "Et si scandalizaverit te manus tua, abscide illam: bonum est tibi debilem introire in vitam, quam duas manus habentem ire in gehennam, in ignem inexstinguibilem."
+            },
+            {
+              "number": 45,
+              "text": "Et si pes tuus te scandalizat, amputa illum: bonum est tibi claudum introire in vitam, quam duos pedes habentem mitti in gehennam."
+            },
+            {
+              "number": 47,
+              "text": "Et si oculus tuus scandalizat te, eice eum: bonum est tibi luscum introire in regnum Dei, quam duos oculos habentem mitti in gehennam,"
             },
             {
               "number": 48,
@@ -122775,7 +124556,11 @@
             },
             {
               "number": 25,
-              "text": "Et cum statis in oratione, dimittite, si quid habetis adversus aliquem, ut et Pater vester, qui in caelis est, dimittat vobis peccata vestra ”. (26) 27 Et veniunt rursus Hierosolymam. Et cum ambularet in templo, accedunt ad eum summi sacerdotes et scribae et seniores"
+              "text": "Et cum statis in oratione, dimittite, si quid habetis adversus aliquem, ut et Pater vester, qui in caelis est, dimittat vobis peccata vestra ”."
+            },
+            {
+              "number": 27,
+              "text": "Et veniunt rursus Hierosolymam. Et cum ambularet in templo, accedunt ad eum summi sacerdotes et scribae et seniores"
             },
             {
               "number": 28,
@@ -123539,7 +125324,11 @@
             },
             {
               "number": 27,
-              "text": "Et cum eo crucifigunt duos latrones, unum a dextris et alium a sinistris eius. (28) 29 Et praetereuntes blasphemabant eum moventes capita sua et dicentes: “ Vah, qui destruit templum et in tribus diebus aedificat;"
+              "text": "Et cum eo crucifigunt duos latrones, unum a dextris et alium a sinistris eius."
+            },
+            {
+              "number": 29,
+              "text": "Et praetereuntes blasphemabant eum moventes capita sua et dicentes: “ Vah, qui destruit templum et in tribus diebus aedificat;"
             },
             {
               "number": 30,
@@ -125908,7 +127697,11 @@
             },
             {
               "number": 24,
-              "text": "Cum immundus spiritus exierit de homine, perambulat per loca inaquosa quaerens requiem; et non inveniens dicit: “Revertar in domum meam unde exivi”. 25 Et cum venerit, invenit scopis mundatam et exornatam."
+              "text": "Cum immundus spiritus exierit de homine, perambulat per loca inaquosa quaerens requiem; et non inveniens dicit: “Revertar in domum meam unde exivi”."
+            },
+            {
+              "number": 25,
+              "text": "Et cum venerit, invenit scopis mundatam et exornatam."
             },
             {
               "number": 26,
@@ -126962,7 +128755,11 @@
             },
             {
               "number": 35,
-              "text": "duae erunt molentes in unum: una assumetur, et altera relinquetur ”. (36) 37 Respondentes dicunt illi: “ Ubi, Domine? ”. Qui dixit eis: “ Ubicumque fuerit corpus, illuc congregabuntur et aquilae ”."
+              "text": "duae erunt molentes in unum: una assumetur, et altera relinquetur ”."
+            },
+            {
+              "number": 37,
+              "text": "Respondentes dicunt illi: “ Ubi, Domine? ”. Qui dixit eis: “ Ubicumque fuerit corpus, illuc congregabuntur et aquilae ”."
             }
           ]
         },
@@ -127135,7 +128932,11 @@
             },
             {
               "number": 42,
-              "text": "Et Iesus dixit illi: “ Respice! Fides tua te salvum fecit ”. 43 Et confestim vidit et sequebatur illum magnificans Deum. Et omnis plebs, ut vidit, dedit laudem Deo."
+              "text": "Et Iesus dixit illi: “ Respice! Fides tua te salvum fecit ”."
+            },
+            {
+              "number": 43,
+              "text": "Et confestim vidit et sequebatur illum magnificans Deum. Et omnis plebs, ut vidit, dedit laudem Deo."
             }
           ]
         },
@@ -128040,7 +129841,11 @@
             },
             {
               "number": 16,
-              "text": "Emendatum ergo illum dimittam ”. (17) 18 Exclamavit autem universa turba dicens: “ Tolle hunc et dimitte nobis Barabbam! ”,"
+              "text": "Emendatum ergo illum dimittam ”."
+            },
+            {
+              "number": 18,
+              "text": "Exclamavit autem universa turba dicens: “ Tolle hunc et dimitte nobis Barabbam! ”,"
             },
             {
               "number": 19,
@@ -129123,7 +130928,11 @@
             },
             {
               "number": 3,
-              "text": "In his iacebat multitudo languentium, caecorum, claudorum, aridorum. (4) 5 Erat autem quidam homo ibi triginta et octo annos habens in infirmitate sua."
+              "text": "In his iacebat multitudo languentium, caecorum, claudorum, aridorum."
+            },
+            {
+              "number": 5,
+              "text": "Erat autem quidam homo ibi triginta et octo annos habens in infirmitate sua."
             },
             {
               "number": 6,
@@ -132423,7 +134232,11 @@
             },
             {
               "number": 17,
-              "text": "Et nunc, fratres, scio quia per ignorantiam fecistis, sicut et principes vestri; 18 Deus autem, quae praenuntiavit per os omnium Prophetarum pati Christum suum, implevit sic."
+              "text": "Et nunc, fratres, scio quia per ignorantiam fecistis, sicut et principes vestri;"
+            },
+            {
+              "number": 18,
+              "text": "Deus autem, quae praenuntiavit per os omnium Prophetarum pati Christum suum, implevit sic."
             },
             {
               "number": 19,
@@ -132576,7 +134389,11 @@
             },
             {
               "number": 29,
-              "text": "Et nunc, Domine, respice in minas eorum et da servis tuis cum omni fiducia loqui verbum tuum, 30 in eo quod manum tuam extendas ad sanitatem et signa et prodigia facienda per nomen sancti pueri tui Iesu ”."
+              "text": "Et nunc, Domine, respice in minas eorum et da servis tuis cum omni fiducia loqui verbum tuum,"
+            },
+            {
+              "number": 30,
+              "text": "in eo quod manum tuam extendas ad sanitatem et signa et prodigia facienda per nomen sancti pueri tui Iesu ”."
             },
             {
               "number": 31,
@@ -133236,7 +135053,11 @@
             },
             {
               "number": 36,
-              "text": "Et dum irent per viam, venerunt ad quandam aquam; et ait eunuchus: “ Ecce aqua; quid prohibet me baptizari? ”. (37) 38 Et iussit stare currum; et descenderunt uterque in aquam Philippus et eunuchus, et baptizavit eum."
+              "text": "Et dum irent per viam, venerunt ad quandam aquam; et ait eunuchus: “ Ecce aqua; quid prohibet me baptizari? ”."
+            },
+            {
+              "number": 38,
+              "text": "Et iussit stare currum; et descenderunt uterque in aquam Philippus et eunuchus, et baptizavit eum."
             },
             {
               "number": 39,
@@ -134251,7 +136072,11 @@
             },
             {
               "number": 17,
-              "text": "ut requirant reliqui hominum Dominum et omnes gentes, super quas invocatum est nomen meum, dicit Dominus faciens haec 18 nota a saeculo”."
+              "text": "ut requirant reliqui hominum Dominum et omnes gentes, super quas invocatum est nomen meum, dicit Dominus faciens haec"
+            },
+            {
+              "number": 18,
+              "text": "nota a saeculo”."
             },
             {
               "number": 19,
@@ -134311,7 +136136,11 @@
             },
             {
               "number": 33,
-              "text": "Facto autem tempore, dimissi sunt cum pace a fratribus ad eos, qui miserant illos. (34) 35 Paulus autem et Barnabas demorabantur Antiochiae docentes et evangelizantes cum aliis pluribus verbum Domini."
+              "text": "Facto autem tempore, dimissi sunt cum pace a fratribus ad eos, qui miserant illos."
+            },
+            {
+              "number": 35,
+              "text": "Paulus autem et Barnabas demorabantur Antiochiae docentes et evangelizantes cum aliis pluribus verbum Domini."
             },
             {
               "number": 36,
@@ -135254,7 +137083,11 @@
           "verses": [
             {
               "number": 1,
-              "text": "“ Viri fratres et patres, audi te a me, quam ad vos nunc reddo, rationem ”. 2 Cum audissent autem quia Hebraea lingua loquebatur ad illos, magis praestiterunt silentium. Et dixit:"
+              "text": "“ Viri fratres et patres, audi te a me, quam ad vos nunc reddo, rationem ”."
+            },
+            {
+              "number": 2,
+              "text": "Cum audissent autem quia Hebraea lingua loquebatur ad illos, magis praestiterunt silentium. Et dixit:"
             },
             {
               "number": 3,
@@ -135540,7 +137373,11 @@
             },
             {
               "number": 6,
-              "text": "qui etiam templum violare conatus est, quem et apprehendimus, (7) 8 a quo poteris ipse diiudicans de omnibus istis cognoscere, de quibus nos accusamus eum ”."
+              "text": "qui etiam templum violare conatus est, quem et apprehendimus,"
+            },
+            {
+              "number": 8,
+              "text": "a quo poteris ipse diiudicans de omnibus istis cognoscere, de quibus nos accusamus eum ”."
             },
             {
               "number": 9,
@@ -136160,7 +137997,11 @@
             },
             {
               "number": 28,
-              "text": "Notum ergo sit vobis quoniam gentibus missum est hoc salutare Dei; ipsi et audient! ”. (29) 30 Mansit autem biennio toto in suo conducto; et suscipiebat omnes, qui ingrediebantur ad eum,"
+              "text": "Notum ergo sit vobis quoniam gentibus missum est hoc salutare Dei; ipsi et audient! ”."
+            },
+            {
+              "number": 30,
+              "text": "Mansit autem biennio toto in suo conducto; et suscipiebat omnes, qui ingrediebantur ad eum,"
             },
             {
               "number": 31,
@@ -137368,7 +139209,11 @@
             },
             {
               "number": 5,
-              "text": "Sic ergo et in hoc tempore reliquiae secundum electionem gratiae factae sunt. 6 Si autem gratia, iam non ex operibus, alioquin gratia iam non est gratia."
+              "text": "Sic ergo et in hoc tempore reliquiae secundum electionem gratiae factae sunt."
+            },
+            {
+              "number": 6,
+              "text": "Si autem gratia, iam non ex operibus, alioquin gratia iam non est gratia."
             },
             {
               "number": 7,
@@ -137671,7 +139516,11 @@
             },
             {
               "number": 7,
-              "text": "Nemo enim nostrum sibi vivit, et nemo sibi moritur; 8 sive enim vivimus, Domino vivimus, sive morimur, Domino morimur. Sive ergo vivimus, sive morimur, Domini sumus."
+              "text": "Nemo enim nostrum sibi vivit, et nemo sibi moritur;"
+            },
+            {
+              "number": 8,
+              "text": "sive enim vivimus, Domino vivimus, sive morimur, Domino morimur. Sive ergo vivimus, sive morimur, Domini sumus."
             },
             {
               "number": 9,
@@ -137965,7 +139814,11 @@
             },
             {
               "number": 23,
-              "text": "Salutat vos Gaius hospes meus et universae ecclesiae. Salutat vos Erastus arcarius civitatis et Quartus frater. (24) 25 Ei autem, qui potens est vos confirmare iuxta evangelium meum et praedicationem Iesu Christi secundum revelationem mysterii temporibus aeternis taciti,"
+              "text": "Salutat vos Gaius hospes meus et universae ecclesiae. Salutat vos Erastus arcarius civitatis et Quartus frater."
+            },
+            {
+              "number": 25,
+              "text": "Ei autem, qui potens est vos confirmare iuxta evangelium meum et praedicationem Iesu Christi secundum revelationem mysterii temporibus aeternis taciti,"
             },
             {
               "number": 26,
@@ -139464,7 +141317,11 @@
             },
             {
               "number": 37,
-              "text": "Si quis videtur propheta esse aut spiritalis, cognoscat, quae scribo vobis, quia Domini est mandatum. 38 Si quis autem ignorat, ignorabitur."
+              "text": "Si quis videtur propheta esse aut spiritalis, cognoscat, quae scribo vobis, quia Domini est mandatum."
+            },
+            {
+              "number": 38,
+              "text": "Si quis autem ignorat, ignorabitur."
             },
             {
               "number": 39,
@@ -141876,7 +143733,11 @@
             },
             {
               "number": 7,
-              "text": "Unicuique autem nostrum data est gratia secundum mensuram donationis Christi. 8 Propter quod dicit: “ Ascendens in altum captivam duxit captivitatem, dedit dona hominibus ”."
+              "text": "Unicuique autem nostrum data est gratia secundum mensuram donationis Christi."
+            },
+            {
+              "number": 8,
+              "text": "Propter quod dicit: “ Ascendens in altum captivam duxit captivitatem, dedit dona hominibus ”."
             },
             {
               "number": 9,

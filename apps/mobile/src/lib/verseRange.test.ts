@@ -1,4 +1,4 @@
-import { collapseNumbers, groupLabel, parseEntity } from './verseRange';
+import { collapseNumbers, collapseVerses, follows, groupLabel, parseEntity } from './verseRange';
 
 describe('collapseNumbers', () => {
   it('joins consecutive runs and keeps gaps apart, in any input order', () => {
@@ -43,4 +43,32 @@ it('labels a group with the numbers its edition prints', () => {
       { entity_id: 'JHN.3.17', reference: '' },
     ]),
   ).toBe('JHN.3.16–17');
+});
+
+describe('verses printed with letters', () => {
+  it('joins consecutive letters and keeps gaps apart', () => {
+    expect(collapseVerses(['17l', '17k', '17m', '17s'])).toBe('17k–17m, 17s');
+    expect(collapseVerses(['17', '17a', '18'])).toBe('17–17a, 18');
+    // The editions of Esther use neither j nor w, and go on with aa.
+    expect(collapseVerses(['17i', '17k'])).toBe('17i–17k');
+    expect(collapseVerses(['17z', '17aa'])).toBe('17z–17aa');
+    expect(collapseVerses(['30-31', '32'])).toBe('30–32');
+    expect(collapseVerses(['30-31'])).toBe('30–31');
+  });
+
+  it('labels a group with them', () => {
+    expect(
+      groupLabel([
+        { entity_id: 'EST.4.112', reference: 'Ester 4:17k' },
+        { entity_id: 'EST.4.114', reference: 'Ester 4:17l' },
+      ]),
+    ).toBe('Ester 4:17k–17l');
+  });
+
+  it('tells the verses that a reading skips', () => {
+    expect(follows('16', '17')).toBe(true);
+    expect(follows('17k', '17l')).toBe(true);
+    expect(follows('17m', '17s')).toBe(false);
+    expect(follows('16', '18')).toBe(false);
+  });
 });

@@ -4,7 +4,7 @@
   "translation_id": "cee_2011",
   "start_year": 0,
   "source_url": "https://www.conferenciaepiscopal.es/biblia/",
-  "scraped_at": "2026-08-20T23:28:40Z",
+  "scraped_at": "2026-12-25T18:30:29Z",
   "books": [
     {
       "code": "GEN",
@@ -3984,6 +3984,10 @@
               "text": "Después de tomarlos y hacerles pasar el torrente, hizo pasar cuanto poseía."
             },
             {
+              "number": 25,
+              "text": "Y Jacob se quedó solo. Un hombre luchó con él hasta la aurora."
+            },
+            {
               "number": 26,
               "text": "Y viendo que no podía a Jacob, le tocó la articulación del muslo y se la dejó tiesa mientras peleaba con él."
             },
@@ -4914,6 +4918,10 @@
             {
               "number": 3,
               "text": "y los puso bajo custodia en casa del jefe de la guardia, en la cárcel donde José estaba preso."
+            },
+            {
+              "number": 4,
+              "text": "El jefe de la guardia se los confió a José para que les sirviera. Después de permanecer en custodia durante algún tiempo,"
             },
             {
               "number": 5,
@@ -16772,6 +16780,10 @@
             {
               "number": 34,
               "text": "Desde que se pusieron en marcha, la Nube del Señor iba de día sobre ellos."
+            },
+            {
+              "number": 35,
+              "text": "Cuando el Arca se ponía en marcha, decía Moisés:«Levántate, Señor, | que se dispersen tus enemigos, | que huyan delante de ti los que te odian»."
             },
             {
               "number": 36,
@@ -29873,6 +29885,10 @@
               "text": "Tenía Noemí un pariente por parte de su marido; un hombre muy acomodado de la familia de Elimélec; su nombre era Booz."
             },
             {
+              "number": 2,
+              "text": "Rut, la moabita, dijo a Noemí: «¿Puedo ir a espigar en el campo de quien me lo permita?». Noemí respondió: «Sí, hija mía»."
+            },
+            {
               "number": 3,
               "text": "Marchó Rut a recoger espigas detrás de los segadores, y sucedió que vino a parar en una parcela de Booz, el de la familia de Elimélec."
             },
@@ -38085,175 +38101,401 @@
           "verses": [
             {
               "number": 1,
-              "text": "El rey Salomón amó a muchas mujeres extranjeras: a la hija del faraón, a mujeres moabitas, amonitas, edomitas, sidonias e hititas,"
+              "text": "El rey Salomón amó a muchas mujeres extranjeras: a la hija del faraón, a mujeres moabitas, amonitas, edomitas, sidonias e hititas,",
+              "metadata": {
+                "chapter": 11,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "mujeres de los pueblos de los que había dicho el Señor a los hijos de Israel: «No os unáis a ellas ni ellas a vosotros, pues seguro que arrastrarán vuestro corazón tras sus dioses». Pero Salomón se unía a ellas por amor"
+              "text": "mujeres de los pueblos de los que había dicho el Señor a los hijos de Israel: «No os unáis a ellas ni ellas a vosotros, pues seguro que arrastrarán vuestro corazón tras sus dioses». Pero Salomón se unía a ellas por amor",
+              "metadata": {
+                "chapter": 11,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "y tuvo setecientas mujeres con rango de princesas y trescientas concubinas."
+              "text": "y tuvo setecientas mujeres con rango de princesas y trescientas concubinas.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "Cuando llegó a viejo, sus mujeres desviaron el corazón de Salomón tras otros dioses y su corazón no fue por entero del Señor, su Dios, como lo había sido el corazón de David, su padre."
+              "text": "Cuando llegó a viejo, sus mujeres desviaron el corazón de Salomón tras otros dioses y su corazón no fue por entero del Señor, su Dios, como lo había sido el corazón de David, su padre.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "Salomón iba en pos de Astarté, diosa de los sidonios, y de Milcón, abominación de los amonitas."
+              "text": "Salomón iba en pos de Astarté, diosa de los sidonios, y de Milcón, abominación de los amonitas.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "Salomón hizo así lo malo a los ojos del Señor, no manteniéndose del todo al lado del Señor como David, su padre."
+              "text": "Salomón hizo así lo malo a los ojos del Señor, no manteniéndose del todo al lado del Señor como David, su padre.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 7,
-              "text": "Edificó Salomón por entonces un altar a Camós, abominación de Moab, sobre el monte que está frente a Jerusalén, y otro a Milcón, abominación de los amonitas."
+              "text": "Edificó Salomón por entonces un altar a Camós, abominación de Moab, sobre el monte que está frente a Jerusalén, y otro a Milcón, abominación de los amonitas.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 7,
+                "position": 7
+              }
             },
             {
               "number": 8,
-              "text": "Lo mismo hizo con todas sus mujeres extranjeras que quemaban incienso y sacrificaban a sus dioses."
+              "text": "Lo mismo hizo con todas sus mujeres extranjeras que quemaban incienso y sacrificaban a sus dioses.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 8,
+                "position": 8
+              }
             },
             {
               "number": 9,
-              "text": "Y se enojó el Señor contra Salomón por haber desviado su corazón del Señor, Dios de Israel, que se le había aparecido dos veces,"
+              "text": "Y se enojó el Señor contra Salomón por haber desviado su corazón del Señor, Dios de Israel, que se le había aparecido dos veces,",
+              "metadata": {
+                "chapter": 11,
+                "verse": 9,
+                "position": 9
+              }
             },
             {
               "number": 10,
-              "text": "dándole instrucciones sobre este asunto: que no fuera en pos de otros dioses. Pero no guardó lo que el Señor le había ordenado."
+              "text": "dándole instrucciones sobre este asunto: que no fuera en pos de otros dioses. Pero no guardó lo que el Señor le había ordenado.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 10,
+                "position": 10
+              }
             },
             {
               "number": 11,
-              "text": "El Señor dijo a Salomón: «Por haber actuado así y no guardar mi alianza y las leyes que te ordené, voy a arrancar el reino de tus manos y lo daré a un siervo tuyo."
+              "text": "El Señor dijo a Salomón: «Por haber actuado así y no guardar mi alianza y las leyes que te ordené, voy a arrancar el reino de tus manos y lo daré a un siervo tuyo.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 11,
+                "position": 11
+              }
             },
             {
               "number": 12,
-              "text": "Pero no lo haré en vida tuya, en atención a David, tu padre, sino que lo arrancaré de manos de tu hijo."
+              "text": "Pero no lo haré en vida tuya, en atención a David, tu padre, sino que lo arrancaré de manos de tu hijo.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 12,
+                "position": 12
+              }
             },
             {
               "number": 13,
-              "text": "Tampoco le arrancaré todo el reino, en atención a David, mi siervo, sino que daré a tu hijo una tribu en consideración a Jerusalén, a la que he elegido»."
+              "text": "Tampoco le arrancaré todo el reino, en atención a David, mi siervo, sino que daré a tu hijo una tribu en consideración a Jerusalén, a la que he elegido».",
+              "metadata": {
+                "chapter": 11,
+                "verse": 13,
+                "position": 13
+              }
             },
             {
               "number": 14,
-              "text": "Suscitó entonces el Señor a Salomón un adversario, Hadad el edomita, de la estirpe real de Edón."
+              "text": "Suscitó entonces el Señor a Salomón un adversario, Hadad el edomita, de la estirpe real de Edón.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 14,
+                "position": 14
+              }
             },
             {
               "number": 15,
-              "text": "Cuando David hubo derrotado a Edón, Joab, jefe del ejército, subió a dar sepultura a los muertos y mató a todos los varones de Edón,"
+              "text": "Cuando David hubo derrotado a Edón, Joab, jefe del ejército, subió a dar sepultura a los muertos y mató a todos los varones de Edón,",
+              "metadata": {
+                "chapter": 11,
+                "verse": 15,
+                "position": 15
+              }
             },
             {
               "number": 16,
-              "text": "pues Joab y todo Israel permanecieron allí seis meses hasta que exterminaron a todos los varones de Edón."
+              "text": "pues Joab y todo Israel permanecieron allí seis meses hasta que exterminaron a todos los varones de Edón.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 16,
+                "position": 16
+              }
             },
             {
               "number": 17,
-              "text": "Pero Hadad huyó en dirección a Egipto, junto con algunos hombres edomitas servidores de su padre. Era entonces Hadad un muchacho joven."
+              "text": "Pero Hadad huyó en dirección a Egipto, junto con algunos hombres edomitas servidores de su padre. Era entonces Hadad un muchacho joven.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 17,
+                "position": 17
+              }
             },
             {
               "number": 18,
-              "text": "Partieron de Madián y llegaron a Farán; tomaron consigo hombres de allí y llegaron a Egipto, ante el faraón, rey de Egipto, quien le proporcionó casa con la promesa de sustento y le concedió tierras."
+              "text": "Partieron de Madián y llegaron a Farán; tomaron consigo hombres de allí y llegaron a Egipto, ante el faraón, rey de Egipto, quien le proporcionó casa con la promesa de sustento y le concedió tierras.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 18,
+                "position": 18
+              }
             },
             {
               "number": 19,
-              "text": "Halló Hadad gran favor a los ojos del faraón, que le dio como mujer a la hermana de su mujer, la hermana de la Gran Dama Tajfenés."
+              "text": "Halló Hadad gran favor a los ojos del faraón, que le dio como mujer a la hermana de su mujer, la hermana de la Gran Dama Tajfenés.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 19,
+                "position": 19
+              }
             },
             {
               "number": 20,
-              "text": "La hermana de Tajfenés le dio a luz un hijo, Guenubat. Lo crió Tajfenés en casa del faraón y Guenubat vivió en la casa del faraón con los hijos del faraón."
+              "text": "La hermana de Tajfenés le dio a luz un hijo, Guenubat. Lo crió Tajfenés en casa del faraón y Guenubat vivió en la casa del faraón con los hijos del faraón.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 20,
+                "position": 20
+              }
             },
             {
               "number": 21,
-              "text": "Cuando Hadad se enteró de que David había reposado con sus padres y que Joab, jefe del ejército, estaba muerto, Hadad dijo al faraón: «Déjame partir y regresar a mi tierra»."
+              "text": "Cuando Hadad se enteró de que David había reposado con sus padres y que Joab, jefe del ejército, estaba muerto, Hadad dijo al faraón: «Déjame partir y regresar a mi tierra».",
+              "metadata": {
+                "chapter": 11,
+                "verse": 21,
+                "position": 21
+              }
             },
             {
               "number": 22,
-              "text": "El faraón le preguntó: «¿Qué te falta aquí a mi lado para que trates de ir a tu tierra?». Respondió: «Nada, pero déjame partir»."
+              "text": "El faraón le preguntó: «¿Qué te falta aquí a mi lado para que trates de ir a tu tierra?». Respondió: «Nada, pero déjame partir».",
+              "metadata": {
+                "chapter": 11,
+                "verse": 22,
+                "position": 22
+              }
             },
             {
-              "number": 25,
-              "text": "Entonces Hadad regresó a su tierra. El mal hecho por Hadad consistió en rechazar la autoridad de Israel y reinar en Edón."
+              "number": 125,
+              "text": "Entonces Hadad regresó a su tierra. El mal hecho por Hadad consistió en rechazar la autoridad de Israel y reinar en Edón.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 25,
+                "label": "25b",
+                "position": 23
+              }
             },
             {
               "number": 23,
-              "text": "Dios le suscitó otro adversario, Rezón, hijo de Elyadá, que había huido de su señor Hadadézer, rey de Sobá:"
+              "text": "Dios le suscitó otro adversario, Rezón, hijo de Elyadá, que había huido de su señor Hadadézer, rey de Sobá:",
+              "metadata": {
+                "chapter": 11,
+                "verse": 23,
+                "position": 24
+              }
             },
             {
               "number": 24,
-              "text": "se le unieron algunos hombres y se hizo jefe de banda (cuando David los mató). Fueron a Damasco, allí se instalaron y establecieron un reino en Damasco."
+              "text": "se le unieron algunos hombres y se hizo jefe de banda (cuando David los mató). Fueron a Damasco, allí se instalaron y establecieron un reino en Damasco.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 24,
+                "position": 25
+              }
+            },
+            {
+              "number": 25,
+              "text": "Durante toda la vida de Salomón, Damasco fue un adversario de Israel.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 25,
+                "label": "25a",
+                "position": 26
+              }
             },
             {
               "number": 26,
-              "text": "Jeroboán era hijo de Nebat, efraimita de Seredá; su madre, mujer viuda, se llamaba Seruá. Se hallaba al servicio de Salomón, pero alzó la mano contra el rey."
+              "text": "Jeroboán era hijo de Nebat, efraimita de Seredá; su madre, mujer viuda, se llamaba Seruá. Se hallaba al servicio de Salomón, pero alzó la mano contra el rey.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 26,
+                "position": 27
+              }
             },
             {
               "number": 27,
-              "text": "Las circunstancias de su alzamiento fueron estas: construía Salomón el Miló con objeto de cerrar la brecha de la ciudad de David, su padre."
+              "text": "Las circunstancias de su alzamiento fueron estas: construía Salomón el Miló con objeto de cerrar la brecha de la ciudad de David, su padre.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 27,
+                "position": 28
+              }
             },
             {
               "number": 28,
-              "text": "Jeroboán era un líder valeroso. Salomón pudo observar que el joven era un experto trabajador y lo puso al frente de toda la leva de la casa de José."
+              "text": "Jeroboán era un líder valeroso. Salomón pudo observar que el joven era un experto trabajador y lo puso al frente de toda la leva de la casa de José.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 28,
+                "position": 29
+              }
             },
             {
               "number": 29,
-              "text": "Sucedió entonces que Jeroboán salía de Jerusalén y se le presentó el profeta Ajías de Siló cubierto con un manto nuevo. Estando los dos solos en campo abierto,"
+              "text": "Sucedió entonces que Jeroboán salía de Jerusalén y se le presentó el profeta Ajías de Siló cubierto con un manto nuevo. Estando los dos solos en campo abierto,",
+              "metadata": {
+                "chapter": 11,
+                "verse": 29,
+                "position": 30
+              }
             },
             {
               "number": 30,
-              "text": "tomó Ajías el manto nuevo que llevaba puesto, lo rasgó en doce jirones"
+              "text": "tomó Ajías el manto nuevo que llevaba puesto, lo rasgó en doce jirones",
+              "metadata": {
+                "chapter": 11,
+                "verse": 30,
+                "position": 31
+              }
             },
             {
               "number": 31,
-              "text": "y dijo a Jeroboán: «Toma diez jirones para ti, porque así dice el Señor, Dios de Israel: “Rasgaré el reino de manos de Salomón y te daré diez tribus."
+              "text": "y dijo a Jeroboán: «Toma diez jirones para ti, porque así dice el Señor, Dios de Israel: “Rasgaré el reino de manos de Salomón y te daré diez tribus.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 31,
+                "position": 32
+              }
             },
             {
               "number": 32,
-              "text": "La otra tribu será para él, en atención a mi siervo David y a Jerusalén, la ciudad que me elegí entre todas las tribus de Israel."
+              "text": "La otra tribu será para él, en atención a mi siervo David y a Jerusalén, la ciudad que me elegí entre todas las tribus de Israel.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 32,
+                "position": 33
+              }
             },
             {
               "number": 33,
-              "text": "Porque me ha abandonado postrándose ante Astarté, diosa de los sidonios, ante Camós, dios de Moab, y ante Milcón, dios de los amonitas, no siguiendo mis caminos ni haciendo lo que es justo a mis ojos, mis decretos y sentencias, como su padre David."
+              "text": "Porque me ha abandonado postrándose ante Astarté, diosa de los sidonios, ante Camós, dios de Moab, y ante Milcón, dios de los amonitas, no siguiendo mis caminos ni haciendo lo que es justo a mis ojos, mis decretos y sentencias, como su padre David.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 33,
+                "position": 34
+              }
             },
             {
               "number": 34,
-              "text": "No tomaré de su mano todo el reino; lo mantendré como príncipe todos los días de su vida en atención a David mi siervo, a quien yo elegí y que guardó mis mandatos y decretos."
+              "text": "No tomaré de su mano todo el reino; lo mantendré como príncipe todos los días de su vida en atención a David mi siervo, a quien yo elegí y que guardó mis mandatos y decretos.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 34,
+                "position": 35
+              }
             },
             {
               "number": 35,
-              "text": "Pero tomaré de mano de su hijo el reino, las diez tribus, y te lo daré,"
+              "text": "Pero tomaré de mano de su hijo el reino, las diez tribus, y te lo daré,",
+              "metadata": {
+                "chapter": 11,
+                "verse": 35,
+                "position": 36
+              }
             },
             {
               "number": 36,
-              "text": "aunque daré a su hijo una tribu para que a David mi siervo le quede siempre una lámpara en mi presencia en Jerusalén, la ciudad que me elegí para poner allí mi Nombre."
+              "text": "aunque daré a su hijo una tribu para que a David mi siervo le quede siempre una lámpara en mi presencia en Jerusalén, la ciudad que me elegí para poner allí mi Nombre.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 36,
+                "position": 37
+              }
             },
             {
               "number": 37,
-              "text": "A ti te tomaré y tú reinarás sobre cuanto desees: serás rey de Israel."
+              "text": "A ti te tomaré y tú reinarás sobre cuanto desees: serás rey de Israel.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 37,
+                "position": 38
+              }
             },
             {
               "number": 38,
-              "text": "Si escuchas todo cuanto te ordene y andas por mi camino y haces lo recto a mis ojos, guardando mis decretos y mis mandamientos, como hizo David mi siervo, yo estaré contigo y te daré una dinastía estable como se la di a David. Te entrego a Israel"
+              "text": "Si escuchas todo cuanto te ordene y andas por mi camino y haces lo recto a mis ojos, guardando mis decretos y mis mandamientos, como hizo David mi siervo, yo estaré contigo y te daré una dinastía estable como se la di a David. Te entrego a Israel",
+              "metadata": {
+                "chapter": 11,
+                "verse": 38,
+                "position": 39
+              }
             },
             {
               "number": 39,
-              "text": "y humillaré el linaje de David por esta causa, mas no por siempre”»."
+              "text": "y humillaré el linaje de David por esta causa, mas no por siempre”».",
+              "metadata": {
+                "chapter": 11,
+                "verse": 39,
+                "position": 40
+              }
             },
             {
               "number": 40,
-              "text": "Salomón intentó matar a Jeroboán, pero Jeroboán emprendió la huida a Egipto, junto a Sosac, rey de Egipto, donde permaneció hasta la muerte de Salomón."
+              "text": "Salomón intentó matar a Jeroboán, pero Jeroboán emprendió la huida a Egipto, junto a Sosac, rey de Egipto, donde permaneció hasta la muerte de Salomón.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 40,
+                "position": 41
+              }
             },
             {
               "number": 41,
-              "text": "El resto de los hechos de Salomón, todo cuanto hizo y su sabiduría ¿no está escrito en el libro de los Hechos de Salomón?"
+              "text": "El resto de los hechos de Salomón, todo cuanto hizo y su sabiduría ¿no está escrito en el libro de los Hechos de Salomón?",
+              "metadata": {
+                "chapter": 11,
+                "verse": 41,
+                "position": 42
+              }
             },
             {
               "number": 42,
-              "text": "El tiempo que reinó en Jerusalén sobre todo Israel fue de cuarenta años."
+              "text": "El tiempo que reinó en Jerusalén sobre todo Israel fue de cuarenta años.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 42,
+                "position": 43
+              }
             },
             {
               "number": 43,
-              "text": "Salomón se durmió con sus padres y lo enterraron en la ciudad de su padre David. Le sucedió en el trono Roboán, su hijo."
+              "text": "Salomón se durmió con sus padres y lo enterraron en la ciudad de su padre David. Le sucedió en el trono Roboán, su hijo.",
+              "metadata": {
+                "chapter": 11,
+                "verse": 43,
+                "position": 44
+              }
             }
           ]
         },
@@ -55937,6 +56179,69 @@
               "text": "A todas las provincias del reino fueron enviados mensajeros con cartas en las que se ordenaba destruir, matar y exterminar a todos los judíos, jóvenes y viejos, niños y mujeres, y saquear sus bienes en un solo día, el trece del mes duodécimo, que es el mes de adar."
             },
             {
+              "number": 101,
+              "text": "He aquí el texto de la carta: «El gran rey Asuero a los gobernadores de las ciento veintisiete provincias, desde la India hasta Etiopía, y a los jefes de distrito bajo sus órdenes.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13a"
+              }
+            },
+            {
+              "number": 102,
+              "text": "Aunque mi autoridad se extiende a muchas naciones y soy señor de toda la tierra, procuro no abusar de mi poder, sino gobernar con suavidad y justicia, para que mis vasallos vivan con tranquilidad y disfruten de paz, ese don tan querido por todos los hombres.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13b"
+              }
+            },
+            {
+              "number": 103,
+              "text": "Habiendo preguntado a mis consejeros cómo conseguir este objetivo, uno de ellos, Amán, que se distingue por su prudencia y lealtad y que ocupa el segundo puesto en el reino,",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13c"
+              }
+            },
+            {
+              "number": 104,
+              "text": "nos ha informado de que, diseminado entre todos los pueblos de la tierra, hay un pueblo hostil, con leyes ajenas a las de todas las naciones, que rechaza continuamente las órdenes reales y dificulta la aplicación de nuestra benévola política.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13d"
+              }
+            },
+            {
+              "number": 105,
+              "text": "Sabemos que ese pueblo sin igual, opuesto al resto de la gente, fiel a sus propias leyes y contrario a nuestros intereses, comete graves crímenes y amenaza la estabilidad del reino.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13e"
+              }
+            },
+            {
+              "number": 106,
+              "text": "Por tanto ordenamos que todos los que os han sido indicados en las cartas de Amán, nuestro jefe de gobierno y casi segundo padre, sean exterminados por la espada de sus enemigos, sin piedad ni compasión, junto con sus mujeres e hijos, el día catorce del mes duodécimo, es decir, adar, del presente año.",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13f"
+              }
+            },
+            {
+              "number": 107,
+              "text": "Así, esos enemigos de ayer y de hoy descenderán al sepulcro en un mismo día, y nosotros podremos gozar en el futuro de paz y estabilidad».",
+              "metadata": {
+                "chapter": 3,
+                "verse": 13,
+                "label": "13g"
+              }
+            },
+            {
               "number": 14,
               "text": "Una copia del edicto que debía ser promulgado en cada provincia fue divulgada entre los pueblos con el fin de que se preparasen para aquel día."
             },
@@ -56016,6 +56321,222 @@
             {
               "number": 17,
               "text": "Mardoqueo se fue y cumplió lo que Ester le había indicado."
+            },
+            {
+              "number": 101,
+              "text": "Mardoqueo, recordando las maravillas del Señor, oró así:",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17a"
+              }
+            },
+            {
+              "number": 102,
+              "text": "«¡Señor, Señor, rey omnipotente! El mundo entero está sometido a tu poder. Cuando te propones salvar a Israel, no hay quien pueda volverse contra ti.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17b"
+              }
+            },
+            {
+              "number": 103,
+              "text": "Porque tú creaste el cielo y la tierra y las maravillas que existen bajo el cielo. Eres Señor de todo, y nadie puede oponerse a ti, Señor.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17c"
+              }
+            },
+            {
+              "number": 105,
+              "text": "Tú conoces todas las cosas. Tú sabes, Señor, que, si me niego a postrarme ante el insolente Amán, no lo hago por arrogancia, orgullo o soberbia, pues llegaría a besarle las plantas de los pies por la salvación de Israel:",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17d"
+              }
+            },
+            {
+              "number": 107,
+              "text": "lo hago porque para mí ningún hombre es equiparable a Dios. No me postraré más que ante ti, Señor. Mi conducta, pues, no obedece al orgullo.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17e"
+              }
+            },
+            {
+              "number": 108,
+              "text": "Y ahora, Señor, Dios y Rey, Dios de Abrahán, perdona a tu pueblo, porque nuestros enemigos traman nuestra ruina. Desean destruir la heredad que es tuya desde siempre.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17f"
+              }
+            },
+            {
+              "number": 109,
+              "text": "No desprecies al pueblo que rescataste para ti de la tierra de Egipto.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17g"
+              }
+            },
+            {
+              "number": 110,
+              "text": "Escucha mi oración y ten misericordia de tu heredad; convierte nuestro duelo en alegría, para que, conservando la vida, alabemos tu nombre, Señor. No cierres los labios de los que te alaban».",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17h"
+              }
+            },
+            {
+              "number": 111,
+              "text": "Y todo Israel clamó con todas sus fuerzas porque su muerte era inminente.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17i"
+              }
+            },
+            {
+              "number": 112,
+              "text": "Y la reina Ester, presa de un temor mortal, se refugió en el Señor. Despojándose de sus vestiduras lujosas, se puso ropas de angustia y aflicción; y, en lugar de sus refinados perfumes, cubrió su cabeza de polvo y basura. Humilló extremadamente su cuerpo con ayunos, cubrió totalmente su aspecto alegre con sus cabellos desordenados y suplicó al Señor, Dios de Israel, diciendo:",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17k"
+              }
+            },
+            {
+              "number": 114,
+              "text": "«Señor mío, rey nuestro, tú eres el único. Defiéndeme que estoy sola y no tengo más defensor que tú, porque yo misma me he puesto en peligro.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17l"
+              }
+            },
+            {
+              "number": 116,
+              "text": "Desde mi nacimiento yo oí en mi tribu y en mi familia que tú, Señor, escogiste a Israel entre todas las naciones y a nuestros padres entre todos sus antepasados para que fueran por siempre tu heredad. Realizaste en favor suyo todo lo que prometiste.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17m"
+              }
+            },
+            {
+              "number": 117,
+              "text": "En cambio nosotros hemos pecado ante ti y nos has entregado en manos de nuestros enemigos por haber adorado a sus dioses. Eres justo, Señor.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17n"
+              }
+            },
+            {
+              "number": 119,
+              "text": "Pero ahora no se contentan con la amargura de nuestra esclavitud, sino que han pactado con sus ídolos para derogar tu decreto, hacer desaparecer tu heredad, cerrar la boca de los que te alaban y apagar la gloria de tu casa y de tu altar;",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17o"
+              }
+            },
+            {
+              "number": 121,
+              "text": "para abrir la boca de los gentiles al elogio de sus dioses vacíos y para que admiren por siempre a un rey de carne.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17p"
+              }
+            },
+            {
+              "number": 122,
+              "text": "No entregues, Señor, tu cetro a los que no son nada, que no se rían de nuestra caída. Al contrario, vuelve sus planes contra ellos y escarmienta al que empezó a atacarnos.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17q"
+              }
+            },
+            {
+              "number": 123,
+              "text": "Acuérdate, Señor; manifiéstate en el tiempo de nuestra tribulación y dame valor, rey de los dioses y dueño de todo poder.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17r"
+              }
+            },
+            {
+              "number": 124,
+              "text": "Pon en mi boca la palabra oportuna cuando esté ante el león y cambia su corazón para que aborrezca al que nos ataca y termine con él y con los que piensan como él.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17s"
+              }
+            },
+            {
+              "number": 125,
+              "text": "Pero a nosotros sálvanos con tu mano y defiéndeme a mí, que estoy sola, y no tengo a nadie fuera de ti, Señor.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17t"
+              }
+            },
+            {
+              "number": 126,
+              "text": "Tú conoces todo y sabes que he aborrecido la gloria de los impíos y detesto el lecho de los incircuncisos y de cualquier extranjero.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17u"
+              }
+            },
+            {
+              "number": 127,
+              "text": "Tú sabes mi pena, porque detesto el signo de mi dignidad que llevo sobre mi cabeza cuando aparezco en público; lo detesto como trapo de menstruación y no lo llevo en privado.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17v"
+              }
+            },
+            {
+              "number": 128,
+              "text": "Tu sierva no ha comido en la mesa de Amán y no ha apreciado el banquete del rey, ni ha bebido vino de libaciones;",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17x"
+              }
+            },
+            {
+              "number": 129,
+              "text": "y, desde el día de mi coronación hasta hoy, tu sierva no ha encontrado gozo sino en ti, Señor, Dios de Abrahán.",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17y"
+              }
+            },
+            {
+              "number": 130,
+              "text": "¡Oh Dios, que todo lo dominas!, atiende a la voz de los que pierden la esperanza y líbranos de la mano de los malvados. Y líbrame de mi temor».",
+              "metadata": {
+                "chapter": 4,
+                "verse": 17,
+                "label": "17z"
+              }
             }
           ]
         },
@@ -56024,59 +56545,218 @@
           "verses": [
             {
               "number": 1,
-              "text": "Al tercer día, Ester se puso los vestidos de reina y fue hasta el patio interior de palacio, que daba al salón del trono. Cuando el rey, que estaba sentado en el trono real, mirando hacia la entrada,"
+              "text": "Al tercer día, Ester se puso los vestidos de reina y fue hasta el patio interior de palacio, que daba al salón del trono. Cuando el rey, que estaba sentado en el trono real, mirando hacia la entrada,",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "vio a la reina Ester de pie en el patio, quedó embelesado y extendió hacia ella el cetro de oro que tenía en la mano. Ester se acercó y tocó el extremo del cetro."
+              "text": "vio a la reina Ester de pie en el patio, quedó embelesado y extendió hacia ella el cetro de oro que tenía en la mano. Ester se acercó y tocó el extremo del cetro.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "position": 2
+              }
+            },
+            {
+              "number": 101,
+              "text": "Al tercer día, cuando terminó de orar, Ester se quitó la ropa de súplica y se vistió con sus galas; estaba deslumbrante. Habiendo invocado a Dios, salvador que todo lo ve, tomó a dos sirvientas: en una se apoyaba delicadamente, la otra le seguía sujetándole el vestido;",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "label": "1a",
+                "position": 3
+              }
+            },
+            {
+              "number": 105,
+              "text": "ella estaba sonrosada, en el culmen de su hermosura; su rostro alegre como el de una enamorada, pero su corazón angustiado por el miedo.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "label": "1b",
+                "position": 4
+              }
+            },
+            {
+              "number": 106,
+              "text": "Y pasando todas las puertas, se presentó ante el rey. Él estaba sentado sobre su trono real y revestido con todos los ropajes de sus apariciones oficiales, todo cubierto de oro y piedras preciosas; tenía un aspecto verdaderamente temible.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "label": "1c",
+                "position": 5
+              }
+            },
+            {
+              "number": 107,
+              "text": "Y levantando el rostro, encendido de majestad, la miró en el culmen de su ira. La reina se desmayó, se demudó su semblante por la debilidad y se dejó caer sobre la cabeza de la sirvienta que la precedía.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "label": "1d",
+                "position": 6
+              }
+            },
+            {
+              "number": 108,
+              "text": "Pero Dios cambió en dulzura el ánimo del rey, que, angustiado, saltó de su trono y la tomó en sus brazos hasta que se repuso. Y la consolaba con palabras tranquilizadoras, diciéndole:",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "label": "1e",
+                "position": 7
+              }
+            },
+            {
+              "number": 109,
+              "text": "«¿Qué tienes, Ester? Yo soy tu hermano, tranquilízate; no morirás porque nuestro mandato se aplica solo a la gente común. Acércate».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 1,
+                "label": "1f",
+                "position": 8
+              }
+            },
+            {
+              "number": 112,
+              "text": "Y extendiendo el cetro de oro lo puso sobre su cuello, la besó y le dijo: «Háblame».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "position": 9
+              }
+            },
+            {
+              "number": 113,
+              "text": "Y ella le confesó: «Te vi, señor, con el aspecto de un ángel de Dios y se agitó mi corazón por el miedo a tu majestad, porque eres admirable y tu rostro está lleno de gracia».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2a",
+                "position": 10
+              }
+            },
+            {
+              "number": 115,
+              "text": "Al decirle esto se desmayó a causa de su debilidad y el rey se asustó; toda la servidumbre intentaba reanimarla.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 2,
+                "label": "2b",
+                "position": 11
+              }
             },
             {
               "number": 3,
-              "text": "Entonces el rey le preguntó: «¿Qué sucede, reina Ester? ¿Qué deseas? Aunque sea la mitad de mi reino, te lo concederé»."
+              "text": "Entonces el rey le preguntó: «¿Qué sucede, reina Ester? ¿Qué deseas? Aunque sea la mitad de mi reino, te lo concederé».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 3,
+                "position": 12
+              }
             },
             {
               "number": 4,
-              "text": "Ester dijo: «Si place al rey, venga hoy con Amán al banquete que le he preparado»."
+              "text": "Ester dijo: «Si place al rey, venga hoy con Amán al banquete que le he preparado».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 4,
+                "position": 13
+              }
             },
             {
               "number": 5,
-              "text": "El rey ordenó: «Avisad inmediatamente a Amán, para que se cumpla lo que Ester desea». El rey y Amán acudieron al banquete que ella había preparado."
+              "text": "El rey ordenó: «Avisad inmediatamente a Amán, para que se cumpla lo que Ester desea». El rey y Amán acudieron al banquete que ella había preparado.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 5,
+                "position": 14
+              }
             },
             {
               "number": 6,
-              "text": "Durante el banquete, dijo el rey a Ester: «Te daré lo que me pidas. Lo que desees, aunque sea la mitad de mi reino, te será concedido»."
+              "text": "Durante el banquete, dijo el rey a Ester: «Te daré lo que me pidas. Lo que desees, aunque sea la mitad de mi reino, te será concedido».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 6,
+                "position": 15
+              }
             },
             {
               "number": 7,
-              "text": "Respondió Ester: «Este es mi deseo y petición:"
+              "text": "Respondió Ester: «Este es mi deseo y petición:",
+              "metadata": {
+                "chapter": 5,
+                "verse": 7,
+                "position": 16
+              }
             },
             {
               "number": 8,
-              "text": "si he hallado gracia ante el rey, si le place concederme lo que pido y acceder a mi deseo, venga con Amán al banquete que voy a preparar mañana para ambos. Mañana responderé al rey»."
+              "text": "si he hallado gracia ante el rey, si le place concederme lo que pido y acceder a mi deseo, venga con Amán al banquete que voy a preparar mañana para ambos. Mañana responderé al rey».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 8,
+                "position": 17
+              }
             },
             {
               "number": 9,
-              "text": "Amán salió entonces contento y satisfecho. Pero, al ver que Mardoqueo permanecía a la puerta de palacio sin levantarse ni apartarse a su paso, montó en cólera."
+              "text": "Amán salió entonces contento y satisfecho. Pero, al ver que Mardoqueo permanecía a la puerta de palacio sin levantarse ni apartarse a su paso, montó en cólera.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 9,
+                "position": 18
+              }
             },
             {
               "number": 10,
-              "text": "Sin embargo, se reprimió y marchó a su casa. Allí, en presencia de sus amigos y de Zeres, su mujer,"
+              "text": "Sin embargo, se reprimió y marchó a su casa. Allí, en presencia de sus amigos y de Zeres, su mujer,",
+              "metadata": {
+                "chapter": 5,
+                "verse": 10,
+                "position": 19
+              }
             },
             {
               "number": 11,
-              "text": "habló de sus inmensas riquezas, de sus muchos hijos y de cómo el rey lo había enaltecido, ascendiéndolo por encima de los demás cortesanos y ministros."
+              "text": "habló de sus inmensas riquezas, de sus muchos hijos y de cómo el rey lo había enaltecido, ascendiéndolo por encima de los demás cortesanos y ministros.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 11,
+                "position": 20
+              }
             },
             {
               "number": 12,
-              "text": "Y añadió: «Más aún: la reina Ester no ha invitado a nadie más que a mí para acompañar al rey en un banquete que había preparado y también mañana estoy invitado junto con el rey."
+              "text": "Y añadió: «Más aún: la reina Ester no ha invitado a nadie más que a mí para acompañar al rey en un banquete que había preparado y también mañana estoy invitado junto con el rey.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 12,
+                "position": 21
+              }
             },
             {
               "number": 13,
-              "text": "Pero todo eso no significa nada para mí mientras vea al judío Mardoqueo sentado a la puerta de palacio»."
+              "text": "Pero todo eso no significa nada para mí mientras vea al judío Mardoqueo sentado a la puerta de palacio».",
+              "metadata": {
+                "chapter": 5,
+                "verse": 13,
+                "position": 22
+              }
             },
             {
               "number": 14,
-              "text": "Su mujer, Zeres, y sus amigos le dijeron: «Manda preparar una horca de unos veinticinco metros de altura y, mañana temprano, pide al rey que cuelguen de ella a Mardoqueo. Así podrás ir satisfecho con el rey al banquete». Amán, encantado con la idea, mandó preparar la horca."
+              "text": "Su mujer, Zeres, y sus amigos le dijeron: «Manda preparar una horca de unos veinticinco metros de altura y, mañana temprano, pide al rey que cuelguen de ella a Mardoqueo. Así podrás ir satisfecho con el rey al banquete». Amán, encantado con la idea, mandó preparar la horca.",
+              "metadata": {
+                "chapter": 5,
+                "verse": 14,
+                "position": 23
+              }
             }
           ]
         },
@@ -56191,71 +56871,366 @@
           "verses": [
             {
               "number": 1,
-              "text": "Aquel mismo día, el rey Asuero regaló a Ester la casa de Amán, el enemigo de los judíos. Por su parte, Mardoqueo fue presentado al rey, a quien Ester había informado de la relación que los unía."
+              "text": "Aquel mismo día, el rey Asuero regaló a Ester la casa de Amán, el enemigo de los judíos. Por su parte, Mardoqueo fue presentado al rey, a quien Ester había informado de la relación que los unía.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "El rey tomó el anillo que había mandado quitar a Amán y se lo entregó a Mardoqueo, y Ester le confió la administración de la casa de Amán."
+              "text": "El rey tomó el anillo que había mandado quitar a Amán y se lo entregó a Mardoqueo, y Ester le confió la administración de la casa de Amán.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "Ester suplicó de nuevo al rey. Se postró a sus pies llorando y pidiéndole que evitara el perverso desastre que Amán, agaguita, había maquinado contra los judíos."
+              "text": "Ester suplicó de nuevo al rey. Se postró a sus pies llorando y pidiéndole que evitara el perverso desastre que Amán, agaguita, había maquinado contra los judíos.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "Cuando el rey extendió el cetro de oro hacia Ester, ella se levantó y, en pie ante el rey,"
+              "text": "Cuando el rey extendió el cetro de oro hacia Ester, ella se levantó y, en pie ante el rey,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "dijo: «Majestad, si he hallado gracia a tus ojos y te place; si la petición te parece oportuna y yo soy grata ante ti, anula el decreto que Amán, hijo de Hamdatá, agaguita, mandó escribir para exterminar a los judíos en todas las provincias del reino."
+              "text": "dijo: «Majestad, si he hallado gracia a tus ojos y te place; si la petición te parece oportuna y yo soy grata ante ti, anula el decreto que Amán, hijo de Hamdatá, agaguita, mandó escribir para exterminar a los judíos en todas las provincias del reino.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "¿Cómo podré ver la desgracia que amenaza a mi pueblo?, ¿cómo podré ver la destrucción de mi raza?»"
+              "text": "¿Cómo podré ver la desgracia que amenaza a mi pueblo?, ¿cómo podré ver la destrucción de mi raza?»",
+              "metadata": {
+                "chapter": 8,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 7,
-              "text": "El rey Asuero dijo a la reina Ester y al judío Mardoqueo: «He dado a Ester la casa de Amán, y él ha sido ahorcado por su maquinación contra los judíos."
+              "text": "El rey Asuero dijo a la reina Ester y al judío Mardoqueo: «He dado a Ester la casa de Amán, y él ha sido ahorcado por su maquinación contra los judíos.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 7,
+                "position": 7
+              }
             },
             {
               "number": 8,
-              "text": "Ahora vosotros escribid en nombre del rey lo que mejor os parezca en favor de los judíos y selladlo con el sello real, pues lo que se escribe en nombre del rey y se sella con su sello es irrevocable»."
+              "text": "Ahora vosotros escribid en nombre del rey lo que mejor os parezca en favor de los judíos y selladlo con el sello real, pues lo que se escribe en nombre del rey y se sella con su sello es irrevocable».",
+              "metadata": {
+                "chapter": 8,
+                "verse": 8,
+                "position": 8
+              }
             },
             {
               "number": 9,
-              "text": "El día veintitrés del mes tercero, que es el mes de siván, fueron convocados los escribanos del rey. Siguiendo las instrucciones de Mardoqueo, redactaron un documento dirigido a los judíos, a la vez que a los sátrapas, a los gobernadores y a los jefes de las ciento veintisiete provincias, desde la India hasta Etiopía, a cada provincia en su escritura y a cada pueblo en su lengua; a los judíos, también en su propia escritura y lengua."
+              "text": "El día veintitrés del mes tercero, que es el mes de siván, fueron convocados los escribanos del rey. Siguiendo las instrucciones de Mardoqueo, redactaron un documento dirigido a los judíos, a la vez que a los sátrapas, a los gobernadores y a los jefes de las ciento veintisiete provincias, desde la India hasta Etiopía, a cada provincia en su escritura y a cada pueblo en su lengua; a los judíos, también en su propia escritura y lengua.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 9,
+                "position": 9
+              }
             },
             {
               "number": 10,
-              "text": "El documento, escrito en nombre del rey Asuero y sellado con el sello real, fue enviado por medio de mensajeros que montaban veloces caballos de las cuadras reales."
+              "text": "El documento, escrito en nombre del rey Asuero y sellado con el sello real, fue enviado por medio de mensajeros que montaban veloces caballos de las cuadras reales.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 10,
+                "position": 10
+              }
             },
             {
               "number": 11,
-              "text": "El rey, en virtud de tal documento, concedía a los judíos de todas las ciudades el derecho a reunirse en su propia defensa y a destruir, matar y aniquilar a la gente, incluidas mujeres y niños, de cualquier pueblo o provincia que los atacara, así como el derecho a saquear sus bienes,"
+              "text": "El rey, en virtud de tal documento, concedía a los judíos de todas las ciudades el derecho a reunirse en su propia defensa y a destruir, matar y aniquilar a la gente, incluidas mujeres y niños, de cualquier pueblo o provincia que los atacara, así como el derecho a saquear sus bienes,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 11,
+                "position": 11
+              }
             },
             {
               "number": 12,
-              "text": "y esto en todas las provincias del rey Asuero, en un mismo día, el trece del mes duodécimo, que es el mes de adar."
+              "text": "y esto en todas las provincias del rey Asuero, en un mismo día, el trece del mes duodécimo, que es el mes de adar.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "position": 12
+              }
+            },
+            {
+              "number": 150,
+              "text": "Lo que sigue es la copia de la carta:",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12a",
+                "position": 13
+              }
+            },
+            {
+              "number": 101,
+              "text": "«El gran rey Asuero a los gobernadores de las ciento veintisiete provincias, desde la India hasta Etiopía, y a los que nos son leales, saludos.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12b",
+                "position": 14
+              }
+            },
+            {
+              "number": 102,
+              "text": "Hay muchos que, cuantos más honores reciben de la generosidad de sus bienhechores, tanto más se enorgullecen; e intentan, no solo perjudicar a nuestros súbditos, sino que, siendo incapaces de refrenar su arrogancia, también conspiran contra sus mismos bienhechores.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12c",
+                "position": 15
+              }
+            },
+            {
+              "number": 104,
+              "text": "Y no solamente anulan la gratitud entre los hombres, sino que además, engreídos con la jactancia propia de quienes ignoran el bien, suponen que van a escapar de la justicia de Dios, que odia el mal y vigila sin cesar sobre todas las cosas.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12d",
+                "position": 16
+              }
+            },
+            {
+              "number": 105,
+              "text": "Con frecuencia, incluso a muchos de los que ejercen el poder, la influencia de los amigos a los que se les ha confiado la administración de los asuntos, los han empujado a desgracias irreparables, haciéndolos cómplices del derramamiento de sangre inocente;",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12e",
+                "position": 17
+              }
+            },
+            {
+              "number": 106,
+              "text": "tales amigos manipulan la nobleza pura de los gobernantes con los falaces engaños que brotan de su maldad.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12f",
+                "position": 18
+              }
+            },
+            {
+              "number": 107,
+              "text": "Lo cual puede comprobarse, no solo a partir de aquellos antiguos relatos que trasmitimos, sino especialmente investigando los acontecimientos impíos que ha puesto ante nuestros ojos la plaga de los que gobiernan indignamente.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12g",
+                "position": 19
+              }
+            },
+            {
+              "number": 108,
+              "text": "De aquí en adelante procuraremos dedicarnos a la paz y tranquilidad del reino a favor de todos los hombres,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12h",
+                "position": 20
+              }
+            },
+            {
+              "number": 109,
+              "text": "ordenando cambios y juzgando siempre con la conveniente atención los asuntos que se nos presenten.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12i",
+                "position": 21
+              }
+            },
+            {
+              "number": 110,
+              "text": "Porque Amán, hijo de Hamdatá, macedonio, ciertamente ajeno al pueblo persa, y muy indigno de nuestra benignidad, habiendo disfrutado de nuestra hospitalidad,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12k",
+                "position": 22
+              }
+            },
+            {
+              "number": 111,
+              "text": "recibió también la amabilidad que solemos ofrecer a todos los pueblos, hasta tal punto que fue proclamado padre nuestro y era reverenciado por todos con el gesto de la postración, llegando a ocupar el segundo lugar en el reino;",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12l",
+                "position": 23
+              }
+            },
+            {
+              "number": 112,
+              "text": "pero, mostrándose incapaz de contener su orgullo, planeó quitarnos el poder y la vida",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12m",
+                "position": 24
+              }
+            },
+            {
+              "number": 113,
+              "text": "y, con procedimientos falaces y astutos, nos solicitó la destrucción de nuestro salvador y constante bienhechor, Mardoqueo, de Ester, nuestra irreprochable compañera en el reino y de todo su pueblo;",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12n",
+                "position": 25
+              }
+            },
+            {
+              "number": 114,
+              "text": "pues de este modo intentaba aislarnos y trasladar el poder de los persas a los macedonios.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12o",
+                "position": 26
+              }
+            },
+            {
+              "number": 115,
+              "text": "Pero nosotros hemos averiguado que los judíos, entregados a la destrucción por el tres veces asesino, no son criminales, sino que se rigen por las leyes más justas,",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12p",
+                "position": 27
+              }
+            },
+            {
+              "number": 116,
+              "text": "y son hijos del Dios viviente, grande y altísimo, que encamina el reino hacia la prosperidad y a nuestro favor, como hizo con nuestros antepasados.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12q",
+                "position": 28
+              }
+            },
+            {
+              "number": 117,
+              "text": "Por lo tanto, haréis bien en no hacer uso de las cartas enviadas por Amán, hijo de Hamdatá, porque el que realizó estas acciones fue colgado ante las puertas de Susa con toda su familia. Dios, que todo lo domina, le pagó enseguida con su justo castigo.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12r",
+                "position": 29
+              }
+            },
+            {
+              "number": 119,
+              "text": "Exponed públicamente la copia de esta carta en todo lugar, de modo que los judíos puedan hacer uso de sus propias leyes y ayudadlos para que en el día de la tribulación se defiendan de los que les ataquen, el mismo día trece del mes duodécimo, es decir, adar.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12s",
+                "position": 30
+              }
+            },
+            {
+              "number": 121,
+              "text": "Porque Dios todopoderoso, en lugar de la ruina del pueblo elegido, les concedió esta alegría.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12t",
+                "position": 31
+              }
+            },
+            {
+              "number": 122,
+              "text": "Por lo tanto, vosotros, celebrad con gran gozo este día insigne entre vuestras fiestas señaladas, para que ahora y en el futuro sean salvación para nosotros y para los persas de buena voluntad, pero para los que conspiran contra nosotros, sea recuerdo de destrucción.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12u",
+                "position": 32
+              }
+            },
+            {
+              "number": 124,
+              "text": "Toda ciudad o región entera que no obedezca estas disposiciones será arrasada con ira a lanza y fuego. No solo será intransitable para los hombres, sino aborrecible para las fieras y las aves».",
+              "metadata": {
+                "chapter": 8,
+                "verse": 12,
+                "label": "12v",
+                "position": 33
+              }
             },
             {
               "number": 13,
-              "text": "El documento, con rango de ley, debía hacerse público en todas las provincias y ser difundido en todos los pueblos; los judíos debían estar preparados ese día para vengarse de sus enemigos."
+              "text": "El documento, con rango de ley, debía hacerse público en todas las provincias y ser difundido en todos los pueblos; los judíos debían estar preparados ese día para vengarse de sus enemigos.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 13,
+                "position": 34
+              }
             },
             {
               "number": 14,
-              "text": "Los mensajeros, obedeciendo la orden del rey, partieron a toda prisa, montados en veloces caballos de las cuadras reales. El decreto fue publicado también en la ciudadela de Susa."
+              "text": "Los mensajeros, obedeciendo la orden del rey, partieron a toda prisa, montados en veloces caballos de las cuadras reales. El decreto fue publicado también en la ciudadela de Susa.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 14,
+                "position": 35
+              }
             },
             {
               "number": 15,
-              "text": "Mardoqueo salió del palacio real con espléndidas vestiduras de color violeta y blanco, con una gran corona de oro y un manto de hilo fino y púrpura. Toda la ciudad de Susa estaba alborozada."
+              "text": "Mardoqueo salió del palacio real con espléndidas vestiduras de color violeta y blanco, con una gran corona de oro y un manto de hilo fino y púrpura. Toda la ciudad de Susa estaba alborozada.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 15,
+                "position": 36
+              }
             },
             {
               "number": 16,
-              "text": "Para los judíos fue una jornada de luz y alegría, de regocijo y gloria."
+              "text": "Para los judíos fue una jornada de luz y alegría, de regocijo y gloria.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 16,
+                "position": 37
+              }
             },
             {
               "number": 17,
-              "text": "Cuando llegaba a las provincias y ciudades el decreto del rey, los judíos lo celebraban con júbilo, banquetes y fiestas. Y muchos gentiles se declararon judíos, pues el temor a los judíos se había apoderado de ellos."
+              "text": "Cuando llegaba a las provincias y ciudades el decreto del rey, los judíos lo celebraban con júbilo, banquetes y fiestas. Y muchos gentiles se declararon judíos, pues el temor a los judíos se había apoderado de ellos.",
+              "metadata": {
+                "chapter": 8,
+                "verse": 17,
+                "position": 38
+              }
             }
           ]
         },
@@ -56339,6 +57314,15 @@
               "text": "Por esa razón, los judíos que viven en las aldeas celebran el día catorce del mes de adar como fiesta en la que se intercambian obsequios."
             },
             {
+              "number": 119,
+              "text": "Pero los que habitan en las ciudades también celebran fiesta de alegría el quince de adar enviando regalos a sus vecinos.",
+              "metadata": {
+                "chapter": 9,
+                "verse": 19,
+                "label": "19a"
+              }
+            },
+            {
               "number": 20,
               "text": "Mardoqueo puso todo esto por escrito y envió cartas a todos los judíos de todas las provincias del rey Asuero, cercanas y lejanas,"
             },
@@ -56406,6 +57390,105 @@
             {
               "number": 3,
               "text": "El judío Mardoqueo, en efecto, fue el primero en el reino después del rey; fue un hombre muy importante entre los judíos y querido por sus compatriotas, pues promovió el bien de su pueblo y la paz para su raza."
+            },
+            {
+              "number": 101,
+              "text": "Y dijo Mardoqueo: «Todo esto ha venido de Dios.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3a"
+              }
+            },
+            {
+              "number": 102,
+              "text": "Pues recuerdo el sueño que tuve acerca de estos acontecimientos y nada dejó de cumplirse:",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3b"
+              }
+            },
+            {
+              "number": 103,
+              "text": "la pequeña fuente que se convirtió en río, y que era sol, luz y agua abundante. Ester es el río; el rey la tomó por esposa y la hizo reina.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3c"
+              }
+            },
+            {
+              "number": 104,
+              "text": "Los dos dragones somos Amán y yo.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3d"
+              }
+            },
+            {
+              "number": 105,
+              "text": "Los pueblos son los que se aliaron para borrar el nombre de los judíos.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3e"
+              }
+            },
+            {
+              "number": 106,
+              "text": "Los que clamaron a Dios y fueron salvados son mi pueblo, Israel. El Señor salvó a su pueblo, el Señor nos libró de todos estos males y Dios realizó grandes signos y prodigios, que no hizo entre los demás pueblos.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3f"
+              }
+            },
+            {
+              "number": 107,
+              "text": "Por eso estableció dos suertes: una para el pueblo de Dios y otra para todos los otros pueblos.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3g"
+              }
+            },
+            {
+              "number": 108,
+              "text": "Y esas dos suertes se cumplieron en el tiempo, la ocasión y el día determinado para el juicio, en la presencia de Dios y ante todos los pueblos.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3h"
+              }
+            },
+            {
+              "number": 109,
+              "text": "El Señor se acordó de su pueblo e hizo justicia a su heredad.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3i"
+              }
+            },
+            {
+              "number": 110,
+              "text": "Estos días, el catorce y el quince del mes de adar, serán para vosotros días de reunión, alegría y gozo ante Dios de generación en generación y para siempre en su pueblo Israel».",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3k"
+              }
+            },
+            {
+              "number": 111,
+              "text": "El año cuarto del reinado de Tolomeo y Cleopatra, Dositeo, que afirmaba ser sacerdote y levita, y Tolomeo, su hijo, trajeron la presente carta de los Purim, que declararon auténtica y que fue traducida por Lisímaco, hijo de Tolomeo, uno de los judíos de Jerusalén.",
+              "metadata": {
+                "chapter": 10,
+                "verse": 3,
+                "label": "3l"
+              }
             }
           ]
         }
@@ -94073,91 +95156,201 @@
           "verses": [
             {
               "number": 1,
-              "text": "En aquellos días Ezequías enfermó mortalmente. El profeta Isaías, hijo de Amós, vino a decirle: «Esto dice el Señor: “Pon orden en tu casa, porque vas a morir y no vivirás”»."
+              "text": "En aquellos días Ezequías enfermó mortalmente. El profeta Isaías, hijo de Amós, vino a decirle: «Esto dice el Señor: “Pon orden en tu casa, porque vas a morir y no vivirás”».",
+              "metadata": {
+                "chapter": 38,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "Ezequías volvió la cara a la pared y oró al Señor:"
+              "text": "Ezequías volvió la cara a la pared y oró al Señor:",
+              "metadata": {
+                "chapter": 38,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "«¡Ah, Señor!, recuerda que he caminado ante ti con sinceridad y corazón íntegro; que he hecho lo que era recto a tus ojos». Y el rey se deshizo en lágrimas."
+              "text": "«¡Ah, Señor!, recuerda que he caminado ante ti con sinceridad y corazón íntegro; que he hecho lo que era recto a tus ojos». Y el rey se deshizo en lágrimas.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "Le llegó a Isaías una palabra del Señor en estos términos:"
+              "text": "Le llegó a Isaías una palabra del Señor en estos términos:",
+              "metadata": {
+                "chapter": 38,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "«Ve y di a Ezequías: “Esto dice el Señor, el Dios de tu padre David: He escuchado tu plegaria y visto tus lágrimas. Añadiré otros quince años a tu vida"
+              "text": "«Ve y di a Ezequías: “Esto dice el Señor, el Dios de tu padre David: He escuchado tu plegaria y visto tus lágrimas. Añadiré otros quince años a tu vida",
+              "metadata": {
+                "chapter": 38,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "y te libraré, a ti y a esta ciudad, de la mano del rey de Asiria y extenderé mi protección sobre esta ciudad”»."
+              "text": "y te libraré, a ti y a esta ciudad, de la mano del rey de Asiria y extenderé mi protección sobre esta ciudad”».",
+              "metadata": {
+                "chapter": 38,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 21,
-              "text": "Isaías dijo: «Que traigan un emplasto de higos y lo apliquen a la llaga para que se cure»."
+              "text": "Isaías dijo: «Que traigan un emplasto de higos y lo apliquen a la llaga para que se cure».",
+              "metadata": {
+                "chapter": 38,
+                "verse": 21,
+                "position": 7
+              }
             },
             {
               "number": 22,
-              "text": "Ezequías dijo: «¿Cuál es la prueba de que podré subir a la casa del Señor?»."
+              "text": "Ezequías dijo: «¿Cuál es la prueba de que podré subir a la casa del Señor?».",
+              "metadata": {
+                "chapter": 38,
+                "verse": 22,
+                "position": 8
+              }
             },
             {
               "number": 7,
-              "text": "Respondió Isaías: «La señal que el Señor te envía de que cumplirá lo prometido será esta:"
+              "text": "Respondió Isaías: «La señal que el Señor te envía de que cumplirá lo prometido será esta:",
+              "metadata": {
+                "chapter": 38,
+                "verse": 7,
+                "position": 9
+              }
             },
             {
               "number": 8,
-              "text": "Haré retroceder diez gradas la sombra en la escalera de Ajaz, que se había alargado por efecto del sol». Y el sol retrocedió las diez gradas que había avanzado sobre la escalera."
+              "text": "Haré retroceder diez gradas la sombra en la escalera de Ajaz, que se había alargado por efecto del sol». Y el sol retrocedió las diez gradas que había avanzado sobre la escalera.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 8,
+                "position": 10
+              }
             },
             {
               "number": 9,
-              "text": "Poema de Ezequías, rey de Judá, con ocasión de su enfermedad y restablecimiento:"
+              "text": "Poema de Ezequías, rey de Judá, con ocasión de su enfermedad y restablecimiento:",
+              "metadata": {
+                "chapter": 38,
+                "verse": 9,
+                "position": 11
+              }
             },
             {
               "number": 10,
-              "text": "Yo pensé: «En medio de mis días | tengo que marchar hacia las puertas del abismo; | me privan del resto de mis años»."
+              "text": "Yo pensé: «En medio de mis días | tengo que marchar hacia las puertas del abismo; | me privan del resto de mis años».",
+              "metadata": {
+                "chapter": 38,
+                "verse": 10,
+                "position": 12
+              }
             },
             {
               "number": 11,
-              "text": "Yo pensé: «Ya no veré más al Señor | en la tierra de los vivos, | ya no miraré a los hombres | entre los habitantes del mundo."
+              "text": "Yo pensé: «Ya no veré más al Señor | en la tierra de los vivos, | ya no miraré a los hombres | entre los habitantes del mundo.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 11,
+                "position": 13
+              }
             },
             {
               "number": 12,
-              "text": "Levantan y enrollan mi vida | como una tienda de pastores. | Como un tejedor, devanaba yo mi vida, | y me cortan la trama». | Día y noche me estás acabando,"
+              "text": "Levantan y enrollan mi vida | como una tienda de pastores. | Como un tejedor, devanaba yo mi vida, | y me cortan la trama». | Día y noche me estás acabando,",
+              "metadata": {
+                "chapter": 38,
+                "verse": 12,
+                "position": 14
+              }
             },
             {
               "number": 13,
-              "text": "sollozo hasta el amanecer. | Me quiebras los huesos como un león, | día y noche me estás acabando."
+              "text": "sollozo hasta el amanecer. | Me quiebras los huesos como un león, | día y noche me estás acabando.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 13,
+                "position": 15
+              }
             },
             {
               "number": 14,
-              "text": "Estoy piando como una golondrina, | gimo como una paloma. | Mis ojos mirando al cielo se consumen: | ¡Señor, me oprimen, sal fiador por mí!"
+              "text": "Estoy piando como una golondrina, | gimo como una paloma. | Mis ojos mirando al cielo se consumen: | ¡Señor, me oprimen, sal fiador por mí!",
+              "metadata": {
+                "chapter": 38,
+                "verse": 14,
+                "position": 16
+              }
             },
             {
               "number": 15,
-              "text": "¿Qué le diré para que me responda, | cuando es él quien lo hace? | Caminaré todos mis años | con la amargura en mi alma."
+              "text": "¿Qué le diré para que me responda, | cuando es él quien lo hace? | Caminaré todos mis años | con la amargura en mi alma.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 15,
+                "position": 17
+              }
             },
             {
               "number": 16,
-              "text": "El Señor está cerca de los suyos: | ¡Señor, en ti espera mi corazón!, | que se reanime mi espíritu. | Me has curado, me has hecho revivir,"
+              "text": "El Señor está cerca de los suyos: | ¡Señor, en ti espera mi corazón!, | que se reanime mi espíritu. | Me has curado, me has hecho revivir,",
+              "metadata": {
+                "chapter": 38,
+                "verse": 16,
+                "position": 18
+              }
             },
             {
               "number": 17,
-              "text": "la amargura se me volvió paz | cuando detuviste mi alma ante la tumba vacía | y volviste la espalda a todos mis pecados."
+              "text": "la amargura se me volvió paz | cuando detuviste mi alma ante la tumba vacía | y volviste la espalda a todos mis pecados.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 17,
+                "position": 19
+              }
             },
             {
               "number": 18,
-              "text": "El abismo no te da gracias, | ni la muerte te alaba, | ni esperan en tu fidelidad | los que bajan a la fosa."
+              "text": "El abismo no te da gracias, | ni la muerte te alaba, | ni esperan en tu fidelidad | los que bajan a la fosa.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 18,
+                "position": 20
+              }
             },
             {
               "number": 19,
-              "text": "Los vivos, los vivos son quienes te alaban: | como yo ahora. | El padre enseña a sus hijos tu fidelidad."
+              "text": "Los vivos, los vivos son quienes te alaban: | como yo ahora. | El padre enseña a sus hijos tu fidelidad.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 19,
+                "position": 21
+              }
             },
             {
               "number": 20,
-              "text": "Sálvame, Señor, y tocaremos nuestras arpas | todos nuestros días en la casa del Señor."
+              "text": "Sálvame, Señor, y tocaremos nuestras arpas | todos nuestros días en la casa del Señor.",
+              "metadata": {
+                "chapter": 38,
+                "verse": 20,
+                "position": 22
+              }
             }
           ]
         },
@@ -107976,199 +109169,466 @@
           "verses": [
             {
               "number": 1,
-              "text": "El año veinticinco de nuestra deportación, el diez del mes, día de año nuevo, el año catorce de la caída de la ciudad, ese mismo día, se posó sobre mí la mano del Señor, y me llevó"
+              "text": "El año veinticinco de nuestra deportación, el diez del mes, día de año nuevo, el año catorce de la caída de la ciudad, ese mismo día, se posó sobre mí la mano del Señor, y me llevó",
+              "metadata": {
+                "chapter": 40,
+                "verse": 1,
+                "position": 1
+              }
             },
             {
               "number": 2,
-              "text": "en una visión a la tierra de Israel, dejándome en un monte muy alto, en cuya cima se erguía, mirando al sur, una construcción como una ciudad."
+              "text": "en una visión a la tierra de Israel, dejándome en un monte muy alto, en cuya cima se erguía, mirando al sur, una construcción como una ciudad.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 2,
+                "position": 2
+              }
             },
             {
               "number": 3,
-              "text": "Me llevó allí, y vi junto a la puerta un hombre que parecía de bronce: tenía en la mano un cordel de lino y una vara de medir."
+              "text": "Me llevó allí, y vi junto a la puerta un hombre que parecía de bronce: tenía en la mano un cordel de lino y una vara de medir.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 3,
+                "position": 3
+              }
             },
             {
               "number": 4,
-              "text": "Este hombre me dijo: «Hijo de hombre, mira con tus ojos, escucha con tus oídos y presta atención a cuanto voy a enseñarte, porque has sido traído aquí para que te lo enseñe. Anuncia a la casa de Israel todo lo que veas»."
+              "text": "Este hombre me dijo: «Hijo de hombre, mira con tus ojos, escucha con tus oídos y presta atención a cuanto voy a enseñarte, porque has sido traído aquí para que te lo enseñe. Anuncia a la casa de Israel todo lo que veas».",
+              "metadata": {
+                "chapter": 40,
+                "verse": 4,
+                "position": 4
+              }
             },
             {
               "number": 5,
-              "text": "Un muro exterior rodeaba el templo por todos los lados. La vara de medir que tenía el hombre en sus manos era de unos tres metros. Midió el espesor de la construcción: era de tres metros y la altura de tres metros."
+              "text": "Un muro exterior rodeaba el templo por todos los lados. La vara de medir que tenía el hombre en sus manos era de unos tres metros. Midió el espesor de la construcción: era de tres metros y la altura de tres metros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 5,
+                "position": 5
+              }
             },
             {
               "number": 6,
-              "text": "Se dirigió después al pórtico oriental, subió sus escalones y midió el umbral del pórtico: era de tres metros de profundidad."
+              "text": "Se dirigió después al pórtico oriental, subió sus escalones y midió el umbral del pórtico: era de tres metros de profundidad.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 6,
+                "position": 6
+              }
             },
             {
               "number": 7,
-              "text": "Las hornacinas del pórtico eran de tres metros de largo por tres de ancho. Entre las hornacinas había una distancia de dos metros y medio. El umbral interior del pórtico, contiguo al vestíbulo, era de tres metros."
+              "text": "Las hornacinas del pórtico eran de tres metros de largo por tres de ancho. Entre las hornacinas había una distancia de dos metros y medio. El umbral interior del pórtico, contiguo al vestíbulo, era de tres metros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 7,
+                "position": 7
+              }
             },
             {
               "number": 8,
-              "text": "Midió el vestíbulo del pórtico:"
+              "text": "Midió el vestíbulo del pórtico:",
+              "metadata": {
+                "chapter": 40,
+                "verse": 8,
+                "position": 8
+              }
             },
             {
               "number": 9,
-              "text": "cuatro metros, y sus pilastras: un metro."
+              "text": "cuatro metros, y sus pilastras: un metro.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 9,
+                "position": 9
+              }
             },
             {
               "number": 10,
-              "text": "Las hornacinas del pórtico oriental eran tres por cada lado, de la misma medida, y las pilastras de un lado y de otro eran de la misma medida."
+              "text": "Las hornacinas del pórtico oriental eran tres por cada lado, de la misma medida, y las pilastras de un lado y de otro eran de la misma medida.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 10,
+                "position": 10
+              }
             },
             {
               "number": 11,
-              "text": "Midió también la anchura del vano del pórtico: cinco metros, y la anchura del pórtico: seis metros y medio."
+              "text": "Midió también la anchura del vano del pórtico: cinco metros, y la anchura del pórtico: seis metros y medio.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 11,
+                "position": 11
+              }
             },
             {
               "number": 12,
-              "text": "Delante de cada hornacina había un parapeto, dividido en dos, de medio metro de ancho cada uno. Las hornacinas tenían tres metros por lado."
+              "text": "Delante de cada hornacina había un parapeto, dividido en dos, de medio metro de ancho cada uno. Las hornacinas tenían tres metros por lado.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 12,
+                "position": 12
+              }
             },
             {
               "number": 13,
-              "text": "El pórtico, desde el límite externo del techo de una hornacina hasta el límite externo del techo de la otra, doce metros y medio. Las aberturas de las hornacinas caían frente a frente."
+              "text": "El pórtico, desde el límite externo del techo de una hornacina hasta el límite externo del techo de la otra, doce metros y medio. Las aberturas de las hornacinas caían frente a frente.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 13,
+                "position": 13
+              }
             },
             {
               "number": 14,
-              "text": "Midió el vestíbulo: tenía unos diez metros; el vestíbulo daba hacia el atrio que rodeaba el pórtico por un lado y por el otro."
+              "text": "Midió el vestíbulo: tenía unos diez metros; el vestíbulo daba hacia el atrio que rodeaba el pórtico por un lado y por el otro.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 14,
+                "position": 14
+              }
             },
             {
               "number": 15,
-              "text": "Desde el frente del pórtico de entrada hasta el vestíbulo del pórtico había una distancia de veinticinco metros."
+              "text": "Desde el frente del pórtico de entrada hasta el vestíbulo del pórtico había una distancia de veinticinco metros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 15,
+                "position": 15
+              }
             },
             {
               "number": 16,
-              "text": "Las hornacinas, así como las pilastras entre ellas, tenían ventanas cegadas hacia el interior del pórtico, todo alrededor. Había también ventanas en el vestíbulo, todo alrededor. En las pilastras había palmas grabadas."
+              "text": "Las hornacinas, así como las pilastras entre ellas, tenían ventanas cegadas hacia el interior del pórtico, todo alrededor. Había también ventanas en el vestíbulo, todo alrededor. En las pilastras había palmas grabadas.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 16,
+                "position": 16
+              }
             },
             {
               "number": 17,
-              "text": "Me condujo al atrio externo. Todo alrededor había un enlosado, sobre el cual abrían treinta estancias."
+              "text": "Me condujo al atrio externo. Todo alrededor había un enlosado, sobre el cual abrían treinta estancias.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 17,
+                "position": 17
+              }
             },
             {
               "number": 18,
-              "text": "El enlosado flanqueaba los pórticos y tenía la misma longitud que ellos. Era el enlosado inferior."
+              "text": "El enlosado flanqueaba los pórticos y tenía la misma longitud que ellos. Era el enlosado inferior.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 18,
+                "position": 18
+              }
             },
             {
               "number": 19,
-              "text": "Midió la distancia desde la fachada del pórtico exterior hasta el frente externo del atrio interior: era de cincuenta metros."
+              "text": "Midió la distancia desde la fachada del pórtico exterior hasta el frente externo del atrio interior: era de cincuenta metros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 19,
+                "position": 19
+              }
             },
             {
               "number": 20,
-              "text": "Midió la longitud y anchura del pórtico septentrional del atrio exterior."
+              "text": "Midió la longitud y anchura del pórtico septentrional del atrio exterior.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 20,
+                "position": 20
+              }
             },
             {
               "number": 21,
-              "text": "Las medidas de las hornacinas (tres por cada lado), de las pilastras y del vestíbulo correspondían a las medidas del primer pórtico: la longitud era de veinticinco metros, y el ancho de doce metros y medio."
+              "text": "Las medidas de las hornacinas (tres por cada lado), de las pilastras y del vestíbulo correspondían a las medidas del primer pórtico: la longitud era de veinticinco metros, y el ancho de doce metros y medio.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 21,
+                "position": 21
+              }
             },
             {
               "number": 22,
-              "text": "Las ventanas del vestíbulo y las palmas tenían las mismas medidas del pórtico oriental. Se subía a él por siete escalones. [El vestíbulo miraba hacia el interior]."
+              "text": "Las ventanas del vestíbulo y las palmas tenían las mismas medidas del pórtico oriental. Se subía a él por siete escalones. [El vestíbulo miraba hacia el interior].",
+              "metadata": {
+                "chapter": 40,
+                "verse": 22,
+                "position": 22
+              }
             },
             {
               "number": 23,
-              "text": "Otro pórtico hacia el atrio interior estaba situado frente al pórtico septentrional (así como había uno frente al pórtico oriental). La distancia de pórtico a pórtico era de cincuenta metros."
+              "text": "Otro pórtico hacia el atrio interior estaba situado frente al pórtico septentrional (así como había uno frente al pórtico oriental). La distancia de pórtico a pórtico era de cincuenta metros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 23,
+                "position": 23
+              }
             },
             {
               "number": 24,
-              "text": "Me llevó al lado sur, había allí un pórtico mirando hacia el sur. Sus pilastras y el vestíbulo tenían la misma dimensión que la de los otros pórticos."
+              "text": "Me llevó al lado sur, había allí un pórtico mirando hacia el sur. Sus pilastras y el vestíbulo tenían la misma dimensión que la de los otros pórticos.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 24,
+                "position": 24
+              }
             },
             {
               "number": 25,
-              "text": "El pórtico y su vestíbulo tenían ventanas alrededor, como los otros: medía veinticinco metros de largo y doce metros y medio de ancho."
+              "text": "El pórtico y su vestíbulo tenían ventanas alrededor, como los otros: medía veinticinco metros de largo y doce metros y medio de ancho.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 25,
+                "position": 25
+              }
             },
             {
               "number": 26,
-              "text": "Tenía siete escalones y el vestíbulo miraba hacia el interior del atrio. Tenían palmas grabadas en las pilastras, de los dos lados."
+              "text": "Tenía siete escalones y el vestíbulo miraba hacia el interior del atrio. Tenían palmas grabadas en las pilastras, de los dos lados.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 26,
+                "position": 26
+              }
             },
             {
               "number": 27,
-              "text": "El atrio interior tenía también un pórtico mirando hacia el sur. La distancia de pórtico a pórtico era de cincuenta metros."
+              "text": "El atrio interior tenía también un pórtico mirando hacia el sur. La distancia de pórtico a pórtico era de cincuenta metros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 27,
+                "position": 27
+              }
             },
             {
               "number": 28,
-              "text": "Me condujo hacia el atrio interior a través del pórtico sur; midió este pórtico: tenía las mismas dimensiones que los otros."
+              "text": "Me condujo hacia el atrio interior a través del pórtico sur; midió este pórtico: tenía las mismas dimensiones que los otros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 28,
+                "position": 28
+              }
             },
             {
               "number": 29,
-              "text": "Sus hornacinas, sus pilastras y su vestíbulo correspondían a las medidas precedentes. El pórtico y su vestíbulo tenían veinticinco metros de largo y doce metros y medio de ancho, y tenían ventanas todo alrededor."
+              "text": "Sus hornacinas, sus pilastras y su vestíbulo correspondían a las medidas precedentes. El pórtico y su vestíbulo tenían veinticinco metros de largo y doce metros y medio de ancho, y tenían ventanas todo alrededor.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 29,
+                "position": 29
+              }
             },
             {
               "number": 30,
-              "text": "El vestíbulo medía doce metros y medio de largo y dos metros y medio de ancho."
+              "text": "El vestíbulo medía doce metros y medio de largo y dos metros y medio de ancho.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 30,
+                "position": 30
+              }
             },
             {
               "number": 31,
-              "text": "El vestíbulo se abría sobre el atrio exterior; en las pilastras había palmas grabadas, y su escalinata tenía ocho escalones."
+              "text": "El vestíbulo se abría sobre el atrio exterior; en las pilastras había palmas grabadas, y su escalinata tenía ocho escalones.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 31,
+                "position": 31
+              }
             },
             {
               "number": 32,
-              "text": "Me condujo al atrio interior en dirección este. El pórtico medía lo mismo que los otros."
+              "text": "Me condujo al atrio interior en dirección este. El pórtico medía lo mismo que los otros.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 32,
+                "position": 32
+              }
             },
             {
               "number": 33,
-              "text": "Las hornacinas, las pilastras y el vestíbulo tenían las mismas dimensiones que los otros. El pórtico y el vestíbulo tenían ventanas alrededor. El pórtico tenía veinticinco metros de largo por doce metros y medio de ancho."
+              "text": "Las hornacinas, las pilastras y el vestíbulo tenían las mismas dimensiones que los otros. El pórtico y el vestíbulo tenían ventanas alrededor. El pórtico tenía veinticinco metros de largo por doce metros y medio de ancho.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 33,
+                "position": 33
+              }
             },
             {
               "number": 34,
-              "text": "El vestíbulo se abría sobre el atrio exterior, tenía pilastras con palmas grabadas por cada lado y su escalinata tenía ocho escalones."
+              "text": "El vestíbulo se abría sobre el atrio exterior, tenía pilastras con palmas grabadas por cada lado y su escalinata tenía ocho escalones.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 34,
+                "position": 34
+              }
             },
             {
               "number": 35,
-              "text": "Me condujo al pórtico septentrional y midió. Las medidas correspondían a las otras:"
+              "text": "Me condujo al pórtico septentrional y midió. Las medidas correspondían a las otras:",
+              "metadata": {
+                "chapter": 40,
+                "verse": 35,
+                "position": 35
+              }
             },
             {
               "number": 36,
-              "text": "las hornacinas, las pilastras y el vestíbulo. Tenía ventanas alrededor. El pórtico tenía veinticinco metros de largo por doce metros y medio de ancho."
+              "text": "las hornacinas, las pilastras y el vestíbulo. Tenía ventanas alrededor. El pórtico tenía veinticinco metros de largo por doce metros y medio de ancho.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 36,
+                "position": 36
+              }
             },
             {
               "number": 37,
-              "text": "El vestíbulo se abría sobre el atrio exterior; tenía pilastras con palmas grabadas por cada lado, y su escalinata tenía ocho escalones."
+              "text": "El vestíbulo se abría sobre el atrio exterior; tenía pilastras con palmas grabadas por cada lado, y su escalinata tenía ocho escalones.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 37,
+                "position": 37
+              }
             },
             {
               "number": 38,
-              "text": "Había una cámara especial cuya puerta daba hacia el vestíbulo del pórtico. Allí se lavaban las ofrendas destinadas al holocausto."
+              "text": "Había una cámara especial cuya puerta daba hacia el vestíbulo del pórtico. Allí se lavaban las ofrendas destinadas al holocausto.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 38,
+                "position": 38
+              }
             },
             {
               "number": 39,
-              "text": "En el vestíbulo del pórtico había dos mesas por cada lado, para el degüello de las víctimas destinadas al holocausto, y para los sacrificios expiatorios y penitenciales."
+              "text": "En el vestíbulo del pórtico había dos mesas por cada lado, para el degüello de las víctimas destinadas al holocausto, y para los sacrificios expiatorios y penitenciales.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 39,
+                "position": 39
+              }
             },
             {
               "number": 40,
-              "text": "Fuera del vestíbulo, a cada lado de la entrada del pórtico septentrional, había dos mesas, y al otro lado del vestíbulo del pórtico otras dos mesas."
+              "text": "Fuera del vestíbulo, a cada lado de la entrada del pórtico septentrional, había dos mesas, y al otro lado del vestíbulo del pórtico otras dos mesas.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 40,
+                "position": 40
+              }
             },
             {
               "number": 41,
-              "text": "Eran así cuatro mesas por cada lado del muro del vestíbulo, ocho en total, destinadas al degüello de las víctimas."
+              "text": "Eran así cuatro mesas por cada lado del muro del vestíbulo, ocho en total, destinadas al degüello de las víctimas.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 41,
+                "position": 41
+              }
             },
             {
               "number": 42,
-              "text": "Las cuatro mesas para los holocaustos eran de piedra tallada y medían tres cuartos de metro de largo, tres cuartos de metro de ancho y medio metro de altura."
+              "text": "Las cuatro mesas para los holocaustos eran de piedra tallada y medían tres cuartos de metro de largo, tres cuartos de metro de ancho y medio metro de altura.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 42,
+                "label": "42a",
+                "position": 42
+              }
             },
             {
               "number": 43,
-              "text": "Ganchos dobles de un palmo de longitud estaban instalados en la construcción todo alrededor."
+              "text": "Ganchos dobles de un palmo de longitud estaban instalados en la construcción todo alrededor.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 43,
+                "label": "43a",
+                "position": 43
+              }
+            },
+            {
+              "number": 142,
+              "text": "De ellos pendían los instrumentos con los cuales se degollaban las víctimas para el holocausto y los sacrificios.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 42,
+                "label": "42b",
+                "position": 44
+              }
+            },
+            {
+              "number": 143,
+              "text": "Sobre las mesas se depositaba la carne de las ofrendas.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 43,
+                "label": "43b",
+                "position": 45
+              }
             },
             {
               "number": 44,
-              "text": "Fuera del pórtico interior, en el atrio interior, había dos cámaras, una al lado del pórtico septentrional mirando hacia el sur, la otra al lado del pórtico meridional, mirando hacia el norte."
+              "text": "Fuera del pórtico interior, en el atrio interior, había dos cámaras, una al lado del pórtico septentrional mirando hacia el sur, la otra al lado del pórtico meridional, mirando hacia el norte.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 44,
+                "position": 46
+              }
             },
             {
               "number": 45,
-              "text": "El hombre me dijo: «Esta cámara que mira hacia el sur es para los sacerdotes que cuidan el servicio del templo."
+              "text": "El hombre me dijo: «Esta cámara que mira hacia el sur es para los sacerdotes que cuidan el servicio del templo.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 45,
+                "position": 47
+              }
             },
             {
               "number": 46,
-              "text": "La cámara que mira hacia el norte es para los sacerdotes que cuidan el servicio del altar, los hijos de Sadoc, aquellos de entre los descendientes de Leví que pueden aproximarse al Señor para servirlo»."
+              "text": "La cámara que mira hacia el norte es para los sacerdotes que cuidan el servicio del altar, los hijos de Sadoc, aquellos de entre los descendientes de Leví que pueden aproximarse al Señor para servirlo».",
+              "metadata": {
+                "chapter": 40,
+                "verse": 46,
+                "position": 48
+              }
             },
             {
               "number": 47,
-              "text": "Midió el atrio: era un cuadrado de cincuenta metros de largo por cincuenta metros de ancho. El altar estaba delante del templo."
+              "text": "Midió el atrio: era un cuadrado de cincuenta metros de largo por cincuenta metros de ancho. El altar estaba delante del templo.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 47,
+                "position": 49
+              }
             },
             {
               "number": 48,
-              "text": "Me condujo al vestíbulo del templo y midió las pilastras del vestíbulo: dos metros y medio de ancho por cada lado. La entrada misma tenía siete metros de ancho, y los lados de la entrada medían un metro y medio."
+              "text": "Me condujo al vestíbulo del templo y midió las pilastras del vestíbulo: dos metros y medio de ancho por cada lado. La entrada misma tenía siete metros de ancho, y los lados de la entrada medían un metro y medio.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 48,
+                "position": 50
+              }
             },
             {
               "number": 49,
-              "text": "El vestíbulo tenía diez metros de ancho por seis de fondo. A él se sube por diez escalones. Había dos columnas junto a las pilastras, una por cada lado."
+              "text": "El vestíbulo tenía diez metros de ancho por seis de fondo. A él se sube por diez escalones. Había dos columnas junto a las pilastras, una por cada lado.",
+              "metadata": {
+                "chapter": 40,
+                "verse": 49,
+                "position": 51
+              }
             }
           ]
         },
@@ -109032,7 +110492,12 @@
             },
             {
               "number": 30,
-              "text": "Estas serán las salidas de la ciudad, que llevarán los nombres de las tribus de Israel: por el lado norte, que mide dos mil doscientos cincuenta metros, tres puertas: las de Rubén, de Judá y de Leví."
+              "text": "Estas serán las salidas de la ciudad, que llevarán los nombres de las tribus de Israel: por el lado norte, que mide dos mil doscientos cincuenta metros, tres puertas: las de Rubén, de Judá y de Leví.",
+              "metadata": {
+                "chapter": 48,
+                "verse": 30,
+                "label": "30-31"
+              }
             },
             {
               "number": 32,
@@ -135084,7 +136549,7 @@
             },
             {
               "number": 6,
-              "text": "Intentó además profanar el templo, pero nosotros lo hemos apresado."
+              "text": "Intentó además profanar el templo, pero nosotros lo hemos apresado. [«apresamos y quisimos juzgar según nuestra Ley,]"
             },
             {
               "number": 7,
@@ -135092,7 +136557,7 @@
             },
             {
               "number": 8,
-              "text": "[remitiéndonos a ti(ordenando que los acusadores vengan ante ti)»]"
+              "text": "[remitiéndonos a ti(ordenando que los acusadores vengan ante ti)»] Interrógalo tú mismo y podrás averiguar por su propia declaración todas estas cosas de que lo acusamos»."
             },
             {
               "number": 9,

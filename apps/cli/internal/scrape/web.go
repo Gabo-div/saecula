@@ -24,6 +24,7 @@ import (
 //	\v 16 For God…   verse (text may continue on following \q/\p lines)
 //	\w word|strong=… inline word markup (keep the word, drop the attribute)
 //	\f … \f*         footnote (dropped), \x … \x* cross-reference (dropped)
+//	\s1 \ms1 \sp     heading, book of psalms, who speaks: the title of the next verse
 //
 // Its verses get the ids of the CEE Spanish and keep their own numbers, see
 // webMoves. The Catholic edition ships the Greek Esther/Daniel under the USFM
@@ -45,6 +46,7 @@ var (
 	usfmAttrib = regexp.MustCompile(`\|[^\\]*`)              // |strong="…" (and any other attributes)
 	usfmMarker = regexp.MustCompile(`\\\+?[a-z0-9]+(\*| ?)`) // \w \w* \p \q1 \nd \nd* …, and the space that ends an opening one
 	usfmWS     = regexp.MustCompile(`\s+`)
+	usfmTitle  = regexp.MustCompile(`^\\(?:s1|ms1|sp|d) (.*)`)
 )
 
 // WEBScraper downloads and parses the WEB-CE USFM archive. Fetcher injected.
@@ -170,8 +172,11 @@ func usfmBookCode(f *zip.File) (string, error) {
 
 // parseUSFMBook turns one book's USFM into chapters. \c starts a chapter,
 // \v starts a verse; every other line's text continues the current verse
-// (poetry lines, wrapped prose). Footnotes and inline markup are stripped. \d
-// is a psalm's title or, inside Psalm 119, a letter of the alphabet.
+// (poetry lines, wrapped prose). Footnotes and inline markup are stripped.
+//
+// A heading is the title of the verse it stands before; the five that stand inside
+// a verse of the Song of Songs are left out. \d is a psalm's title, which can be a
+// verse of its own, or a letter of the alphabet in Psalm 119.
 func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 	rc, err := f.Open()
 	if err != nil {
@@ -189,10 +194,12 @@ func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 		chapter    int
 		vnum       int
 		vbuf       strings.Builder
+		title      string // of the next verse
+		vtitle     string // of the current one
 	)
 	flushVerse := func() {
 		if text := cleanUSFM(vbuf.String()); vnum != 0 && chapter != 0 && text != "" {
-			verses = append(verses, usfmVerse{chapter, vnum, text})
+			verses = append(verses, usfmVerse{chapter, vnum, text, vtitle})
 		}
 		vnum = 0
 		vbuf.Reset()
@@ -200,6 +207,7 @@ func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 
 	for _, line := range strings.Split(string(raw), "\n") {
 		line = strings.TrimSpace(line)
+		heading := usfmTitle.FindStringSubmatch(line)
 		switch {
 		case strings.HasPrefix(line, `\id `):
 			book = webBookCode(line[4:])
@@ -208,21 +216,26 @@ func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 		case strings.HasPrefix(line, `\c `):
 			flushVerse()
 			chapter, _, _ = splitLeadingNumber(strings.TrimSpace(line[3:]))
-		case book == "PSA" && chapter != 0 && strings.HasPrefix(line, `\d `):
-			flushVerse()
-			if len(verses) == 0 || verses[len(verses)-1].chapter != chapter {
-				verses = append(verses, usfmVerse{chapter, 0, cleanUSFM(line[3:])})
-			}
+		case strings.HasPrefix(line, `\d `) && book == "PSA" && titleVerses(chapter) > 0:
+			verses = append(verses, usfmVerse{chapter, 0, cleanUSFM(heading[1]), title})
+			title = ""
+		case heading != nil:
+			title = strings.TrimSpace(title + "\n" + cleanUSFM(heading[1]))
+		case strings.HasPrefix(line, `\pc `): // a rule between two parts
 		case strings.HasPrefix(line, `\v `):
 			flushVerse()
-			n, rest, ok := splitLeadingNumber(strings.TrimSpace(line[3:]))
+			number, rest, _ := strings.Cut(strings.TrimSpace(line[3:]), " ")
+			n, _, ok := parseVerseMark(number) // "15-16" is two verses left out
 			if !ok {
 				continue
 			}
-			vnum = n
+			vnum, vtitle, title = n, title, ""
 			vbuf.WriteString(rest)
 		default:
 			if vnum != 0 {
+				if cleanUSFM(line) != "" {
+					title = ""
+				}
 				vbuf.WriteByte(' ')
 				vbuf.WriteString(line)
 			}

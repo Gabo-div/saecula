@@ -18,14 +18,37 @@ func (b Book) Name(lang string) string {
 // Reference writes a citation inside one chapter: "Juan 3:16", "Juan 3:16-18", or
 // "Salmos 51" for its title, which has no number (0) in some editions.
 func (b Book) Reference(lang string, chapter, first, last int) string {
-	if last == 0 {
-		return fmt.Sprintf("%s %d", b.Name(lang), chapter)
+	return b.PrintedReference(lang, chapter, Label(first, ""), Label(last, ""))
+}
+
+// PrintedReference is Reference for verses as an edition prints them, which can be
+// with letters: "Ester 4:17k-17m".
+func (b Book) PrintedReference(lang string, chapter int, first, last string) string {
+	ref := fmt.Sprintf("%s %d", b.Name(lang), chapter)
+	if last == "" {
+		return ref
 	}
-	ref := fmt.Sprintf("%s %d:%d", b.Name(lang), chapter, first)
+	ref += ":" + first
 	if last != first {
-		ref += fmt.Sprintf("-%d", last)
+		ref += "-" + last
 	}
 	return ref
+}
+
+// Label is what an edition prints for a verse: its label, or else its number, which
+// is 0 for the title of a psalm that it does not count.
+func Label(number int, label string) string {
+	if label == "" && number > 0 {
+		return strconv.Itoa(number)
+	}
+	return label
+}
+
+// Lettered tells the verses that an edition prints with a letter ("17a"), whose ids
+// are numbered from 101 on. Other editions can lack them.
+func Lettered(id string) bool {
+	book, chapter, verse, ok := ParseVerseID(id)
+	return ok && verse > 100 && (book != "PSA" || chapter != 119)
 }
 
 // ParseVerseID splits a BOOK.CHAPTER.VERSE entity id ("JHN.3.16").

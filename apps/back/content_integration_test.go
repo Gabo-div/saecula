@@ -154,3 +154,49 @@ func TestVersePlacesAreTheOnesOfTheLanguage(t *testing.T) {
 		t.Errorf("places = %v, %v, want %v", got, err, want)
 	}
 }
+
+// Esther prints its Greek parts with letters, and a chapter can print its verses in
+// another order than the one of their numbers.
+func TestChaptersKeepTheLettersTitlesAndOrderOfTheEdition(t *testing.T) {
+	ctx := context.Background()
+	pool := testPool(t)
+	t.Cleanup(func() { _, _ = pool.Exec(ctx, `DELETE FROM text_documents WHERE translation_id = 'itest_letters'`) })
+	if _, err := pool.Exec(ctx, `INSERT INTO text_documents (entity_id, language_code, translation_id, raw_content, metadata) VALUES
+		('EST.4.17', 'xz', 'itest_letters', 'a', '{}'),
+		('EST.4.101', 'xz', 'itest_letters', 'b', '{"chapter": 4, "verse": 17, "label": "17a"}'),
+		('EST.4.102', 'xz', 'itest_letters', 'c', '{"chapter": 4, "verse": 17, "label": "17b"}'),
+		('ISA.38.6', 'xz', 'itest_letters', 'd', '{"chapter": 38, "verse": 6, "position": 1}'),
+		('ISA.38.21', 'xz', 'itest_letters', 'e', '{"chapter": 38, "verse": 21, "position": 2}'),
+		('ISA.38.7', 'xz', 'itest_letters', 'f', '{"chapter": 38, "verse": 7, "position": 3, "title": "The sign"}')
+		ON CONFLICT DO NOTHING`); err != nil {
+		t.Fatal(err)
+	}
+	token := authToken(t)
+	for path, want := range map[string]string{
+		"EST/4":  "17=EST.4.17 17a=EST.4.101 17b=EST.4.102",
+		"ISA/38": "6=ISA.38.6 21=ISA.38.21 The sign: 7=ISA.38.7",
+	} {
+		chapter := decode[struct {
+			Verses []struct {
+				EntityID string `json:"entity_id"`
+				Number   int    `json:"number"`
+				Label    string `json:"label"`
+				Title    string `json:"title"`
+			} `json:"verses"`
+		}](t, expect(t, token, http.MethodGet, "/api/bible/"+path+"?lang=xz", nil, http.StatusOK))
+		var got []string
+		for _, v := range chapter.Verses {
+			label := v.Label
+			if label == "" {
+				label = fmt.Sprint(v.Number)
+			}
+			if v.Title != "" {
+				label = v.Title + ": " + label
+			}
+			got = append(got, label+"="+v.EntityID)
+		}
+		if strings.Join(got, " ") != want {
+			t.Errorf("%s: got %q, want %q", path, strings.Join(got, " "), want)
+		}
+	}
+}

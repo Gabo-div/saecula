@@ -1,7 +1,10 @@
 -- name: ChapterVerses :many
 -- A chapter as the edition prints it, which can hold verses whose id is of another.
 SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content,
-       chapter::int AS chapter, verse::int AS verse
+       chapter::int AS chapter, verse::int AS verse,
+       COALESCE(metadata ->> 'label', '')::text AS label,
+       COALESCE(metadata ->> 'title', '')::text AS title,
+       COALESCE((metadata ->> 'position')::int, 0)::int AS position
 FROM text_documents
 WHERE entity_id LIKE sqlc.arg(prefix)::text || '%'
   AND chapter = sqlc.arg(chapter)::int
@@ -11,7 +14,8 @@ ORDER BY entity_id, translation_id;
 
 -- name: VerseText :one
 SELECT entity_id, language_code, translation_id, raw_content,
-       COALESCE(chapter, 0)::int AS chapter, COALESCE(verse, 0)::int AS verse
+       COALESCE(chapter, 0)::int AS chapter, COALESCE(verse, 0)::int AS verse,
+       COALESCE(metadata ->> 'label', '')::text AS label
 FROM text_documents
 WHERE entity_id = sqlc.arg(entity_id)::text
   AND ((sqlc.arg(translation_id)::text <> '' AND translation_id = sqlc.arg(translation_id)::text)
@@ -40,7 +44,8 @@ WHERE entity_id LIKE 'CCC.%' AND language_code = $1
 ORDER BY num;
 
 -- name: SearchVerses :many
-SELECT entity_id, raw_content, chapter::int AS chapter, verse::int AS verse
+SELECT entity_id, raw_content, chapter::int AS chapter, verse::int AS verse,
+       COALESCE(metadata ->> 'label', '')::text AS label
 FROM text_documents
 WHERE chapter IS NOT NULL
   AND CASE

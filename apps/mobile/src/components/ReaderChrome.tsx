@@ -38,14 +38,16 @@ const ANIM = LayoutAnimation.create(
   LayoutAnimation.Properties.opacity,
 );
 
-// Unicode superscript digits give an inline, raised verse/paragraph number
-// (RN has no vertical-align for nested Text) while the text still wraps to full
-// width.
+// Unicode superscripts give an inline, raised verse/paragraph number (RN has no
+// vertical-align for nested Text) while the text still wraps to full width. There is
+// none for q.
 const SUP: Record<string, string> = {
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
-  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻',
+  a: 'ᵃ', b: 'ᵇ', c: 'ᶜ', d: 'ᵈ', e: 'ᵉ', f: 'ᶠ', g: 'ᵍ', h: 'ʰ', i: 'ⁱ', k: 'ᵏ', l: 'ˡ', m: 'ᵐ',
+  n: 'ⁿ', o: 'ᵒ', p: 'ᵖ', r: 'ʳ', s: 'ˢ', t: 'ᵗ', u: 'ᵘ', v: 'ᵛ', x: 'ˣ', y: 'ʸ', z: 'ᶻ',
 };
-export function superscript(n: number): string {
+export function superscript(n: number | string): string {
   return String(n)
     .split('')
     .map((d) => SUP[d] ?? d)
@@ -164,6 +166,8 @@ export function ReaderBar({
 export const Passage = memo(function Passage({
   entityId,
   number,
+  label,
+  title,
   text,
   fontSize,
   gap,
@@ -173,11 +177,13 @@ export const Passage = memo(function Passage({
 }: {
   entityId: string;
   number: number; // 0 for a psalm title that the edition does not count
+  label?: string; // printed in place of the number: "17a"
+  title?: string; // a heading over it
   text: string;
   fontSize: number;
   gap: number;
   found: boolean; // briefly lit after a search or a citation lands on it
-  onPress: (number: number) => void;
+  onPress: (entityId: string) => void;
   onCitation?: (verse: CitedVerse) => void; // given, the verses the text cites are links
 }) {
   const c = useAppTheme();
@@ -186,7 +192,7 @@ export const Passage = memo(function Passage({
   return (
     <Pressable
       disabled={number === 0}
-      onPress={() => onPress(number)}
+      onPress={() => onPress(entityId)}
       style={({ pressed }) => ({
         marginHorizontal: -8,
         paddingHorizontal: 8,
@@ -196,9 +202,14 @@ export const Passage = memo(function Passage({
         opacity: pressed ? 0.85 : 1,
       })}
     >
+      {title && (
+        <NativeText style={{ color: c.muted, fontSize: Math.round(fontSize * 0.8), fontWeight: '600', marginBottom: 6 }}>
+          {title}
+        </NativeText>
+      )}
       <NativeText style={{ color: c.text, fontFamily: FONT.serif, fontSize, lineHeight: Math.round(fontSize * 1.55) }}>
         {number > 0 && (
-          <NativeText style={{ color: c.accent, fontFamily: FONT.serifBold }}>{superscript(number)} </NativeText>
+          <NativeText style={{ color: c.accent, fontFamily: FONT.serifBold }}>{superscript(label ?? number)} </NativeText>
         )}
         {/* Highlight colours are light in every theme, so the text on them is always dark. */}
         <NativeText

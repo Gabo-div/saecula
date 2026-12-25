@@ -249,7 +249,7 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 		catechismNums = []int{paragraph}
 	}
 
-	bookCode, chapter, vFirst, ok := canon.ParseVerseID(verseIDs[0])
+	bookCode, chapter, number, ok := canon.ParseVerseID(verseIDs[0])
 	if !ok {
 		slog.Error("bible: daily verse has malformed entity id", "entity_id", verseIDs[0])
 		httpx.WriteError(w, http.StatusInternalServerError, "daily verse misconfigured")
@@ -276,9 +276,12 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	_, _, vLast, _ := canon.ParseVerseID(verseIDs[len(verseIDs)-1])
+	first := canon.Label(number, "")
+	_, _, number, _ = canon.ParseVerseID(verseIDs[len(verseIDs)-1])
+	last := canon.Label(number, "")
 	if n := len(verses); n > 0 && verses[0].Chapter > 0 {
-		chapter, vFirst, vLast = verses[0].Chapter, verses[0].Number, verses[n-1].Number
+		chapter = verses[0].Chapter
+		first, last = canon.Label(verses[0].Number, verses[0].Label), canon.Label(verses[n-1].Number, verses[n-1].Label)
 	}
 
 	// The daily Catechism paragraph(s), when the feature lists any. A lookup
@@ -294,7 +297,7 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 		BookCode:            book.Code,
 		BookName:            book.Name(lang),
 		Chapter:             chapter,
-		Reference:           book.Reference(lang, chapter, vFirst, vLast),
+		Reference:           book.PrintedReference(lang, chapter, first, last),
 		ImageURL:            imageURL,
 		Attribution:         attribution,
 		Verses:              verses,
@@ -354,13 +357,14 @@ func (a *API) Search(w http.ResponseWriter, r *http.Request) {
 			if h.Chapter > 0 {
 				chapter, verse = h.Chapter, h.Number
 			}
+			label := canon.Label(verse, h.Label)
 			results = append(results, searchResult{
 				EntityID:  h.EntityID,
 				BookCode:  code,
 				BookName:  book.Name(lang),
 				Chapter:   chapter,
 				Verse:     verse,
-				Reference: book.Reference(lang, chapter, verse, verse),
+				Reference: book.PrintedReference(lang, chapter, label, label),
 				Text:      h.Text,
 			})
 		}

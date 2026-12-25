@@ -1,8 +1,10 @@
 package scrape
 
 import (
+	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"regexp"
 	"strconv"
 	"strings"
@@ -14,9 +16,8 @@ import (
 	"saecula/cli/internal/model"
 )
 
-// Psalms (and a few other places) carry dual Hebrew/Septuagint numbering,
-// e.g. chapter "114 (113a)" or verse "1 (9)". The leading integer is the
-// primary (Hebrew) number.
+// Psalms carry dual Hebrew/Septuagint numbering, e.g. chapter "114 (113a)". The
+// leading integer is the primary (Hebrew) number.
 var leadingInt = regexp.MustCompile(`^\s*(\d+)`)
 
 // parseLeadingInt extracts the first integer of a marker like "114 (113a)".
@@ -189,18 +190,23 @@ func (s *CEEScraper) ScrapeBible(ctx context.Context, progress func(string)) (*m
 	return doc, nil
 }
 
-// parsedChapter is one div.capitulo: its displayed number and verses.
+// parsedChapter is one chapter: its displayed number and verses.
 type parsedChapter struct {
 	number int
 	verses []model.Verse
+}
+
+// markedChapter is one div.capitulo, before its verses get their ids.
+type markedChapter struct {
+	number int
+	marks  []verseMark
 }
 
 // parsedPage is one downloaded book page after normalization.
 type parsedPage struct {
 	chapters []parsedChapter
 	title    string // raw <title>, e.g. "Pentateuco: 1. Génesis - Conferencia…"
-	// verse markers dropped because their number repeated within a
-	// chapter (inline LXX variants / Greek additions).
+	// verse markers dropped because their number repeated within a chapter.
 	skippedVariants int
 }
 
@@ -229,10 +235,8 @@ var (
 //  1. A div can hold SEVERAL chapters (Psalms 9+10 share one div numbered
 //     "9"; the next div is "11"). Detected by the gap in div numbering and
 //     split at the verse-number restarts.
-//  2. A chapter can contain inline textual variants whose verse numbers
-//     repeat (1 Kings 11, Acts 24, Esther's Greek additions, Isaiah 38).
-//     The first occurrence of each verse number wins; repeats are dropped
-//     and counted.
+//  2. A chapter can print its verses with letters or in another order (Esther's
+//     Greek additions, 1 Kings 11, Isaiah 38): see fileVerses.
 func (s *CEEScraper) fetchBookPage(ctx context.Context, ceeSlug string) (parsedPage, error) {
 	url := CEEBookURL(ceeSlug)
 	body, err := s.fetcher.Fetch(ctx, url)
@@ -241,13 +245,17 @@ func (s *CEEScraper) fetchBookPage(ctx context.Context, ceeSlug string) (parsedP
 	}
 	defer func() { _ = body.Close() }()
 
-	page, err := goquery.NewDocumentFromReader(body)
+	source, err := io.ReadAll(body)
+	if err != nil {
+		return parsedPage{}, fmt.Errorf("read %s: %w", url, err)
+	}
+	page, err := goquery.NewDocumentFromReader(bytes.NewReader(ceeLooseClass.ReplaceAll(source, []byte(`<span class="$1 retyped">`))))
 	if err != nil {
 		return parsedPage{}, fmt.Errorf("parse html: %w", err)
 	}
 
 	var (
-		raw      []parsedChapter
+		raw      []markedChapter
 		parseErr error
 	)
 	page.Find("div.capitulo").Each(func(idx int, div *goquery.Selection) {
@@ -260,12 +268,12 @@ func (s *CEEScraper) fetchBookPage(ctx context.Context, ceeSlug string) (parsedP
 			number = idx + 1
 		}
 
-		verses, err := parseVerses(div)
+		marks, err := parseVerses(div)
 		if err != nil {
 			parseErr = fmt.Errorf("chapter %d: %w", number, err)
 			return
 		}
-		raw = append(raw, parsedChapter{number: number, verses: verses})
+		raw = append(raw, markedChapter{number: number, marks: marks})
 	})
 	if parseErr != nil {
 		return parsedPage{}, parseErr
@@ -274,58 +282,59 @@ func (s *CEEScraper) fetchBookPage(ctx context.Context, ceeSlug string) (parsedP
 		return parsedPage{}, fmt.Errorf("no div.capitulo found at %s — page layout may have changed", url)
 	}
 
-	out := normalizeChapters(raw)
+	var esther estherIDs
+	if ceeSlug == ceeSlugByCode["EST"] {
+		esther = estherCEE
+	}
+	out := normalizeChapters(raw, esther)
 	out.title = strings.TrimSpace(page.Find("title").First().Text())
 	return out, nil
 }
 
-// normalizeChapters applies the multi-chapter-div split and the
-// duplicate-verse dedupe described on fetchBookPage.
-func normalizeChapters(raw []parsedChapter) parsedPage {
+// normalizeChapters applies the multi-chapter-div split and files the verses.
+func normalizeChapters(raw []markedChapter, esther estherIDs) parsedPage {
 	var out parsedPage
+	add := func(number int, marks []verseMark) {
+		verses, dropped := fileVerses(number, marks, esther)
+		out.skippedVariants += dropped
+		out.chapters = append(out.chapters, parsedChapter{number: number, verses: verses})
+	}
 	for i, ch := range raw {
 		gap := 1
 		if i+1 < len(raw) && raw[i+1].number > ch.number {
 			gap = raw[i+1].number - ch.number
 		}
 
-		runs := splitAscendingRuns(ch.verses)
+		runs := splitAscendingRuns(ch.marks)
 		if gap > 1 && len(runs) == gap {
 			// The runs exactly fill the numbering gap: several chapters
 			// share this div.
 			for offset, run := range runs {
-				out.chapters = append(out.chapters, parsedChapter{number: ch.number + offset, verses: run})
+				add(ch.number+offset, run)
 			}
 			continue
 		}
-
-		// One chapter: keep the first occurrence of each verse number.
-		seen := make(map[int]bool, len(ch.verses))
-		kept := ch.verses[:0]
-		for _, v := range ch.verses {
-			if seen[v.Number] {
-				out.skippedVariants++
-				continue
-			}
-			seen[v.Number] = true
-			kept = append(kept, v)
-		}
-		out.chapters = append(out.chapters, parsedChapter{number: ch.number, verses: kept})
+		add(ch.number, ch.marks)
 	}
 	return out
 }
 
+// ceeLooseClass finds the verses that somebody edited by hand on the site, whose
+// quotes are broken: <span class=""numvers""> and <span class="" numvers""="">.
+var ceeLooseClass = regexp.MustCompile(`<span class=""\s*(numvers|contenido)""[^>]*>`)
+
 // parseVerses extracts the numvers/contenido pairs of one chapter div.
-func parseVerses(div *goquery.Selection) ([]model.Verse, error) {
+func parseVerses(div *goquery.Selection) ([]verseMark, error) {
 	var (
-		verses   []model.Verse
+		marks    []verseMark
+		retyped  []int
 		parseErr error
 	)
 	div.Find("span.numvers").Each(func(_ int, numSel *goquery.Selection) {
 		if parseErr != nil {
 			return
 		}
-		number, ok := parseLeadingInt(numSel.Text())
+		number, suffix, ok := parseVerseMark(numSel.Text())
 		if !ok {
 			return // decorative or malformed marker; skip
 		}
@@ -338,24 +347,53 @@ func parseVerses(div *goquery.Selection) ([]model.Verse, error) {
 		if text == "" {
 			return
 		}
-		verses = append(verses, model.Verse{Number: number, Text: text})
+		if content.HasClass("retyped") {
+			retyped = append(retyped, len(marks))
+		}
+		marks = append(marks, verseMark{number: number, suffix: suffix, text: text})
 	})
 	if parseErr != nil {
 		return nil, parseErr
 	}
-	if len(verses) == 0 {
+	if len(marks) == 0 {
 		return nil, fmt.Errorf("no verses found")
 	}
-	return verses, nil
+	for _, i := range retyped {
+		next := ""
+		if i+1 < len(marks) {
+			next = marks[i+1].text
+		}
+		marks[i].text = dropPasted(marks[i].text, next)
+	}
+	return marks, nil
+}
+
+// dropPasted removes what was pasted by accident into a verse edited by hand: its
+// own start twice (Numbers 10:35), or the whole chapter after it (Ruth 2:2). The
+// verse is what goes from the last time it starts to the start of the next one.
+func dropPasted(text, next string) string {
+	const start = 40 // enough letters to be the same sentence and not a refrain
+	letters := []rune(text)
+	if len(letters) > start {
+		if at := strings.LastIndex(text, string(letters[:start])); at > 0 {
+			text = text[at:]
+		}
+	}
+	if next != "" {
+		if at := strings.Index(text, next); at > 0 {
+			text = text[:at]
+		}
+	}
+	return strings.TrimSpace(text)
 }
 
 // splitAscendingRuns cuts a verse list wherever the numbering restarts
 // (verse number <= its predecessor). A well-formed chapter is one run.
-func splitAscendingRuns(verses []model.Verse) [][]model.Verse {
-	var runs [][]model.Verse
+func splitAscendingRuns(verses []verseMark) [][]verseMark {
+	var runs [][]verseMark
 	start := 0
 	for i := 1; i < len(verses); i++ {
-		if verses[i].Number <= verses[i-1].Number {
+		if verses[i].number <= verses[i-1].number {
 			runs = append(runs, verses[start:i])
 			start = i
 		}

@@ -373,15 +373,16 @@ export function BibleScreen({ navigation }: Props) {
   const title = bookName ? `${bookName} ${chapterNo}` : '…';
 
   const toggleVerse = useCallback(
-    (number: number) => {
-      const verse = content?.verses.find((v) => v.number === number);
+    (entityId: string) => {
+      const verse = content?.verses.find((v) => v.entity_id === entityId);
       if (!verse) return;
       useSelectionStore.getState().toggle(
         {
           entityId: verse.entity_id,
-          reference: `${bookName} ${chapterNo}:${number}`,
+          reference: `${bookName} ${chapterNo}:${verse.label ?? verse.number}`,
           text: verseProse(verse.text),
-          number,
+          number: verse.number,
+          label: verse.label,
         },
         { headerPrefix: `${bookName} ${chapterNo}:`, share: { bookName, chapter: chapterNo } },
       );
@@ -444,6 +445,8 @@ export function BibleScreen({ navigation }: Props) {
               <Passage
                 entityId={item.entity_id}
                 number={item.number}
+                label={item.label}
+                title={item.title}
                 text={verseLines(item.text)}
                 fontSize={vFont}
                 gap={14}

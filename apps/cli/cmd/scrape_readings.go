@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -40,8 +41,9 @@ the entity IDs produced by the bible scrapers.
 Sources (--source):
   vaticannews (default): vaticannews.va in Spanish. Fast and reliable.
                          Carries reading 1, reading 2 (when the day has
-                         one) and the gospel — NO responsorial psalm (the
-                         site does not publish it).
+                         one) and the gospel. The site does not publish the
+                         responsorial psalm; it is added from the lectionary
+                         table built into this command.
                          Archive: ~2018 through ~3 months ahead.
   usccb                : bible.usccb.org in English. Also carries the
                          responsorial psalm, and any future date. Behind a
@@ -111,6 +113,9 @@ func runScrapeReadings(cmd *cobra.Command, _ []string) error {
 	}
 
 	doc.Days = mergeDays(existing, doc.Days)
+	if without := scrape.AddPsalms(doc.Days, lengths); len(without) > 0 {
+		fmt.Printf("no psalm found for %s\n", strings.Join(without, ", "))
+	}
 	if err := doc.SaveJSON(out); err != nil {
 		return fmt.Errorf("write %s: %w", out, err)
 	}
@@ -226,7 +231,7 @@ func loadChapterLengths(path string) scrape.ChapterLengths {
 func init() {
 	flags := scrapeReadingsCmd.Flags()
 	choiceVar(flags, &readingsOpts.source, "source", "vaticannews", "readings source", []choiceOption{
-		{"vaticannews", "Vatican News — Spanish, no psalm, ~2018 to ~3 months ahead"},
+		{"vaticannews", "Vatican News — Spanish, ~2018 to ~3 months ahead"},
 		{"usccb", "USCCB — English, with the psalm, any date"},
 	})
 	flags.StringVar(&readingsOpts.out, "out", "", "output JSON file (default data/readings_<source>.json)")

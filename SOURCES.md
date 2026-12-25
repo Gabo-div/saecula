@@ -56,7 +56,14 @@ align with the Spanish, or accept the Spanish sitting in its own numbering.
 | Lang | Edition (`translation_id`) | Source | License | Status |
 |---|---|---|---|---|
 | EN | USCCB lectionary (`usccb_lectionary`), 351 days: 2025-11-30 → 2026-11-28 | bible.usccb.org | © **USCCB** (lectionary + NABRE text) | Have; the site now refuses automated access |
-| ES | Vatican News / CEM (`vaticannews_cem`), 490 days: 2025-11-30 → 2027-04-03 | vaticannews.va | © **Vatican News / CEM** | Have; no psalm |
+| ES | Vatican News / CEM (`vaticannews_cem`), 490 days: 2025-11-30 → 2027-04-03 | vaticannews.va | © **Vatican News / CEM** | Have; the psalm comes from the table below |
+
+**Psalms** (`apps/cli/internal/scrape/lectionary_psalms.json`) — which psalm goes
+with which readings, for the 932 Masses of the lectionary (Sundays A/B/C,
+weekdays I/II, saints). Taken from the tables compiled by Rev. Felix Just, S.J.,
+at <https://catholic-resources.org/Lectionary/1998USL.htm>. He asks for this
+credit and allows free use only for non-profit purposes; a commercial release
+needs his permission.
 
 Only the citations are stored; the verses come from the seeded Bibles. Vatican
 News publishes about three months ahead, so this file has to be extended a few

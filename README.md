@@ -223,8 +223,9 @@ go run . scrape readings --from 2027-04-04 --to 2027-07-31   # published ~3 mont
 ```
 
 Seeding a day replaces its readings, so when two files cover the same date the
-last one wins. Load `readings_usccb.json` last: it carries the psalm, which
-Vatican News does not publish.
+last one wins. Load `readings_usccb.json` last: it is the lectionary itself.
+Vatican News does not publish the psalm, so `scrape readings` adds it from the
+lectionary table in `internal/scrape/lectionary_psalms.json`.
 
 Seeding is idempotent: PostgreSQL texts upsert via `ON CONFLICT`, Neo4j
 nodes and relationships via `MERGE`.

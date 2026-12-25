@@ -38,7 +38,8 @@ saecula/
 │   ├── apikey/     # Shared Go module: API key minting + hashing (back & cli)
 │   ├── canon/      # Shared Go module: canonical catalog of the 73 books
 │   ├── db/         # Shared Go module: goose migrations + sqlc queries
-│   └── env/        # Shared Go module: root .env loader
+│   ├── env/        # Shared Go module: root .env loader
+│   └── images/     # Shared Go module: picture sizes + R2 upload (back & cli)
 ├── scripts/
 │   └── e2e.sh      # Repo-wide E2E orchestrator (compose + seed + back → delegates Maestro)
 ├── package.json    # bun workspaces + Turborepo root
@@ -416,10 +417,21 @@ bun run dev     # then visit http://localhost:3000/admin/login
 
 Login with `admin@saecula.app` / `saecula123` (seeded via `saecula-cli seed --test-admin`). Admin routes:
 
+- `/admin` — today and the next six days as the app shows them, how far each kind
+  of content reaches, and the last comments
+- `/admin/diario` — a month at a time: the verse, Catechism paragraphs, picture
+  and own celebration of each day. A verse has to exist in the three languages.
+- `/admin/imagenes` — upload pictures, edit their credits, delete unused ones.
+  Uploading needs the `R2_*` credentials in the backend's environment.
+- `/admin/santos` — a saint's portrait, feast, years and names
 - `/admin/grafo` — interactive graph visualization + node relationship editor
 - `/admin/nodos` — CRUD for concept nodes (with JSON props editor)
 - `/admin/textos` — search entities and edit translations (EN/ES/LA)
 - `/admin/comentarios` — what users send from the feedback form
+
+**Once the panel is in use, the database is the source of truth.** `saecula-cli
+daily`, `images seed` and the saints seed overwrite what the panel saved for the
+same dates and ids.
 
 ## End-to-end testing (E2E)
 
@@ -579,6 +591,10 @@ matching how the app resolves "today" from the device's local date.
 | `GET` `POST` `PATCH` `DELETE` | `/api/admin/nodes[/{id}]` | **Admin** | Concept nodes; a patch merges props and `null` removes one |
 | `POST` `DELETE` | `/api/admin/relationships` | **Admin** | `{source, target, type}` |
 | `GET` `PUT` `DELETE` | `/api/admin/texts[/{id}]` | **Admin** | Search entities, edit their translations |
+| `GET` | `/api/curation/coverage?from=` | **Admin** | The dates of the next twelve months that have each kind of content |
+| `GET` `PUT` | `/api/curation/days?from=&to=`, `/api/curation/days/{date}` | **Admin** | Up to 62 days / save a whole day; without a verse it goes back to the rotation |
+| `GET` `POST` `PUT` `DELETE` | `/api/curation/pictures[/{id}]` | **Admin** | Picture catalog; `POST` takes the file (up to 20 MB, 503 without the R2 credentials), `DELETE` answers 409 while it is in use |
+| `GET` `POST` `PUT` | `/api/curation/saints[/{id}]` | **Admin** | Saints with their portrait, feast, years and names |
 | `POST` `GET` | `/mcp` | **API key** | Public MCP endpoint (below) |
 | `GET` | `/health` | — | Liveness probe |
 
@@ -676,6 +692,9 @@ The migrations in `libs/db/migrations/` are the reference; in short:
   with composite `PRIMARY KEY (entity_id, language_code, translation_id)`
 - `daily_features(feature_date PK, verse_ids TEXT[], image_url)` — curated
   verse (or range) and background image per date; seeded via `saecula-cli daily`
+  and edited in the admin panel
+- `own_celebrations(feature_date PK, names JSONB, rank, color)` — a celebration of
+  our own, which takes the first place of its day in the embedded calendar
 - `image_assets` — art catalog (attribution + R2 variants)
 - `saints` — profile data, joined to the graph by `id` and the calendar by `romcal_id`
 - `user_saved_verses` — bookmarks, highlights and notes, optionally grouped
@@ -712,7 +731,7 @@ concept graph / Timeline / public MCP server, and a smaller content backlog
 - Stateless **HS256 JWTs**, 30-day expiry by default (`JWT_EXPIRATION`). Every
   request also checks `password_changed_at`, so a password change ends all
   sessions at once.
-- Request bodies are capped at 1 MB. Passwords take 8 to 72 bytes, bcrypt's
+- Request bodies are capped at 1 MB, 20 MB for an admin's picture. Passwords take 8 to 72 bytes, bcrypt's
   limit.
 - `JWT_SECRET` **must** be set in production (`APP_ENV=production` enforces
   this); the baked-in dev secret is for local development only.

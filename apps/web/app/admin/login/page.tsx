@@ -5,7 +5,7 @@ export default function AdminLoginPage() {
     <LoginForm
       title="Saecula Admin"
       subtitle="Acceso restringido al panel de administración"
-      home="/admin/grafo"
+      home="/admin"
       adminOnly
     />
   )

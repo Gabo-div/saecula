@@ -18,3 +18,10 @@ export function stepMonth(month: string, by: number): string {
   date.setUTCMonth(date.getUTCMonth() + by)
   return date.toISOString().slice(0, 7)
 }
+
+// stepDay moves an ISO day forward or back.
+export function stepDay(iso: string, by: number): string {
+  const date = new Date(`${iso}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + by)
+  return date.toISOString().slice(0, 10)
+}

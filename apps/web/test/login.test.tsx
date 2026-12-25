@@ -58,7 +58,7 @@ test('a reader logs in and lands on today', async () => {
 
 test('an admin logs in and lands on the panel', async () => {
   await logIn(<AdminLoginPage />, 'admin')
-  expect(routerCalls).toEqual(['/admin/grafo'])
+  expect(routerCalls).toEqual(['/admin'])
 })
 
 test('a reader is told the panel is not for them', async () => {

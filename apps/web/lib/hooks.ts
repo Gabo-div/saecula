@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore, type DependencyList } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type DependencyList } from 'react'
 
 const never = () => () => {}
 
@@ -56,4 +56,14 @@ export function useMedia(query: string): boolean {
     () => window.matchMedia(query).matches,
     () => false,
   )
+}
+
+// useIntoView brings its element into view when something is opened in it: on a narrow
+// screen it is below the list where the choice was made.
+export function useIntoView(opened: string | null) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (opened) ref.current?.scrollIntoView({ block: 'nearest' })
+  }, [opened])
+  return ref
 }

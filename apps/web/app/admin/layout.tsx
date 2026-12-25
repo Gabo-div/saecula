@@ -3,7 +3,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { I18nextProvider } from 'react-i18next'
 import { useAuth } from '@/lib/auth-store'
+import i18n from '@/lib/i18n'
+
+// The panel is only in Spanish, whatever language the site is in.
+const spanish = i18n.cloneInstance({ lng: 'es' })
 
 function Sidebar() {
   const pathname = usePathname()
@@ -11,10 +16,14 @@ function Sidebar() {
   const { email, role, clear } = useAuth()
 
   const links = [
-    { href: '/admin/grafo', label: 'Grafo' },
-    { href: '/admin/nodos', label: 'Nodos' },
+    { href: '/admin', label: 'Inicio' },
+    { href: '/admin/diario', label: 'Diario' },
+    { href: '/admin/imagenes', label: 'Imágenes' },
+    { href: '/admin/santos', label: 'Santos' },
     { href: '/admin/textos', label: 'Textos' },
     { href: '/admin/comentarios', label: 'Comentarios' },
+    { href: '/admin/grafo', label: 'Grafo' },
+    { href: '/admin/nodos', label: 'Nodos' },
   ]
 
   function logout() {
@@ -28,11 +37,13 @@ function Sidebar() {
         <span className="brand-mark">S</span>
         Saecula
       </Link>
-      {links.map((l) => (
-        <Link key={l.href} href={l.href} className={pathname.startsWith(l.href) ? 'active' : ''}>
-          {l.label}
-        </Link>
-      ))}
+      <nav aria-label="Panel">
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} aria-current={pathname === l.href ? 'page' : undefined}>
+            {l.label}
+          </Link>
+        ))}
+      </nav>
       <div className="spacer" />
       <div className="user-info">
         <span>{email}</span>
@@ -64,9 +75,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!mounted || !isAdmin) return null
 
   return (
-    <div className="admin admin-shell">
-      <Sidebar />
-      <main className="admin-main">{children}</main>
-    </div>
+    <I18nextProvider i18n={spanish}>
+      <div className="admin admin-shell" lang="es">
+        <Sidebar />
+        <main className="admin-main">{children}</main>
+      </div>
+    </I18nextProvider>
   )
 }

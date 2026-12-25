@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation'
+import Dashboard from '@/components/admin/Dashboard'
 
-export default function AdminIndexPage() {
-  redirect('/admin/grafo')
+export default function AdminHomePage() {
+  return <Dashboard />
 }

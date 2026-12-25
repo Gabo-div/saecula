@@ -32,18 +32,52 @@ const LOCALES = {
 // romcal's Spanish names this rank in the plural.
 const RANK_NAMES = { solemnidades: 'solemnidad' };
 
+// Names romcal gets wrong, by day id.
+const NAMES = {
+  es: {
+    joseph_spouse_of_mary: 'San José, esposo de la Virgen María',
+    thursday_of_the_lords_supper: 'Jueves Santo',
+    nativity_of_john_the_baptist: 'Nacimiento de San Juan Bautista',
+    thomas_aquinas_priest: 'Santo Tomás de Aquino, presbítero y doctor de la Iglesia',
+    cyril_of_jerusalem_bishop: 'San Cirilo de Jerusalén, obispo y doctor de la Iglesia',
+    cyril_of_alexandria_bishop: 'San Cirilo de Alejandría, obispo y doctor de la Iglesia',
+    catherine_of_alexandria_virgin: 'Santa Catalina de Alejandría, virgen y mártir',
+    robert_bellarmine_bishop: 'San Roberto Belarmino, obispo y doctor de la Iglesia',
+    blaise_of_sebaste_bishop: 'San Blas, obispo y mártir',
+    john_xxiii_pope: 'San Juan XXIII, papa',
+    john_paul_ii_pope: 'San Juan Pablo II, papa',
+    john_of_kanty_priest: 'San Juan de Kety, presbítero',
+    thomas_becket_bishop: 'Santo Tomás Becket, obispo y mártir',
+    pontian_i_pope_and_hippolytus_of_rome_priest:
+      'Santos Ponciano, papa, e Hipólito, presbítero, mártires',
+    cornelius_i_pope_and_cyprian_of_carthage_bishop_martyrs:
+      'Santos Cornelio, papa, y Cipriano, obispo, mártires',
+    our_lady_of_sorrows: 'Bienaventurada Virgen María de los Dolores',
+    christopher_magallanes_priest_and_companions_martyrs:
+      'San Cristóbal Magallanes, presbítero, y compañeros, mártires',
+    lawrence_ruiz_and_companions_martyrs: 'San Lorenzo Ruiz y compañeros, mártires',
+    anthony_of_egypt_abbot: 'San Antonio de Egipto, abad',
+    gregory_of_narek_abbot: 'San Gregorio de Narek, abad y doctor de la Iglesia',
+    romuald_of_ravenna_abbot: 'San Romualdo, abad',
+    columban_of_luxeuil_abbot: 'San Columbano, abad',
+    ephrem_the_syrian_deacon: 'San Efrén de Siria, diácono y doctor de la Iglesia',
+    stephen_the_first_martyr: 'San Esteban, primer mártir',
+  },
+  la: { thursday_of_the_lords_supper: 'Feria V in Cena Domini' },
+};
+
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, '..', 'data');
 
 // compact maps a romcal LiturgicalDay to the minimal record the backend
 // serves. `sanctoral` is the saints/proper-calendar cycle (the santoral);
 // ProperOfTime is the temporal cycle (Sundays, seasons, feasts of the Lord).
-function compact(day) {
+function compact(day, lang) {
   // snake_case keys so the Go backend parses the embedded file and serves it
   // through the same struct with no field remapping.
   const rec = {
     id: day.id,
-    name: day.name,
+    name: NAMES[lang]?.[day.id] ?? day.name,
     rank: day.rank,
     rank_name: RANK_NAMES[day.rankName] ?? day.rankName,
     colors: day.colors,
@@ -63,7 +97,7 @@ for (const [lang, localizedCalendar] of Object.entries(LOCALES)) {
   for (let year = YEAR_START; year <= YEAR_END; year++) {
     const cal = await romcal.generateCalendar(year);
     for (const [date, days] of Object.entries(cal)) {
-      out[date] = days.map(compact);
+      out[date] = days.map((day) => compact(day, lang));
     }
   }
   const path = join(outDir, `calendar.${lang}.json`);

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 )
@@ -127,6 +128,31 @@ func TestRankNamesAreSingular(t *testing.T) {
 					t.Fatalf("%s %s: rank %q, want %q", lang, date, c.RankName, want[lang])
 				}
 			}
+		}
+	}
+}
+
+func TestNamesAreFreeOfSourceErrors(t *testing.T) {
+	a, err := NewAPI()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for lang, names := range a.nameByID {
+		for id, name := range names {
+			if strings.Contains(name, "$(") || strings.HasSuffix(name, ",") {
+				t.Errorf("%s %s: %q", lang, id, name)
+			}
+		}
+	}
+	for id, want := range map[string]string{
+		"thomas_aquinas_priest":        "Santo Tomás de Aquino, presbítero y doctor de la Iglesia",
+		"thursday_of_the_lords_supper": "Jueves Santo",
+		"cyril_of_jerusalem_bishop":    "San Cirilo de Jerusalén, obispo y doctor de la Iglesia",
+		"john_paul_ii_pope":            "San Juan Pablo II, papa",
+		"joseph_spouse_of_mary":        "San José, esposo de la Virgen María",
+	} {
+		if got := a.nameByID["es"][id]; got != want {
+			t.Errorf("%s: got %q, want %q", id, got, want)
 		}
 	}
 }

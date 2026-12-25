@@ -59,10 +59,30 @@ func TestVaticanNewsReadings(t *testing.T) {
 			vaticanNewsPage([]string{"Primera lectura", "Zacarías 9, 9-10", "Segunda lectura", "Romanos 8, 9. 11-13", "Segunda lectura", "Romanos 8, 9. 11-13"}, []string{"Mateo 11, 25-30"}),
 			[]string{"reading_1 Zacarías 9, 9-10 (2)", "reading_2 Romanos 8, 9. 11-13 (4)", "gospel Mateo 11, 25-30 (6)"},
 		},
+		"a book with its other name": {
+			vaticanNewsPage([]string{"Lectura del libro del Eclesiástico", "Eclesiástico (Sirácide) 48, 1-4. 9-11"}, []string{"Mateo 17, 10-13"}),
+			[]string{"reading_1 Eclesiástico (Sirácide) 48, 1-4. 9-11 (7)", "gospel Mateo 17, 10-13 (4)"},
+		},
+		"the heading and the citation in one line": {
+			vaticanNewsPage([]string{"Lectura del libro del Sirácide (Eclesiástico) Eclesiástico (Sirácide) 48, 1-4. 9-11"}, []string{"Mateo 17, 10-13"}),
+			[]string{"reading_1 Eclesiástico (Sirácide) 48, 1-4. 9-11 (7)", "gospel Mateo 17, 10-13 (4)"},
+		},
+		"a long heading over two chapters": {
+			vaticanNewsPage([]string{"Lectura de la primera carta del apóstol san Juan 3, 22 – 4, 6"}, []string{"Lectura del santo evangelio según san Mateo 4, 12-17. 23-25"}),
+			[]string{"reading_1 Lectura de la primera carta del apóstol san Juan 3, 22 – 4, 6 (9)", "gospel Lectura del santo evangelio según san Mateo 4, 12-17. 23-25 (9)"},
+		},
+		"the book only in the heading": {
+			vaticanNewsPage([]string{"Lectura del libro del profeta Isaías", "(61, 9-11)", "La estirpe de los justos será célebre."}, []string{"Lucas 2, 41-51"}),
+			[]string{"reading_1 Lectura del libro del profeta Isaías 61, 9-11 (3)", "gospel Lucas 2, 41-51 (11)"},
+		},
+		"the letters of Esther": {
+			vaticanNewsPage([]string{"Lectura del libro de Ester", "Ester 4, 17n. p-r. aa-bb. gg-hh"}, []string{"Mateo 7, 7-12"}),
+			[]string{"reading_1 Ester 4, 17n. p-r. aa-bb. gg-hh (8)", "gospel Mateo 7, 7-12 (6)"},
+		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			day := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
-			doc, err := NewVaticanNewsScraper(tc.page, nil).ScrapeReadings(context.Background(), day, day, nil, nil)
+			doc, err := NewVaticanNewsScraper(tc.page, ChapterLengths{"1JN": {3: 24, 4: 21}}).ScrapeReadings(context.Background(), day, day, nil, nil)
 			if err != nil {
 				t.Fatal(err)
 			}

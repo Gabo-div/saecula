@@ -218,6 +218,18 @@ func TestExpandReferenceESVariants(t *testing.T) {
 	}
 }
 
+// The Lent reading of Esther, with the letters of the Nova Vulgata.
+func TestExpandReferenceESLettersOfEsther(t *testing.T) {
+	want := []string{"EST.4.112", "EST.4.154", "EST.4.114", "EST.4.115", "EST.4.116", "EST.4.162", "EST.4.124", "EST.4.125"}
+	got, err := ExpandReferenceES("Ester 4, 17n. p-r. aa-bb. gg-hh", nil)
+	if err != nil || !reflect.DeepEqual(got, want) {
+		t.Errorf("got %v, %v; want %v", got, err, want)
+	}
+	if got, err := ExpandReferenceES("Ester 4, 17n. zz", nil); err == nil {
+		t.Errorf("an unknown letter gave %v, want an error", got)
+	}
+}
+
 // The verses printed with letters have ids over 100: they are not the last ones.
 func TestChapterLengthsLeaveLettersOut(t *testing.T) {
 	doc := &model.Document{Books: []model.BookPayload{{Code: "EST", Chapters: []model.ChapterPayload{{Number: 4, Verses: []model.Verse{{Number: 16}, {Number: 17}, {Number: 164}}}}}, {Code: "PSA", Chapters: []model.ChapterPayload{{Number: 119, Verses: []model.Verse{{Number: 176}}}}}}}

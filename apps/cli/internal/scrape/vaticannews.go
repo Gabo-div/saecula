@@ -51,7 +51,15 @@ func VaticanNewsReadingsURL(date time.Time) string {
 // vnCitation matches a citation paragraph ("Apocalipsis 11, 19; 12, 1-6. 10",
 // "1 Corintios 15, 20-27") and nothing longer — body paragraphs contain
 // punctuation this charset excludes.
-var vnCitation = regexp.MustCompile(`^([123]\s+)?\p{L}[\p{L} ]*\s[\d][\d\sa-d.,;:–—-]*$`)
+var vnCitation = regexp.MustCompile(`^([123]\s+)?\p{L}[\p{L} ]*(\([\p{L} ]+\)[\p{L} ]*)*\s([\d][\d\sa-d.,;:–—-]*|4, 17[a-z][a-z. -]*)$`)
+
+// vnBareCitation is a citation that leaves the book to the heading above it:
+// "Lectura del libro del profeta Isaías", "(61, 9-11)".
+var vnBareCitation = regexp.MustCompile(`^\((\d[\d\sa-d.,;:–—-]*)\)$`)
+
+// vnHeadingAndCitation is both in one paragraph, with the names of a book that has
+// two: "Lectura del libro del Sirácide (Eclesiástico) Eclesiástico (Sirácide) 48, 1-4".
+var vnHeadingAndCitation = regexp.MustCompile(`^Lectura .*\([\p{L} ]+\)\s+(\p{L}+ \([\p{L} ]+\)\s\d.*)$`)
 
 // vnShortForm is the optional shorter version printed after the full citation
 // ("Juan 1, 1-18 o 1, 1-5. 9-14"). Only the full one is kept.
@@ -158,7 +166,7 @@ func (s *VaticanNewsScraper) scrapeDay(ctx context.Context, date time.Time) (*mo
 
 		// Walk the paragraphs: "Primera/Segunda lectura" labels set the
 		// type of the next citation; a citation paragraph emits a reading.
-		pending := ""
+		pending, lead := "", ""
 		emitted := 0
 		section.Find("p").Each(func(_ int, p *goquery.Selection) {
 			text := strings.TrimSpace(strings.Join(strings.Fields(p.Text()), " "))
@@ -171,7 +179,17 @@ func (s *VaticanNewsScraper) scrapeDay(ctx context.Context, date time.Time) (*mo
 				pending = "reading_2"
 				return
 			}
-			if len(text) > 60 || !vnCitation.MatchString(text) {
+			if m := vnBareCitation.FindStringSubmatch(text); m != nil && lead != "" {
+				text = lead + " " + m[1]
+			}
+			if m := vnHeadingAndCitation.FindStringSubmatch(text); m != nil {
+				text = m[1]
+			}
+			lead = ""
+			if len(text) > 100 || !vnCitation.MatchString(text) {
+				if strings.HasPrefix(text, "Lectura ") {
+					lead = text
+				}
 				return
 			}
 

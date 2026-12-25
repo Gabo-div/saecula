@@ -227,7 +227,7 @@
 {"lectionary": "224", "reading_1": ["Leviticus 19:1-2, 11-18"], "gospel": ["Matthew 25:31-46"], "psalm": "Psalm 19:8, 9, 10, 15", "months": [2, 3, 4]},
 {"lectionary": "225", "reading_1": ["Isaiah 55:10-11"], "gospel": ["Matthew 6:7-15"], "psalm": "Psalm 34:4-5, 6-7, 16-17, 18-19", "months": [2, 3, 4]},
 {"lectionary": "226", "reading_1": ["Jonah 3:1-10"], "gospel": ["Luke 11:29-32"], "psalm": "Psalm 51:3-4, 12-13, 18-19", "months": [2, 3, 4]},
-{"lectionary": "227", "reading_1": [], "gospel": ["Matthew 7:7-12"], "psalm": "Psalm 138:1-2ab, 2cde-3, 7c-8", "months": [2, 3, 4]},
+{"lectionary": "227", "reading_1": ["Esther 4:112, 114-116, 123-125"], "gospel": ["Matthew 7:7-12"], "psalm": "Psalm 138:1-2ab, 2cde-3, 7c-8", "months": [2, 3, 4]},
 {"lectionary": "228", "reading_1": ["Ezekiel 18:21-28"], "gospel": ["Matthew 5:20-26"], "psalm": "Psalm 130:1-2, 3-4, 5-7a, 7bc-8", "months": [2, 3, 4]},
 {"lectionary": "229", "reading_1": ["Deuteronomy 26:16-19"], "gospel": ["Matthew 5:43-48"], "psalm": "Psalm 119:1-2, 4-5, 7-8", "months": [2, 3, 4]},
 {"lectionary": "230", "reading_1": ["Daniel 9:4b-10"], "gospel": ["Luke 6:36-38"], "psalm": "Psalm 79:8, 9, 11, 13", "months": [2, 3, 4]},

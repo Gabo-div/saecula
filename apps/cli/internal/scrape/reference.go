@@ -3,6 +3,7 @@ package scrape
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -144,8 +145,12 @@ var accentFolder = strings.NewReplacer(
 	"ά", "a", "έ", "e", "ί", "i", "ό", "o", "ύ", "u", "ι", "i", "ϊ", "i",
 )
 
+// otherName is the second name some pages add to a book: "Eclesiástico (Sirácide)".
+var otherName = regexp.MustCompile(`\s*\([\p{L} ]+\)`)
+
 func normalizeBookName(s string) string {
 	s = strings.ToLower(strings.TrimSpace(s))
+	s = otherName.ReplaceAllString(s, "")
 	s = strings.ReplaceAll(s, ".", "")
 	s = accentFolder.Replace(s)
 	return strings.Join(strings.Fields(s), " ")
@@ -299,7 +304,36 @@ func ExpandReferenceES(raw string, lengths ChapterLengths) ([]string, error) {
 	if citation == "" {
 		return nil, fmt.Errorf("no chapter/verse part in %q", raw)
 	}
+	if letters, ok := strings.CutPrefix(strings.ReplaceAll(citation, " ", ""), "4,17"); ok && code == "EST" && estherLetters.MatchString(letters) {
+		return expandEstherLetters(letters)
+	}
 	return expandCitation(code, convertESCitation(citation), lengths)
+}
+
+var estherLetters = regexp.MustCompile(`^[a-z]{1,2}([.-][a-z]{1,2})*$`)
+
+// expandEstherLetters resolves the letters after Esther 4,17 ("n.p-r.aa-bb"),
+// which in the lectionary are those of the Nova Vulgata, in its order.
+func expandEstherLetters(letters string) ([]string, error) {
+	printed := strings.Fields(estherNovaVulgata["4:17"])
+	index := func(letter string) int {
+		return slices.IndexFunc(printed, func(entry string) bool { return strings.TrimRight(entry, "0123456789") == letter })
+	}
+	var ids []string
+	for _, group := range strings.Split(letters, ".") {
+		from, to, isRange := strings.Cut(group, "-")
+		if !isRange {
+			to = from
+		}
+		first, last := index(from), index(to)
+		if first < 0 || last < first {
+			return nil, fmt.Errorf("unknown letters %q in Esther 4,17", group)
+		}
+		for _, entry := range printed[first : last+1] {
+			ids = append(ids, "EST.4."+strings.TrimLeft(entry, "abcdefghijklmnopqrstuvwxyz"))
+		}
+	}
+	return ids, nil
 }
 
 // expandCitation walks the chapter/verse part of a citation. Grammar per

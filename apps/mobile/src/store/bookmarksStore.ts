@@ -10,39 +10,7 @@ import {
 } from '@/api/client';
 import { useAuthStore } from '@/store/authStore';
 import type { SavedVerse } from '@/types/api';
-
-// A verse can now hold several bookmark rows: at most one standalone
-// (group_id null) plus any number of group rows. The reader only needs one
-// colour per verse, so we derive:
-//   - singleByEntity: the standalone row (for the single-verse context menu)
-//   - highlightByEntity: the most-recently-updated highlight for that verse
-//     (standalone or group), which is what the reader tints — "most recent wins".
-function derive(verses: SavedVerse[]) {
-  const singleByEntity: Record<string, SavedVerse> = {};
-  const latest: Record<string, { color: string; at: string }> = {};
-  for (const v of verses) {
-    if (v.group_id == null) singleByEntity[v.entity_id] = v;
-    if (v.highlight_color) {
-      const cur = latest[v.entity_id];
-      if (!cur || v.updated_at > cur.at) {
-        latest[v.entity_id] = { color: v.highlight_color, at: v.updated_at };
-      }
-    }
-  }
-  const highlightByEntity: Record<string, string> = {};
-  for (const k of Object.keys(latest)) highlightByEntity[k] = latest[k].color;
-  return { singleByEntity, highlightByEntity };
-}
-
-// upsertSingle replaces (or adds) the standalone row for an entity, leaving any
-// group rows for that entity untouched.
-function upsertSingle(verses: SavedVerse[], row: SavedVerse): SavedVerse[] {
-  const i = verses.findIndex((v) => v.entity_id === row.entity_id && v.group_id == null);
-  if (i === -1) return [row, ...verses];
-  const next = verses.slice();
-  next[i] = row;
-  return next;
-}
+import { derive, upsertSingle } from '@saecula/shared/src/lib/savedVerses';
 
 interface BookmarksState {
   verses: SavedVerse[];

@@ -1,10 +1,13 @@
 import axios, { AxiosError } from 'axios';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
-import { todayLocalISO } from '@/lib/dates';
+import { todayLocalISO } from '@saecula/shared/src/lib/dates';
 import { useAuthStore } from '@/store/authStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useReaderStore } from '@/store/readerStore';
 import type {
+  Account,
   ActivityType,
   ApiKeysResponse,
   ApiKeyUsageResponse,
@@ -121,6 +124,32 @@ export async function login(email: string, password: string): Promise<AuthRespon
   const { data } = await api.post<AuthResponse>('/auth/login', { email, password });
   useAuthStore.getState().setSession(data.token, data.expires_at, data.user);
   return data;
+}
+
+export async function loginWithGoogle(idToken: string): Promise<AuthResponse> {
+  const { data } = await api.post<AuthResponse>('/auth/google', { id_token: idToken });
+  useAuthStore.getState().setSession(data.token, data.expires_at, data.user);
+  return data;
+}
+
+export async function fetchAccount(): Promise<Account> {
+  const { data } = await api.get<Account>('/api/account');
+  return data;
+}
+
+// What shows that whoever deletes the account is its owner.
+export type AccountProof = { password: string } | { google_id_token: string };
+
+export async function deleteAccount(proof: AccountProof): Promise<void> {
+  await api.delete('/api/account', { data: proof });
+}
+
+export async function sendFeedback(message: string): Promise<void> {
+  await api.post('/api/feedback', {
+    message,
+    platform: Platform.OS,
+    app_version: Constants.expoConfig?.version ?? '',
+  });
 }
 
 export async function requestVerifyCode(email: string): Promise<void> {

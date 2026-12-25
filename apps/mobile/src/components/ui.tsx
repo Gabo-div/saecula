@@ -4,7 +4,7 @@ import { TextInput, type TextInputProps } from 'react-native';
 
 import { Spinner, Text, View, XStack, YStack } from '@/components/box';
 import { Icon, type IconName } from '@/components/Icon';
-import { capitalize } from '@/lib/text';
+import { capitalize } from '@saecula/shared/src/lib/text';
 import { useAppTheme } from '@/store/themeStore';
 import { EMBER, FONT, type ThemeColor } from '@/theme/colors';
 

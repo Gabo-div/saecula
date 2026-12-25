@@ -9,7 +9,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StreakNumbers } from '@/components/StreakSheet';
 import { StreakDay } from '@/components/Phoenix';
 import { Stepper, Text } from '@/components/ui';
-import { formatDate, monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
+import { formatDate, monthGrid, todayLocalISO, weekdayInitials } from '@saecula/shared/src/lib/dates';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';

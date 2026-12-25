@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, XStack, YStack } from '@/components/box';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Card, Chevron, SectionLabel, Text } from '@/components/ui';
-import { GUIDED } from '@/data/guided';
+import { GUIDED } from '@saecula/shared/src/data/guided';
 import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';

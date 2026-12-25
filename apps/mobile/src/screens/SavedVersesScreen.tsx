@@ -9,8 +9,9 @@ import { Icon } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Phoenix } from '@/components/Phoenix';
 import { Card, Chip, IconButton, Text, type IconName } from '@/components/ui';
-import { groupLabel, parseEntity } from '@/lib/verseRange';
-import { verseProse } from '@/lib/verseText';
+import { groupLabel, parseEntity } from '@saecula/shared/src/lib/verseRange';
+import { groupItems } from '@saecula/shared/src/lib/savedVerses';
+import { verseProse } from '@saecula/shared/src/lib/verseText';
 import { navigationRef } from '@/navigation/ref';
 import type { ProfileStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
@@ -174,29 +175,4 @@ function SavedCard({
       </YStack>
     </Card>
   );
-}
-
-type SavedItem =
-  | { kind: 'single'; verse: SavedVerse }
-  | { kind: 'group'; groupId: string; rows: SavedVerse[] };
-
-// groupItems collapses rows sharing a group_id into one entry, preserving the
-// server's created_at DESC order (first time a group_id appears fixes its slot).
-function groupItems(verses: SavedVerse[]): SavedItem[] {
-  const items: SavedItem[] = [];
-  const at: Record<string, number> = {};
-  for (const v of verses) {
-    if (v.group_id == null) {
-      items.push({ kind: 'single', verse: v });
-      continue;
-    }
-    const i = at[v.group_id];
-    if (i === undefined) {
-      at[v.group_id] = items.length;
-      items.push({ kind: 'group', groupId: v.group_id, rows: [v] });
-    } else {
-      (items[i] as { rows: SavedVerse[] }).rows.push(v);
-    }
-  }
-  return items;
 }

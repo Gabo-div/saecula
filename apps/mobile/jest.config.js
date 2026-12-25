@@ -15,6 +15,8 @@ module.exports = {
     '/node_modules/react-native-reanimated/plugin/',
     '/node_modules/@react-native/babel-preset/',
   ],
+  // packages/shared is outside this folder and has no @babel/runtime of its own.
+  modulePaths: ['<rootDir>/node_modules'],
   // notifications.ts transitively imports the real AsyncStorage native module
   // (via @/api/client -> authStore) which throws outside a real app; swap in
   // the package's own jest mock instead of the native binding.

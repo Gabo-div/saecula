@@ -22,10 +22,11 @@ import {
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { BottomFade, Card, Check, Chevron, Segmented, Text } from '@/components/ui';
-import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry, type CatechismLang } from '@/data/catechism';
-import type { CitedVerse } from '@/lib/bibleCitations';
+import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry, type CatechismLang } from '@saecula/shared/src/data/catechism';
+import { groupEntries, sectionForParagraph, type Section } from '@saecula/shared/src/lib/catechismSections';
+import type { CitedVerse } from '@saecula/shared/src/lib/bibleCitations';
 import { fetchCitedParagraphs, type CitedParagraph } from '@/lib/citedParagraphs';
-import { joinPage, pageAfter, pageAround, pageBefore, type Range } from '@/lib/paragraphPages';
+import { joinPage, pageAfter, pageAround, pageBefore, type Range } from '@saecula/shared/src/lib/paragraphPages';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useCatechismStore } from '@/store/catechismStore';
@@ -42,10 +43,6 @@ const NONE: CitedParagraph[] = [];
 const LANGS = ['en', 'es', 'la'] as const satisfies readonly CatechismLang[];
 const LANG_LABELS: Record<CatechismLang, string> = { en: 'English', es: 'Español', la: 'Latina' };
 
-interface Section extends Range {
-  label: Record<CatechismLang, string>;
-}
-
 // What the reader has open: a section and, when it was asked for by its number, the
 // paragraph to open it at.
 interface Place {
@@ -54,58 +51,7 @@ interface Place {
   lang: CatechismLang;
 }
 
-// A chapter/section group: a header followed by its articles (or a headerless
-// run of articles before the first header). Range spans its articles.
-interface Group {
-  header: CatechismEntry | null;
-  from: number;
-  to: number;
-  articles: CatechismEntry[];
-}
-
-function groupEntries(entries: CatechismEntry[]): Group[] {
-  const groups: Group[] = [];
-  let cur: Group | null = null;
-  for (const e of entries) {
-    if (e.header) {
-      cur = { header: e, from: Infinity, to: 0, articles: [] };
-      groups.push(cur);
-    } else if (e.from != null && e.to != null) {
-      if (!cur) {
-        cur = { header: null, from: Infinity, to: 0, articles: [] };
-        groups.push(cur);
-      }
-      cur.articles.push(e);
-      cur.from = Math.min(cur.from, e.from);
-      cur.to = Math.max(cur.to, e.to);
-    }
-  }
-  return groups;
-}
-
 const easeNext = () => LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-
-// The article/section that contains a paragraph number — so a search result
-// opens its proper section (with focus on the paragraph) instead of an
-// open-ended range from that number.
-function sectionForParagraph(n: number): Section {
-  if (n >= CATECHISM_PROLOGUE.from && n <= CATECHISM_PROLOGUE.to) {
-    return CATECHISM_PROLOGUE;
-  }
-  for (const part of CATECHISM_PARTS) {
-    for (const e of part.entries) {
-      if (e.from != null && e.to != null && n >= e.from && n <= e.to) {
-        return { from: e.from, to: e.to, label: e.label };
-      }
-    }
-    // A paragraph in a gap between articles (e.g. a chapter intro) falls back
-    // to the whole part so the reader still lands in the right pillar.
-    if (n >= part.from && n <= part.to) {
-      return { from: part.from, to: part.to, label: part.name };
-    }
-  }
-  return { from: n, to: 2865, label: { en: String(n), es: String(n), la: String(n) } };
-}
 
 // ---------------------------------------------------------------------------
 // Section + translation picker (modal) — mirrors the Bible's book picker.

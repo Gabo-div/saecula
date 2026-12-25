@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { fetchBackground, fetchCalendarDay, fetchDailyVerse } from '@/api/client';
-import { todayLocalISO } from '@/lib/dates';
+import { todayLocalISO } from '@saecula/shared/src/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useReaderStore } from '@/store/readerStore';
 import type { BackgroundResponse, CalendarDayResponse, DailyVerseResponse } from '@/types/api';

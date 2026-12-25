@@ -10,8 +10,8 @@ import { StreakSheet } from '@/components/StreakSheet';
 import { Phoenix } from '@/components/Phoenix';
 import { IconButton, Text, type IconName } from '@/components/ui';
 import { useToday } from '@/lib/useToday';
-import { verseProse } from '@/lib/verseText';
-import { capitalize } from '@/lib/text';
+import { verseProse } from '@saecula/shared/src/lib/verseText';
+import { capitalize } from '@saecula/shared/src/lib/text';
 import type { RootTabParamList } from '@/navigation/RootTabs';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useDayStore } from '@/store/dayStore';
@@ -20,7 +20,7 @@ import { useReaderStore } from '@/store/readerStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { EMBER, serif } from '@/theme/colors';
-import { liturgicalColor } from '@/theme/liturgical';
+import { liturgicalColor } from '@saecula/shared/src/theme/liturgical';
 
 // Quick actions: equal-width vertical tiles, icon over label.
 function QuickAction({

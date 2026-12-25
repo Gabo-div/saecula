@@ -13,6 +13,23 @@ export interface AuthResponse {
   user: User;
 }
 
+// GET /api/account: how the signed-in user gets in.
+export interface Account {
+  email: string;
+  has_password: boolean;
+  has_google: boolean;
+}
+
+// One message of GET /api/feedback, for the admins.
+export interface FeedbackItem {
+  id: string;
+  email: string;
+  message: string;
+  platform: 'android' | 'ios' | 'web';
+  app_version: string;
+  created_at: string;
+}
+
 export interface RegisterResponse {
   user: User;
 }
@@ -426,4 +443,31 @@ export interface ApiKeyUsageEntry {
 
 export interface ApiKeyUsageResponse {
   usage: ApiKeyUsageEntry[];
+}
+
+// --- Bookmarks / Saved Verses ------------------------------------------------
+
+export interface SavedVerse {
+  id: string;
+  entity_id: string;
+  reference: string;
+  verse_text: string;
+  highlight_color?: string | null;
+  note?: string | null;
+  // Null/undefined for a standalone bookmark; shared across the rows of a
+  // multi-verse group.
+  group_id?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SavedVersesResponse {
+  count: number;
+  verses: SavedVerse[];
+}
+
+export interface CreateBookmarkGroupRequest {
+  verses: { entity_id: string; reference: string; verse_text: string }[];
+  highlight_color?: string | null;
+  note?: string | null;
 }

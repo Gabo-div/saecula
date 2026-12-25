@@ -8,6 +8,7 @@ import { Sheet } from '@/components/Sheet';
 import { Phoenix } from '@/components/Phoenix';
 import { PillButton, Text } from '@/components/ui';
 import { WeekStrip, localISO, mondayOf } from '@/components/WeekStrip';
+import { askForReviewOnce } from '@/lib/review';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { EMBER } from '@/theme/colors';
@@ -20,7 +21,11 @@ export function StreakCelebration() {
   const c = useAppTheme();
   const { t } = useTranslation();
   const count = useStreakStore((s) => s.celebrate);
-  const clear = useStreakStore((s) => s.clearCelebrate);
+  const clearCelebrate = useStreakStore((s) => s.clearCelebrate);
+  const clear = () => {
+    clearCelebrate();
+    void askForReviewOnce(count ?? 0);
+  };
 
   const [done, setDone] = useState<Set<string>>(new Set());
 

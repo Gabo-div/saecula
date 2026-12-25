@@ -11,9 +11,11 @@ import { ChatScreen } from '@/screens/ChatScreen';
 import { CelebrationsScreen } from '@/screens/CelebrationsScreen';
 import { ConversationsScreen } from '@/screens/ConversationsScreen';
 import { DailyReadingsScreen } from '@/screens/DailyReadingsScreen';
+import { DeleteAccountScreen } from '@/screens/DeleteAccountScreen';
 import { ExploreScreen } from '@/screens/ExploreScreen';
 import { SaintsIndexScreen } from '@/screens/SaintsIndexScreen';
 import { SaintDetailScreen } from '@/screens/SaintDetailScreen';
+import { FeedbackScreen } from '@/screens/FeedbackScreen';
 import { GuidedPrayerScreen } from '@/screens/GuidedPrayerScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { PrayerDetailScreen } from '@/screens/PrayerDetailScreen';
@@ -87,6 +89,8 @@ export type ProfileStackParamList = {
   SavedVerses: undefined;
   Settings: undefined;
   ApiKeys: undefined;
+  Feedback: undefined;
+  DeleteAccount: undefined;
 };
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
@@ -161,6 +165,8 @@ function ProfileStackNavigator() {
       <ProfileStack.Screen name="SavedVerses" getComponent={() => SavedVersesScreen} />
       <ProfileStack.Screen name="Settings" getComponent={() => SettingsScreen} />
       <ProfileStack.Screen name="ApiKeys" getComponent={() => ApiKeysScreen} />
+      <ProfileStack.Screen name="Feedback" getComponent={() => FeedbackScreen} />
+      <ProfileStack.Screen name="DeleteAccount" getComponent={() => DeleteAccountScreen} />
     </ProfileStack.Navigator>
   );
 }

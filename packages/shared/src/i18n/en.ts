@@ -131,6 +131,27 @@ const en: Translations = {
     title: 'Profile',
     account: 'Account',
     signOut: 'Sign out',
+    help: 'Help',
+    rate: 'Rate the app',
+    privacy: 'Privacy policy',
+  },
+  feedback: {
+    title: 'Send feedback',
+    intro: 'Tell us what does not work or what you miss. We read every message.',
+    message: 'Your message',
+    send: 'Send',
+    sent: 'Thank you. We got your message.',
+    error: 'It could not be sent. Check your connection and try again.',
+  },
+  deleteAccount: {
+    title: 'Delete account',
+    intro: 'This deletes your account and everything in it: saved verses and notes, your streak, your questions to the assistant and your API keys. It happens at once and cannot be undone.',
+    password: 'Type your password to confirm',
+    confirm: 'Delete my account',
+    withGoogle: 'Confirm with Google and delete',
+    wrongPassword: 'That is not the password of this account.',
+    wrongGoogle: 'Choose the Google account you sign in with.',
+    error: 'It could not be done. Check your connection and try again.',
   },
   apiKeys: {
     title: 'API keys',
@@ -206,6 +227,10 @@ const en: Translations = {
     haveAccount: 'Already have an account? Sign in',
     noAccount: "Don't have an account? Register",
     connectionFailed: 'Connection failed',
+    wrongCredentials: 'Wrong email or password.',
+    emailTaken: 'There is already an account with this email.',
+    tooMany: 'Too many attempts. Wait a minute and try again.',
+    checkFields: 'Check the email and use a password of at least 8 characters.',
     forgotPassword: 'Forgot password?',
     verifyTitle: 'Verify your email',
     verifySubtitle: 'Enter the 6-digit code we just emailed you.',
@@ -221,6 +246,9 @@ const en: Translations = {
     newPassword: 'New password',
     resetPassword: 'Reset password',
     backToLogin: 'Back to sign in',
+    google: 'Continue with Google',
+    googleFailed: 'Google did not answer. Try again.',
+    googleConflict: 'There is already an account with this email. Sign in with its password.',
   },
   chat: {
     title: 'Ask',
@@ -417,7 +445,18 @@ export interface Translations {
     monthAll: string;
     noResults: string;
   };
-  profile: { title: string; account: string; signOut: string };
+  profile: { title: string; account: string; signOut: string; help: string; rate: string; privacy: string };
+  feedback: { title: string; intro: string; message: string; send: string; sent: string; error: string };
+  deleteAccount: {
+    title: string;
+    intro: string;
+    password: string;
+    confirm: string;
+    withGoogle: string;
+    wrongPassword: string;
+    wrongGoogle: string;
+    error: string;
+  };
   apiKeys: {
     title: string;
     advanced: string;
@@ -533,6 +572,10 @@ export interface Translations {
     haveAccount: string;
     noAccount: string;
     connectionFailed: string;
+    wrongCredentials: string;
+    emailTaken: string;
+    tooMany: string;
+    checkFields: string;
     forgotPassword: string;
     verifyTitle: string;
     verifySubtitle: string;
@@ -548,6 +591,9 @@ export interface Translations {
     newPassword: string;
     resetPassword: string;
     backToLogin: string;
+    google: string;
+    googleFailed: string;
+    googleConflict: string;
   };
   bookmarks: {
     title: string;

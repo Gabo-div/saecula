@@ -1,5 +1,9 @@
-import { registerForPushNotifications, syncScheduledNotifications } from '@/lib/notifications';
+import * as Notifications from 'expo-notifications';
+
+import { unregisterDeviceToken } from '@/api/client';
+import { getExpoPushToken, registerForPushNotifications, syncScheduledNotifications } from '@/lib/notifications';
 import { hydrateAllPreferences } from '@/lib/preferences';
+import { useAuthStore } from '@/store/authStore';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useOnboardingStore } from '@/store/onboardingStore';
 import { afterOpening } from '@/store/openingStore';
@@ -23,4 +27,23 @@ export async function startUserSession(): Promise<void> {
 export function endUserSession(): void {
   useBookmarksStore.getState().clear();
   useStreakStore.getState().reset();
+}
+
+// signOut closes the session and silences this phone for that user.
+export async function signOut(): Promise<void> {
+  const token = await getExpoPushToken();
+  if (token) {
+    try {
+      await unregisterDeviceToken(token);
+    } catch {
+      // best-effort; a stale token just stops being useful, not harmful
+    }
+  }
+  try {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+  } catch {
+    // best-effort; a shared device's next user would otherwise inherit
+    // the previous user's scheduled reminders
+  }
+  useAuthStore.getState().logout();
 }

@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { checkinStreak, fetchStreak } from '@/api/client';
-import { todayLocalISO } from '@/lib/dates';
+import { todayLocalISO } from '@saecula/shared/src/lib/dates';
 import { syncScheduledNotifications } from '@/lib/notifications';
 import { afterOpening } from '@/store/openingStore';
 import type { ActivityType } from '@/types/api';

@@ -8,13 +8,13 @@ import { Icon } from '@/components/Icon';
 import { DayScreen } from '@/components/DayScreen';
 import { Chevron, Text, type IconName } from '@/components/ui';
 import { useToday } from '@/lib/useToday';
-import { formatDate } from '@/lib/dates';
-import { capitalize } from '@/lib/text';
+import { formatDate } from '@saecula/shared/src/lib/dates';
+import { capitalize } from '@saecula/shared/src/lib/text';
 import type { CalendarStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useDayStore } from '@/store/dayStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { liturgicalColor } from '@/theme/liturgical';
+import { liturgicalColor } from '@saecula/shared/src/theme/liturgical';
 
 // The Calendar hub is nested in a stack inside the Calendar tab, so its
 // navigation prop composes both.

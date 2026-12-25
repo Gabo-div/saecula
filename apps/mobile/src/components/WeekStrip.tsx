@@ -2,7 +2,7 @@
 import { XStack, YStack } from '@/components/box';
 import { StreakDay } from '@/components/Phoenix';
 import { Text } from '@/components/ui';
-import { weekdayInitials } from '@/lib/dates';
+import { weekdayInitials } from '@saecula/shared/src/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 

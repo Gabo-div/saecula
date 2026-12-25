@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View, XStack, YStack } from '@/components/box';
 import { Sheet } from '@/components/Sheet';
 import { PillButton, Stepper, Text } from '@/components/ui';
-import { formatDate, monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
+import { formatDate, monthGrid, todayLocalISO, weekdayInitials } from '@saecula/shared/src/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 

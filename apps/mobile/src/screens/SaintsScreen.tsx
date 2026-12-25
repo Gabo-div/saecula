@@ -8,13 +8,14 @@ import { Spinner, View, XStack, YStack } from '@/components/box';
 import { fetchCalendarYear, fetchSaintRomcalIds } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Chevron, Stepper, Text } from '@/components/ui';
-import { formatDate, todayAsUTC } from '@/lib/dates';
-import { capitalize } from '@/lib/text';
+import { formatDate, todayAsUTC } from '@saecula/shared/src/lib/dates';
+import { capitalize } from '@saecula/shared/src/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import { liturgicalColor, rankOrder } from '@/theme/liturgical';
+import { saintsIn } from '@saecula/shared/src/lib/calendarMonth';
+import { liturgicalColor } from '@saecula/shared/src/theme/liturgical';
 import type { Celebration } from '@/types/api';
 
 type Props = NativeStackScreenProps<CalendarStackParamList, 'SaintsCalendar'>;
@@ -99,15 +100,7 @@ export function SaintsScreen({ navigation }: Props) {
   // Days of the viewed month that carry at least one saint, primary first.
   const entries = useMemo<DayEntry[]>(() => {
     if (!days) return [];
-    const month = viewMonth.getUTCMonth();
-    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-    const out: DayEntry[] = [];
-    for (let d = 1; d <= daysInMonth; d++) {
-      const iso = `${year}-${pad(month + 1)}-${pad(d)}`;
-      const cels = (days[iso] ?? [])
-        .filter((x) => x.sanctoral)
-        .sort((a, b) => rankOrder(a.rank) - rankOrder(b.rank));
-      if (cels.length === 0) continue;
+    return saintsIn(days, `${year}-${pad(viewMonth.getUTCMonth() + 1)}`).map(({ iso, celebrations }) => {
       let weekday = '';
       try {
         weekday = formatDate(new Date(`${iso}T00:00:00Z`), locale, {
@@ -117,9 +110,8 @@ export function SaintsScreen({ navigation }: Props) {
       } catch {
         // leave blank
       }
-      out.push({ iso, day: d, weekday, cels });
-    }
-    return out;
+      return { iso, day: Number(iso.slice(8)), weekday, cels: celebrations };
+    });
   }, [days, viewMonth, year, locale]);
 
   return (

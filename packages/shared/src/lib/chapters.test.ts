@@ -1,4 +1,4 @@
-import type { Book } from '@/types/api';
+import type { Book } from '@saecula/contracts';
 import { adjacentChapter } from './chapters';
 
 const books = [

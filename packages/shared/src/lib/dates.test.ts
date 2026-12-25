@@ -1,4 +1,4 @@
-import { mysterySetFor } from '@/data/guided';
+import { mysterySetFor } from '../data/guided';
 import { formatDate, monthGrid, todayAsUTC, todayLocalISO, weekdayInitials } from './dates';
 
 // 21:00 on Wednesday 23 December in Caracas is already Thursday in UTC.

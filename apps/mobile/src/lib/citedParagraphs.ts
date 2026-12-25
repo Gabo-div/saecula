@@ -1,5 +1,5 @@
 import { fetchCatechism, fetchRelated } from '@/api/client';
-import type { Range } from '@/lib/paragraphPages';
+import type { Range } from '@saecula/shared/src/lib/paragraphPages';
 import type { CatechismParagraph, RelatedNeighbor, RelatedResponse } from '@/types/api';
 
 export interface CitedParagraph extends CatechismParagraph {

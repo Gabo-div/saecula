@@ -13,7 +13,14 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { Phoenix, PhoenixAvatar } from '@/components/Phoenix';
 import { BottomFade, Card, Chevron, IconButton, ListRow, SectionLabel, Text, TextLink, type IconName } from '@/components/ui';
-import { citationLabel, printedPlaces } from '@/lib/citationLabel';
+import { citationLabel, citationParts, printedPlaces } from '@saecula/shared/src/lib/citationLabel';
+import {
+  extractRefs,
+  SUGGESTION_KEYS,
+  toolInputLabel,
+  TOOL_KEYS,
+  TOOL_KEYS_PAST,
+} from '@saecula/shared/src/lib/chatTools';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import type { AskStackParamList } from '@/navigation/RootTabs';
 import { useCatechismStore } from '@/store/catechismStore';
@@ -31,9 +38,6 @@ interface Turn {
   toolCalls?: ToolCall[];
   rating?: 'up' | 'down' | null;
 }
-
-// Matches a Catechism (CCC.2077) or Scripture (JHN.3.16, 1CO.13.4) citation.
-const CITE = /\b(?:CCC\.\d{1,4}|[1-3]?[A-Z]{2,4}\.\d{1,3}\.\d{1,3})\b/g;
 
 type Props = NativeStackScreenProps<AskStackParamList, 'Chat'>;
 
@@ -246,37 +250,6 @@ function renderMarkdown(content: string, c: any, cite: Citations, keyPrefix: str
   return renderTokens(tokens, c, cite, keyPrefix);
 }
 
-// ChatKey is the union of the chat block's i18n keys; typing toolLabel against
-// it keeps the friendly labels type-checked at the call site.
-type ChatKey = keyof import('@/i18n/locales/en').Translations['chat'];
-
-// toolKey maps a backend tool name to its (typed) i18n key so the UI never
-// shows raw tool names or JSON to the user.
-const TOOL_KEYS: Record<string, ChatKey> = {
-  search_scripture: 'toolSearchScripture',
-  get_verses: 'toolGetVerses',
-  search_catechism: 'toolSearchCatechism',
-  get_catechism: 'toolGetCatechism',
-  graph_related: 'toolGraphRelated',
-};
-
-// Past-tense variants, used in the details panel (the action already happened).
-const TOOL_KEYS_PAST: Record<string, ChatKey> = {
-  search_scripture: 'toolSearchScripturePast',
-  get_verses: 'toolGetVersesPast',
-  search_catechism: 'toolSearchCatechismPast',
-  get_catechism: 'toolGetCatechismPast',
-  graph_related: 'toolGraphRelatedPast',
-};
-
-// SUGGESTION_KEYS are the chat-block i18n keys shown on a fresh conversation.
-const SUGGESTION_KEYS: ChatKey[] = [
-  'suggestWhatDoesChurchTeach',
-  'suggestCatechismOnFaith',
-  'suggestDailyGospel',
-  'suggestExplainBaptism',
-];
-
 // toolLabel returns the friendly, non-technical label for a tool; falls back
 // to the raw name for tools the app does not know yet.
 function toolLabel(name: string, t: TFunction): string {
@@ -288,44 +261,6 @@ function toolLabel(name: string, t: TFunction): string {
 function toolLabelPast(name: string, t: TFunction): string {
   const k = TOOL_KEYS_PAST[name];
   return k ? t(`chat.${k}` as never) : name;
-}
-
-// toolInputLabel renders a tool call's parameters as a short, user-readable
-// string (e.g. the search query or the passage/paragraph range), or null when
-// the call carried no usable input.
-function toolInputLabel(tool: ToolCall, _t: TFunction): string | null {
-  const input = tool.input && typeof tool.input === 'object' ? (tool.input as any) : null;
-  if (!input) return null;
-  switch (tool.name) {
-    case 'search_scripture':
-    case 'search_catechism': {
-      const q = typeof input.query === 'string' ? input.query.trim() : '';
-      return q ? `“${q}”` : null;
-    }
-    case 'get_verses': {
-      const book = typeof input.book === 'string' ? input.book.trim().toUpperCase() : '';
-      const ch = typeof input.chapter === 'number' ? input.chapter : 0;
-      if (!book || ch < 1) return null;
-      let s = `${book} ${ch}`;
-      const from = typeof input.verse_from === 'number' ? input.verse_from : 0;
-      const to = typeof input.verse_to === 'number' ? input.verse_to : 0;
-      if (from > 0) s += `:${from}`;
-      if (to > 0 && to !== from) s += `–${to}`;
-      return s;
-    }
-    case 'get_catechism': {
-      const from = typeof input.from === 'number' ? input.from : 0;
-      if (from < 1) return null;
-      const to = typeof input.to === 'number' ? input.to : 0;
-      return to > 0 && to !== from ? `CCC ${from}–${to}` : `CCC ${from}`;
-    }
-    case 'graph_related': {
-      const id = typeof input.entity_id === 'string' ? input.entity_id.trim() : '';
-      return id || null;
-    }
-    default:
-      return null;
-  }
 }
 
 // toolIcon picks an icon per tool kind.
@@ -347,28 +282,10 @@ function toolIcon(name: string): IconName {
 // toolSummary says in one line what an answer was based on.
 function toolSummary(tools: ToolCall[], t: TFunction): string {
   const lines = tools.map((tool) => {
-    const input = toolInputLabel(tool, t);
+    const input = toolInputLabel(tool);
     return toolLabelPast(tool.name, t) + (input ? `, ${input}` : '');
   });
   return [...new Set(lines)].join(' · ');
-}
-
-// extractRefs pulls the entity ids/paragraph numbers a tool returned so the
-// details panel can show readable references (JHN.3.16, CCC.2077, ...).
-function extractRefs(output: any): string[] {
-  if (!output) return [];
-  const refs: string[] = [];
-  const arr = Array.isArray(output) ? output : [output];
-  for (const item of arr) {
-    if (!item || typeof item !== 'object') continue;
-    const id = item.entity_id;
-    if (typeof id === 'string' && id && !refs.includes(id)) refs.push(id);
-    else if (typeof item.number === 'number' && item.number > 0) {
-      const ccc = `CCC.${item.number}`;
-      if (!refs.includes(ccc)) refs.push(ccc);
-    }
-  }
-  return refs.slice(0, 6);
 }
 
 export function ChatScreen({ navigation, route }: Props) {
@@ -712,7 +629,7 @@ export function ChatScreen({ navigation, route }: Props) {
                   busy={!!runningTool || !partial}
                   note={
                     runningTool
-                      ? [toolLabel(runningTool.name, t), toolInputLabel(runningTool, t)].filter(Boolean).join(' ')
+                      ? [toolLabel(runningTool.name, t), toolInputLabel(runningTool)].filter(Boolean).join(' ')
                       : partial
                         ? ''
                         : t('chat.thinking')
@@ -822,7 +739,7 @@ export function ChatScreen({ navigation, route }: Props) {
                         icon={toolIcon(tool.name)}
                         title={toolLabelPast(tool.name, t)}
                         subtitle={
-                          [toolInputLabel(tool, t), refs.length > 0 && `${t('chat.references')}: ${refs.join(', ')}`]
+                          [toolInputLabel(tool), refs.length > 0 && `${t('chat.references')}: ${refs.join(', ')}`]
                             .filter(Boolean)
                             .join('\n') || undefined
                         }
@@ -878,15 +795,3 @@ function Speaker({ note, busy = false }: { note: string; busy?: boolean }) {
 
 // citationParts splits assistant text into plain and citation segments so the
 // latter can be rendered as tappable links.
-function citationParts(text: string): Array<{ text: string; cite: boolean }> {
-  const parts: Array<{ text: string; cite: boolean }> = [];
-  let last = 0;
-  for (const m of text.matchAll(CITE)) {
-    const start = m.index ?? 0;
-    if (start > last) parts.push({ text: text.slice(last, start), cite: false });
-    parts.push({ text: m[0], cite: true });
-    last = start + m[0].length;
-  }
-  if (last < text.length) parts.push({ text: text.slice(last), cite: false });
-  return parts;
-}

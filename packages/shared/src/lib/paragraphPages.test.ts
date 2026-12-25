@@ -1,4 +1,4 @@
-import { joinPage, pageAfter, pageAround, pageBefore } from '@/lib/paragraphPages';
+import { joinPage, pageAfter, pageAround, pageBefore } from './paragraphPages';
 
 const section = { from: 1691, to: 2557 };
 

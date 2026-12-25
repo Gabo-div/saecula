@@ -22,8 +22,8 @@ import {
 } from '@/components/ReaderChrome';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomFade, Chip, SectionLabel, Text } from '@/components/ui';
-import { adjacentChapter, type ChapterRef } from '@/lib/chapters';
-import { verseLines, verseProse } from '@/lib/verseText';
+import { adjacentChapter, type ChapterRef } from '@saecula/shared/src/lib/chapters';
+import { verseLines, verseProse } from '@saecula/shared/src/lib/verseText';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useReaderPrefs } from '@/store/readerPrefsStore';

@@ -1,4 +1,4 @@
-import type { Book } from '@/types/api';
+import type { Book } from '@saecula/contracts';
 
 export interface ChapterRef {
   code: string;

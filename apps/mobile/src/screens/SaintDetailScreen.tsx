@@ -12,7 +12,7 @@ import { fetchSaint } from '@/api/client';
 import { HeaderShade } from '@/components/DayScreen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Card, IconButton, ListRow, SectionLabel, Text } from '@/components/ui';
-import { capitalize } from '@/lib/text';
+import { capitalize } from '@saecula/shared/src/lib/text';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';

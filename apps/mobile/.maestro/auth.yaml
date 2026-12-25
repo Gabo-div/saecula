@@ -1,7 +1,7 @@
 appId: ${APP_ID || "com.saecula.app"}
 ---
 # Auth end-to-end: sign in → profile shows the account → sign out →
-# bad credentials show the backend error → good credentials land on Home.
+# bad credentials show the translated error → good credentials land on Home.
 - runFlow:
     file: 00_launch.yaml
 - tapOn:
@@ -18,7 +18,7 @@ appId: ${APP_ID || "com.saecula.app"}
 - inputText: "contraseña incorrecta"
 - tapOn:
     id: "login-submit"
-- assertVisible: "invalid credentials"
+- assertVisible: "Email o contraseña incorrectos."
 - tapOn:
     id: "login-password"
 - eraseText

@@ -1,4 +1,4 @@
-import type { ThemeColor } from '@/theme/colors';
+import type { ThemeColor } from './colors';
 
 // Liturgical color swatches and rank ordering, shared by the santoral and
 // celebrations screens. These are fixed by the rite (independent of the app's

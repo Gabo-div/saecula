@@ -1,0 +1,16 @@
+{
+  "name": "@saecula/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "TZ=America/Caracas bun test"
+  },
+  "dependencies": {
+    "@saecula/contracts": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

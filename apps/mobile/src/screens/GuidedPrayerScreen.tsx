@@ -9,16 +9,9 @@ import { Icon } from '@/components/Icon';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Phoenix } from '@/components/Phoenix';
 import { Card, Chip, PillButton, SectionLabel, Segmented, Text } from '@/components/ui';
-import {
-  GUIDED,
-  MYSTERY_SETS,
-  mysterySetFor,
-  type GuidedPrayer,
-  type GuidedSection,
-  type GuidedStep,
-  type MysterySet,
-} from '@/data/guided';
-import { PRAYERS, type PrayerLang } from '@saecula/contracts/src/prayers';
+import { GUIDED, MYSTERY_SETS, mysterySetFor, type MysterySet } from '@saecula/shared/src/data/guided';
+import { guidedSteps, pick, shortName } from '@saecula/shared/src/lib/guidedSteps';
+import type { PrayerLang } from '@saecula/contracts/src/prayers';
 import type { PrayersStackParamList } from '@/navigation/RootTabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useStreakStore } from '@/store/streakStore';
@@ -29,74 +22,6 @@ type Props = NativeStackScreenProps<PrayersStackParamList, 'GuidedPrayer'>;
 
 const LANGS: PrayerLang[] = ['en', 'es', 'la'];
 const LANG_LABELS: Record<PrayerLang, string> = { en: 'English', es: 'Español', la: 'Latina' };
-
-function pick(rec: Record<PrayerLang, string>, lang: PrayerLang): string {
-  return rec[lang] ?? rec.la ?? rec.en;
-}
-
-// Short chip labels — the set adjective alone, not the full "Los Misterios …".
-const SHORT_SET: Record<string, Record<PrayerLang, string>> = {
-  joyful: { en: 'Joyful', es: 'Gozosos', la: 'Gaudiosa' },
-  luminous: { en: 'Luminous', es: 'Luminosos', la: 'Luminosa' },
-  sorrowful: { en: 'Sorrowful', es: 'Dolorosos', la: 'Dolorosa' },
-  glorious: { en: 'Glorious', es: 'Gloriosos', la: 'Gloriosa' },
-};
-
-function shortName(set: MysterySet, lang: PrayerLang): string {
-  return SHORT_SET[set.id] ? pick(SHORT_SET[set.id], lang) : pick(set.name, lang);
-}
-
-interface FlatStep {
-  section: string; // contextual line above the step
-  label: string;
-  text: string; // prayer text, or '' for an announcement
-  beads: number; // how many times it is prayed (1, 3, 10)
-}
-
-function stepText(step: GuidedStep, lang: PrayerLang): string {
-  if (step.prayerId) {
-    const p = PRAYERS.find((x) => x.id === step.prayerId);
-    if (p) return p.text[lang] ?? p.text.la ?? p.text.en;
-  }
-  return step.body ? pick(step.body, lang) : '';
-}
-
-// Rosary order: opening, then the five decades (each announced), then closing.
-function buildRosary(
-  rosary: NonNullable<GuidedPrayer['rosary']>,
-  set: MysterySet,
-  l: PrayerLang,
-  orderLabel: string,
-): FlatStep[] {
-  const out: FlatStep[] = [];
-  for (const s of rosary.opening) {
-    out.push({ section: orderLabel, label: pick(s.label, l), text: stepText(s, l), beads: s.repeat ?? 1 });
-  }
-  set.mysteries.forEach((m, i) => {
-    out.push({ section: pick(set.name, l), label: `${i + 1}. ${pick(m.title, l)}`, text: '', beads: 1 });
-    for (const s of rosary.decade) {
-      out.push({ section: pick(m.title, l), label: pick(s.label, l), text: stepText(s, l), beads: s.repeat ?? 1 });
-    }
-  });
-  for (const s of rosary.closing) {
-    out.push({ section: pick(set.name, l), label: pick(s.label, l), text: stepText(s, l), beads: s.repeat ?? 1 });
-  }
-  return out;
-}
-
-// A plain sectioned prayer (Angelus, Stations, Divine Mercy): each section is
-// announced by its title, then its steps follow.
-function buildSections(sections: GuidedSection[], l: PrayerLang): FlatStep[] {
-  const out: FlatStep[] = [];
-  for (const sec of sections) {
-    const title = pick(sec.title, l);
-    out.push({ section: title, label: title, text: '', beads: 1 });
-    for (const s of sec.steps) {
-      out.push({ section: title, label: pick(s.label, l), text: stepText(s, l), beads: s.repeat ?? 1 });
-    }
-  }
-  return out;
-}
 
 export function GuidedPrayerScreen({ navigation, route }: Props) {
   const insets = useSafeAreaInsets();
@@ -122,11 +47,7 @@ export function GuidedPrayerScreen({ navigation, route }: Props) {
   const [pos, setPos] = useState(0);
   const [bead, setBead] = useState(1);
 
-  const seq = useMemo(() => {
-    if (prayer.rosary) return buildRosary(prayer.rosary, set, lang, t('prayers.order'));
-    if (prayer.sections) return buildSections(prayer.sections, lang);
-    return [];
-  }, [prayer, set, lang, t]);
+  const seq = useMemo(() => guidedSteps(prayer, set, lang, t('prayers.order')), [prayer, set, lang, t]);
 
   const begin = () => {
     setPos(0);

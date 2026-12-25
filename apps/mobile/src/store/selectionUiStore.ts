@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { collapseVerses } from '@/lib/verseRange';
+import { collapseVerses } from '@saecula/shared/src/lib/verseRange';
 
 // A selectable item (a Bible verse or a Catechism paragraph). It carries
 // everything the sheet needs so the sheet stays content-agnostic.

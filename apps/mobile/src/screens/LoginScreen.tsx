@@ -4,18 +4,23 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { signInErrorKey } from '@saecula/shared/src/lib/signInError';
 import { View, YStack } from '@/components/box';
 import {
   confirmVerifyCode,
   forgotPassword,
   login,
+  loginWithGoogle,
   register,
   requestVerifyCode,
   resetPassword,
 } from '@/api/client';
 import { FireHero, PANEL_RADIUS } from '@/components/FireHero';
+import { GoogleButton } from '@/components/GoogleButton';
 import { Phoenix, type PhoenixPose } from '@/components/Phoenix';
 import { Field, PillButton, Text, TextLink } from '@/components/ui';
+import { askGoogle, googleEnabled } from '@/lib/google';
+import { openPrivacyPolicy } from '@/lib/links';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import { useAppTheme } from '@/store/themeStore';
 import { FONT } from '@/theme/colors';
@@ -30,12 +35,10 @@ const POSES: Record<Mode, PhoenixPose> = {
   reset: 'read',
 };
 
-function errorMessage(e: unknown, fallback: string): string {
-  return (e as { response?: { data?: { error?: string } } })?.response?.data?.error ?? fallback;
-}
+const statusOf = (e: unknown) => (e as { response?: { status?: number } })?.response?.status;
 
 export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const c = useAppTheme();
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardInset();
@@ -68,13 +71,22 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
           // Success: authStore now holds the session and App.tsx re-renders.
         }
       } catch (e: unknown) {
-        const status = (e as { response?: { status?: number } })?.response?.status;
-        if (mode === 'login' && status === 403) {
+        if (mode === 'login' && statusOf(e) === 403) {
           setMode('verify');
           setError(t('login.emailNotVerified'));
           return;
         }
-        setError(errorMessage(e, t('login.connectionFailed')));
+        setError(t(signInErrorKey(statusOf(e))));
+      }
+    });
+
+  const continueWithGoogle = () =>
+    withLoading(async () => {
+      try {
+        const token = await askGoogle();
+        if (token) await loginWithGoogle(token);
+      } catch (e: unknown) {
+        setError(t(statusOf(e) === 409 ? 'login.googleConflict' : 'login.googleFailed'));
       }
     });
 
@@ -93,7 +105,7 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
       try {
         await requestVerifyCode(email.trim());
       } catch (e: unknown) {
-        setError(errorMessage(e, t('login.connectionFailed')));
+        setError(t(signInErrorKey(statusOf(e))));
       }
     });
 
@@ -103,7 +115,7 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
         await forgotPassword(email.trim());
         setMode('reset');
       } catch (e: unknown) {
-        setError(errorMessage(e, t('login.connectionFailed')));
+        setError(t(signInErrorKey(statusOf(e))));
       }
     });
 
@@ -231,6 +243,14 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
           )}
 
           <PillButton testID="login-submit" label={submit.label} onPress={submit.run} busy={loading} />
+          {signing && googleEnabled && (
+            <GoogleButton
+              testID="login-google"
+              label={t('login.google')}
+              onPress={continueWithGoogle}
+              busy={loading}
+            />
+          )}
 
           <YStack>
             {signing ? (
@@ -241,6 +261,9 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
                 />
                 {mode === 'login' && (
                   <TextLink quiet label={t('login.forgotPassword')} onPress={() => setMode('forgot')} />
+                )}
+                {mode === 'register' && (
+                  <TextLink quiet label={t('profile.privacy')} onPress={() => openPrivacyPolicy(i18n.language)} />
                 )}
               </>
             ) : (

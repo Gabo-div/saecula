@@ -9,14 +9,14 @@ import { fetchCalendarYear } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { Card, PillButton, SectionLabel, Stepper, Text } from '@/components/ui';
-import { formatDate, todayAsUTC } from '@/lib/dates';
-import { capitalize } from '@/lib/text';
+import { formatDate, todayAsUTC } from '@saecula/shared/src/lib/dates';
+import { capitalize } from '@saecula/shared/src/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
-import type { ThemeColor } from '@/theme/colors';
-import { liturgicalColor, rankOrder } from '@/theme/liturgical';
+import { feastsIn, seasonsIn } from '@saecula/shared/src/lib/calendarMonth';
+import { liturgicalColor } from '@saecula/shared/src/theme/liturgical';
 import type { Celebration } from '@/types/api';
 
 type Props = NativeStackScreenProps<CalendarStackParamList, 'Celebrations'>;
@@ -60,14 +60,6 @@ function longDate(iso: string, locale: string): string {
   }
 }
 
-interface SeasonRun {
-  season: string;
-  name: string;
-  color: ThemeColor;
-  start: string;
-  end: string;
-}
-
 interface FeastEntry {
   iso: string;
   cel: Celebration;
@@ -92,7 +84,7 @@ export function CelebrationsScreen({ navigation }: Props) {
 
   const year = viewMonth.getUTCFullYear();
   const month = viewMonth.getUTCMonth();
-  const monthPrefix = `${year}-${pad(month + 1)}-`;
+  const viewed = `${year}-${pad(month + 1)}`;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -124,48 +116,11 @@ export function CelebrationsScreen({ navigation }: Props) {
     }
   }, [viewMonth, locale, year, month]);
 
-  const sortedDates = useMemo(() => (days ? Object.keys(days).sort() : []), [days]);
-
-  // Contiguous same-season spans across the whole year, then kept only if they
-  // overlap the viewed month. Full ranges are shown (not clipped) so a season
-  // straddling the month still reads with its true start and end.
-  const seasons = useMemo<SeasonRun[]>(() => {
-    if (!days) return [];
-    const runs: SeasonRun[] = [];
-    for (const iso of sortedDates) {
-      const primary = days[iso][0];
-      if (!primary?.season) continue;
-      const last = runs[runs.length - 1];
-      if (last && last.season === primary.season) {
-        last.end = iso;
-      } else {
-        runs.push({
-          season: primary.season,
-          name: primary.season_name,
-          color: liturgicalColor(primary.colors[0]),
-          start: iso,
-          end: iso,
-        });
-      }
-    }
-    const monthStart = `${monthPrefix}01`;
-    const monthEnd = `${monthPrefix}31`;
-    return runs.filter((r) => r.start <= monthEnd && r.end >= monthStart);
-  }, [days, sortedDates, monthPrefix]);
-
-  // Solemnities and feasts within the viewed month, in date order.
-  const feasts = useMemo<FeastEntry[]>(() => {
-    if (!days) return [];
-    const out: FeastEntry[] = [];
-    for (const iso of sortedDates) {
-      if (!iso.startsWith(monthPrefix)) continue;
-      const top = [...days[iso]]
-        .filter((x) => x.rank === 'SOLEMNITY' || x.rank === 'FEAST')
-        .sort((a, b) => rankOrder(a.rank) - rankOrder(b.rank))[0];
-      if (top) out.push({ iso, cel: top });
-    }
-    return out;
-  }, [days, sortedDates, monthPrefix]);
+  const seasons = useMemo(() => (days ? seasonsIn(days, viewed) : []), [days, viewed]);
+  const feasts = useMemo<FeastEntry[]>(
+    () => (days ? feastsIn(days, viewed).map((d) => ({ iso: d.iso, cel: d.celebrations[0] })) : []),
+    [days, viewed],
+  );
 
   return (
     <View flex={1} bg={c.bg} pt={insets.top + 8}>
@@ -195,7 +150,7 @@ export function CelebrationsScreen({ navigation }: Props) {
                 {seasons.map((s, i) => (
                   <Card key={`${s.season}-${i}`} flex={1} minW={150} p={16} gap={4}>
                     <XStack items="center" gap={8}>
-                      <View width={10} height={10} rounded={5} bg={s.color} />
+                      <View width={10} height={10} rounded={5} bg={liturgicalColor(s.color)} />
                       <Text flex={1} color={c.text} fontSize={17} fontWeight="700">
                         {s.name}
                       </Text>

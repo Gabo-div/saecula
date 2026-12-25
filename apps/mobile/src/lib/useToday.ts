@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { todayLocalISO } from '@/lib/dates';
+import { todayLocalISO } from '@saecula/shared/src/lib/dates';
 
 // useToday re-renders with the new date when the app comes back on another
 // day. Phones keep apps alive for days, so a screen that only reads the date

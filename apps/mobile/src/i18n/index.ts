@@ -3,9 +3,9 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import type { LanguageCode } from '@/types/api';
-import en from './locales/en';
-import es from './locales/es';
-import la from './locales/la';
+import en from '@saecula/shared/src/i18n/en';
+import es from '@saecula/shared/src/i18n/es';
+import la from '@saecula/shared/src/i18n/la';
 
 export const SUPPORTED_LANGUAGES: LanguageCode[] = ['en', 'es', 'la'];
 

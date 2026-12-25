@@ -90,11 +90,8 @@ export function SelectionSheet() {
     if (n.kind === 'Saint') {
       navigationRef.navigate('Explore', { screen: 'SaintDetail', params: { key: n.id } });
     } else if (n.kind === 'Verse') {
-      const [book, ch, v] = n.id.split('.');
-      if (book && ch && v) {
-        useReaderStore.getState().setLocation(book, Number(ch), Number(v));
-        navigationRef.navigate('Bible');
-      }
+      useReaderStore.getState().openVerse(n.id);
+      navigationRef.navigate('Bible');
     } else if (n.kind === 'CatechismParagraph') {
       const num = Number(n.id.replace('CCC.', ''));
       if (num > 0) {

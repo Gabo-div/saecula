@@ -136,7 +136,7 @@ export function HomeScreen({ navigation }: Props) {
   const c = useAppTheme();
   const { t } = useTranslation();
   const language = useLanguageStore((s) => s.language);
-  const setLocation = useReaderStore((s) => s.setLocation);
+  const openVerse = useReaderStore((s) => s.openVerse);
   const streakCurrent = useStreakStore((s) => s.current);
   const [streakOpen, setStreakOpen] = useState(false);
   const { verse: daily, calendar, loading, load, loadOnce } = useDayStore();
@@ -164,9 +164,7 @@ export function HomeScreen({ navigation }: Props) {
   );
 
   const openDailyInBible = () => {
-    if (daily) {
-      setLocation(daily.book_code, daily.chapter, daily.verses[0]?.number);
-    }
+    if (daily?.verses[0]) openVerse(daily.verses[0].entity_id);
     navigation.navigate('Bible');
   };
 

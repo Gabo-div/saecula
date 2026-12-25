@@ -25,10 +25,9 @@ import (
 //	\w word|strong=… inline word markup (keep the word, drop the attribute)
 //	\f … \f*         footnote (dropped), \x … \x* cross-reference (dropped)
 //
-// The psalms are renumbered to the Hebrew count the CEE Spanish follows (see
-// titleVerses); chapters of other books still differ, see SOURCES.md. The
-// Catholic edition ships the Greek Esther/Daniel under the USFM codes ESG
-// and DAG; both are mapped onto the canon's EST/DAN.
+// Its verses get the ids of the CEE Spanish and keep their own numbers, see
+// webMoves. The Catholic edition ships the Greek Esther/Daniel under the USFM
+// codes ESG and DAG; both are mapped onto the canon's EST/DAN.
 const (
 	WEBZipURL        = "https://ebible.org/Scriptures/eng-web-c_usfm.zip"
 	WEBLanguageCode  = "en"
@@ -43,8 +42,8 @@ var webCodeAlias = map[string]string{
 
 var (
 	usfmNote   = regexp.MustCompile(`(?s)\\(f|fe|x)\b.*?\\(f|fe|x)\*`)
-	usfmAttrib = regexp.MustCompile(`\|[^\\]*`)          // |strong="…" (and any other attributes)
-	usfmMarker = regexp.MustCompile(`\\\+?[a-z0-9]+\*?`) // \w \w* \p \q1 \nd \nd* …
+	usfmAttrib = regexp.MustCompile(`\|[^\\]*`)              // |strong="…" (and any other attributes)
+	usfmMarker = regexp.MustCompile(`\\\+?[a-z0-9]+(\*| ?)`) // \w \w* \p \q1 \nd \nd* …, and the space that ends an opening one
 	usfmWS     = regexp.MustCompile(`\s+`)
 )
 
@@ -90,9 +89,6 @@ func (s *WEBScraper) ScrapeBible(ctx context.Context, progress func(string)) (*m
 		code, err := usfmBookCode(f)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", f.Name, err)
-		}
-		if alias, ok := webCodeAlias[code]; ok {
-			code = alias
 		}
 		byCode[code] = f
 	}
@@ -144,7 +140,16 @@ func (s *WEBScraper) ScrapeBible(ctx context.Context, progress func(string)) (*m
 	return doc, nil
 }
 
-// usfmBookCode reads the \id line's first token.
+// webBookCode is the canon's code for the book an \id line names.
+func webBookCode(id string) string {
+	code := strings.ToUpper(strings.Fields(id)[0])
+	if alias, ok := webCodeAlias[code]; ok {
+		return alias
+	}
+	return code
+}
+
+// usfmBookCode reads the book of the \id line.
 func usfmBookCode(f *zip.File) (string, error) {
 	rc, err := f.Open()
 	if err != nil {
@@ -157,46 +162,10 @@ func usfmBookCode(f *zip.File) (string, error) {
 	}
 	for _, line := range strings.Split(string(raw), "\n") {
 		if rest, ok := strings.CutPrefix(strings.TrimSpace(line), `\id `); ok {
-			return strings.ToUpper(strings.Fields(rest)[0]), nil
+			return webBookCode(rest), nil
 		}
 	}
 	return "", fmt.Errorf("no \\id marker")
-}
-
-// titleVerses is how many verses of a psalm are its title in the Hebrew
-// numbering, which the lectionary and the other editions follow. English Bibles
-// leave the title out of the count.
-func titleVerses(psalm int) int {
-	switch psalm {
-	case 3, 4, 5, 6, 7, 8, 9, 12, 13, 18, 19, 20, 21, 22, 30, 31, 34, 36, 38, 39, 40,
-		41, 42, 44, 45, 46, 47, 48, 49, 53, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 67,
-		68, 69, 70, 75, 76, 77, 80, 81, 83, 84, 85, 88, 89, 92, 102, 108, 140, 142:
-		return 1
-	case 51, 52, 54, 60:
-		return 2
-	}
-	return 0
-}
-
-// titleAsVerses gives a psalm's title the verses it takes. The titles of two
-// verses name the author in the first and the occasion in the second.
-func titleAsVerses(psalm int, title string) []model.Verse {
-	switch titleVerses(psalm) {
-	case 1:
-		return []model.Verse{{Number: 1, Text: title}}
-	case 2:
-		author, occasion, _ := strings.Cut(title, ", when ")
-		return []model.Verse{{Number: 1, Text: author + ","}, {Number: 2, Text: "when " + occasion}}
-	}
-	return nil
-}
-
-// hebrewVerse is the Hebrew number of a psalm's verse in an English Bible.
-func hebrewVerse(psalm, verse int) int {
-	if psalm == 13 && verse == 6 {
-		return 6 // the end of the verse that English splits into 5 and 6
-	}
-	return verse + titleVerses(psalm)
 }
 
 // parseUSFMBook turns one book's USFM into chapters. \c starts a chapter,
@@ -215,21 +184,15 @@ func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 	}
 
 	var (
-		name     string
-		psalms   bool
-		chapters []model.ChapterPayload
-		cur      *model.ChapterPayload
-		vnum     int
-		vbuf     strings.Builder
+		name, book string
+		verses     []usfmVerse
+		chapter    int
+		vnum       int
+		vbuf       strings.Builder
 	)
 	flushVerse := func() {
-		if vnum == 0 || cur == nil {
-			vnum = 0
-			vbuf.Reset()
-			return
-		}
-		if text := cleanUSFM(vbuf.String()); text != "" {
-			cur.Verses = append(cur.Verses, model.Verse{Number: vnum, Text: text})
+		if text := cleanUSFM(vbuf.String()); vnum != 0 && chapter != 0 && text != "" {
+			verses = append(verses, usfmVerse{chapter, vnum, text})
 		}
 		vnum = 0
 		vbuf.Reset()
@@ -239,29 +202,20 @@ func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 		line = strings.TrimSpace(line)
 		switch {
 		case strings.HasPrefix(line, `\id `):
-			psalms = strings.HasPrefix(line, `\id PSA`)
+			book = webBookCode(line[4:])
 		case strings.HasPrefix(line, `\h `):
 			name = strings.TrimSpace(line[3:])
 		case strings.HasPrefix(line, `\c `):
 			flushVerse()
-			n, _, _ := splitLeadingNumber(strings.TrimSpace(line[3:]))
-			chapters = append(chapters, model.ChapterPayload{Number: n})
-			cur = &chapters[len(chapters)-1]
-		case psalms && cur != nil && strings.HasPrefix(line, `\d `):
+			chapter, _, _ = splitLeadingNumber(strings.TrimSpace(line[3:]))
+		case book == "PSA" && chapter != 0 && strings.HasPrefix(line, `\d `):
 			flushVerse()
-			if len(cur.Verses) == 0 {
-				cur.Verses = titleAsVerses(cur.Number, cleanUSFM(line[3:]))
+			if len(verses) == 0 || verses[len(verses)-1].chapter != chapter {
+				verses = append(verses, usfmVerse{chapter, 0, cleanUSFM(line[3:])})
 			}
 		case strings.HasPrefix(line, `\v `):
-			n, rest, ok := splitLeadingNumber(strings.TrimSpace(line[3:]))
-			if ok && psalms && cur != nil {
-				n = hebrewVerse(cur.Number, n)
-				if n == vnum {
-					vbuf.WriteString(" " + rest)
-					continue
-				}
-			}
 			flushVerse()
+			n, rest, ok := splitLeadingNumber(strings.TrimSpace(line[3:]))
 			if !ok {
 				continue
 			}
@@ -276,17 +230,10 @@ func parseUSFMBook(f *zip.File) (string, []model.ChapterPayload, error) {
 	}
 	flushVerse()
 
-	// Drop empty chapters (front matter never reaches here, but be safe).
-	kept := chapters[:0]
-	for _, c := range chapters {
-		if len(c.Verses) > 0 {
-			kept = append(kept, c)
-		}
-	}
-	if len(kept) == 0 {
+	if len(verses) == 0 {
 		return "", nil, fmt.Errorf("no verses parsed")
 	}
-	return name, kept, nil
+	return name, shareNumbers(book, verses), nil
 }
 
 // cleanUSFM strips footnotes, cross-references and inline markup, leaving

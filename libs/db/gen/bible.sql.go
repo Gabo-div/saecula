@@ -46,7 +46,7 @@ func (q *Queries) BackgroundImages(ctx context.Context) ([]BackgroundImagesRow, 
 const bibleTranslations = `-- name: BibleTranslations :many
 SELECT translation_id, language_code, count(*) AS verse_count
 FROM text_documents
-WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+WHERE chapter IS NOT NULL
 GROUP BY translation_id, language_code
 ORDER BY language_code, translation_id
 `
@@ -158,9 +158,9 @@ func (q *Queries) CatechismParagraphsByNumbers(ctx context.Context, arg Catechis
 
 const chapterCounts = `-- name: ChapterCounts :many
 SELECT split_part(entity_id, '.', 1)::text AS code,
-       max(split_part(entity_id, '.', 2)::int)::int AS chapters
+       max(chapter)::int AS chapters
 FROM text_documents
-WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+WHERE chapter IS NOT NULL
   AND (($1::text <> '' AND translation_id = $1::text)
        OR ($1::text = '' AND language_code = $2::text))
 GROUP BY 1
@@ -197,16 +197,19 @@ func (q *Queries) ChapterCounts(ctx context.Context, arg ChapterCountsParams) ([
 }
 
 const chapterVerses = `-- name: ChapterVerses :many
-SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content
+SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content,
+       chapter::int AS chapter, verse::int AS verse
 FROM text_documents
 WHERE entity_id LIKE $1::text || '%'
-  AND (($2::text <> '' AND translation_id = $2::text)
-       OR ($2::text = '' AND language_code = $3::text))
+  AND chapter = $2::int
+  AND (($3::text <> '' AND translation_id = $3::text)
+       OR ($3::text = '' AND language_code = $4::text))
 ORDER BY entity_id, translation_id
 `
 
 type ChapterVersesParams struct {
 	Prefix        string
+	Chapter       int32
 	TranslationID string
 	Lang          string
 }
@@ -216,10 +219,18 @@ type ChapterVersesRow struct {
 	LanguageCode  string
 	TranslationID string
 	RawContent    string
+	Chapter       int32
+	Verse         int32
 }
 
+// A chapter as the edition prints it, which can hold verses whose id is of another.
 func (q *Queries) ChapterVerses(ctx context.Context, arg ChapterVersesParams) ([]ChapterVersesRow, error) {
-	rows, err := q.db.Query(ctx, chapterVerses, arg.Prefix, arg.TranslationID, arg.Lang)
+	rows, err := q.db.Query(ctx, chapterVerses,
+		arg.Prefix,
+		arg.Chapter,
+		arg.TranslationID,
+		arg.Lang,
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -232,6 +243,8 @@ func (q *Queries) ChapterVerses(ctx context.Context, arg ChapterVersesParams) ([
 			&i.LanguageCode,
 			&i.TranslationID,
 			&i.RawContent,
+			&i.Chapter,
+			&i.Verse,
 		); err != nil {
 			return nil, err
 		}
@@ -275,9 +288,9 @@ func (q *Queries) DailyFeature(ctx context.Context, featureDate time.Time) (Dail
 }
 
 const searchVerses = `-- name: SearchVerses :many
-SELECT entity_id, raw_content
+SELECT entity_id, raw_content, chapter::int AS chapter, verse::int AS verse
 FROM text_documents
-WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+WHERE chapter IS NOT NULL
   AND CASE
         WHEN $1::text <> '' THEN translation_id = $1::text
         ELSE $2::text = '' OR language_code = $2::text
@@ -297,6 +310,8 @@ type SearchVersesParams struct {
 type SearchVersesRow struct {
 	EntityID   string
 	RawContent string
+	Chapter    int32
+	Verse      int32
 }
 
 func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]SearchVersesRow, error) {
@@ -313,7 +328,12 @@ func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]S
 	var items []SearchVersesRow
 	for rows.Next() {
 		var i SearchVersesRow
-		if err := rows.Scan(&i.EntityID, &i.RawContent); err != nil {
+		if err := rows.Scan(
+			&i.EntityID,
+			&i.RawContent,
+			&i.Chapter,
+			&i.Verse,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -325,7 +345,8 @@ func (q *Queries) SearchVerses(ctx context.Context, arg SearchVersesParams) ([]S
 }
 
 const verseText = `-- name: VerseText :one
-SELECT entity_id, language_code, translation_id, raw_content
+SELECT entity_id, language_code, translation_id, raw_content,
+       COALESCE(chapter, 0)::int AS chapter, COALESCE(verse, 0)::int AS verse
 FROM text_documents
 WHERE entity_id = $1::text
   AND (($2::text <> '' AND translation_id = $2::text)
@@ -345,6 +366,8 @@ type VerseTextRow struct {
 	LanguageCode  string
 	TranslationID string
 	RawContent    string
+	Chapter       int32
+	Verse         int32
 }
 
 func (q *Queries) VerseText(ctx context.Context, arg VerseTextParams) (VerseTextRow, error) {
@@ -355,6 +378,8 @@ func (q *Queries) VerseText(ctx context.Context, arg VerseTextParams) (VerseText
 		&i.LanguageCode,
 		&i.TranslationID,
 		&i.RawContent,
+		&i.Chapter,
+		&i.Verse,
 	)
 	return i, err
 }

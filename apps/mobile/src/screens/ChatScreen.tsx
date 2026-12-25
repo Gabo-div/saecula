@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Clipboard from 'expo-clipboard';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, TextInput } from 'react-native';
@@ -13,6 +13,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { Phoenix, PhoenixAvatar } from '@/components/Phoenix';
 import { BottomFade, Card, Chevron, IconButton, ListRow, SectionLabel, Text, TextLink, type IconName } from '@/components/ui';
+import { citationLabel, printedPlaces } from '@/lib/citationLabel';
 import { useKeyboardInset } from '@/lib/useKeyboardInset';
 import type { AskStackParamList } from '@/navigation/RootTabs';
 import { useCatechismStore } from '@/store/catechismStore';
@@ -67,12 +68,18 @@ type MarkdownToken =
   | MdLink
   | MdInline;
 
+// How a citation reads, and what a tap on it does.
+interface Citations {
+  label: (id: string) => string;
+  open: (id: string) => void;
+}
+
 // renderInline walks the inline token stream (markdown-it's token.children) and
 // emits nested <Text> for strong/em so emphasis actually renders.
 function renderInline(
   tokens: MarkdownToken[],
   c: any,
-  goToCitation: (id: string) => void,
+  cite: Citations,
   keyPrefix: string,
 ): React.ReactNode[] {
   let i = 0;
@@ -93,9 +100,9 @@ function renderInline(
                 bg={c.raised}
                 fontSize={14}
                 fontWeight="700"
-                onPress={() => goToCitation(p.text)}
+                onPress={() => cite.open(p.text)}
               >
-                {`\u00a0${citationLabel(p.text).replace(' ', '\u00a0')}\u00a0`}
+                {`\u00a0${cite.label(p.text).replace(' ', '\u00a0')}\u00a0`}
               </Text>
             ) : (
               p.text
@@ -135,7 +142,7 @@ function renderInline(
 
 // renderTokens renders the block-level token stream (from md.parse); inline
 // content is taken from token.children so **bold** / *italics* work.
-function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string) => void, keyPrefix: string): React.ReactNode {
+function renderTokens(tokens: MarkdownToken[], c: any, cite: Citations, keyPrefix: string): React.ReactNode {
   const out: React.ReactNode[] = [];
   let i = 0;
   let listDepth = 0;
@@ -150,7 +157,7 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
       while (i < tokens.length && tokens[i].type !== 'paragraph_close') {
         const ti = tokens[i];
         if (ti.type === 'inline') {
-          children.push(...renderInline(ti.children ?? [], c, goToCitation, `${key}-inline`));
+          children.push(...renderInline(ti.children ?? [], c, cite, `${key}-inline`));
         } else if (ti.type === 'softbreak' || ti.type === 'hardbreak') {
           children.push('\n');
         }
@@ -164,7 +171,7 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
       while (i < tokens.length && tokens[i].type !== 'heading_close') {
         const ti = tokens[i];
         if (ti.type === 'inline') {
-          children.push(...renderInline(ti.children ?? [], c, goToCitation, `${key}-heading`));
+          children.push(...renderInline(ti.children ?? [], c, cite, `${key}-heading`));
         }
         i++;
       }
@@ -195,14 +202,14 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
         // A nested list renders as its own, deeper items.
         if (ti.type === 'bullet_list_open' || ti.type === 'ordered_list_open') break;
         if (ti.type === 'inline') {
-          children.push(...renderInline(ti.children ?? [], c, goToCitation, `${key}-li`));
+          children.push(...renderInline(ti.children ?? [], c, cite, `${key}-li`));
         } else if (ti.type === 'paragraph_open') {
           const pi = i; // unique per paragraph token, so inline keys never collide across paragraphs
           i++;
           while (i < tokens.length && tokens[i].type !== 'paragraph_close') {
             const tpi = tokens[i];
             if (tpi.type === 'inline') {
-              children.push(...renderInline(tpi.children ?? [], c, goToCitation, `${key}-para-${pi}`));
+              children.push(...renderInline(tpi.children ?? [], c, cite, `${key}-para-${pi}`));
             }
             i++;
           }
@@ -234,9 +241,9 @@ function renderTokens(tokens: MarkdownToken[], c: any, goToCitation: (id: string
   return out;
 }
 
-function renderMarkdown(content: string, c: any, goToCitation: (id: string) => void, keyPrefix: string): React.ReactNode {
+function renderMarkdown(content: string, c: any, cite: Citations, keyPrefix: string): React.ReactNode {
   const tokens = md.parse(content, {}) as MarkdownToken[];
-  return renderTokens(tokens, c, goToCitation, keyPrefix);
+  return renderTokens(tokens, c, cite, keyPrefix);
 }
 
 // ChatKey is the union of the chat block's i18n keys; typing toolLabel against
@@ -444,14 +451,15 @@ export function ChatScreen({ navigation, route }: Props) {
         }
         return;
       }
-      const [book, ch, v] = id.split('.');
-      if (book && ch && v) {
-        useReaderStore.getState().setLocation(book, Number(ch), Number(v));
-        navigation.navigate('Bible');
-      }
+      useReaderStore.getState().openVerse(id);
+      navigation.navigate('Bible');
     },
     [navigation],
   );
+  const cite = useMemo(() => {
+    const places = printedPlaces([...turns.flatMap((turn) => turn.toolCalls ?? []), ...currentToolCalls]);
+    return { label: (id: string) => citationLabel(id, places), open: goToCitation };
+  }, [turns, currentToolCalls, goToCitation]);
 
   // runStream performs the actual streaming request for a message. It does not
   // append a user turn; the caller decides whether that turn already exists
@@ -628,7 +636,7 @@ export function ChatScreen({ navigation, route }: Props) {
       <YStack key={key} gap={12}>
         <Speaker note={toolSummary(turn.toolCalls ?? [], t)} />
         <View px={4}>
-          {renderMarkdown(turn.content, c, goToCitation, `msg-${key}`)}
+          {renderMarkdown(turn.content, c, cite, `msg-${key}`)}
           {renderActions(turn, key)}
         </View>
       </YStack>
@@ -706,7 +714,7 @@ export function ChatScreen({ navigation, route }: Props) {
                         : t('chat.thinking')
                   }
                 />
-                {partial ? <View px={4}>{renderMarkdown(partial, c, goToCitation, 'streaming')}</View> : null}
+                {partial ? <View px={4}>{renderMarkdown(partial, c, cite, 'streaming')}</View> : null}
               </YStack>
             )}
 
@@ -796,7 +804,7 @@ export function ChatScreen({ navigation, route }: Props) {
               {detailsFor.toolCalls && detailsFor.toolCalls.length > 0 ? (
                 <Card>
                   {detailsFor.toolCalls.map((tool, i) => {
-                    const refs = extractRefs(tool.output).map(citationLabel);
+                    const refs = extractRefs(tool.output).map(cite.label);
                     return (
                       <ListRow
                         key={i}
@@ -856,11 +864,6 @@ function Speaker({ note, busy = false }: { note: string; busy?: boolean }) {
       {busy && <Spinner size="small" color={c.accent} />}
     </XStack>
   );
-}
-
-// CCC.2077 reads "CCC 2077", JHN.3.16 reads "JHN 3:16".
-function citationLabel(id: string): string {
-  return id.replace('.', ' ').replace('.', ':');
 }
 
 // citationParts splits assistant text into plain and citation segments so the

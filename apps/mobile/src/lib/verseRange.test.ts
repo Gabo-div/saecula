@@ -29,3 +29,18 @@ it('labels a group with the shared prefix, without eating the chapter', () => {
     ]),
   ).toBe('John 3:16–17');
 });
+
+it('labels a group with the numbers its edition prints', () => {
+  expect(
+    groupLabel([
+      { entity_id: 'PSA.51.3', reference: 'Psalms 51:1' },
+      { entity_id: 'PSA.51.4', reference: 'Psalms 51:2' },
+    ]),
+  ).toBe('Psalms 51:1–2');
+  expect(
+    groupLabel([
+      { entity_id: 'JHN.3.16', reference: '' },
+      { entity_id: 'JHN.3.17', reference: '' },
+    ]),
+  ).toBe('JHN.3.16–17');
+});

@@ -400,7 +400,7 @@ export function CatechismScreen({ navigation }: Props) {
   );
   const openVerse = useCallback(
     ({ book, chapter, number }: CitedVerse) => {
-      useReaderStore.getState().setLocation(book, chapter, number);
+      useReaderStore.getState().openVerse(`${book}.${chapter}.${number}`);
       (navigation.navigate as (name: string) => void)('Bible');
     },
     [navigation],

@@ -28,7 +28,7 @@ function openBookmark(entityId: string) {
     useCatechismStore.getState().focus(p.number);
     navigationRef.navigate('Catechism');
   } else {
-    useReaderStore.getState().setLocation(p.book, p.chapter, p.number);
+    useReaderStore.getState().openVerse(entityId);
     navigationRef.navigate('Bible');
   }
 }

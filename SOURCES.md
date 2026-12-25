@@ -27,14 +27,27 @@ own naming — e.g. Genesis is "Génesis" (CEE), "LIBER GENESIS" (Nova Vulgata),
 chapter endpoint return the name for the selected `translation`, falling back
 to the `libs/canon` catalog when a source has none.
 
-**Alignment notes** (all three key on `(book code, chapter, verse)`):
-- NV and CEE agree on chapter counts for all 73 books. WEB-CE keeps the English
-  splits of **Joel** (3 chapters vs 4) and **Malachi** (4 chapters vs 3).
+**Verse ids and printed numbers.** A verse has the same id
+(`BOOK.CHAPTER.VERSE`) in every edition: the one of CEE and the lectionary. Each
+edition still shows its own numbers. Where they differ from the id, the row keeps
+the printed place in `metadata`: `{"chapter": 51, "verse": 1}` on `PSA.51.3`. The
+columns `chapter` and `verse` of `text_documents` give the printed place of every
+row. The API answers with those numbers, and links, saved verses and citations use
+the id.
+
+- NV and CEE agree on chapter counts for all 73 books. WEB-CE has the English
+  splits of **Joel** (3 chapters vs 4) and **Malachi** (4 chapters vs 3), and
+  starts or ends about a hundred other chapters at another verse, e.g. Isaiah 9:1
+  (CEE) is 9:2 in WEB-CE. The table is `webMoves` in
+  `apps/cli/internal/scrape/web_numbers.go`.
 - **Psalms:** English Bibles leave a psalm's title out of the count, so 63 psalms
-  ran one or two verses behind. The WEB-CE scraper renumbers them (`titleVerses`
-  in `apps/cli/internal/scrape/web.go`), and a test compares all 150 with CEE.
-- **Not aligned yet:** 98 chapters of other books, where the English chapter
-  starts or ends at another verse, e.g. Isaiah 9:1 (CEE) is 9:2 in WEB-CE.
+  run one or two verses behind. Their titles are stored with `"verse": 0` and shown
+  without a number. A test compares all 150 with CEE.
+- Psalm 13:5-6 of WEB-CE is one verse in CEE, so both are shown under 5. A few
+  verses that only WEB-CE counts apart have a free id at the end of the chapter:
+  `BAR.6.73` to `BAR.6.76`, `ISA.63.20`, `NEH.7.73`, `2CO.13.14` and `ACT.19.41`.
+- **Not aligned:** **Tobit**, **Esther** and **Sirach** are translated from another
+  ancient text in WEB-CE, so the same id can be another sentence there.
 - The Greek additions to **Esther** and **Daniel** use their own sub-verse
   lettering; NV keeps the first marker per verse number (like the CEE scraper),
   and WEB-CE ships them as USFM `ESG`/`DAG`, mapped onto `EST`/`DAN`. Those

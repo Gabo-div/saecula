@@ -1,13 +1,17 @@
 -- name: ChapterVerses :many
-SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content
+-- A chapter as the edition prints it, which can hold verses whose id is of another.
+SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content,
+       chapter::int AS chapter, verse::int AS verse
 FROM text_documents
 WHERE entity_id LIKE sqlc.arg(prefix)::text || '%'
+  AND chapter = sqlc.arg(chapter)::int
   AND ((sqlc.arg(translation_id)::text <> '' AND translation_id = sqlc.arg(translation_id)::text)
        OR (sqlc.arg(translation_id)::text = '' AND language_code = sqlc.arg(lang)::text))
 ORDER BY entity_id, translation_id;
 
 -- name: VerseText :one
-SELECT entity_id, language_code, translation_id, raw_content
+SELECT entity_id, language_code, translation_id, raw_content,
+       COALESCE(chapter, 0)::int AS chapter, COALESCE(verse, 0)::int AS verse
 FROM text_documents
 WHERE entity_id = sqlc.arg(entity_id)::text
   AND ((sqlc.arg(translation_id)::text <> '' AND translation_id = sqlc.arg(translation_id)::text)
@@ -36,9 +40,9 @@ WHERE entity_id LIKE 'CCC.%' AND language_code = $1
 ORDER BY num;
 
 -- name: SearchVerses :many
-SELECT entity_id, raw_content
+SELECT entity_id, raw_content, chapter::int AS chapter, verse::int AS verse
 FROM text_documents
-WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+WHERE chapter IS NOT NULL
   AND CASE
         WHEN sqlc.arg(translation_id)::text <> '' THEN translation_id = sqlc.arg(translation_id)::text
         ELSE sqlc.arg(lang)::text = '' OR language_code = sqlc.arg(lang)::text
@@ -60,15 +64,15 @@ ORDER BY entity_id, translation_id;
 -- name: BibleTranslations :many
 SELECT translation_id, language_code, count(*) AS verse_count
 FROM text_documents
-WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+WHERE chapter IS NOT NULL
 GROUP BY translation_id, language_code
 ORDER BY language_code, translation_id;
 
 -- name: ChapterCounts :many
 SELECT split_part(entity_id, '.', 1)::text AS code,
-       max(split_part(entity_id, '.', 2)::int)::int AS chapters
+       max(chapter)::int AS chapters
 FROM text_documents
-WHERE entity_id ~ '^[A-Z0-9]+\.[0-9]+\.[0-9]+$'
+WHERE chapter IS NOT NULL
   AND ((sqlc.arg(translation_id)::text <> '' AND translation_id = sqlc.arg(translation_id)::text)
        OR (sqlc.arg(translation_id)::text = '' AND language_code = sqlc.arg(lang)::text))
 GROUP BY 1;

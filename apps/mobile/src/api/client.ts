@@ -179,18 +179,36 @@ export async function fetchBooks(): Promise<BooksResponse> {
 // request itself lets the reader ask for the next chapter ahead of time.
 const chapters = new Map<string, Promise<ChapterResponse>>();
 
-export function fetchChapter(bookCode: string, chapter: number): Promise<ChapterResponse> {
-  const params = bibleParams();
-  const key = [bookCode, chapter, params.lang, params.translation].join('.');
+function keepChapter(key: string, ask: () => Promise<ChapterResponse>): Promise<ChapterResponse> {
   let request = chapters.get(key);
   if (!request) {
-    request = api
-      .get<ChapterResponse>(`/api/bible/${encodeURIComponent(bookCode)}/${chapter}`, { params })
-      .then((res) => res.data);
+    request = ask();
     chapters.set(key, request);
     request.catch(() => chapters.delete(key));
   }
   return request;
+}
+
+export function fetchChapter(bookCode: string, chapter: number): Promise<ChapterResponse> {
+  const params = bibleParams();
+  return keepChapter([bookCode, chapter, params.lang, params.translation].join('.'), () =>
+    api
+      .get<ChapterResponse>(`/api/bible/${encodeURIComponent(bookCode)}/${chapter}`, { params })
+      .then((res) => res.data),
+  );
+}
+
+// fetchVerseChapter loads the chapter where the open edition prints a verse, which
+// can be another than the one in its id.
+export function fetchVerseChapter(entityId: string): Promise<ChapterResponse> {
+  const params = bibleParams();
+  const [bookCode, chapter] = entityId.split('.');
+  return keepChapter([entityId, params.lang, params.translation].join('.'), async () => {
+    const { data } = await api.get<ChapterResponse>(`/api/bible/${encodeURIComponent(bookCode)}/${chapter}`, {
+      params: { ...params, verse: entityId },
+    });
+    return keepChapter([bookCode, data.chapter, params.lang, params.translation].join('.'), async () => data);
+  });
 }
 
 export async function fetchTranslations(): Promise<TranslationsResponse> {

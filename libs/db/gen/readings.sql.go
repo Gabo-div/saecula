@@ -10,7 +10,8 @@ import (
 )
 
 const readingsVerseTexts = `-- name: ReadingsVerseTexts :many
-SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content
+SELECT DISTINCT ON (entity_id) entity_id, language_code, translation_id, raw_content,
+       chapter::int AS chapter, verse::int AS verse
 FROM text_documents
 WHERE entity_id = ANY($1::text[])
   AND (($2::text <> '' AND translation_id = $2::text)
@@ -29,6 +30,8 @@ type ReadingsVerseTextsRow struct {
 	LanguageCode  string
 	TranslationID string
 	RawContent    string
+	Chapter       int32
+	Verse         int32
 }
 
 func (q *Queries) ReadingsVerseTexts(ctx context.Context, arg ReadingsVerseTextsParams) ([]ReadingsVerseTextsRow, error) {
@@ -45,6 +48,8 @@ func (q *Queries) ReadingsVerseTexts(ctx context.Context, arg ReadingsVerseTexts
 			&i.LanguageCode,
 			&i.TranslationID,
 			&i.RawContent,
+			&i.Chapter,
+			&i.Verse,
 		); err != nil {
 			return nil, err
 		}

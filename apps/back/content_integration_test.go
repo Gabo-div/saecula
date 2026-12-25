@@ -2,8 +2,13 @@ package main
 
 import (
 	"context"
+	"fmt"
+	"maps"
 	"net/http"
+	"strings"
 	"testing"
+
+	"saecula/back/internal/saints"
 )
 
 // A highlight must never create a row without its verse: the app would list a
@@ -92,5 +97,60 @@ func TestChapterCountsFollowTheEdition(t *testing.T) {
 		if chapters != want {
 			t.Errorf("%s: Malachi has %d chapters, want %d", query, chapters, want)
 		}
+	}
+}
+
+// An edition can print a verse in another chapter than the one in its id.
+func TestChaptersAreTheOnesTheEditionPrints(t *testing.T) {
+	ctx := context.Background()
+	pool := testPool(t)
+	t.Cleanup(func() { _, _ = pool.Exec(ctx, `DELETE FROM text_documents WHERE translation_id = 'itest_edition'`) })
+	if _, err := pool.Exec(ctx, `INSERT INTO text_documents (entity_id, language_code, translation_id, raw_content, metadata) VALUES
+		('JOL.2.27', 'xx', 'itest_edition', 'a', '{}'),
+		('JOL.3.1', 'xx', 'itest_edition', 'b', '{"chapter": 2, "verse": 28}'),
+		('JOL.4.1', 'xx', 'itest_edition', 'c', '{"chapter": 3, "verse": 1}'),
+		('PSA.51.1', 'xx', 'itest_edition', 'title', '{"chapter": 51, "verse": 0}'),
+		('PSA.51.2', 'xx', 'itest_edition', 'title too', '{"chapter": 51, "verse": 0}'),
+		('PSA.51.3', 'xx', 'itest_edition', 'mercy', '{"chapter": 51, "verse": 1}')
+		ON CONFLICT DO NOTHING`); err != nil {
+		t.Fatal(err)
+	}
+	token := authToken(t)
+	for path, want := range map[string]string{
+		"JOL/2":  "27=JOL.2.27 28=JOL.3.1",
+		"JOL/3":  "1=JOL.4.1",
+		"PSA/51": "0=PSA.51.1 0=PSA.51.2 1=PSA.51.3",
+	} {
+		chapter := decode[struct {
+			Verses []struct {
+				EntityID string `json:"entity_id"`
+				Number   int    `json:"number"`
+			} `json:"verses"`
+		}](t, expect(t, token, http.MethodGet, "/api/bible/"+path+"?lang=xx", nil, http.StatusOK))
+		var got []string
+		for _, v := range chapter.Verses {
+			got = append(got, fmt.Sprintf("%d=%s", v.Number, v.EntityID))
+		}
+		if strings.Join(got, " ") != want {
+			t.Errorf("%s: got %q, want %q", path, strings.Join(got, " "), want)
+		}
+	}
+	expect(t, token, http.MethodGet, "/api/bible/JOL/4?lang=xx", nil, http.StatusNotFound)
+}
+
+// The verses a paragraph cites are named with the numbers of the reader's Bible.
+func TestVersePlacesAreTheOnesOfTheLanguage(t *testing.T) {
+	ctx := context.Background()
+	pool := testPool(t)
+	t.Cleanup(func() { _, _ = pool.Exec(ctx, `DELETE FROM text_documents WHERE translation_id = 'itest_places'`) })
+	if _, err := pool.Exec(ctx, `INSERT INTO text_documents (entity_id, language_code, translation_id, raw_content, metadata) VALUES
+		('PSA.51.3', 'xy', 'itest_places', 'mercy', '{"chapter": 51, "verse": 1}'),
+		('JHN.3.16', 'xy', 'itest_places', 'loved', '{}') ON CONFLICT DO NOTHING`); err != nil {
+		t.Fatal(err)
+	}
+	got, err := saints.NewPostgresRepository(pool, nil, "", nil).VersePlaces(ctx, []string{"PSA.51.3", "JHN.3.16", "MAT.1.1"}, "xy")
+	want := map[string][2]int{"PSA.51.3": {51, 1}, "JHN.3.16": {3, 16}}
+	if err != nil || !maps.Equal(got, want) {
+		t.Errorf("places = %v, %v, want %v", got, err, want)
 	}
 }

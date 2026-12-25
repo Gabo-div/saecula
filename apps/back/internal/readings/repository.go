@@ -36,12 +36,15 @@ type Day struct {
 	Readings   []Reading
 }
 
-// VerseText is one localized verse joined from the text store.
+// VerseText is one localized verse joined from the text store, with the chapter
+// and the number its edition prints.
 type VerseText struct {
 	EntityID      string `json:"entity_id"`
 	LanguageCode  string `json:"language_code"`
 	TranslationID string `json:"translation_id"`
 	Text          string `json:"text"`
+	Chapter       int    `json:"chapter"`
+	Number        int    `json:"number"`
 }
 
 // GraphRepository abstracts the concept graph for liturgical days.
@@ -200,6 +203,8 @@ func (repo *PostgresTextRepository) VerseTexts(ctx context.Context, entityIDs []
 			LanguageCode:  r.LanguageCode,
 			TranslationID: r.TranslationID,
 			Text:          r.RawContent,
+			Chapter:       int(r.Chapter),
+			Number:        int(r.Verse),
 		}
 	}
 	return texts, nil

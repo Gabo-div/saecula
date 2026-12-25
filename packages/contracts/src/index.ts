@@ -73,9 +73,12 @@ export interface BooksResponse {
   books: Book[];
 }
 
+// A verse has the same entity_id in every edition. Chapters and numbers are the ones
+// the edition prints, so they can differ from the id: the English Psalm 51:1 is
+// PSA.51.3.
 export interface Verse {
   entity_id: string;
-  number: number;
+  number: number; // 0 for a psalm title that the edition does not count
   text: string;
   language_code: string;
   translation_id: string;
@@ -255,6 +258,7 @@ export interface CatechismListResponse {
 // --- Search -----------------------------------------------------------------
 
 export interface BibleSearchResult {
+  entity_id: string;
   book_code: string;
   book_name: string;
   chapter: number;

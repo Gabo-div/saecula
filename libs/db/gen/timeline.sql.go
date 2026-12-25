@@ -24,15 +24,23 @@ type TimelineTextsParams struct {
 	Lang          string
 }
 
-func (q *Queries) TimelineTexts(ctx context.Context, arg TimelineTextsParams) ([]TextDocument, error) {
+type TimelineTextsRow struct {
+	EntityID      string
+	LanguageCode  string
+	TranslationID string
+	RawContent    string
+	Metadata      []byte
+}
+
+func (q *Queries) TimelineTexts(ctx context.Context, arg TimelineTextsParams) ([]TimelineTextsRow, error) {
 	rows, err := q.db.Query(ctx, timelineTexts, arg.EntityIds, arg.TranslationID, arg.Lang)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []TextDocument
+	var items []TimelineTextsRow
 	for rows.Next() {
-		var i TextDocument
+		var i TimelineTextsRow
 		if err := rows.Scan(
 			&i.EntityID,
 			&i.LanguageCode,

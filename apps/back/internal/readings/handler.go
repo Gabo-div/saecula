@@ -112,17 +112,19 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 			continue // the gospel acclamation (Alleluia) is not served
 		}
 		verses := make([]verseResponse, 0, len(rd.VerseIDs))
+		printed := make([]string, 0, len(rd.VerseIDs))
 		for _, id := range rd.VerseIDs {
 			book, chapter, number, _ := canon.ParseVerseID(id)
 			v := verseResponse{EntityID: id, BookCode: book, Chapter: chapter, Number: number}
 			if t, ok := texts[id]; ok {
-				v.Text = t.Text
+				v.Text, v.Chapter, v.Number = t.Text, t.Chapter, t.Number
 			}
 			verses = append(verses, v)
+			printed = append(printed, fmt.Sprintf("%s.%d.%d", v.BookCode, v.Chapter, v.Number))
 		}
 		readings = append(readings, readingResponse{
 			Type:        rd.Type,
-			Reference:   buildReference(rd.VerseIDs, lang),
+			Reference:   buildReference(printed, lang),
 			Alternative: rd.Alternative,
 			Verses:      verses,
 		})
@@ -145,8 +147,8 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request, date string) {
 // helpers
 // ---------------------------------------------------------------------------
 
-// buildReference reconstructs a human citation from ordered verse IDs,
-// collapsing consecutive verses into ranges: [WIS.12.13, WIS.12.16,
+// buildReference reconstructs a human citation from ordered verses, written as
+// BOOK.CHAPTER.VERSE with the numbers of the edition, collapsing consecutive verses into ranges: [WIS.12.13, WIS.12.16,
 // WIS.12.17, WIS.12.18, WIS.12.19] → "Wisdom 12:13, 16-19". Verses are
 // assumed pre-sorted by (chapter, verse).
 func buildReference(ids []string, lang string) string {

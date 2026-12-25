@@ -38,6 +38,9 @@ type Neighbor struct {
 type Labeler interface {
 	SaintsByIDs(ctx context.Context, ids []string, lang string) (map[string]saints.ListItem, error)
 	Titles(ctx context.Context, ids []string, lang string) (map[string]string, error)
+	// VersePlaces gives the chapter and number that the Bible of a language prints
+	// for each verse.
+	VersePlaces(ctx context.Context, ids []string, lang string) (map[string][2]int, error)
 }
 
 // Service is the shared graph-relations logic, used by both the HTTP API and
@@ -119,6 +122,7 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 	var rows []raw
 	saintIDs := map[string]bool{}
 	workIDs := map[string]bool{}
+	verseIDs := map[string]bool{}
 	for _, rec := range records {
 		var x raw
 		x.source, _ = str(rec, "source")
@@ -139,6 +143,8 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 			saintIDs[x.id] = true
 		case "Work":
 			workIDs[x.id] = true
+		case "Verse":
+			verseIDs[x.id] = true
 		}
 		rows = append(rows, x)
 	}
@@ -148,6 +154,10 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 		return nil, err
 	}
 	workTitles, err := s.labels.Titles(ctx, keys(workIDs), lang)
+	if err != nil {
+		return nil, err
+	}
+	places, err := s.labels.VersePlaces(ctx, keys(verseIDs), lang)
 	if err != nil {
 		return nil, err
 	}
@@ -162,6 +172,11 @@ func (s *Service) Neighbors(ctx context.Context, ids []string, kinds map[string]
 			}
 		case "Work":
 			n.Label = workTitles[x.id]
+		case "Verse":
+			if p, ok := places[x.id]; ok {
+				x.props["chapter"], x.props["number"] = p[0], p[1]
+			}
+			n.Label = label(x.kind, x.id, x.props)
 		default:
 			n.Label = label(x.kind, x.id, x.props)
 		}

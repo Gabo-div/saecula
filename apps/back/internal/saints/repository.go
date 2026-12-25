@@ -226,6 +226,23 @@ func (r *PostgresRepository) Titles(ctx context.Context, ids []string, lang stri
 	return byID, nil
 }
 
+// VersePlaces maps verse ids to the chapter and number that the Bible of lang prints
+// for them. Verses without a text in that language are absent.
+func (r *PostgresRepository) VersePlaces(ctx context.Context, ids []string, lang string) (map[string][2]int, error) {
+	places := map[string][2]int{}
+	if len(ids) == 0 {
+		return places, nil
+	}
+	rows, err := r.q.ReadingsVerseTexts(ctx, gen.ReadingsVerseTextsParams{EntityIds: ids, Lang: lang})
+	if err != nil {
+		return nil, err
+	}
+	for _, row := range rows {
+		places[row.EntityID] = [2]int{int(row.Chapter), int(row.Verse)}
+	}
+	return places, nil
+}
+
 func (r *PostgresRepository) Get(ctx context.Context, key, lang string) (*Detail, error) {
 	row, err := r.q.SaintByKey(ctx, gen.SaintByKeyParams{Key: key, Lang: lang})
 	if errors.Is(err, pgx.ErrNoRows) {

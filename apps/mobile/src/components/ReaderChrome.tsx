@@ -172,7 +172,7 @@ export const Passage = memo(function Passage({
   onCitation,
 }: {
   entityId: string;
-  number: number;
+  number: number; // 0 for a psalm title that the edition does not count
   text: string;
   fontSize: number;
   gap: number;
@@ -185,6 +185,7 @@ export const Passage = memo(function Passage({
   const selected = useSelectionStore((s) => s.items.some((i) => i.entityId === entityId));
   return (
     <Pressable
+      disabled={number === 0}
       onPress={() => onPress(number)}
       style={({ pressed }) => ({
         marginHorizontal: -8,
@@ -196,7 +197,9 @@ export const Passage = memo(function Passage({
       })}
     >
       <NativeText style={{ color: c.text, fontFamily: FONT.serif, fontSize, lineHeight: Math.round(fontSize * 1.55) }}>
-        <NativeText style={{ color: c.accent, fontFamily: FONT.serifBold }}>{superscript(number)} </NativeText>
+        {number > 0 && (
+          <NativeText style={{ color: c.accent, fontFamily: FONT.serifBold }}>{superscript(number)} </NativeText>
+        )}
         {/* Highlight colours are light in every theme, so the text on them is always dark. */}
         <NativeText
           style={{

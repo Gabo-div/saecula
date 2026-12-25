@@ -43,6 +43,7 @@ export function groupLabel(rows: { entity_id: string; reference: string }[]): st
   if (rows.length === 0) return '';
   const first = rows[0].reference || rows[0].entity_id;
   const prefix = first.replace(/\d+\s*$/, '');
-  const nums = rows.map((r) => parseEntity(r.entity_id).number);
+  // The number in the id can be another than the one the edition prints.
+  const nums = rows.map((r) => Number((r.reference || r.entity_id).match(/\d+(?=\s*$)/)?.[0] ?? 0));
   return `${prefix}${collapseNumbers(nums)}`;
 }

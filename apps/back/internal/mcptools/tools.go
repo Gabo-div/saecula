@@ -43,10 +43,10 @@ const maxResults = 15
 func Register(g *genkit.Genkit, d Deps) []ai.Tool {
 	return []ai.Tool{
 		genkit.DefineTool(g, "search_scripture",
-			"Full-text search the Bible. Returns matching verses with their id (e.g. JHN.3.16) and text. Use before quoting or citing Scripture.",
+			"Full-text search the Bible. Returns matching verses with their id (e.g. JHN.3.16), chapter, number and text. Use before quoting or citing Scripture.",
 			d.searchScripture),
 		genkit.DefineTool(g, "get_verses",
-			"Read a specific passage: a whole chapter, or a verse range within it. Returns verses with id, number and text. In many psalms the title is verse 1, so \"Have mercy on me, God\" is 51:3, not 51:1.",
+			"Read a specific passage: a whole chapter, or a verse range within it. Returns verses with id, chapter, number and text. Chapter and number are the ones printed in the Bible of that language; the id is the same in every language and can differ from them (\"Have mercy on me, God\" is 51:1 in English and 51:3 in Spanish, and its id is PSA.51.3 in both). Always cite with the returned id.",
 			d.getVerses),
 		genkit.DefineTool(g, "search_catechism",
 			"Full-text search the Catechism of the Catholic Church. Returns paragraph numbers and snippets. Use before quoting or citing the Catechism.",
@@ -68,12 +68,7 @@ type searchScriptureIn struct {
 	Translation string `json:"translation,omitempty"` // edition id; wins over lang
 }
 
-type scriptureHit struct {
-	EntityID string `json:"entity_id"`
-	Text     string `json:"text"`
-}
-
-func (d Deps) searchScripture(ctx *ai.ToolContext, in searchScriptureIn) ([]scriptureHit, error) {
+func (d Deps) searchScripture(ctx *ai.ToolContext, in searchScriptureIn) ([]verseOut, error) {
 	q := strings.TrimSpace(in.Query)
 	if q == "" {
 		return nil, fmt.Errorf("query is required")
@@ -82,9 +77,9 @@ func (d Deps) searchScripture(ctx *ai.ToolContext, in searchScriptureIn) ([]scri
 	if err != nil {
 		return nil, err
 	}
-	out := make([]scriptureHit, 0, len(rows))
+	out := make([]verseOut, 0, len(rows))
 	for _, r := range rows {
-		out = append(out, scriptureHit{EntityID: r.EntityID, Text: r.Text})
+		out = append(out, verseOut{EntityID: r.EntityID, Chapter: r.Chapter, Number: r.Number, Text: r.Text})
 	}
 	return out, nil
 }
@@ -101,6 +96,7 @@ type getVersesIn struct {
 
 type verseOut struct {
 	EntityID string `json:"entity_id"`
+	Chapter  int    `json:"chapter"`
 	Number   int    `json:"number"`
 	Text     string `json:"text"`
 }
@@ -126,7 +122,7 @@ func (d Deps) getVerses(ctx *ai.ToolContext, in getVersesIn) ([]verseOut, error)
 		if in.VerseTo > 0 && v.Number > in.VerseTo {
 			continue
 		}
-		out = append(out, verseOut{EntityID: v.EntityID, Number: v.Number, Text: v.Text})
+		out = append(out, verseOut{EntityID: v.EntityID, Chapter: v.Chapter, Number: v.Number, Text: v.Text})
 	}
 	return out, nil
 }

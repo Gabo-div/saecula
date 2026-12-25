@@ -11,12 +11,13 @@ interface ReaderState {
   chapter: number;
   // Pinned edition; empty lets the backend pick a default for the language.
   translationId: string;
-  // Transient: a verse the reader should scroll to and briefly highlight
-  // (set by search). Not persisted — cleared once handled.
-  targetVerse: number | null;
-  setLocation: (bookCode: string, chapter: number, verse?: number) => void;
+  // Transient: the id of a verse the reader should find, scroll to and briefly
+  // highlight. Not persisted — cleared once handled.
+  targetVerse: string | null;
+  // The chapter is the one the edition prints.
+  setLocation: (bookCode: string, chapter: number) => void;
+  openVerse: (entityId: string) => void;
   setTranslation: (translationId: string) => void;
-  clearTarget: () => void;
 }
 
 export const useReaderStore = create<ReaderState>()(
@@ -27,8 +28,11 @@ export const useReaderStore = create<ReaderState>()(
       translationId: '',
       targetVerse: null,
 
-      setLocation: (bookCode, chapter, verse) =>
-        set({ bookCode, chapter, targetVerse: verse ?? null }),
+      setLocation: (bookCode, chapter) => set({ bookCode, chapter, targetVerse: null }),
+      openVerse: (entityId) => {
+        const [bookCode, chapter] = entityId.split('.');
+        set({ bookCode, chapter: Number(chapter), targetVerse: entityId });
+      },
       // See readerPrefsStore.setFontScale for why this reads the sibling
       // store — the "reader" server namespace bundles both fields.
       setTranslation: (translationId) => {
@@ -37,7 +41,6 @@ export const useReaderStore = create<ReaderState>()(
           reader: { fontScale: useReaderPrefs.getState().fontScale, translationId },
         }).catch(() => {});
       },
-      clearTarget: () => set({ targetVerse: null }),
     }),
     {
       name: 'saecula-reader',

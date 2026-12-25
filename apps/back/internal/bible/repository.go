@@ -4,9 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 
@@ -16,19 +14,25 @@ import (
 	"saecula/db/gen"
 )
 
-// Verse is one localized verse of a chapter.
+// Verse is one localized verse of a chapter. The ID is the same in every edition;
+// the chapter and the number are the ones its edition prints (0 for a psalm title
+// that it does not count).
 type Verse struct {
 	EntityID      string `json:"entity_id"`
+	Chapter       int    `json:"-"`
 	Number        int    `json:"number"`
 	Text          string `json:"text"`
 	LanguageCode  string `json:"language_code"`
 	TranslationID string `json:"translation_id"`
 }
 
-// SearchHit is one full-text match: the verse entity ID and its text.
+// SearchHit is one full-text match: the verse entity ID, its text and the place
+// its edition prints it at.
 type SearchHit struct {
 	EntityID string
 	Text     string
+	Chapter  int
+	Number   int
 }
 
 // Translation is one Bible edition present in the translation store.
@@ -59,8 +63,8 @@ type TextRepository interface {
 	// ChapterCounts returns how many chapters each book has, keyed by USFM
 	// code, in one edition (translationID) or language.
 	ChapterCounts(ctx context.Context, lang, translationID string) (map[string]int64, error)
-	// ChapterVerses returns every verse of book/chapter in lang, ordered by
-	// verse number. Empty translationID picks a default edition per verse.
+	// ChapterVerses returns every verse that the edition prints in book/chapter,
+	// ordered by verse number. Empty translationID picks a default edition per verse.
 	ChapterVerses(ctx context.Context, bookCode string, chapter int, lang, translationID string) ([]Verse, error)
 	// VerseText returns a single verse by entity ID, or nil when absent.
 	VerseText(ctx context.Context, entityID, lang, translationID string) (*Verse, error)
@@ -97,15 +101,12 @@ func NewPostgresTextRepository(pool *pgxpool.Pool, imageBase string) *PostgresTe
 }
 
 func (repo *PostgresTextRepository) ChapterVerses(ctx context.Context, bookCode string, chapter int, lang, translationID string) ([]Verse, error) {
-	// Entity IDs are BOOK.CHAPTER.VERSE, so a "JHN.3." prefix match selects
-	// exactly one chapter (the trailing dot rules out JHN.30.*).
-	prefix := fmt.Sprintf("%s.%d.", bookCode, chapter)
-
 	// A pinned translation wins over the UI language: the edition already
 	// determines its own language, so filtering by lang too would return
 	// nothing whenever they differ.
 	rows, err := repo.q.ChapterVerses(ctx, gen.ChapterVersesParams{
-		Prefix:        prefix,
+		Prefix:        bookCode + ".",
+		Chapter:       int32(chapter),
 		TranslationID: translationID,
 		Lang:          lang,
 	})
@@ -120,13 +121,14 @@ func (repo *PostgresTextRepository) ChapterVerses(ctx context.Context, bookCode 
 			LanguageCode:  r.LanguageCode,
 			TranslationID: r.TranslationID,
 			Text:          r.RawContent,
-			Number:        verseNumber(r.EntityID),
+			Chapter:       int(r.Chapter),
+			Number:        int(r.Verse),
 		}
 	}
 
 	// entity_id sorts lexicographically (JHN.3.10 < JHN.3.2), so order by
-	// the numeric verse component instead.
-	sort.Slice(verses, func(i, j int) bool { return verses[i].Number < verses[j].Number })
+	// the number instead. The titles of a psalm share it and keep their order.
+	sort.SliceStable(verses, func(i, j int) bool { return verses[i].Number < verses[j].Number })
 	return verses, nil
 }
 
@@ -148,7 +150,8 @@ func (repo *PostgresTextRepository) VerseText(ctx context.Context, entityID, lan
 		LanguageCode:  r.LanguageCode,
 		TranslationID: r.TranslationID,
 		Text:          r.RawContent,
-		Number:        verseNumber(r.EntityID),
+		Chapter:       int(r.Chapter),
+		Number:        int(r.Verse),
 	}, nil
 }
 
@@ -242,7 +245,7 @@ func (repo *PostgresTextRepository) SearchVerses(ctx context.Context, query, lan
 	}
 	hits := make([]SearchHit, len(rows))
 	for i, r := range rows {
-		hits[i] = SearchHit{EntityID: r.EntityID, Text: r.RawContent}
+		hits[i] = SearchHit{EntityID: r.EntityID, Text: r.RawContent, Chapter: int(r.Chapter), Number: int(r.Verse)}
 	}
 	return hits, nil
 }
@@ -283,14 +286,4 @@ func (repo *PostgresTextRepository) BookNames(ctx context.Context, lang, transla
 		names[strings.TrimPrefix(r.EntityID, "BIBLE.")] = r.RawContent
 	}
 	return names, nil
-}
-
-// verseNumber extracts the trailing verse component of BOOK.CHAPTER.VERSE.
-func verseNumber(entityID string) int {
-	idx := strings.LastIndexByte(entityID, '.')
-	if idx < 0 {
-		return 0
-	}
-	n, _ := strconv.Atoi(entityID[idx+1:])
-	return n
 }

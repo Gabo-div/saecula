@@ -123,7 +123,7 @@ func (a *API) Translations(w http.ResponseWriter, r *http.Request) {
 }
 
 // ---------------------------------------------------------------------------
-// GET /api/bible/{book}/{chapter}?lang=&translation=
+// GET /api/bible/{book}/{chapter}?lang=&translation=&verse=
 // ---------------------------------------------------------------------------
 
 type chapterResponse struct {
@@ -136,7 +136,8 @@ type chapterResponse struct {
 }
 
 // Chapter accepts the book as either a USFM code (JHN) or a canonical
-// English slug (john).
+// English slug (john). With ?verse=<entity id> it answers with the chapter where
+// the edition prints that verse, which can be another than the one in its id.
 func (a *API) Chapter(w http.ResponseWriter, r *http.Request) {
 	book, ok := canon.ByCode(chi.URLParam(r, "book"))
 	if !ok {
@@ -153,6 +154,18 @@ func (a *API) Chapter(w http.ResponseWriter, r *http.Request) {
 	}
 	lang := httpx.Lang(r)
 	translation := r.URL.Query().Get("translation")
+
+	if id := r.URL.Query().Get("verse"); strings.HasPrefix(id, book.Code+".") {
+		verse, err := a.texts.VerseText(r.Context(), id, lang, translation)
+		if err != nil {
+			slog.Error("bible: chapter of a verse", "error", err)
+			httpx.WriteError(w, http.StatusInternalServerError, "text lookup failed")
+			return
+		}
+		if verse != nil && verse.Chapter > 0 {
+			chapter = verse.Chapter
+		}
+	}
 
 	verses, err := a.texts.ChapterVerses(r.Context(), book.Code, chapter, lang, translation)
 	if err != nil {
@@ -264,6 +277,9 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 	}
 
 	_, _, vLast, _ := canon.ParseVerseID(verseIDs[len(verseIDs)-1])
+	if n := len(verses); n > 0 && verses[0].Chapter > 0 {
+		chapter, vFirst, vLast = verses[0].Chapter, verses[0].Number, verses[n-1].Number
+	}
 
 	// The daily Catechism paragraph(s), when the feature lists any. A lookup
 	// error degrades to an empty list rather than failing the whole request.
@@ -300,6 +316,7 @@ func bookNameOr(sourceName string, b canon.Book, lang string) string {
 }
 
 type searchResult struct {
+	EntityID  string `json:"entity_id"`
 	BookCode  string `json:"book_code"`
 	BookName  string `json:"book_name"`
 	Chapter   int    `json:"chapter"`
@@ -334,7 +351,11 @@ func (a *API) Search(w http.ResponseWriter, r *http.Request) {
 			if !ok {
 				continue
 			}
+			if h.Chapter > 0 {
+				chapter, verse = h.Chapter, h.Number
+			}
 			results = append(results, searchResult{
+				EntityID:  h.EntityID,
 				BookCode:  code,
 				BookName:  book.Name(lang),
 				Chapter:   chapter,

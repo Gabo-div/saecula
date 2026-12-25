@@ -110,6 +110,8 @@ type TextDocument struct {
 	TranslationID string
 	RawContent    string
 	Metadata      []byte
+	Chapter       pgtype.Int4
+	Verse         pgtype.Int4
 }
 
 type User struct {

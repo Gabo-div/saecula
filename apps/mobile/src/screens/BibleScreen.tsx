@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Spinner, View, XStack, YStack } from '@/components/box';
 import { Icon } from '@/components/Icon';
-import { fetchBooks, fetchChapter, fetchTranslations, searchBible } from '@/api/client';
+import { fetchBooks, fetchChapter, fetchTranslations, fetchVerseChapter, searchBible } from '@/api/client';
 import { Sheet } from '@/components/Sheet';
 import {
   Passage,
@@ -253,19 +253,18 @@ export function BibleScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const inStack = navigation.getState().type === 'stack';
   const language = useLanguageStore((s) => s.language);
-  const { bookCode, chapter, translationId, targetVerse, setLocation, clearTarget } =
-    useReaderStore();
+  const { bookCode, chapter, translationId, targetVerse, setLocation, openVerse } = useReaderStore();
   const fontScale = useReaderPrefs((s) => s.fontScale);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const [highlight, setHighlight] = useState<number | null>(null);
+  const [highlight, setHighlight] = useState<string | null>(null);
 
   const runSearch = useCallback(
     async (q: string): Promise<SearchItem[]> => {
       const res = await searchBible(q, language, translationId);
       return res.results.map((v) => ({
-        key: `${v.book_code}.${v.chapter}.${v.verse}`,
+        key: v.entity_id,
         title: v.reference,
         snippet: verseProse(v.text),
       }));
@@ -274,8 +273,7 @@ export function BibleScreen({ navigation }: Props) {
   );
 
   const pickResult = (item: SearchItem) => {
-    const [code, ch, vs] = item.key.split('.');
-    setLocation(code, Number(ch), Number(vs));
+    openVerse(item.key);
     setSearchOpen(false);
   };
 
@@ -284,7 +282,7 @@ export function BibleScreen({ navigation }: Props) {
   const [books, setBooks] = useState<Book[]>([]);
   const [translations, setTranslations] = useState<Translation[]>([]);
   // The chapter on screen and the verse it opened at.
-  const [opened, setOpened] = useState<{ text: ChapterResponse; verse: number | null } | null>(null);
+  const [opened, setOpened] = useState<{ text: ChapterResponse; verse: string | null } | null>(null);
   // Turning the page keeps the chapter until the next one arrives, but a verse
   // asked for from elsewhere must not show the text read before.
   const content = targetVerse == null ? opened?.text : null;
@@ -318,6 +316,10 @@ export function BibleScreen({ navigation }: Props) {
         const [b, t] = await Promise.all([fetchBooks(), fetchTranslations()]);
         setBooks(b.books);
         setTranslations(t.translations);
+        // Joel has four chapters in some editions and three in others.
+        const at = useReaderStore.getState();
+        const last = b.books.find((book) => book.code === at.bookCode)?.chapters;
+        if (last && at.chapter > last && !at.targetVerse) at.setLocation(at.bookCode, last);
       } catch {
         // The chapter loads on its own; only the picker is left without books.
       }
@@ -329,10 +331,19 @@ export function BibleScreen({ navigation }: Props) {
     // the chapter on screen counts.
     let current = true;
     setError(null);
-    fetchChapter(bookCode, chapter)
+    (targetVerse ? fetchVerseChapter(targetVerse) : fetchChapter(bookCode, chapter))
       .then((res) => {
         if (!current) return;
-        setOpened({ text: res, verse: null });
+        if (targetVerse) {
+          // A search or a citation asked for a verse: open its chapter there and
+          // light it briefly. Its place then brings this effect back, with the same
+          // chapter.
+          setOpened({ text: res, verse: targetVerse });
+          setHighlight(targetVerse);
+          setLocation(bookCode, res.chapter);
+          return;
+        }
+        setOpened((now) => (now?.text === res ? now : { text: res, verse: null }));
         useStreakStore.getState().checkin('bible');
       })
       .catch(() => {
@@ -341,16 +352,7 @@ export function BibleScreen({ navigation }: Props) {
     return () => {
       current = false;
     };
-  }, [bookCode, chapter, translationId, language, t]);
-
-  // A search or a citation asks for a verse: once its chapter is here, open it
-  // there and light it briefly.
-  useEffect(() => {
-    if (targetVerse == null || opened?.text.book_code !== bookCode || opened.text.chapter !== chapter) return;
-    setOpened({ text: opened.text, verse: targetVerse });
-    setHighlight(targetVerse);
-    clearTarget();
-  }, [targetVerse, opened, bookCode, chapter, clearTarget]);
+  }, [bookCode, chapter, targetVerse, translationId, language, setLocation, t]);
 
   // Have the next chapter ready, so turning the page does not wait for it.
   useEffect(() => {
@@ -423,7 +425,7 @@ export function BibleScreen({ navigation }: Props) {
         <View flex={1}>
           <ReaderList
             key={`${content.book_code}.${content.chapter}.${content.verses[0]?.translation_id}`}
-            start={Math.max(0, content.verses.findIndex((v) => v.number === opened?.verse))}
+            start={Math.max(0, content.verses.findIndex((v) => v.entity_id === opened?.verse))}
             data={content.verses}
             keyExtractor={(verse) => verse.entity_id}
             {...scroll}
@@ -445,7 +447,7 @@ export function BibleScreen({ navigation }: Props) {
                 text={verseLines(item.text)}
                 fontSize={vFont}
                 gap={14}
-                found={highlight === item.number}
+                found={highlight === item.entity_id}
                 onPress={toggleVerse}
               />
             )}

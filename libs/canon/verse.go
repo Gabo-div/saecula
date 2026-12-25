@@ -15,8 +15,12 @@ func (b Book) Name(lang string) string {
 	return b.NameEN
 }
 
-// Reference writes a citation inside one chapter: "Juan 3:16", "Juan 3:16-18".
+// Reference writes a citation inside one chapter: "Juan 3:16", "Juan 3:16-18", or
+// "Salmos 51" for its title, which has no number (0) in some editions.
 func (b Book) Reference(lang string, chapter, first, last int) string {
+	if last == 0 {
+		return fmt.Sprintf("%s %d", b.Name(lang), chapter)
+	}
 	ref := fmt.Sprintf("%s %d:%d", b.Name(lang), chapter, first)
 	if last != first {
 		ref += fmt.Sprintf("-%d", last)

@@ -52,7 +52,13 @@ export default function BiblePage() {
   }, [selectedBook, selectedChapter, selectedTranslation])
 
   const currentBook = books.find((b) => b.code === selectedBook)
-  const chapters = currentBook ? Array.from({ length: currentBook.chapters }, (_, i) => i + 1) : []
+  const lastChapter = currentBook?.chapters ?? 0
+  const chapters = Array.from({ length: lastChapter }, (_, i) => i + 1)
+
+  // Joel has four chapters in some editions and three in others.
+  useEffect(() => {
+    if (lastChapter && selectedChapter > lastChapter) setSelectedChapter(lastChapter)
+  }, [lastChapter, selectedChapter])
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return
@@ -166,8 +172,8 @@ export default function BiblePage() {
       ) : chapter ? (
         <div className="reader-chapter">
           {chapter.verses.map((v) => (
-            <span key={v.number} className="reader-verse">
-              <span className="reader-verse-num">{v.number}</span>
+            <span key={v.entity_id} className="reader-verse">
+              {v.number > 0 && <span className="reader-verse-num">{v.number}</span>}
               {v.text}{' '}
             </span>
           ))}

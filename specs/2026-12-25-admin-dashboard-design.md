@@ -24,6 +24,11 @@ change them, together with the pictures and the saints they use.
 
 ## Decisions
 
+- **One login for everybody.** The panel is one more part of the site: an admin
+  signs in where everyone does and opens it from the menu, or from the profile on a
+  phone. The site asks `GET /api/account` for the role each time it opens, so a
+  promotion shows without signing in again. Hiding the link is only a courtesy; the
+  backend checks the role on every request.
 - **Its own module.** `internal/curation` serves `/api/curation`, behind the same
   `requireAdmin` as the rest of the panel.
 - **A day is saved whole.** `PUT /api/curation/days/{date}` carries the verse, the

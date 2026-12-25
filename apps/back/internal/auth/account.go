@@ -30,6 +30,7 @@ func (a *AccountAPI) Routes() chi.Router {
 
 type accountResponse struct {
 	Email       string `json:"email"`
+	Role        string `json:"role"`
 	HasPassword bool   `json:"has_password"`
 	HasGoogle   bool   `json:"has_google"`
 }
@@ -45,7 +46,7 @@ func (a *AccountAPI) Get(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, http.StatusOK, accountResponse{
-		Email: user.Email, HasPassword: user.PasswordHash != "", HasGoogle: user.GoogleSub != "",
+		Email: user.Email, Role: user.Role, HasPassword: user.PasswordHash != "", HasGoogle: user.GoogleSub != "",
 	})
 }
 

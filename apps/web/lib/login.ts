@@ -1,8 +1,7 @@
 // loginPathFor returns the login page for whoever is on pathname, or null when
-// they are already on one.
+// they are already on it.
 export function loginPathFor(pathname: string): string | null {
-  if (pathname === '/login' || pathname === '/admin/login') return null
-  if (pathname.startsWith('/admin')) return '/admin/login'
+  if (pathname === '/login') return null
   return `/login?next=${encodeURIComponent(pathname)}`
 }
 

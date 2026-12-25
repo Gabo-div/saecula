@@ -76,6 +76,17 @@ func TestAdminRoleIsRevokedImmediately(t *testing.T) {
 	expect(t, token, http.MethodGet, "/api/admin/graph/meta", nil, http.StatusForbidden)
 }
 
+func TestAccountTellsTheCurrentRole(t *testing.T) {
+	type account struct {
+		Role string `json:"role"`
+	}
+	for want, token := range map[string]string{"user": authToken(t), "admin": adminToken(t)} {
+		if got := decode[account](t, expect(t, token, http.MethodGet, "/api/account", nil, http.StatusOK)).Role; got != want {
+			t.Errorf("role = %q, want %q", got, want)
+		}
+	}
+}
+
 func TestAdminNodeAndRelationshipLifecycle(t *testing.T) {
 	token := adminToken(t)
 	suffix := time.Now().UnixNano()

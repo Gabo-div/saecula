@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import AdminLayout from '@/app/admin/layout'
-import AdminLoginPage from '@/app/admin/login/page'
 import LoginPage from '@/app/login/page'
 import { authHeader } from '@/lib/api'
 import { useAuth } from '@/lib/auth-store'
@@ -19,12 +18,11 @@ describe('where a visitor without a session is sent', () => {
   test('readers get the reader login and come back to their page', () => {
     expect(loginPathFor('/biblia')).toBe('/login?next=%2Fbiblia')
   })
-  test('the admin panel keeps its own login', () => {
-    expect(loginPathFor('/admin/grafo')).toBe('/admin/login')
+  test('the admin panel uses the same login', () => {
+    expect(loginPathFor('/admin/grafo')).toBe('/login?next=%2Fadmin%2Fgrafo')
   })
-  test('login pages do not redirect to themselves', () => {
+  test('the login page does not redirect to itself', () => {
     expect(loginPathFor('/login')).toBeNull()
-    expect(loginPathFor('/admin/login')).toBeNull()
   })
 })
 
@@ -56,16 +54,26 @@ test('a reader logs in and lands on today', async () => {
   expect(routerCalls).toEqual(['/hoy'])
 })
 
-test('an admin logs in and lands on the panel', async () => {
-  await logIn(<AdminLoginPage />, 'admin')
-  expect(routerCalls).toEqual(['/admin'])
+test('an admin logs in like everyone else, and comes back to the panel when they came from it', async () => {
+  await logIn(<LoginPage />, 'admin')
+  expect(routerCalls).toEqual(['/hoy'])
+  await unmount()
+
+  useAuth.getState().clear()
+  routerCalls.length = 0
+  window.history.replaceState(null, '', '/login?next=%2Fadmin%2Fdiario')
+  await logIn(<LoginPage />, 'admin')
+  window.history.replaceState(null, '', '/')
+  expect(routerCalls).toEqual(['/admin/diario'])
 })
 
-test('a reader is told the panel is not for them', async () => {
-  const ui = await logIn(<AdminLoginPage />, 'user')
-  expect(routerCalls).toEqual([])
-  expect(useAuth.getState().token).toBeNull()
-  expect(ui.querySelector('.error')?.textContent).toContain('administrador')
+test('the panel sends whoever is not signed in to the login', async () => {
+  location.pathname = '/admin/diario'
+  window.history.replaceState(null, '', '/admin/diario?dia=2026-12-29')
+  const ui = await render(<AdminLayout><p>secreto</p></AdminLayout>)
+  window.history.replaceState(null, '', '/')
+  expect(ui.textContent).not.toContain('secreto')
+  expect(routerCalls).toEqual([`/login?next=${encodeURIComponent('/admin/diario?dia=2026-12-29')}`])
 })
 
 test('the panel stays closed to a session without the admin role', async () => {
@@ -73,7 +81,7 @@ test('the panel stays closed to a session without the admin role', async () => {
   useAuth.getState().setSession({ token: 'abc', email: 'a@b.c', role: 'user' })
   const ui = await render(<AdminLayout><p>secreto</p></AdminLayout>)
   expect(ui.textContent).not.toContain('secreto')
-  expect(routerCalls).toEqual(['/admin/login'])
+  expect(routerCalls).toEqual(['/hoy'])
 })
 
 test('the panel opens for an admin', async () => {
@@ -81,4 +89,5 @@ test('the panel opens for an admin', async () => {
   useAuth.getState().setSession({ token: 'abc', email: 'a@b.c', role: 'admin' })
   const ui = await render(<AdminLayout><p>secreto</p></AdminLayout>)
   expect(ui.textContent).toContain('secreto')
+  expect(ui.querySelector('aside a[href="/hoy"]')?.textContent).toContain('Volver a la app')
 })

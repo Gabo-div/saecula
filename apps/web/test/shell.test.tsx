@@ -53,6 +53,26 @@ test('the menu marks where one is and shows the streak', async () => {
   expect(ui.querySelector('a[href="/racha"]')?.textContent).toBe('3')
 })
 
+test('only an admin has the panel in the menu', async () => {
+  fakeBackend({})
+  let ui = await render(<Shell>the page</Shell>)
+  expect(ui.querySelector('nav a[href="/admin"]')).toBeNull()
+  useAuth.getState().setSession({ ...session, role: 'admin' })
+  ui = await render(<Shell>the page</Shell>)
+  expect(ui.querySelector('nav a[href="/admin"]')?.textContent).toBe('Admin')
+})
+
+test('a role that changed since the login counts at once', async () => {
+  const account = { email: 'a@b.c', has_password: true, has_google: false }
+  fakeBackend({ 'GET /api/account': { ...account, role: 'admin' } })
+  let ui = await render(<Shell>the page</Shell>)
+  expect(ui.querySelector('nav a[href="/admin"]')).not.toBeNull()
+  fakeBackend({ 'GET /api/account': { ...account, role: 'user' } })
+  ui = await render(<Shell>the page</Shell>)
+  expect(ui.querySelector('nav a[href="/admin"]')).toBeNull()
+  expect(useAuth.getState().token).toBe('abc')
+})
+
 test('the day that gets done is celebrated, and only then', async () => {
   fakeBackend({
     'GET /api/streak': { current: 3, best: 5, todayDone: false },

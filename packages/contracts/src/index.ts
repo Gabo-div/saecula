@@ -16,6 +16,7 @@ export interface AuthResponse {
 // GET /api/account: how the signed-in user gets in.
 export interface Account {
   email: string;
+  role: string;
   has_password: boolean;
   has_google: boolean;
 }

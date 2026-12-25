@@ -412,10 +412,12 @@ There is no endpoint that grants it; outside of dev, promote an account with
 
 ```bash
 # In apps/web:
-bun run dev     # then visit http://localhost:3000/admin/login
+bun run dev     # then visit http://localhost:3000/login
 ```
 
-Login with `admin@saecula.app` / `saecula123` (seeded via `saecula-cli seed --test-admin`). Admin routes:
+The panel has no login of its own. Sign in to the site with `admin@saecula.app` / `saecula123`
+(seeded via `saecula-cli seed --test-admin`) and open "Admin" in the menu, or in the profile on a
+phone; only admins see it. Admin routes:
 
 - `/admin` — today and the next six days as the app shows them, how far each kind
   of content reaches, and the last comments
@@ -575,7 +577,7 @@ matching how the app resolves "today" from the device's local date.
 | `GET` `PUT` `DELETE` | `/api/bookmarks/{entityID}[/highlight,/note]`, `/by-id/{id}`, `/group/{groupID}` | Bearer | Read, annotate or remove a saved verse or group (404 if it was not saved with `POST` first) |
 | `POST` `GET` | `/api/streak/checkin`, `/api/streak`, `/api/streak/history?from=&to=` | Bearer | Credit a day / summary / past activity |
 | `GET` `PATCH` | `/api/preferences` | Bearer | Synced theme, language, reader and notification settings |
-| `GET` `DELETE` | `/api/account` | Bearer | How the user signs in / delete the account and all its data (asks for the password or a fresh Google token) |
+| `GET` `DELETE` | `/api/account` | Bearer | The role and how the user signs in / delete the account and all its data (asks for the password or a fresh Google token) |
 | `POST` | `/api/feedback` | Bearer | Send a comment |
 | `GET` | `/api/feedback` | **Admin** | Read the comments |
 | `POST` `DELETE` | `/api/notifications/token[/{token}]` | Bearer | Register / remove a device push token |

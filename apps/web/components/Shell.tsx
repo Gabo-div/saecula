@@ -15,6 +15,7 @@ import {
   mdiFire,
   mdiHomeVariant,
   mdiMessageProcessing,
+  mdiShieldCrown,
 } from '@mdi/js'
 import { useAuth } from '@/lib/auth-store'
 import { useMounted } from '@/lib/hooks'
@@ -30,6 +31,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const mounted = useMounted()
   const token = useAuth((s) => s.token)
+  const isAdmin = useAuth((s) => s.role === 'admin')
   const streak = useStreak((s) => s.current)
 
   useEffect(() => {
@@ -39,7 +41,8 @@ export function Shell({ children }: { children: ReactNode }) {
 
   if (!mounted || !token) return null
 
-  // On a phone the bar has room for the first five; the others are on the home page.
+  // On a phone the bar has room for the first five; the others are on the home page,
+  // and the panel of the admins on the profile.
   const places = [
     { href: '/hoy', icon: mdiHomeVariant, name: t('home.title') },
     { href: '/biblia', icon: mdiBookCross, name: t('tabs.bible') },
@@ -64,6 +67,12 @@ export function Shell({ children }: { children: ReactNode }) {
             <span>{p.name}</span>
           </Link>
         ))}
+        {isAdmin && (
+          <Link href="/admin">
+            <Icon path={mdiShieldCrown} size={24} />
+            <span>Admin</span>
+          </Link>
+        )}
         <div className="end">
           <Link href="/racha" aria-current={current('/racha')} aria-label={`${t('streak.title')}: ${streak ?? 0}`}>
             <Icon path={mdiFire} size={22} />

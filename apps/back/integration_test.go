@@ -30,11 +30,13 @@ import (
 	"saecula/back/internal/calendar"
 	"saecula/back/internal/catechism"
 	"saecula/back/internal/config"
+	"saecula/back/internal/curation"
 	"saecula/back/internal/db"
 	"saecula/back/internal/feedback"
 	"saecula/back/internal/notifications"
 	"saecula/back/internal/preferences"
 	"saecula/back/internal/readings"
+	"saecula/back/internal/saints"
 	"saecula/back/internal/server"
 	"saecula/back/internal/streak"
 	"saecula/back/internal/timeline"
@@ -131,12 +133,17 @@ func TestMain(m *testing.M) {
 	notificationsAPI := notifications.NewAPI(notifications.NewPostgresRepository(pool))
 
 	adminAPI := admin.NewAPI(admin.NewNeo4jGraphStore(driver), admin.NewPostgresTextStore(pool), auth.RequireAdmin(userRepo))
+	saintsAPI := saints.NewAPI(saints.NewPostgresRepository(pool, driver, "", calendarAPI))
+	calendarAPI.UseOwn(calendar.NewPostgresOwnStore(pool))
+	curationAPI := curation.NewAPI(curation.Deps{
+		Pool: pool, Calendar: calendarAPI, Readings: readingsGraphRepo, Bucket: testBucket, RequireAdmin: auth.RequireAdmin(userRepo),
+	})
 
 	srv := server.New(server.Config{
 		Addr:           "127.0.0.1:0",
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     []server.API{authAPI},
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI, accountAPI, feedbackAPI, adminAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI, accountAPI, feedbackAPI, adminAPI, saintsAPI, curationAPI},
 	})
 	testServer = httptest.NewServer(srv.Handler())
 	defer testServer.Close()

@@ -139,6 +139,29 @@ func (repo *Neo4jGraphRepository) DayReadings(ctx context.Context, date string) 
 	return day, nil
 }
 
+// Dates lists the days that have readings between two ISO dates, both included.
+func (repo *Neo4jGraphRepository) Dates(ctx context.Context, from, to string) ([]string, error) {
+	const cypher = `
+		MATCH (d:LiturgicalDay)
+		WHERE d.date >= $from AND d.date <= $to AND exists((d)-[]->(:Verse))
+		RETURN collect(DISTINCT d.date) AS dates`
+	result, err := neo4j.ExecuteQuery(ctx, repo.driver, cypher,
+		map[string]any{"from": from, "to": to},
+		neo4j.EagerResultTransformer,
+		neo4j.ExecuteQueryWithReadersRouting(),
+	)
+	if err != nil {
+		return nil, err
+	}
+	dates := []string{}
+	for _, record := range result.Records {
+		raw, _ := record.Get("dates")
+		dates = append(dates, toStringSlice(raw)...)
+	}
+	sort.Strings(dates)
+	return dates, nil
+}
+
 // relTypeToSlug turns a "READS_RESPONSORIAL_PSALM" edge type into the
 // "responsorial_psalm" slug the seeder derived it from.
 func relTypeToSlug(relType string) string {

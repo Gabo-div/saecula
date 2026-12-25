@@ -19,6 +19,7 @@ import (
 	"saecula/back/internal/catechism"
 	"saecula/back/internal/chat"
 	"saecula/back/internal/config"
+	"saecula/back/internal/curation"
 	"saecula/back/internal/db"
 	"saecula/back/internal/feedback"
 	"saecula/back/internal/images"
@@ -35,6 +36,7 @@ import (
 	"saecula/back/internal/timeline"
 	schemadb "saecula/db"
 	"saecula/env"
+	art "saecula/images"
 )
 
 func main() {
@@ -146,6 +148,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	calendarAPI.UseOwn(calendar.NewPostgresOwnStore(pool))
 	catechismAPI := catechism.NewAPI(pool)
 	bookmarksAPI := bookmarks.NewAPI(bookmarksRepo)
 	streakAPI := streak.NewAPI(streak.NewPostgresRepository(pool))
@@ -158,6 +161,15 @@ func run() error {
 	requireAdmin := auth.RequireAdmin(userRepo)
 	adminAPI := admin.NewAPI(admin.NewNeo4jGraphStore(driver), admin.NewPostgresTextStore(pool), requireAdmin)
 	feedbackAPI := feedback.NewAPI(pool, requireAdmin)
+	curationDeps := curation.Deps{
+		Pool: pool, Calendar: calendarAPI, Readings: readingsGraphRepo,
+		ImageBase: cfg.ImageBaseURL, RequireAdmin: requireAdmin,
+	}
+	if cfg.R2.Complete() {
+		if curationDeps.Bucket, err = art.NewR2(cfg.R2); err != nil {
+			return err
+		}
+	}
 
 	// AI assistant ("Ask"): Genkit runs the agent; the tools read the app's
 	// own content and graph. Disabled (503) when no Gemini key is set.
@@ -197,7 +209,7 @@ func run() error {
 		TrustedProxies: cfg.TrustedProxies,
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     publicAPIs,
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI, accountAPI, feedbackAPI, adminAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI, accountAPI, feedbackAPI, adminAPI, curation.NewAPI(curationDeps)},
 	})
 
 	return srv.Run(ctx)

@@ -24,9 +24,14 @@ type API interface {
 	Routes() chi.Router
 }
 
-// maxBodyBytes caps every request body. The largest legitimate one is a text
-// saved from the admin panel, a few kilobytes.
-const maxBodyBytes = 1 << 20
+const (
+	// maxBodyBytes caps every request body but an upload. The largest legitimate
+	// one is a text saved from the admin panel, a few kilobytes.
+	maxBodyBytes = 1 << 20
+	// maxUploadBytes caps a picture sent from the admin panel.
+	maxUploadBytes = 20 << 20
+	uploadTimeout  = 2 * time.Minute
+)
 
 // Config wires the server from injected dependencies.
 type Config struct {
@@ -62,7 +67,7 @@ func New(cfg Config) *Server {
 	r.Use(middleware.Recoverer)
 	r.Use(conditionalTimeout(30 * time.Second))
 	r.Use(corsMiddleware)
-	r.Use(middleware.RequestSize(maxBodyBytes))
+	r.Use(limitBody)
 	// JSON only: a compressed event stream would hold the chat's words back.
 	r.Use(middleware.Compress(5, "application/json"))
 
@@ -99,9 +104,14 @@ func New(cfg Config) *Server {
 func conditionalTimeout(d time.Duration) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		timed := middleware.Timeout(d)(next)
+		uploading := middleware.Timeout(uploadTimeout)(next)
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if streams(r) {
 				next.ServeHTTP(w, r)
+				return
+			}
+			if uploads(r) {
+				uploading.ServeHTTP(w, r)
 				return
 			}
 			timed.ServeHTTP(w, r)
@@ -118,6 +128,23 @@ func streams(r *http.Request) bool {
 		return true
 	}
 	return path == "/mcp" || strings.HasPrefix(r.URL.Path, "/mcp/")
+}
+
+// uploads reports whether a request carries a picture.
+func uploads(r *http.Request) bool {
+	return r.Method == http.MethodPost && r.URL.Path == "/api/curation/pictures"
+}
+
+func limitBody(next http.Handler) http.Handler {
+	small := middleware.RequestSize(maxBodyBytes)(next)
+	large := middleware.RequestSize(maxUploadBytes)(next)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if uploads(r) {
+			large.ServeHTTP(w, r)
+			return
+		}
+		small.ServeHTTP(w, r)
+	})
 }
 
 // corsMiddleware reflects any Origin so browser clients (Expo web, local

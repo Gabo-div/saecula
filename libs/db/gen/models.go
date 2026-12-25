@@ -108,6 +108,13 @@ type ImageAsset struct {
 	CreatedAt    time.Time
 }
 
+type OwnCelebration struct {
+	FeatureDate time.Time
+	Names       []byte
+	Rank        string
+	Color       string
+}
+
 type Saint struct {
 	ID        string
 	RomcalID  *string

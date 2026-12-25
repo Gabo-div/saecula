@@ -445,6 +445,81 @@ export interface ApiKeyUsageResponse {
   usage: ApiKeyUsageEntry[];
 }
 
+// --- Curation (admin panel) --------------------------------------------------
+
+// A celebration that is not in the General Roman Calendar and takes the first
+// place of its day.
+export interface OwnCelebration {
+  names: Record<LanguageCode, string>;
+  rank: string;
+  color: string;
+}
+
+// What the app shows on a date, in Spanish.
+export interface CuratedDay {
+  date: string;
+  curated: boolean; // false = the built-in rotation chose the verse and the paragraph
+  verse_ids: string[];
+  reference: string;
+  text: string;
+  paragraphs: CatechismParagraph[];
+  image_id: string; // '' = a picture of the rotation
+  image_url: string;
+  celebrations: Celebration[];
+  own_celebration: OwnCelebration | null;
+}
+
+// PUT /api/curation/days/{date}. Without verses the day goes back to the rotation.
+export interface CuratedDayEdit {
+  verse_ids: string[];
+  catechism_numbers: number[];
+  image_id: string;
+  own_celebration: OwnCelebration | null;
+}
+
+// The days of the next twelve months that have each kind of content.
+export interface ContentCoverage {
+  from: string;
+  to: string;
+  curated: string[];
+  pictures: string[];
+  readings: string[];
+  calendar_until: string;
+}
+
+export interface PictureEdit {
+  title: string;
+  artist: string;
+  source_url: string;
+  license: string;
+  license_url: string;
+  attribution: string;
+  is_background: boolean; // shown on days without a picture of their own
+}
+
+export interface Picture extends PictureEdit {
+  id: string;
+  url: string;
+  days: number; // how many days use it
+  last_day: string; // the last of them, or ''
+  saint_ids: string[];
+}
+
+export interface CuratedSaintEdit {
+  romcal_id: string; // '' = not in the calendar
+  role: string;
+  born: number | null;
+  died: number | null;
+  image_id: string;
+  names: Partial<Record<LanguageCode, string>>; // our own; without them, the calendar's
+}
+
+export interface CuratedSaint extends CuratedSaintEdit {
+  id: string;
+  name: string; // what the app shows in Spanish
+  image_url: string;
+}
+
 // --- Bookmarks / Saved Verses ------------------------------------------------
 
 export interface SavedVerse {

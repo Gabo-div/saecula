@@ -5,12 +5,15 @@
 // The data is precomputed from romcal at build time (see gen/gen.mjs) and
 // embedded, so serving needs neither a database nor a JS runtime. romcal's
 // output for a gregorian year is deterministic; regenerate to widen the range.
+// The celebrations of our own (own.go) are the only part that lives in the database.
 package calendar
 
 import (
+	"context"
 	"embed"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strconv"
 	"time"
@@ -50,7 +53,10 @@ type API struct {
 	nameByID map[string]map[string]string
 	// monthByID maps a day id to its feast month (1-12), language-agnostic.
 	monthByID map[string]int
-	now       func() time.Time // injected clock so "today" is testable
+	rankNames map[string]map[string]string // by language and rank
+	until     string                       // the last day there is
+	own       OwnStore                     // nil = only romcal
+	now       func() time.Time             // injected clock so "today" is testable
 }
 
 // NewAPI parses the embedded calendars once. It fails fast if an embedded
@@ -70,16 +76,22 @@ func NewAPI() (*API, error) {
 	}
 
 	nameByID := make(map[string]map[string]string, len(byLang))
+	rankNames := make(map[string]map[string]string, len(byLang))
+	until := ""
 	for lang, days := range byLang {
 		names := map[string]string{}
-		for _, cels := range days {
+		ranks := map[string]string{}
+		for date, cels := range days {
+			until = max(until, date)
 			for _, c := range cels {
 				if _, seen := names[c.ID]; !seen {
 					names[c.ID] = c.Name
 				}
+				ranks[c.Rank] = c.RankName
 			}
 		}
 		nameByID[lang] = names
+		rankNames[lang] = ranks
 	}
 
 	// Feast month per id, from the ISO date keys ("2024-08-28" → 8). Fixed
@@ -99,7 +111,37 @@ func NewAPI() (*API, error) {
 			}
 		}
 	}
-	return &API{byLang: byLang, nameByID: nameByID, monthByID: monthByID, now: time.Now}, nil
+	return &API{
+		byLang: byLang, nameByID: nameByID, monthByID: monthByID,
+		rankNames: rankNames, until: until, now: time.Now,
+	}, nil
+}
+
+// Until is the last day of the calendar.
+func (a *API) Until() string { return a.until }
+
+// Days gives the celebrations between two dates, both included, by ISO date.
+func (a *API) Days(ctx context.Context, lang string, from, to time.Time) map[string][]Celebration {
+	var own map[string]Own
+	if a.own != nil {
+		var err error
+		own, err = a.own.OwnCelebrations(ctx, from.Format(time.DateOnly), to.Format(time.DateOnly))
+		if err != nil {
+			slog.Warn("calendar: own celebrations left out", "error", err)
+		}
+	}
+	out := map[string][]Celebration{}
+	for day := from; !day.After(to); day = day.AddDate(0, 0, 1) {
+		date := day.Format(time.DateOnly)
+		cels, ok := a.byLang[lang][date]
+		if celebration, is := own[date]; is {
+			cels, ok = a.withOwn(lang, date, cels, celebration), true
+		}
+		if ok {
+			out[date] = cels
+		}
+	}
+	return out
 }
 
 // FeastMonthByID returns the feast month (1-12) for a calendar day id, or
@@ -157,23 +199,24 @@ type yearResponse struct {
 }
 
 func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
-	a.serveDay(w, r, a.now().UTC().Format("2006-01-02"))
+	a.serveDay(w, r, a.now().UTC())
 }
 
 func (a *API) ByDate(w http.ResponseWriter, r *http.Request) {
-	date := chi.URLParam(r, "date")
-	if _, err := time.Parse("2006-01-02", date); err != nil {
+	date, err := time.Parse(time.DateOnly, chi.URLParam(r, "date"))
+	if err != nil {
 		httpx.WriteError(w, http.StatusBadRequest, "date must be YYYY-MM-DD")
 		return
 	}
 	a.serveDay(w, r, date)
 }
 
-func (a *API) serveDay(w http.ResponseWriter, r *http.Request, date string) {
-	lang, days := a.langData(r)
+func (a *API) serveDay(w http.ResponseWriter, r *http.Request, day time.Time) {
+	lang := a.lang(r)
+	date := day.Format(time.DateOnly)
 	// A date outside the precomputed range is not an error — the calendar
 	// simply has nothing for it. Return an empty list, never a stub message.
-	cels := days[date]
+	cels := a.Days(r.Context(), lang, day, day)[date]
 	if cels == nil {
 		cels = []Celebration{}
 	}
@@ -187,24 +230,17 @@ func (a *API) Year(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusBadRequest, "year must be a 4-digit number")
 		return
 	}
-	lang, days := a.langData(r)
-
-	prefix := fmt.Sprintf("%04d-", year)
-	out := make(map[string][]Celebration)
-	for date, cels := range days {
-		if len(date) >= 5 && date[:5] == prefix {
-			out[date] = cels
-		}
-	}
-	httpx.WriteJSON(w, http.StatusOK, yearResponse{Year: year, Lang: lang, Days: out})
+	lang := a.lang(r)
+	first := time.Date(year, time.January, 1, 0, 0, 0, 0, time.UTC)
+	days := a.Days(r.Context(), lang, first, first.AddDate(1, 0, -1))
+	httpx.WriteJSON(w, http.StatusOK, yearResponse{Year: year, Lang: lang, Days: days})
 }
 
-// langData resolves the requested language (defaulting to English) and
-// returns it alongside that language's date→celebrations map.
-func (a *API) langData(r *http.Request) (string, map[string][]Celebration) {
+// lang resolves the requested language, English when we have no calendar in it.
+func (a *API) lang(r *http.Request) string {
 	lang := r.URL.Query().Get("lang")
-	if days, ok := a.byLang[lang]; ok {
-		return lang, days
+	if _, ok := a.byLang[lang]; ok {
+		return lang
 	}
-	return "en", a.byLang["en"]
+	return "en"
 }

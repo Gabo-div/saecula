@@ -7,6 +7,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"saecula/images"
 )
 
 // Config holds every runtime setting for the backend, sourced from
@@ -67,6 +69,8 @@ type Config struct {
 	// ImageOriginBase is where the /img proxy fetches bytes from — always the
 	// real R2 public base. The backend needs internet; the client does not.
 	ImageOriginBase string
+	// R2 is where the admin panel uploads pictures. Incomplete turns uploads off.
+	R2 images.R2Config
 }
 
 func Load() (*Config, error) {
@@ -96,6 +100,12 @@ func Load() (*Config, error) {
 		MCPRatePerMin: getEnvInt("MCP_RATE_PER_MIN", 60),
 
 		ImageOriginBase: strings.TrimRight(getEnv("R2_PUBLIC_BASE", ""), "/"),
+		R2: images.R2Config{
+			Endpoint:  getEnv("R2_ENDPOINT", ""),
+			AccessKey: getEnv("R2_ACCESS_KEY", ""),
+			Secret:    getEnv("R2_SECRET", ""),
+			Bucket:    getEnv("R2_BUCKET", ""),
+		},
 	}
 	cfg.ImageBaseURL = strings.TrimRight(getEnv("IMAGE_PUBLIC_BASE", cfg.ImageOriginBase), "/")
 

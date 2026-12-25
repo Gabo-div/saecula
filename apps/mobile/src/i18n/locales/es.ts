@@ -114,8 +114,6 @@ const es: typeof en = {
   },
   explore: {
     title: 'Explorar',
-    comingTitle: 'Próximamente',
-    comingBody: 'La línea del tiempo estará disponible aquí muy pronto.',
   },
   saints: {
     title: 'Santos',

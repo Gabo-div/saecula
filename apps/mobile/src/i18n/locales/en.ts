@@ -114,8 +114,6 @@ const en: Translations = {
   },
   explore: {
     title: 'Explore',
-    comingTitle: 'Coming soon',
-    comingBody: 'The timeline will be available here soon.',
   },
   saints: {
     title: 'Saints',
@@ -406,8 +404,6 @@ export interface Translations {
   };
   explore: {
     title: string;
-    comingTitle: string;
-    comingBody: string;
   };
   saints: {
     title: string;

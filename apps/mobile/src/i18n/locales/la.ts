@@ -115,8 +115,6 @@ const la: typeof en = {
   },
   explore: {
     title: 'Explora',
-    comingTitle: 'Mox aderit',
-    comingBody: 'Linea temporum mox hic praesto erit.',
   },
   saints: {
     title: 'Sancti',

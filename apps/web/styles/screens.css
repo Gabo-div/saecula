@@ -1360,6 +1360,25 @@
   }
 }
 
+.beads {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 14px;
+
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--raised);
+    transition: background-color 0.25s;
+  }
+
+  .on {
+    background: var(--fill);
+  }
+}
+
 .guided {
   h1 {
     font-size: clamp(36px, 4.4vw, 66px);
@@ -1430,25 +1449,6 @@
   }
 
   .progress ::-moz-progress-bar {
-    background: var(--fill);
-  }
-
-  .beads {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 14px;
-  }
-
-  .beads i {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--raised);
-    transition: background-color 0.25s;
-  }
-
-  .beads .on {
     background: var(--fill);
   }
 
@@ -2379,15 +2379,13 @@ header.site {
     animation: rise 1s 0.45s cubic-bezier(0.2, 1.15, 0.35, 1) backwards;
   }
 
-  .what,
-  .why {
+  > section {
     max-width: 1240px;
     margin: 0 auto;
-    padding: 110px 56px 0;
+    padding: 130px 56px 0;
   }
 
-  .what h2,
-  .why h2 {
+  h2 {
     font-size: clamp(34px, 4.2vw, 60px);
     font-weight: 800;
     line-height: 1.02;
@@ -2395,46 +2393,232 @@ header.site {
     text-wrap: balance;
   }
 
-  dl {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 52px 72px;
-    margin-top: 52px;
-  }
-
-  dt {
-    display: grid;
-    gap: 14px;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  dt svg {
-    color: var(--accent);
-  }
-
-  dd {
-    max-width: 30em;
-    margin: 10px 0 0;
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  .why {
-    display: grid;
-    grid-template-columns: 420px minmax(0, 1fr);
-    align-items: center;
-    gap: 72px;
-  }
-
-  .why p {
+  > section > p,
+  h2 ~ p {
     max-width: 32em;
     margin-top: 20px;
     font-size: 19px;
     line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* On a wide page the answer stands beside the prayer; on a narrow one it opens
+     under its line. */
+  .prayer {
+    position: relative;
+    max-width: none;
+    min-height: 470px;
+    margin: 56px 0 40px;
+    padding-right: calc(46% + 40px);
+    font-size: clamp(25px, 2.25vw, 32px);
+    line-height: 1.3;
+  }
+
+  .prayer li button {
+    display: block;
+    padding: 5px 0;
+    scroll-margin: 20px;
+    text-align: left;
+    white-space: pre-line;
+  }
+
+  .prayer li span {
+    border-radius: 6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color 0.15s;
+  }
+
+  .prayer > p {
+    padding: 5px 0;
+  }
+
+  @media (hover: hover) {
+    .prayer button:hover span {
+      background: var(--card);
+    }
+  }
+
+  .prayer [aria-expanded='true'] span {
+    background: color-mix(in srgb, var(--accent) 20%, transparent) !important;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  .said {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46%;
+    padding: 30px 34px 28px;
+    border-radius: 28px;
+    background: var(--card);
+    font-size: 21px;
+    line-height: 1.5;
+    animation: answer 0.25s ease-out;
+  }
+
+  .said .from {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 18px;
+    color: var(--muted);
+    font: 600 16px/1.5 var(--sans), system-ui, sans-serif;
+  }
+
+  .said .from strong {
+    color: var(--accent);
+  }
+
+  .year,
+  .rosary,
+  .asking,
+  .why,
+  .faq {
+    display: grid;
+    align-items: center;
+    gap: 72px;
+  }
+
+  .year {
+    grid-template-columns: 460px minmax(0, 1fr);
+  }
+
+  .wheel {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  .wheel svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .wheel circle {
+    fill: none;
+    stroke-width: 13;
+  }
+
+  /* Keeps the white seasons visible on a light page. */
+  .wheel .rim {
+    stroke: color-mix(in srgb, var(--text) 24%, transparent);
+    stroke-width: 15;
+  }
+
+  .wheel .now {
+    fill: var(--accent);
+    stroke: var(--bg);
+    stroke-width: 8;
+  }
+
+  .wheel p {
+    position: absolute;
+    inset: 17%;
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .wheel strong {
+    color: var(--text);
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .year ul {
+    max-width: 30em;
+    margin-top: 32px;
+  }
+
+  .year li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    font-size: 17px;
+  }
+
+  .year li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .year li span {
+    margin-left: auto;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .rosary {
+    grid-template-columns: minmax(0, 1fr) 460px;
+  }
+
+  .rosary > img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+  }
+
+  .decade {
+    margin-top: 40px;
+  }
+
+  .decade h3 {
+    min-height: 1.3em;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .decade .quiet {
+    min-height: 1.5em;
+    margin: 2px 0 20px;
+    font-size: 16px;
+  }
+
+  .decade .serif {
+    min-height: 13.2em;
+    margin: 22px 0 18px;
+    font-size: 21px;
+    line-height: 1.55;
+    white-space: pre-line;
+  }
+
+  .asking {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .asked {
+    width: fit-content;
+    max-width: 86%;
+    margin: 0 0 24px auto;
+    padding: 12px 20px;
+    border-radius: 24px 24px 6px 24px;
+    background: var(--card);
+    font-size: 18px;
+  }
+
+  .asking figure > div {
+    display: flex;
+    gap: 16px;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .asking strong {
+    margin-left: 4px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .why {
+    grid-template-columns: 420px minmax(0, 1fr);
   }
 
   .why blockquote {
@@ -2451,13 +2635,98 @@ header.site {
     font: 700 16px/1.5 var(--sans), system-ui, sans-serif;
   }
 
+  .faq {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  details + details {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin: -6px 6px 0 0;
+    border: solid var(--muted);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    transition: rotate 0.2s, margin 0.2s;
+    content: '';
+  }
+
+  [open] > summary::after {
+    margin-top: 6px;
+    rotate: 225deg;
+  }
+
+  details p {
+    max-width: 34em;
+    padding-bottom: 24px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  /* The fire keeps its night in every theme. */
+  > .begin {
+    position: relative;
+    isolation: isolate;
+    max-width: 1128px;
+    margin-top: 130px;
+    padding: 84px 64px 300px;
+    border-radius: 28px;
+    background: #0e0f12;
+    color: #f6f4ef;
+    overflow: hidden;
+  }
+
+  .begin .pill {
+    margin-top: 32px;
+  }
+
+  /* Each picture is the mirror of the one beside it, so the fire has no seam. */
+  .begin img {
+    position: absolute;
+    z-index: -1;
+    bottom: -70px;
+    left: 0;
+    width: 33.4%;
+  }
+
+  .begin img:nth-of-type(2) {
+    left: 33.3%;
+    scale: -1 1;
+  }
+
+  .begin img:nth-of-type(3) {
+    left: 66.6%;
+  }
+
   footer {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 28px;
     max-width: 1240px;
-    margin: 110px auto 0;
-    padding: 28px 56px 40px;
+    margin: 0 auto;
+    padding: 48px 56px 40px;
     color: var(--muted);
     font-weight: 600;
   }
@@ -2467,15 +2736,44 @@ header.site {
   }
 
   @media (max-width: 1023px) {
-    .what,
-    .why {
-      padding: 72px 20px 0;
+    > section {
+      padding: 88px 20px 0;
     }
 
-    dl,
-    .why {
+    .year,
+    .rosary,
+    .asking,
+    .why,
+    .faq {
       grid-template-columns: minmax(0, 1fr);
       gap: 40px;
+    }
+
+    .prayer {
+      min-height: 0;
+      margin: 36px 0 32px;
+      padding: 0;
+    }
+
+    .said {
+      position: static;
+      width: auto;
+      margin: 10px 0 16px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      font-size: 18px;
+    }
+
+    .wheel {
+      width: min(400px, 100%);
+      margin: 0 auto;
+    }
+
+    .rosary > img {
+      order: -1;
+      height: min(440px, 72vw);
+      object-fit: cover;
+      object-position: 50% 25%;
     }
 
     .why > img {
@@ -2484,10 +2782,46 @@ header.site {
       margin: 0 auto;
     }
 
-    footer {
-      margin-top: 72px;
-      padding: 28px 20px 40px;
+    .faq {
+      gap: 20px;
     }
+
+    > .begin {
+      margin: 88px 12px 0;
+      padding: 56px 28px 220px;
+    }
+
+    .begin img {
+      bottom: -90px;
+      width: 50.1%;
+    }
+
+    .begin img:nth-of-type(2) {
+      left: 49.9%;
+    }
+
+    .begin img:nth-of-type(3) {
+      display: none;
+    }
+
+    footer {
+      padding: 40px 20px;
+    }
+  }
+  @media (max-width: 599px) {
+    .begin img {
+      width: 420px;
+    }
+
+    .begin img + img {
+      display: none;
+    }
+  }
+}
+
+@keyframes answer {
+  from {
+    opacity: 0;
   }
 }
 

@@ -219,6 +219,7 @@ function ChapterButton({
       role="button"
       flexDirection={icon === 'chevron-left' ? 'row' : 'row-reverse'}
       self="flex-start"
+      maxW="100%"
       items="center"
       gap={4}
       height={44}
@@ -230,7 +231,7 @@ function ChapterButton({
       pressStyle={{ opacity: 0.8 }}
     >
       <Icon name={icon} size={22} color={c.text} />
-      <Text color={c.text} fontSize={15} fontWeight="700">
+      <Text color={c.text} fontSize={15} fontWeight="700" shrink={1} numberOfLines={1} ellipsizeMode="middle">
         {to.name} {to.chapter}
       </Text>
     </XStack>
@@ -455,7 +456,7 @@ export function BibleScreen({ navigation }: Props) {
               />
             )}
             ListFooterComponent={
-              <View minH={80} justify="flex-end">
+              <View minH={80} maxW="48%" justify="flex-end">
                 <ChapterButton
                   to={adjacentChapter(books, bookCode, chapter, -1)}
                   icon="chevron-left"
@@ -465,7 +466,7 @@ export function BibleScreen({ navigation }: Props) {
             }
           />
           <BottomFade height={bottom + 24} />
-          <View position="absolute" b={bottom + 12} r={16}>
+          <View position="absolute" b={bottom + 12} r={16} maxW="48%">
             <ChapterButton
               to={adjacentChapter(books, bookCode, chapter, 1)}
               icon="chevron-right"

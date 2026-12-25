@@ -508,14 +508,13 @@
   {
     "id": "anselm-of-canterbury",
     "title": "Anselm of Canterbury",
-    "artist": "Anselm_of_Canterbury,_seal.jpg: The original uploader was Srnec at English Wikipedia.\nderivative work: MLWatts",
-    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Anselm_of_Canterbury%2C_seal.svg?width=1600",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Anselm_of_Canterbury,_seal.svg",
+    "artist": "English stained glass, 19th century",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Anselm-CanterburyVit.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anselm-CanterburyVit.jpg",
     "license": "Public domain",
-    "attribution": "Anselm_of_Canterbury,_seal.jpg: The original uploader was Srnec at English Wikipedia.\nderivative work: MLWatts — Public domain (Wikimedia Commons)",
+    "attribution": "English stained glass, 19th century — Public domain (Wikimedia Commons)",
     "variants": {
-      "1200": "saints/anselm-of-canterbury-1200.jpg",
-      "600": "saints/anselm-of-canterbury-600.jpg"
+      "600": "saints/anselm-of-canterbury-3-600.jpg"
     },
     "subject_kind": "saint",
     "subject_id": "anselm-of-canterbury"

@@ -100,6 +100,10 @@ times a year (see the README).
 
 - **Daily feasts** (`daily_feasts.json`, 17) — our own curated compilation.
 - **Catechism citations** (`citations_catechism.json`) — derived cross-references, internal.
+- **Daily content** (`daily_2027.json`, 212 days: 2027-01-01 → 2027-07-31) — our own choice of verse,
+  Catechism paragraph and painting for each day. The verse comes from the day's readings or feast.
+- **Names of the celebrations** (`apps/back/internal/calendar/data`) — from romcal. The `NAMES` table of
+  `apps/back/internal/calendar/gen/gen.mjs` corrects the ones it has wrong in Spanish and Latin.
 - **Prayers** — seeded from `libs/canon`; wording follows common liturgical form (public/traditional texts).
 
 ## Summary

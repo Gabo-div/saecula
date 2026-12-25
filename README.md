@@ -249,6 +249,7 @@ same-chapter range. `data/daily_feasts.json` covers the major fixed feasts (its
 ```bash
 go run . daily --file data/daily_feasts.json --year 2027         # the feasts of a year
 go run . daily --file data/daily_feasts.json --year 2027 --fill  # every day of it
+go run . daily --file data/daily_2027.json                       # hand-picked, January to July 2027
 go run . daily --date 2026-08-06 --verse MAT.17.2 --image https://…
 ```
 

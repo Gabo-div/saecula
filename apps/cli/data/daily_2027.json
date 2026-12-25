@@ -1,0 +1,1274 @@
+[
+  {
+    "date": "2027-01-01",
+    "verse": "LUK.2.19",
+    "image_id": "sassoferrato-virgin-in-prayer",
+    "catechism": "495"
+  },
+  {
+    "date": "2027-01-02",
+    "verse": "JHN.1.23",
+    "image_id": "basil-the-great",
+    "catechism": "719"
+  },
+  {
+    "date": "2027-01-03",
+    "verse": "JHN.1.14",
+    "image_id": "honthorst-adoration-of-the-shepherds",
+    "catechism": "461"
+  },
+  {
+    "date": "2027-01-04",
+    "verse": "JHN.1.39",
+    "image_id": "gentile-da-fabriano-adoration-of-the-magi",
+    "catechism": "30"
+  },
+  {
+    "date": "2027-01-05",
+    "verse": "1JN.3.18",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "2447"
+  },
+  {
+    "date": "2027-01-06",
+    "verse": "MAT.2.11",
+    "image_id": "botticelli-adoration-of-the-magi",
+    "catechism": "528"
+  },
+  {
+    "date": "2027-01-07",
+    "verse": "MAT.4.17",
+    "image_id": "gentile-da-fabriano-adoration-of-the-magi",
+    "catechism": "1989"
+  },
+  {
+    "date": "2027-01-08",
+    "verse": "1JN.4.8",
+    "image_id": "duccio-maesta",
+    "catechism": "221"
+  },
+  {
+    "date": "2027-01-09",
+    "verse": "1JN.4.11",
+    "image_id": "honthorst-adoration-of-the-shepherds",
+    "catechism": "735"
+  },
+  {
+    "date": "2027-01-10",
+    "verse": "MRK.1.11",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "536"
+  },
+  {
+    "date": "2027-01-11",
+    "verse": "MRK.1.17",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "787"
+  },
+  {
+    "date": "2027-01-12",
+    "verse": "PSA.8.5-6",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "357"
+  },
+  {
+    "date": "2027-01-13",
+    "verse": "MRK.1.35",
+    "image_id": "raphael-transfiguration",
+    "catechism": "2602"
+  },
+  {
+    "date": "2027-01-14",
+    "verse": "MRK.1.41",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "1503"
+  },
+  {
+    "date": "2027-01-15",
+    "verse": "MRK.2.5",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "1441"
+  },
+  {
+    "date": "2027-01-16",
+    "verse": "MRK.2.17",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "545"
+  },
+  {
+    "date": "2027-01-17",
+    "verse": "1SA.3.10",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "2578"
+  },
+  {
+    "date": "2027-01-18",
+    "verse": "HEB.5.8",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "2825"
+  },
+  {
+    "date": "2027-01-19",
+    "verse": "MRK.2.27",
+    "image_id": "velazquez-coronation",
+    "catechism": "2173"
+  },
+  {
+    "date": "2027-01-20",
+    "verse": "PSA.110.4",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "1544"
+  },
+  {
+    "date": "2027-01-21",
+    "verse": "HEB.7.25",
+    "image_id": "duccio-maesta",
+    "catechism": "2634"
+  },
+  {
+    "date": "2027-01-22",
+    "verse": "MRK.3.13",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "858"
+  },
+  {
+    "date": "2027-01-23",
+    "verse": "HEB.9.14",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "614"
+  },
+  {
+    "date": "2027-01-24",
+    "verse": "MRK.1.15",
+    "image_id": "raphael-transfiguration",
+    "catechism": "1427"
+  },
+  {
+    "date": "2027-01-25",
+    "verse": "ACT.22.7",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "442"
+  },
+  {
+    "date": "2027-01-26",
+    "verse": "2TI.1.7",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "1831"
+  },
+  {
+    "date": "2027-01-27",
+    "verse": "MRK.4.20",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "2707"
+  },
+  {
+    "date": "2027-01-28",
+    "verse": "HEB.10.23",
+    "image_id": "thomas-aquinas",
+    "catechism": "1817"
+  },
+  {
+    "date": "2027-01-29",
+    "verse": "HEB.10.35",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "227"
+  },
+  {
+    "date": "2027-01-30",
+    "verse": "HEB.11.1",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "146"
+  },
+  {
+    "date": "2027-01-31",
+    "verse": "PSA.95.7",
+    "image_id": "velazquez-coronation",
+    "catechism": "2659"
+  },
+  {
+    "date": "2027-02-01",
+    "verse": "MRK.5.19",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "905"
+  },
+  {
+    "date": "2027-02-02",
+    "verse": "LUK.2.29-32",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "529"
+  },
+  {
+    "date": "2027-02-03",
+    "verse": "HEB.12.14",
+    "image_id": "duccio-maesta",
+    "catechism": "2013"
+  },
+  {
+    "date": "2027-02-04",
+    "verse": "MRK.6.7",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "765"
+  },
+  {
+    "date": "2027-02-05",
+    "verse": "HEB.13.8",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "426"
+  },
+  {
+    "date": "2027-02-06",
+    "verse": "HEB.13.15",
+    "image_id": "raphael-transfiguration",
+    "catechism": "1330"
+  },
+  {
+    "date": "2027-02-07",
+    "verse": "1CO.9.16",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "849"
+  },
+  {
+    "date": "2027-02-08",
+    "verse": "GEN.1.1",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "290"
+  },
+  {
+    "date": "2027-02-09",
+    "verse": "GEN.1.27",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "355"
+  },
+  {
+    "date": "2027-02-10",
+    "verse": "JOL.2.13",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "1430"
+  },
+  {
+    "date": "2027-02-11",
+    "verse": "LUK.9.23",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "1435"
+  },
+  {
+    "date": "2027-02-12",
+    "verse": "PSA.51.19",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "1431"
+  },
+  {
+    "date": "2027-02-13",
+    "verse": "ISA.58.11",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "1438"
+  },
+  {
+    "date": "2027-02-14",
+    "verse": "MRK.1.12-13",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "540"
+  },
+  {
+    "date": "2027-02-15",
+    "verse": "MAT.25.40",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "1397"
+  },
+  {
+    "date": "2027-02-16",
+    "verse": "MAT.6.14",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "2840"
+  },
+  {
+    "date": "2027-02-17",
+    "verse": "PSA.51.12",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "298"
+  },
+  {
+    "date": "2027-02-18",
+    "verse": "MAT.7.7",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "2609"
+  },
+  {
+    "date": "2027-02-19",
+    "verse": "MAT.5.23-24",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "2845"
+  },
+  {
+    "date": "2027-02-20",
+    "verse": "MAT.5.48",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "1693"
+  },
+  {
+    "date": "2027-02-21",
+    "verse": "MRK.9.7",
+    "image_id": "raphael-transfiguration",
+    "catechism": "459"
+  },
+  {
+    "date": "2027-02-22",
+    "verse": "MAT.16.18",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "881"
+  },
+  {
+    "date": "2027-02-23",
+    "verse": "MAT.23.12",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "2559"
+  },
+  {
+    "date": "2027-02-24",
+    "verse": "MAT.20.28",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "622"
+  },
+  {
+    "date": "2027-02-25",
+    "verse": "JER.17.7",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "301"
+  },
+  {
+    "date": "2027-02-26",
+    "verse": "MAT.21.42",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "756"
+  },
+  {
+    "date": "2027-02-27",
+    "verse": "LUK.15.20",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "1439"
+  },
+  {
+    "date": "2027-02-28",
+    "verse": "JHN.2.19",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "586"
+  },
+  {
+    "date": "2027-03-01",
+    "verse": "PSA.42.3",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "27"
+  },
+  {
+    "date": "2027-03-02",
+    "verse": "MAT.18.21-22",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "982"
+  },
+  {
+    "date": "2027-03-03",
+    "verse": "MAT.5.17",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "577"
+  },
+  {
+    "date": "2027-03-04",
+    "verse": "LUK.11.20",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "700"
+  },
+  {
+    "date": "2027-03-05",
+    "verse": "MRK.12.30",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "2083"
+  },
+  {
+    "date": "2027-03-06",
+    "verse": "LUK.18.13",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "2631"
+  },
+  {
+    "date": "2027-03-07",
+    "verse": "JHN.3.16",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "458"
+  },
+  {
+    "date": "2027-03-08",
+    "verse": "ISA.65.17",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "1043"
+  },
+  {
+    "date": "2027-03-09",
+    "verse": "JHN.5.8",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "1421"
+  },
+  {
+    "date": "2027-03-10",
+    "verse": "ISA.49.15",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "219"
+  },
+  {
+    "date": "2027-03-11",
+    "verse": "JHN.5.39",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "134"
+  },
+  {
+    "date": "2027-03-12",
+    "verse": "JHN.7.28-29",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "473"
+  },
+  {
+    "date": "2027-03-13",
+    "verse": "JHN.7.46",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "561"
+  },
+  {
+    "date": "2027-03-14",
+    "verse": "JHN.12.24",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "1010"
+  },
+  {
+    "date": "2027-03-15",
+    "verse": "JHN.8.11",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "1465"
+  },
+  {
+    "date": "2027-03-16",
+    "verse": "JHN.8.29",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "2824"
+  },
+  {
+    "date": "2027-03-17",
+    "verse": "JHN.8.31-32",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "1741"
+  },
+  {
+    "date": "2027-03-18",
+    "verse": "JHN.8.58",
+    "image_id": "rembrandt-simeon-in-the-temple",
+    "catechism": "590"
+  },
+  {
+    "date": "2027-03-19",
+    "verse": "MAT.1.24",
+    "image_id": "guido-reni-st-joseph",
+    "catechism": "437"
+  },
+  {
+    "date": "2027-03-20",
+    "verse": "EZK.37.27",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "781"
+  },
+  {
+    "date": "2027-03-21",
+    "verse": "MRK.11.9",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "560"
+  },
+  {
+    "date": "2027-03-22",
+    "verse": "ISA.42.3",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "713"
+  },
+  {
+    "date": "2027-03-23",
+    "verse": "PSA.71.5",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "1818"
+  },
+  {
+    "date": "2027-03-24",
+    "verse": "ISA.50.4",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "141"
+  },
+  {
+    "date": "2027-03-25",
+    "verse": "JHN.13.1",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "1337"
+  },
+  {
+    "date": "2027-03-26",
+    "verse": "ISA.53.5",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "616"
+  },
+  {
+    "date": "2027-03-27",
+    "verse": "MAT.27.59-60",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "624"
+  },
+  {
+    "date": "2027-03-28",
+    "verse": "PSA.118.24",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "638"
+  },
+  {
+    "date": "2027-03-29",
+    "verse": "MAT.28.10",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "641"
+  },
+  {
+    "date": "2027-03-30",
+    "verse": "ACT.2.38",
+    "image_id": "velazquez-coronation",
+    "catechism": "1226"
+  },
+  {
+    "date": "2027-03-31",
+    "verse": "LUK.24.32",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "1347"
+  },
+  {
+    "date": "2027-04-01",
+    "verse": "LUK.24.39",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "645"
+  },
+  {
+    "date": "2027-04-02",
+    "verse": "ACT.4.12",
+    "image_id": "raphael-transfiguration",
+    "catechism": "432"
+  },
+  {
+    "date": "2027-04-03",
+    "verse": "MRK.16.15",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "977"
+  },
+  {
+    "date": "2027-04-04",
+    "verse": "JHN.20.22-23",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "976"
+  },
+  {
+    "date": "2027-04-05",
+    "verse": "LUK.1.38",
+    "image_id": "leonardo-annunciation",
+    "catechism": "494"
+  },
+  {
+    "date": "2027-04-06",
+    "verse": "ACT.4.32",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "952"
+  },
+  {
+    "date": "2027-04-07",
+    "verse": "JHN.3.17",
+    "image_id": "velazquez-coronation",
+    "catechism": "679"
+  },
+  {
+    "date": "2027-04-08",
+    "verse": "ACT.5.29",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "2242"
+  },
+  {
+    "date": "2027-04-09",
+    "verse": "PSA.27.14",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "2090"
+  },
+  {
+    "date": "2027-04-10",
+    "verse": "JHN.6.20",
+    "image_id": "raphael-transfiguration",
+    "catechism": "2743"
+  },
+  {
+    "date": "2027-04-11",
+    "verse": "LUK.24.45",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "108"
+  },
+  {
+    "date": "2027-04-12",
+    "verse": "JHN.6.29",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "151"
+  },
+  {
+    "date": "2027-04-13",
+    "verse": "JHN.6.35",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "1324"
+  },
+  {
+    "date": "2027-04-14",
+    "verse": "JHN.6.40",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "989"
+  },
+  {
+    "date": "2027-04-15",
+    "verse": "JHN.6.51",
+    "image_id": "velazquez-coronation",
+    "catechism": "1406"
+  },
+  {
+    "date": "2027-04-16",
+    "verse": "JHN.6.56",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "1391"
+  },
+  {
+    "date": "2027-04-17",
+    "verse": "JHN.6.68",
+    "image_id": "raphael-transfiguration",
+    "catechism": "1336"
+  },
+  {
+    "date": "2027-04-18",
+    "verse": "JHN.10.11",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "754"
+  },
+  {
+    "date": "2027-04-19",
+    "verse": "JHN.10.10",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "1997"
+  },
+  {
+    "date": "2027-04-20",
+    "verse": "JHN.10.27-28",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "764"
+  },
+  {
+    "date": "2027-04-21",
+    "verse": "JHN.12.46",
+    "image_id": "anselm-of-canterbury",
+    "catechism": "2466"
+  },
+  {
+    "date": "2027-04-22",
+    "verse": "JHN.13.17",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "520"
+  },
+  {
+    "date": "2027-04-23",
+    "verse": "JHN.14.6",
+    "image_id": "velazquez-coronation",
+    "catechism": "1698"
+  },
+  {
+    "date": "2027-04-24",
+    "verse": "JHN.14.13",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "2614"
+  },
+  {
+    "date": "2027-04-25",
+    "verse": "JHN.15.5",
+    "image_id": "raphael-transfiguration",
+    "catechism": "2074"
+  },
+  {
+    "date": "2027-04-26",
+    "verse": "JHN.14.23",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "260"
+  },
+  {
+    "date": "2027-04-27",
+    "verse": "JHN.14.27",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "2305"
+  },
+  {
+    "date": "2027-04-28",
+    "verse": "JHN.15.7",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "2615"
+  },
+  {
+    "date": "2027-04-29",
+    "verse": "JHN.15.9",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "1824"
+  },
+  {
+    "date": "2027-04-30",
+    "verse": "JHN.15.12",
+    "image_id": "velazquez-coronation",
+    "catechism": "1823"
+  },
+  {
+    "date": "2027-05-01",
+    "verse": "COL.3.23",
+    "image_id": "guido-reni-st-joseph",
+    "catechism": "2427"
+  },
+  {
+    "date": "2027-05-02",
+    "verse": "JHN.15.13",
+    "image_id": "rubens-assumption",
+    "catechism": "609"
+  },
+  {
+    "date": "2027-05-03",
+    "verse": "JHN.14.9",
+    "image_id": "murillo-immaculate-conception",
+    "catechism": "516"
+  },
+  {
+    "date": "2027-05-04",
+    "verse": "ACT.16.31",
+    "image_id": "fra-angelico-annunciation",
+    "catechism": "1655"
+  },
+  {
+    "date": "2027-05-05",
+    "verse": "ACT.17.28",
+    "image_id": "sassoferrato-virgin-in-prayer",
+    "catechism": "300"
+  },
+  {
+    "date": "2027-05-06",
+    "verse": "MRK.16.19",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "659"
+  },
+  {
+    "date": "2027-05-07",
+    "verse": "JHN.16.22",
+    "image_id": "duccio-maesta",
+    "catechism": "1821"
+  },
+  {
+    "date": "2027-05-08",
+    "verse": "JHN.16.24",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "2740"
+  },
+  {
+    "date": "2027-05-09",
+    "verse": "1JN.4.16",
+    "image_id": "raphael-transfiguration",
+    "catechism": "733"
+  },
+  {
+    "date": "2027-05-10",
+    "verse": "JHN.16.33",
+    "image_id": "john-of-avila",
+    "catechism": "1808"
+  },
+  {
+    "date": "2027-05-11",
+    "verse": "JHN.17.3",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "1"
+  },
+  {
+    "date": "2027-05-12",
+    "verse": "ACT.20.35",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "2443"
+  },
+  {
+    "date": "2027-05-13",
+    "verse": "JHN.17.21",
+    "image_id": "velazquez-coronation",
+    "catechism": "820"
+  },
+  {
+    "date": "2027-05-14",
+    "verse": "JHN.15.15",
+    "image_id": "rubens-assumption",
+    "catechism": "1972"
+  },
+  {
+    "date": "2027-05-15",
+    "verse": "JHN.21.24",
+    "image_id": "murillo-immaculate-conception",
+    "catechism": "515"
+  },
+  {
+    "date": "2027-05-16",
+    "verse": "ACT.2.4",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "731"
+  },
+  {
+    "date": "2027-05-17",
+    "verse": "JHN.19.26-27",
+    "image_id": "fra-angelico-deposition-from-the-cross",
+    "catechism": "964"
+  },
+  {
+    "date": "2027-05-18",
+    "verse": "MRK.9.35",
+    "image_id": "fra-angelico-annunciation",
+    "catechism": "786"
+  },
+  {
+    "date": "2027-05-19",
+    "verse": "MRK.9.40",
+    "image_id": "sassoferrato-virgin-in-prayer",
+    "catechism": "819"
+  },
+  {
+    "date": "2027-05-20",
+    "verse": "PSA.1.3",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "1832"
+  },
+  {
+    "date": "2027-05-21",
+    "verse": "SIR.6.14",
+    "image_id": "duccio-maesta",
+    "catechism": "2347"
+  },
+  {
+    "date": "2027-05-22",
+    "verse": "MRK.10.14",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "526"
+  },
+  {
+    "date": "2027-05-23",
+    "verse": "MAT.28.19",
+    "image_id": "durer-adoration-of-the-trinity",
+    "catechism": "234"
+  },
+  {
+    "date": "2027-05-24",
+    "verse": "MRK.10.27",
+    "image_id": "raphael-transfiguration",
+    "catechism": "276"
+  },
+  {
+    "date": "2027-05-25",
+    "verse": "MRK.10.28",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "1618"
+  },
+  {
+    "date": "2027-05-26",
+    "verse": "MRK.10.45",
+    "image_id": "velazquez-coronation",
+    "catechism": "608"
+  },
+  {
+    "date": "2027-05-27",
+    "verse": "MRK.14.22",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "1374"
+  },
+  {
+    "date": "2027-05-28",
+    "verse": "MRK.11.24",
+    "image_id": "rubens-assumption",
+    "catechism": "2610"
+  },
+  {
+    "date": "2027-05-29",
+    "verse": "PSA.19.8",
+    "image_id": "murillo-immaculate-conception",
+    "catechism": "1950"
+  },
+  {
+    "date": "2027-05-30",
+    "verse": "2CO.4.7",
+    "image_id": "fra-angelico-annunciation",
+    "catechism": "1420"
+  },
+  {
+    "date": "2027-05-31",
+    "verse": "LUK.1.46-49",
+    "image_id": "sassoferrato-virgin-in-prayer",
+    "catechism": "2619"
+  },
+  {
+    "date": "2027-06-01",
+    "verse": "MRK.12.17",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "450"
+  },
+  {
+    "date": "2027-06-02",
+    "verse": "MRK.12.27",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "993"
+  },
+  {
+    "date": "2027-06-03",
+    "verse": "MRK.12.31",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "2196"
+  },
+  {
+    "date": "2027-06-04",
+    "verse": "JHN.19.34",
+    "image_id": "velazquez-christ-crucified",
+    "catechism": "478"
+  },
+  {
+    "date": "2027-06-05",
+    "verse": "LUK.2.51",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "2599"
+  },
+  {
+    "date": "2027-06-06",
+    "verse": "GEN.3.15",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "410"
+  },
+  {
+    "date": "2027-06-07",
+    "verse": "MAT.5.3",
+    "image_id": "duccio-maesta",
+    "catechism": "1716"
+  },
+  {
+    "date": "2027-06-08",
+    "verse": "MAT.5.16",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "2044"
+  },
+  {
+    "date": "2027-06-09",
+    "verse": "MAT.5.18",
+    "image_id": "raphael-transfiguration",
+    "catechism": "1967"
+  },
+  {
+    "date": "2027-06-10",
+    "verse": "2CO.3.17",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "1742"
+  },
+  {
+    "date": "2027-06-11",
+    "verse": "ACT.11.26",
+    "image_id": "velazquez-coronation",
+    "catechism": "871"
+  },
+  {
+    "date": "2027-06-12",
+    "verse": "2CO.5.17",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "1265"
+  },
+  {
+    "date": "2027-06-13",
+    "verse": "2CO.5.7",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "163"
+  },
+  {
+    "date": "2027-06-14",
+    "verse": "2CO.6.2",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "1041"
+  },
+  {
+    "date": "2027-06-15",
+    "verse": "MAT.5.44",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "1825"
+  },
+  {
+    "date": "2027-06-16",
+    "verse": "MAT.6.6",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "2655"
+  },
+  {
+    "date": "2027-06-17",
+    "verse": "MAT.6.9",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "2759"
+  },
+  {
+    "date": "2027-06-18",
+    "verse": "MAT.6.21",
+    "image_id": "duccio-maesta",
+    "catechism": "2563"
+  },
+  {
+    "date": "2027-06-19",
+    "verse": "MAT.6.33",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "305"
+  },
+  {
+    "date": "2027-06-20",
+    "verse": "MRK.4.40",
+    "image_id": "raphael-transfiguration",
+    "catechism": "272"
+  },
+  {
+    "date": "2027-06-21",
+    "verse": "GEN.12.1",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "2570"
+  },
+  {
+    "date": "2027-06-22",
+    "verse": "MAT.7.12",
+    "image_id": "velazquez-coronation",
+    "catechism": "1970"
+  },
+  {
+    "date": "2027-06-23",
+    "verse": "GEN.15.6",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "144"
+  },
+  {
+    "date": "2027-06-24",
+    "verse": "ISA.49.1",
+    "image_id": "ghirlandaio-birth-of-john-baptist",
+    "catechism": "523"
+  },
+  {
+    "date": "2027-06-25",
+    "verse": "GEN.17.1",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "2571"
+  },
+  {
+    "date": "2027-06-26",
+    "verse": "MAT.8.8",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "1386"
+  },
+  {
+    "date": "2027-06-27",
+    "verse": "MRK.5.36",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "2616"
+  },
+  {
+    "date": "2027-06-28",
+    "verse": "PSA.103.2",
+    "image_id": "irenaeus-of-lyons",
+    "catechism": "294"
+  },
+  {
+    "date": "2027-06-29",
+    "verse": "MAT.16.16",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "424"
+  },
+  {
+    "date": "2027-06-30",
+    "verse": "GEN.21.17",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "336"
+  },
+  {
+    "date": "2027-07-01",
+    "verse": "GEN.22.8",
+    "image_id": "duccio-maesta",
+    "catechism": "2572"
+  },
+  {
+    "date": "2027-07-02",
+    "verse": "MAT.9.13",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "2100"
+  },
+  {
+    "date": "2027-07-03",
+    "verse": "JHN.20.28",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "448"
+  },
+  {
+    "date": "2027-07-04",
+    "verse": "2CO.12.9",
+    "image_id": "raphael-transfiguration",
+    "catechism": "1508"
+  },
+  {
+    "date": "2027-07-05",
+    "verse": "GEN.28.15",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "322"
+  },
+  {
+    "date": "2027-07-06",
+    "verse": "MAT.9.37-38",
+    "image_id": "velazquez-coronation",
+    "catechism": "2611"
+  },
+  {
+    "date": "2027-07-07",
+    "verse": "MAT.10.7",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "543"
+  },
+  {
+    "date": "2027-07-08",
+    "verse": "MAT.10.8",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "1509"
+  },
+  {
+    "date": "2027-07-09",
+    "verse": "MAT.10.22",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "161"
+  },
+  {
+    "date": "2027-07-10",
+    "verse": "MAT.10.30-31",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "303"
+  },
+  {
+    "date": "2027-07-11",
+    "verse": "EPH.1.4",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "52"
+  },
+  {
+    "date": "2027-07-12",
+    "verse": "MAT.10.39",
+    "image_id": "duccio-maesta",
+    "catechism": "618"
+  },
+  {
+    "date": "2027-07-13",
+    "verse": "PSA.69.33",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "28"
+  },
+  {
+    "date": "2027-07-14",
+    "verse": "MAT.11.25",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "2603"
+  },
+  {
+    "date": "2027-07-15",
+    "verse": "MAT.11.28",
+    "image_id": "raphael-transfiguration",
+    "catechism": "1505"
+  },
+  {
+    "date": "2027-07-16",
+    "verse": "PSA.116.12-13",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "224"
+  },
+  {
+    "date": "2027-07-17",
+    "verse": "PSA.136.1",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "211"
+  },
+  {
+    "date": "2027-07-18",
+    "verse": "MRK.6.31",
+    "image_id": "velazquez-coronation",
+    "catechism": "2184"
+  },
+  {
+    "date": "2027-07-19",
+    "verse": "EXO.14.14",
+    "image_id": "jan-van-eyck-ghent-altarpiece",
+    "catechism": "1221"
+  },
+  {
+    "date": "2027-07-20",
+    "verse": "MAT.12.50",
+    "image_id": "michelangelo-creation-of-adam",
+    "catechism": "2233"
+  },
+  {
+    "date": "2027-07-21",
+    "verse": "MAT.13.8",
+    "image_id": "lawrence-of-brindisi",
+    "catechism": "1724"
+  },
+  {
+    "date": "2027-07-22",
+    "verse": "JHN.20.16",
+    "image_id": "rembrandt-return-of-the-prodigal-son",
+    "catechism": "2158"
+  },
+  {
+    "date": "2027-07-23",
+    "verse": "EXO.20.2-3",
+    "image_id": "el-greco-peter-and-paul",
+    "catechism": "2084"
+  },
+  {
+    "date": "2027-07-24",
+    "verse": "EXO.24.7",
+    "image_id": "duccio-maesta",
+    "catechism": "2060"
+  },
+  {
+    "date": "2027-07-25",
+    "verse": "EPH.4.5-6",
+    "image_id": "caravaggio-the-calling-of-saint-matthew",
+    "catechism": "866"
+  },
+  {
+    "date": "2027-07-26",
+    "verse": "MAT.13.16",
+    "image_id": "murillo-immaculate-conception",
+    "catechism": "547"
+  },
+  {
+    "date": "2027-07-27",
+    "verse": "EXO.34.6",
+    "image_id": "domenichino-john-evangelist",
+    "catechism": "214"
+  },
+  {
+    "date": "2027-07-28",
+    "verse": "MAT.13.44",
+    "image_id": "raphael-transfiguration",
+    "catechism": "546"
+  },
+  {
+    "date": "2027-07-29",
+    "verse": "JHN.11.25",
+    "image_id": "raphael-sistine-madonna",
+    "catechism": "994"
+  },
+  {
+    "date": "2027-07-30",
+    "verse": "MAT.13.55",
+    "image_id": "peter-chrysologus",
+    "catechism": "533"
+  },
+  {
+    "date": "2027-07-31",
+    "verse": "1CO.10.31",
+    "image_id": "caravaggio-supper-at-emmaus",
+    "catechism": "293"
+  }
+]

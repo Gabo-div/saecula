@@ -101,15 +101,29 @@ var (
 	// after the <p>, possibly wrapped in inline formatting and followed by a
 	// period instead of a space (`<p align="left">1917. …`, `<p …>168 …`); that
 	// is the second alternative and is range-guarded when parsed.
-	vatBoldNumRe = regexp.MustCompile(`(?i)<b[^>]*>(?:\s|&nbsp;|&#160;|<i>|</i>|<font[^>]*>|</font>|<a[^>]*>|</a>)*(\d+)(?:\s|&nbsp;|&#160;|<i>|</i>|<font[^>]*>|</font>|<a[^>]*>|</a>)*</b>|<p[^>]*>(?:\s*<[a-z][^>]*>)*\s*(\d{1,4})[.\s]`)
-	vatMaxNumber = 2865 // last CCC paragraph; guards the bare-number fallback
-	// A paragraph ends at the next section heading or the page navigation /
-	// footer. Headings are named anchors (Spanish) or a bold title opening its
-	// own <p> (Latin: `<p><b>Creatio – orationis fons</b>`); the [^0-9<] guard
-	// keeps this from matching a bold paragraph number. Navigation is in-page
-	// fragment links (href="#top"), sibling-page links (href=__PN.HTM, English),
-	// or the copyright line.
-	vatCutRe = regexp.MustCompile(`(?i)<hr|<a\s+name|<p[^>]*>\s*<b[^>]*>\s*[^0-9<]|<a[^>]*href=["']?(?:#|__P)|Copyright`)
+	vatBoldNumRe   = regexp.MustCompile(`(?i)<b[^>]*>(?:\s|&nbsp;|&#160;|<i>|</i>|<font[^>]*>|</font>|<a[^>]*>|</a>)*(\d+)(?:\s|&nbsp;|&#160;|<i>|</i>|<font[^>]*>|</font>|<a[^>]*>|</a>)*</b>|<p[^>]*>(?:\s*<[a-z][^>]*>)*\s*(\d{1,4})[.\s]`)
+	vatMaxNumber   = 2865 // last CCC paragraph; guards the bare-number fallback
+	vatLongestList = 20   // a number up to this one, late in the book, counts items of a list
+	// The page navigation and footer: in-page fragment links (href="#top"),
+	// sibling-page links (href=__PN.HTM, English), or the copyright line.
+	vatCutRe = regexp.MustCompile(`(?i)<hr|<a[^>]*href=["']?(?:#|__P)|Copyright`)
+	// The English pages list their footnotes at the end, numbered in bold.
+	vatFootnotes = "<b><a name=$"
+
+	// A heading is a <p> that opens in bold or with a named anchor.
+	vatHeadingRe = regexp.MustCompile(`(?i)<p[^>]*>(?:\s|&nbsp;|<[^>]+>)*?(?:<b\b[^>]*>(?:\s|&nbsp;|<[^>]+>)*[^\s\d<]|<a\s+name)`)
+	// The English edition prints most of them as plain text, so there a heading
+	// is told by its wording: a part of the outline, or a short last line
+	// without a full stop.
+	vatBlockRe   = regexp.MustCompile(`(?i)</?(?:p|blockquote|div|table|tr|td|center|h\d|li|ul|ol|br)\b[^>]*>`)
+	vatOutlineRe = regexp.MustCompile(`^(?:IN BRIEF|(?:ARTICLE|Article|SECTION|CHAPTER|PART)\b)`)
+	vatRomanRe   = regexp.MustCompile(`^[IVX]+\b\.*(.*)$`)
+	vatTitleRe   = regexp.MustCompile(`^(?:[A-Z"]|\. \. \.)`)
+	vatStopRe    = regexp.MustCompile(`[.!?:;,'")\]]$`)
+	vatQuotedRe  = regexp.MustCompile(`^\. \. \.|(?:\. \. \."?|\?|[^.!?;:,]")$`)
+
+	// The letters that introduce the Catechism, with sections numbered from 1.
+	vatFrontMatterRe = regexp.MustCompile(`^(?:aposcons|lettera)`)
 )
 
 func (s *VaticanCatechismScraper) ScrapeCatechism(ctx context.Context, progress func(string)) (*model.Document, error) {
@@ -202,7 +216,7 @@ func (s *VaticanCatechismScraper) stems(ctx context.Context) ([]string, error) {
 	seen := map[string]bool{}
 	for _, m := range s.cfg.pageRe.FindAllStringSubmatch(string(raw), -1) {
 		stem := m[1]
-		if strings.EqualFold(stem, "index") || seen[stem] {
+		if strings.EqualFold(stem, "index") || vatFrontMatterRe.MatchString(stem) || seen[stem] {
 			continue
 		}
 		seen[stem] = true
@@ -220,46 +234,132 @@ func (s *VaticanCatechismScraper) stems(ctx context.Context) ([]string, error) {
 func parseVaticanParagraphs(page string) []model.CatechismParagraph {
 	// Drop footnote superscripts first (the English edition puts anchored
 	// footnote marks inline, which would otherwise cut paragraphs short).
-	page = cccSupRe.ReplaceAllString(page, "")
-	locs := vatBoldNumRe.FindAllStringSubmatchIndex(page, -1)
 	var out []model.CatechismParagraph
-	for i, loc := range locs {
-		// Group 1 = a bold marker (reliable); group 2 = a bare <p> number,
-		// accepted only within the valid CCC range to avoid false positives.
-		var number int
-		fallback := loc[2] < 0
-		if !fallback {
-			number, _ = strconv.Atoi(page[loc[2]:loc[3]])
-		} else if loc[4] >= 0 {
-			n, err := strconv.Atoi(page[loc[4]:loc[5]])
-			if err != nil || n < 1 || n > vatMaxNumber {
-				continue
-			}
-			number = n
-		}
-		if number == 0 {
+	seen := map[int]bool{}
+	for _, c := range paragraphChunks(cccSupRe.ReplaceAllString(page, "")) {
+		// A page that keeps the old version of a paragraph prints it second.
+		if seen[c.number] {
 			continue
 		}
-		rest := page[loc[1]:]
-		if i+1 < len(locs) {
-			rest = page[loc[1]:locs[i+1][0]]
-		}
-		if cut := vatCutRe.FindStringIndex(rest); cut != nil {
-			rest = rest[:cut[0]]
-		}
-		text := cleanVaticanText(rest, number)
+		text := cleanVaticanText(withoutHeadings(c.html), c.number)
 		if text == "" {
 			continue
 		}
 		// Bare-number matches also catch scripture-reference lists on the
 		// front-matter pages ("1 Jn 17,3"); a real paragraph is never that
 		// short, so require substance before trusting an unbolded number.
-		if fallback && len(text) < 40 {
+		if c.bare && len(text) < 40 {
 			continue
 		}
-		out = append(out, model.CatechismParagraph{OfficialNumber: number, Text: text})
+		seen[c.number] = true
+		out = append(out, model.CatechismParagraph{OfficialNumber: c.number, Text: text})
 	}
 	return splitMerged(out)
+}
+
+// paragraphChunk is the HTML of one numbered paragraph.
+type paragraphChunk struct {
+	number int
+	bare   bool // its number lost the bold tag
+	html   string
+}
+
+// paragraphChunks cuts a page at the numbers of its paragraphs. Each chunk ends
+// at the next number, at a marked heading or at the page navigation.
+func paragraphChunks(page string) []paragraphChunk {
+	if i := strings.Index(page, vatFootnotes); i >= 0 {
+		page = page[:i]
+	}
+
+	var chunks []paragraphChunk
+	last, start := 0, 0
+	finish := func(end int) {
+		if len(chunks) == 0 {
+			return
+		}
+		rest := page[start:end]
+		for _, re := range []*regexp.Regexp{vatCutRe, vatHeadingRe} {
+			if cut := re.FindStringIndex(rest); cut != nil {
+				rest = rest[:cut[0]]
+			}
+		}
+		chunks[len(chunks)-1].html = rest
+	}
+	for _, loc := range vatBoldNumRe.FindAllStringSubmatchIndex(page, -1) {
+		digits, bare := loc[2:4], loc[2] < 0
+		if bare {
+			digits = loc[4:6]
+		}
+		number, err := strconv.Atoi(page[digits[0]:digits[1]])
+		if err != nil || number < 1 || number > vatMaxNumber {
+			continue
+		}
+		// "1. The allegorical sense": an item of a list inside a paragraph.
+		if number <= vatLongestList && last > vatLongestList {
+			continue
+		}
+		finish(loc[0])
+		chunks = append(chunks, paragraphChunk{number: number, bare: bare})
+		last, start = number, loc[1]
+	}
+	finish(len(page))
+	return chunks
+}
+
+// withoutHeadings drops from the end of a paragraph the headings of what follows
+// that only their wording gives away.
+func withoutHeadings(chunk string) string {
+	var lines []string
+	for _, block := range vatBlockRe.Split(chunk, -1) {
+		if line := plainText(block); line != "" {
+			lines = append(lines, line)
+		}
+	}
+	for i := 1; i < len(lines); i++ {
+		if opensSection(lines[i]) {
+			lines = lines[:i]
+			break
+		}
+	}
+	for n := len(lines); n > 1 && isTitle(lines[n-1], lines[n-2]); n-- {
+		lines = lines[:n-1]
+	}
+	return strings.Join(lines, " ")
+}
+
+// opensSection recognizes the outline: "IN BRIEF", "ARTICLE 1", "II. GOD REVEALS
+// HIS NAME".
+func opensSection(line string) bool {
+	if vatOutlineRe.MatchString(line) {
+		return true
+	}
+	m := vatRomanRe.FindStringSubmatch(line)
+	if m == nil {
+		return false
+	}
+	letters, capitals := 0, 0
+	for _, r := range m[1] {
+		if unicode.IsLetter(r) {
+			letters++
+		}
+		if unicode.IsUpper(r) {
+			capitals++
+		}
+	}
+	return letters > 0 && capitals*10 > letters*7
+}
+
+// isTitle recognizes a heading printed as plain text by its length and by the
+// full stop it lacks. A quote or a question has to be shorter still. The line
+// before must be finished, or this is only the rest of it.
+func isTitle(line, before string) bool {
+	if len(line) >= 110 || strings.Contains(line, ";") || !vatTitleRe.MatchString(line) {
+		return false
+	}
+	if len(before) < 110 && !vatStopRe.MatchString(before) {
+		return false
+	}
+	return !vatStopRe.MatchString(line) || (len(line) < 75 && vatQuotedRe.MatchString(line))
 }
 
 // splitMerged separates the few English paragraphs the source runs together in
@@ -294,11 +394,14 @@ func splitMerged(ps []model.CatechismParagraph) []model.CatechismParagraph {
 	return out
 }
 
-func cleanVaticanText(chunk string, number int) string {
+func plainText(chunk string) string {
 	chunk = cccTagRe.ReplaceAllString(chunk, " ")
 	chunk = html.UnescapeString(chunk)
-	chunk = cccWsRe.ReplaceAllString(chunk, " ")
-	chunk = strings.TrimSpace(chunk)
+	return strings.TrimSpace(cccWsRe.ReplaceAllString(chunk, " "))
+}
+
+func cleanVaticanText(chunk string, number int) string {
+	chunk = plainText(chunk)
 	chunk = strings.TrimSpace(strings.TrimPrefix(chunk, strconv.Itoa(number)))
 	// Some pages put the number's trailing period outside the bold tag
 	// ("<b>422</b>. text"), leaving a dangling ". " once the number is gone.

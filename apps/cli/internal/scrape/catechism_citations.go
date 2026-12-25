@@ -6,7 +6,6 @@ import (
 	"io"
 	"regexp"
 	"sort"
-	"strconv"
 	"strings"
 )
 
@@ -157,44 +156,21 @@ var inlineScriptureRe = regexp.MustCompile(`(?i)(^|[\s(;])((?:[1-3][\s.])?[a-zá
 // dsRe captures a Denzinger-Schönmetzer reference: "DS 3903".
 var dsRe = regexp.MustCompile(`(?i)\bDS\s+(\d+)`)
 
-// parseCitationParagraphs splits a page into numbered paragraphs (same bold
-// marker logic as the content scraper) but returns each chunk's raw HTML so
-// links survive.
+// parseCitationParagraphs reads the numbered paragraphs of a page (cut like the
+// content scraper does) from their raw HTML, so links survive.
 func parseCitationParagraphs(page string) []ParagraphCitations {
-	locs := vatBoldNumRe.FindAllStringSubmatchIndex(page, -1)
 	var out []ParagraphCitations
-	for i, loc := range locs {
-		var number int
-		fallback := loc[2] < 0
-		if !fallback {
-			number, _ = strconv.Atoi(page[loc[2]:loc[3]])
-		} else if loc[4] >= 0 {
-			n, err := strconv.Atoi(page[loc[4]:loc[5]])
-			if err != nil || n < 1 || n > vatMaxNumber {
-				continue
-			}
-			number = n
-		}
-		if number == 0 {
-			continue
-		}
-		rest := page[loc[1]:]
-		if i+1 < len(locs) {
-			rest = page[loc[1]:locs[i+1][0]]
-		}
-		if cut := vatCutRe.FindStringIndex(rest); cut != nil {
-			rest = rest[:cut[0]]
-		}
+	for _, c := range paragraphChunks(page) {
 		// Skip the front-matter cross-reference lists: a real paragraph's chunk
 		// carries text before any citation, so require some meat.
-		if len(tagRe.ReplaceAllString(rest, "")) < 40 {
+		if len(tagRe.ReplaceAllString(c.html, "")) < 40 {
 			continue
 		}
-		cites := extractCitations(rest)
+		cites := extractCitations(c.html)
 		if len(cites) == 0 {
 			continue
 		}
-		out = append(out, ParagraphCitations{Number: number, Citations: cites})
+		out = append(out, ParagraphCitations{Number: c.number, Citations: cites})
 	}
 	return out
 }

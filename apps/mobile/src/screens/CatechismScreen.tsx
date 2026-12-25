@@ -22,7 +22,8 @@ import {
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { BottomFade, Card, Check, Chevron, Segmented, Text } from '@/components/ui';
-import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry } from '@/data/catechism';
+import { CATECHISM_PARTS, CATECHISM_PROLOGUE, type CatechismEntry, type CatechismLang } from '@/data/catechism';
+import type { CitedVerse } from '@/lib/bibleCitations';
 import { fetchCitedParagraphs, type CitedParagraph } from '@/lib/citedParagraphs';
 import { joinPage, pageAfter, pageAround, pageBefore, type Range } from '@/lib/paragraphPages';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
@@ -31,18 +32,18 @@ import { useCatechismStore } from '@/store/catechismStore';
 import { useLanguageStore } from '@/store/languageStore';
 import { useSelectionStore } from '@/store/selectionUiStore';
 import { useReaderPrefs } from '@/store/readerPrefsStore';
+import { useReaderStore } from '@/store/readerStore';
 import { useStreakStore } from '@/store/streakStore';
 import { useAppTheme } from '@/store/themeStore';
 import { serif } from '@/theme/colors';
 import type { CatechismParagraph } from '@/types/api';
 
 const NONE: CitedParagraph[] = [];
-const LANGS = ['en', 'es', 'la'] as const;
-type Lang = (typeof LANGS)[number];
-const LANG_LABELS: Record<Lang, string> = { en: 'English', es: 'Español', la: 'Latina' };
+const LANGS = ['en', 'es', 'la'] as const satisfies readonly CatechismLang[];
+const LANG_LABELS: Record<CatechismLang, string> = { en: 'English', es: 'Español', la: 'Latina' };
 
 interface Section extends Range {
-  label: string;
+  label: Record<CatechismLang, string>;
 }
 
 // What the reader has open: a section and, when it was asked for by its number, the
@@ -50,7 +51,7 @@ interface Section extends Range {
 interface Place {
   section: Section;
   number: number | null;
-  lang: Lang;
+  lang: CatechismLang;
 }
 
 // A chapter/section group: a header followed by its articles (or a headerless
@@ -87,23 +88,23 @@ const easeNext = () => LayoutAnimation.configureNext(LayoutAnimation.Presets.eas
 // The article/section that contains a paragraph number — so a search result
 // opens its proper section (with focus on the paragraph) instead of an
 // open-ended range from that number.
-function sectionForParagraph(n: number, lang: Lang): Section {
+function sectionForParagraph(n: number): Section {
   if (n >= CATECHISM_PROLOGUE.from && n <= CATECHISM_PROLOGUE.to) {
-    return { from: CATECHISM_PROLOGUE.from, to: CATECHISM_PROLOGUE.to, label: CATECHISM_PROLOGUE.label[lang] };
+    return CATECHISM_PROLOGUE;
   }
   for (const part of CATECHISM_PARTS) {
     for (const e of part.entries) {
       if (e.from != null && e.to != null && n >= e.from && n <= e.to) {
-        return { from: e.from, to: e.to, label: e.label[lang] };
+        return { from: e.from, to: e.to, label: e.label };
       }
     }
     // A paragraph in a gap between articles (e.g. a chapter intro) falls back
     // to the whole part so the reader still lands in the right pillar.
     if (n >= part.from && n <= part.to) {
-      return { from: part.from, to: part.to, label: part.name[lang] };
+      return { from: part.from, to: part.to, label: part.name };
     }
   }
-  return { from: n, to: 2865, label: String(n) };
+  return { from: n, to: 2865, label: { en: String(n), es: String(n), la: String(n) } };
 }
 
 // ---------------------------------------------------------------------------
@@ -121,9 +122,9 @@ function SectionPicker({
   onClose,
 }: {
   visible: boolean;
-  lang: Lang;
+  lang: CatechismLang;
   section: Section;
-  onPickLang: (l: Lang) => void;
+  onPickLang: (l: CatechismLang) => void;
   onPickSection: (s: Section) => void;
   onClose: () => void;
 }) {
@@ -163,7 +164,7 @@ function SectionPicker({
       onPress={() =>
         e.from != null &&
         e.to != null &&
-        onPickSection({ from: e.from, to: e.to, label: e.label[lang] })
+        onPickSection({ from: e.from, to: e.to, label: e.label })
       }
       pressStyle={{ opacity: 0.7 }}
     >
@@ -286,12 +287,14 @@ const Paragraph = memo(function Paragraph({
   fontSize,
   found,
   onPress,
+  onCitation,
   onSaint,
 }: {
   item: CitedParagraph;
   fontSize: number;
   found: boolean;
   onPress: (item: CatechismParagraph) => void;
+  onCitation: (verse: CitedVerse) => void;
   onSaint: (id: string) => void;
 }) {
   const c = useAppTheme();
@@ -307,6 +310,7 @@ const Paragraph = memo(function Paragraph({
         gap={0}
         found={found}
         onPress={() => onPress(item)}
+        onCitation={onCitation}
       />
       {item.citations.length > 0 && (
         <XStack flexWrap="wrap" gap={8} mt={10} items="center">
@@ -370,8 +374,8 @@ export function CatechismScreen({ navigation }: Props) {
   const appLang = useLanguageStore((s) => s.language);
 
   const [place, setPlace] = useState<Place>(() => {
-    const lang = (LANGS as readonly string[]).includes(appLang) ? (appLang as Lang) : 'en';
-    return { section: sectionForParagraph(CATECHISM_PROLOGUE.from, lang), number: null, lang };
+    const lang = (LANGS as readonly string[]).includes(appLang) ? (appLang as CatechismLang) : 'en';
+    return { section: CATECHISM_PROLOGUE, number: null, lang };
   });
   const { section, number, lang } = place;
   const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, place);
@@ -391,6 +395,13 @@ export function CatechismScreen({ navigation }: Props) {
         screen: 'SaintDetail',
         params: { key: id },
       });
+    },
+    [navigation],
+  );
+  const openVerse = useCallback(
+    ({ book, chapter, number }: CitedVerse) => {
+      useReaderStore.getState().setLocation(book, chapter, number);
+      (navigation.navigate as (name: string) => void)('Bible');
     },
     [navigation],
   );
@@ -451,7 +462,7 @@ export function CatechismScreen({ navigation }: Props) {
   };
 
   const openParagraph = useCallback((n: number) => {
-    setPlace(({ lang }) => ({ section: sectionForParagraph(n, lang), number: n, lang }));
+    setPlace(({ lang }) => ({ section: sectionForParagraph(n), number: n, lang }));
   }, []);
 
   const runSearch = useCallback(
@@ -497,7 +508,7 @@ export function CatechismScreen({ navigation }: Props) {
           />
 
           <ReaderBar
-            title={section.label}
+            title={section.label[lang]}
             searchTestID="catechism-search"
             onPick={() => setPickerOpen(true)}
             onSearch={() => setSearchOpen(true)}
@@ -529,7 +540,7 @@ export function CatechismScreen({ navigation }: Props) {
               <Spinner my="$4" size="large" color={c.accent} />
             ) : (
               <Text color={c.text} fontSize={26} lineHeight={32} fontWeight="700" letterSpacing={-0.3} pt={6} pb={16}>
-                {section.label}
+                {section.label[lang]}
               </Text>
             )
           }
@@ -543,6 +554,7 @@ export function CatechismScreen({ navigation }: Props) {
               fontSize={pFont}
               found={highlight === item.number}
               onPress={toggleParagraph}
+              onCitation={openVerse}
               onSaint={openSaint}
             />
           )}
@@ -558,7 +570,7 @@ export function CatechismScreen({ navigation }: Props) {
         </View>
       )}
 
-      {compact && <ReaderMiniBar title={section.label} />}
+      {compact && <ReaderMiniBar title={section.label[lang]} />}
 
       <ReaderSettingsSheet visible={settingsOpen} onClose={() => setSettingsOpen(false)} />
 

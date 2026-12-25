@@ -617,6 +617,14 @@ func TestReadingsValidation(t *testing.T) {
 // catechism
 // ---------------------------------------------------------------------------
 
+// The apps mark the words themselves, and the English text has no « » of its own.
+func TestCatechismSnippetsArePlainText(t *testing.T) {
+	_, raw := do(t, http.MethodGet, "/api/catechism/search?q=grace&lang=en", nil, authToken(t))
+	if !strings.Contains(string(raw), "grace") || strings.ContainsAny(string(raw), "«»") {
+		t.Fatalf("want results without marks, got %s", raw)
+	}
+}
+
 func TestCatechism(t *testing.T) {
 	token := authToken(t)
 

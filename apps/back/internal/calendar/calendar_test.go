@@ -112,3 +112,21 @@ func TestBadYear(t *testing.T) {
 		t.Fatalf("status = %d, want 400", rec.Code)
 	}
 }
+
+// The label sits next to one celebration, so it has to be singular.
+func TestRankNamesAreSingular(t *testing.T) {
+	a, err := NewAPI()
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"en": "solemnity", "es": "solemnidad", "la": "sollemnitas"}
+	for lang, days := range a.byLang {
+		for date, cels := range days {
+			for _, c := range cels {
+				if c.Rank == "SOLEMNITY" && c.RankName != want[lang] {
+					t.Fatalf("%s %s: rank %q, want %q", lang, date, c.RankName, want[lang])
+				}
+			}
+		}
+	}
+}

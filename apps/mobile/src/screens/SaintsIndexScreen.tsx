@@ -9,6 +9,7 @@ import { Icon } from '@/components/Icon';
 import { fetchSaints } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Chevron, Chip, IconButton, SearchBox, Text } from '@/components/ui';
+import { formatDate } from '@/lib/dates';
 import { capitalize } from '@/lib/text';
 import type { ExploreStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
@@ -83,7 +84,7 @@ export function SaintsIndexScreen({ navigation }: Props) {
     return Array.from({ length: 12 }, (_, m) => {
       let label: string;
       try {
-        label = new Date(2021, m, 1).toLocaleDateString(loc, { month: 'short' }).replace('.', '');
+        label = formatDate(new Date(2021, m, 1), loc, { month: 'short' }).replace('.', '');
       } catch {
         label = String(m + 1);
       }

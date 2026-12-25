@@ -29,6 +29,9 @@ const LOCALES = {
   la: GeneralRoman_La,
 };
 
+// romcal's Spanish names this rank in the plural.
+const RANK_NAMES = { solemnidades: 'solemnidad' };
+
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, '..', 'data');
 
@@ -42,7 +45,7 @@ function compact(day) {
     id: day.id,
     name: day.name,
     rank: day.rank,
-    rank_name: day.rankName,
+    rank_name: RANK_NAMES[day.rankName] ?? day.rankName,
     colors: day.colors,
     season: day.seasons[0] ?? '',
     season_name: day.seasonNames[0] ?? '',

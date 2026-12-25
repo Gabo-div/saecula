@@ -17,7 +17,7 @@ LIMIT sqlc.arg(lim);
 -- name: CatechismSearch :many
 SELECT CAST(split_part(entity_id, '.', 2) AS INT) AS num,
        ts_headline('simple_unaccent', raw_content, plainto_tsquery('simple_unaccent', sqlc.arg(query)::text),
-           'MaxWords=30,MinWords=12,StartSel=«,StopSel=»')::text AS snippet
+           'MaxWords=30,MinWords=12,StartSel="",StopSel=""')::text AS snippet
 FROM text_documents
 WHERE entity_id LIKE 'CCC.%' AND language_code = sqlc.arg(lang)::text
   AND to_tsvector('simple_unaccent', raw_content) @@ plainto_tsquery('simple_unaccent', sqlc.arg(query)::text)

@@ -9,7 +9,7 @@ import { fetchDailyReadings } from '@/api/client';
 import { DatePickerSheet } from '@/components/DatePickerSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Stepper, Text } from '@/components/ui';
-import { todayLocalISO } from '@/lib/dates';
+import { formatDate, todayLocalISO } from '@/lib/dates';
 import { verseLines } from '@/lib/verseText';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
@@ -74,7 +74,7 @@ export function DailyReadingsScreen({ navigation, route }: Props) {
   const locale = LOCALES[language] ?? 'en-US';
   let dateLabel = date;
   try {
-    dateLabel = new Date(`${date}T00:00:00Z`).toLocaleDateString(locale, {
+    dateLabel = formatDate(new Date(`${date}T00:00:00Z`), locale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',

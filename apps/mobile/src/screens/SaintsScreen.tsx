@@ -8,7 +8,7 @@ import { Spinner, View, XStack, YStack } from '@/components/box';
 import { fetchCalendarYear, fetchSaintRomcalIds } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Chevron, Stepper, Text } from '@/components/ui';
-import { todayAsUTC } from '@/lib/dates';
+import { formatDate, todayAsUTC } from '@/lib/dates';
 import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
@@ -86,7 +86,7 @@ export function SaintsScreen({ navigation }: Props) {
 
   const monthLabel = useMemo(() => {
     try {
-      return viewMonth.toLocaleDateString(locale, {
+      return formatDate(viewMonth, locale, {
         month: 'long',
         year: 'numeric',
         timeZone: 'UTC',
@@ -110,7 +110,7 @@ export function SaintsScreen({ navigation }: Props) {
       if (cels.length === 0) continue;
       let weekday = '';
       try {
-        weekday = new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, {
+        weekday = formatDate(new Date(`${iso}T00:00:00Z`), locale, {
           weekday: 'short',
           timeZone: 'UTC',
         });

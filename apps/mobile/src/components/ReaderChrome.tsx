@@ -20,6 +20,7 @@ import { Spinner, View, XStack, YStack } from '@/components/box';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Card, IconButton, SearchBox, SectionLabel, Text } from '@/components/ui';
+import { splitCitations, type CitedVerse } from '@/lib/bibleCitations';
 import { splitMatches } from '@/lib/matches';
 import { PAGE } from '@/lib/paragraphPages';
 import { readingMode } from '@/lib/readingMode';
@@ -168,6 +169,7 @@ export const Passage = memo(function Passage({
   gap,
   found,
   onPress,
+  onCitation,
 }: {
   entityId: string;
   number: number;
@@ -176,6 +178,7 @@ export const Passage = memo(function Passage({
   gap: number;
   found: boolean; // briefly lit after a search or a citation lands on it
   onPress: (number: number) => void;
+  onCitation?: (verse: CitedVerse) => void; // given, the verses the text cites are links
 }) {
   const c = useAppTheme();
   const highlight = useBookmarksStore((s) => s.highlightByEntity[entityId]);
@@ -203,7 +206,22 @@ export const Passage = memo(function Passage({
             textDecorationColor: c.accent,
           }}
         >
-          {text}
+          {onCitation
+            ? splitCitations(text).map(({ text: part, verse }, i) =>
+                verse ? (
+                  <NativeText
+                    key={i}
+                    accessibilityRole="link"
+                    style={highlight ? undefined : { color: c.accent }}
+                    onPress={() => onCitation(verse)}
+                  >
+                    {part}
+                  </NativeText>
+                ) : (
+                  part
+                ),
+              )
+            : text}
         </NativeText>
       </NativeText>
     </Pressable>

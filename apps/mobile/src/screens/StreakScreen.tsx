@@ -9,7 +9,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StreakNumbers } from '@/components/StreakSheet';
 import { StreakDay } from '@/components/Phoenix';
 import { Stepper, Text } from '@/components/ui';
-import { monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
+import { formatDate, monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
@@ -45,7 +45,7 @@ export function StreakScreen({ navigation }: { navigation: { goBack: () => void 
 
   const monthLabel = useMemo(() => {
     try {
-      return new Date(view.year, view.month, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+      return formatDate(new Date(view.year, view.month, 1), locale, { month: 'long', year: 'numeric' });
     } catch {
       return `${view.year}-${view.month + 1}`;
     }

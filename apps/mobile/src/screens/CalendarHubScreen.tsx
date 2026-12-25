@@ -8,6 +8,7 @@ import { Icon } from '@/components/Icon';
 import { DayScreen } from '@/components/DayScreen';
 import { Chevron, Text, type IconName } from '@/components/ui';
 import { useToday } from '@/lib/useToday';
+import { formatDate } from '@/lib/dates';
 import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList, RootTabParamList } from '@/navigation/RootTabs';
 import { useDayStore } from '@/store/dayStore';
@@ -72,7 +73,7 @@ export function CalendarHubScreen({ navigation }: Props) {
   const date = new Date(`${useToday()}T00:00:00`);
   const format = (options: Intl.DateTimeFormatOptions) => {
     try {
-      return capitalize(date.toLocaleDateString(LOCALES[language] ?? 'en-US', options));
+      return capitalize(formatDate(date, LOCALES[language] ?? 'en-US', options));
     } catch {
       return '';
     }

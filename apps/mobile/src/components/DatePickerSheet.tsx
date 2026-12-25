@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View, XStack, YStack } from '@/components/box';
 import { Sheet } from '@/components/Sheet';
 import { PillButton, Stepper, Text } from '@/components/ui';
-import { monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
+import { formatDate, monthGrid, todayLocalISO, weekdayInitials } from '@/lib/dates';
 import { useLanguageStore } from '@/store/languageStore';
 import { useAppTheme } from '@/store/themeStore';
 
@@ -54,7 +54,7 @@ export function DatePickerSheet({
 
   let monthLabel = `${year}-${month + 1}`;
   try {
-    monthLabel = viewMonth.toLocaleDateString(locale, {
+    monthLabel = formatDate(viewMonth, locale, {
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC',

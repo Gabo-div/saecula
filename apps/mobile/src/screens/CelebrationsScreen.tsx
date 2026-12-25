@@ -9,7 +9,7 @@ import { fetchCalendarYear } from '@/api/client';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { Card, PillButton, SectionLabel, Stepper, Text } from '@/components/ui';
-import { todayAsUTC } from '@/lib/dates';
+import { formatDate, todayAsUTC } from '@/lib/dates';
 import { capitalize } from '@/lib/text';
 import type { CalendarStackParamList } from '@/navigation/RootTabs';
 import { useTabBarSpace } from '@/navigation/tabs';
@@ -36,7 +36,7 @@ function pad(n: number): string {
 
 function shortDate(iso: string, locale: string): string {
   try {
-    return new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, {
+    return formatDate(new Date(`${iso}T00:00:00Z`), locale, {
       day: 'numeric',
       month: 'short',
       timeZone: 'UTC',
@@ -48,7 +48,7 @@ function shortDate(iso: string, locale: string): string {
 
 function longDate(iso: string, locale: string): string {
   try {
-    return new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, {
+    return formatDate(new Date(`${iso}T00:00:00Z`), locale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -114,7 +114,7 @@ export function CelebrationsScreen({ navigation }: Props) {
 
   const monthLabel = useMemo(() => {
     try {
-      return viewMonth.toLocaleDateString(locale, {
+      return formatDate(viewMonth, locale, {
         month: 'long',
         year: 'numeric',
         timeZone: 'UTC',

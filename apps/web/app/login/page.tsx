@@ -1,11 +1,8 @@
-import LoginForm from '@/components/LoginForm'
+import type { Metadata } from 'next'
+import SignIn from '@/components/SignIn'
+
+export const metadata: Metadata = { title: 'Entrar' }
 
 export default function LoginPage() {
-  return (
-    <LoginForm
-      title="Saecula"
-      subtitle="Inicia sesión con tu cuenta de la app móvil"
-      home="/biblia"
-    />
-  )
+  return <SignIn />
 }

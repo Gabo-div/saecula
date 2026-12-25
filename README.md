@@ -28,11 +28,12 @@ saecula/
 │   ├── back/       # Go REST API (chi) + public MCP endpoint — modular APIs, DI composition root
 │   ├── cli/        # Go CLI (cobra) — scrape → generic JSON, seed as a separate step
 │   ├── mobile/     # React Native app (Expo + TypeScript, Tamagui v2, Zustand, Axios)
-│   ├── web/        # Next.js 15 reader + admin panel (Tamagui v2, SSR-safe)
+│   ├── web/        # Next.js 15 site: landing, the full app, admin panel (plain CSS)
 │   └── thesis/     # Thesis proposal sources + JS tool to render them to Word
 ├── packages/
 │   ├── config/     # Shared TS/ESLint/Prettier configs (@saecula/config)
-│   └── contracts/  # Shared API contract types + prayer texts (@saecula/contracts) — single source of truth
+│   ├── contracts/  # Shared API contract types + prayer texts (@saecula/contracts) — single source of truth
+│   └── shared/     # Logic, palettes and UI texts the phone and the web share (@saecula/shared), no components
 ├── libs/
 │   ├── apikey/     # Shared Go module: API key minting + hashing (back & cli)
 │   ├── canon/      # Shared Go module: canonical catalog of the 73 books
@@ -75,10 +76,10 @@ Common commands from the repo root:
 
 ```bash
 bun install           # install + link all workspaces
-bun run typecheck     # tsc across @saecula/contracts and the mobile app
+bun run typecheck     # tsc across the packages, the mobile app and the web
 bun run lint          # golangci-lint (back + cli) + eslint (mobile)
 bun run format        # gofmt (back + cli) + eslint --fix (mobile)
-bun run test          # go test (back + cli), jest (mobile), bun test (web)
+bun run test          # go test (back + cli), jest (mobile), bun test (web + shared)
 bun run e2e           # full pipeline: compose + seed + back + Maestro (dev build)
 ```
 
@@ -160,6 +161,22 @@ The chat assistant is enabled only when `GEMINI_API_KEY` is set — with `CHAT_M
 (default `googleai/gemini-flash-latest`), `CHAT_MAX_TOOL_ITERS`,
 `CHAT_MAX_OUTPUT_TOKENS` and `CHAT_RATE_PER_MIN` as the tuning knobs. Each user can ask
 `CHAT_PER_DAY` questions a day (default 30, `0` for no limit).
+
+**Google sign-in** is on only when `GOOGLE_CLIENT_ID` is set; without it the
+endpoint answers 503 and the phone and the web hide their button. In Google
+Cloud, under *Google Auth Platform*:
+
+1. Fill in the branding (consent screen) with the domain and the links to
+   `/privacidad`, and publish it. The app asks only for the basic profile.
+2. Create a client of type **Web application**. Its authorized JavaScript
+   origins are the site's address and `http://localhost:3000`. This one id goes
+   in the three variables: `GOOGLE_CLIENT_ID` (backend),
+   `EXPO_PUBLIC_GOOGLE_CLIENT_ID` (phone) and `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
+   (web).
+3. Create a client of type **Android** for the package `com.saecula.app` with the
+   SHA-1 of each key that signs the app: the upload key (`eas credentials`) and
+   the app signing key (Play Console, *App integrity*). Its id is not used
+   anywhere, but without it Google rejects the phone with `DEVELOPER_ERROR`.
 
 ### 3. Scrape and seed data
 
@@ -319,7 +336,10 @@ access **Saved Verses** — a personal collection of bookmarked Bible verses
 with optional highlights (5 colours) and personal notes. Tapping any verse
 in the Bible reader opens a context menu to save, highlight, annotate, or
 share it. Sharing offers three options: a styled image card (via
-react-native-view-shot), a deep link, or plain text.
+react-native-view-shot), a deep link, or plain text. Profile also has the
+feedback form, the store rating, the privacy policy and the account deletion.
+
+The app targets Android and iOS only; the browser has its own app in `apps/web`.
 
 ```bash
 cd apps/mobile
@@ -329,7 +349,7 @@ bun run start
 
 The backend URL comes from `.env` (`EXPO_PUBLIC_API_URL`, default
 `http://localhost:8080` — copy `.env.example` to `.env` and adjust).
-`localhost` works for web and the iOS simulator; the Android emulator (AVD)
+`localhost` works for the iOS simulator; the Android emulator (AVD)
 needs `http://10.0.2.2:8080`; a physical device or Waydroid needs
 your machine's LAN IP, e.g. `http://192.168.1.9:8080` (the `e2e.sh`
 orchestrator detects this automatically). Expo inlines the
@@ -337,22 +357,33 @@ variable at bundle time, so **restart `expo start` after editing `.env`**.
 Every request is logged to the Metro/browser console in dev
 (`[api] → …` / `[api] ← …`).
 
-### 5. Run the web reader
+**Crash reports** come from Google Play alone (Play Console, *Android vitals*):
+no crash SDK, and nothing to configure. A build uploaded as an app bundle carries
+its R8 mapping, so native stack traces arrive readable; a crash in JavaScript
+shows its message and the position in the Hermes bundle. There is no error
+boundary on purpose: a caught error would never reach the console.
 
-The web app in `apps/web` is a **Next.js 15** App Router app that serves two purposes: a read-only Bible/Catechism/Readings/Prayers/Ask reader, and an admin panel for graph and translation editing.
+### 5. Run the web
 
-**Reader routes.** The pages that read from the API ask for a login (`/login`,
-the same account as the mobile app): the seeded texts are copyrighted and not
-cleared for public distribution — see [`SOURCES.md`](SOURCES.md).
+`apps/web` is a **Next.js 15** App Router site with the same features as the
+phone app, written for the browser: plain CSS, its own components, and only data
+and pure logic shared through `packages/shared`. Push notifications are the one
+thing it does not have.
+
+The app's pages ask for a login (the same account as the phone): the seeded texts
+are copyrighted and not cleared for public distribution, see
+[`SOURCES.md`](SOURCES.md).
 
 | Route | Content |
 |---|---|
-| `/biblia` | Bible reader — book/chapter picker, verse text, EN/ES/LA switch |
-| `/catecismo` | Catechism reader — numbered CCC paragraphs, language switch |
-| `/lecturas` | Daily Mass readings — date picker, full reading text |
-| `/prayers` | Prayers hub — individual prayers with EN/ES/LA selector |
-| `/chat` | Ask (AI chat) — requires backend with `GEMINI_API_KEY` |
-| `/login` | Reader login; returns to the page that asked for it |
+| `/` | Public landing; a signed-in user goes to `/hoy` |
+| `/login`, `/privacidad`, `/privacy`, `/eliminar-cuenta` | Public: sign-in and recovery, privacy policy (ES/EN), account deletion |
+| `/hoy` | Celebration, image and verse of the day, readings, Catechism, saint |
+| `/biblia/[book]/[chapter]/[verse]`, `/catecismo/[number]` | Readers; choosing a verse opens its notes, highlights and related texts |
+| `/oracion`, `/oracion/[id]` | Prayers and the guided ones, step by step |
+| `/calendario`, `/santos`, `/santos/[id]` | Liturgical calendar with the readings of each day, saints |
+| `/preguntar` | Ask (AI chat); needs `GEMINI_API_KEY` in the backend |
+| `/guardado`, `/racha`, `/perfil` | Saved verses, streak, settings and account |
 
 ```bash
 cd apps/web
@@ -360,7 +391,14 @@ bun install
 bun run dev     # http://localhost:3000
 ```
 
-The web app consumes the **same Go API** as the mobile app. The API URL defaults to `http://localhost:8080` and is configurable via `BACKEND_URL` in `apps/web/.env` (Next proxies `/api` and `/auth` to it; it is read at build time).
+The site consumes the **same Go API** as the phone: Next proxies `/api` and
+`/auth` to `BACKEND_URL` (default `http://localhost:8080`). That variable and the
+`NEXT_PUBLIC_*` ones in [`.env.example`](apps/web/.env.example) are read **at
+build time**, so changing them needs a new build.
+
+The card for sharing a verse is drawn on a canvas with the picture of the day, so
+the R2 bucket must allow the site's origin for `GET` in its CORS policy. Without
+it the card is drawn on a plain background.
 
 Admin panel routes (`/admin/*`) require an account with the `admin` role — see the next section.
 
@@ -381,6 +419,7 @@ Login with `admin@saecula.app` / `saecula123` (seeded via `saecula-cli seed --te
 - `/admin/grafo` — interactive graph visualization + node relationship editor
 - `/admin/nodos` — CRUD for concept nodes (with JSON props editor)
 - `/admin/textos` — search entities and edit translations (EN/ES/LA)
+- `/admin/comentarios` — what users send from the feedback form
 
 ## End-to-end testing (E2E)
 
@@ -501,6 +540,7 @@ matching how the app resolves "today" from the device's local date.
 |---|---|---|---|
 | `POST` | `/auth/register` | — | `{email, password}` → user; emails a 6-digit code |
 | `POST` | `/auth/login` | — | `{email, password}` → JWT + user (403 until verified) |
+| `POST` | `/auth/google` | — | `{id_token}` → JWT + user (503 without `GOOGLE_CLIENT_ID`, 409 if the email belongs to a password account Google cannot vouch for) |
 | `POST` | `/auth/verify/{request,confirm}` | — | Resend the code / `{email, code}` → JWT + user |
 | `POST` | `/auth/password/{forgot,reset}` | — | Email a reset code / `{email, code, new_password}` |
 | `GET` | `/api/timeline` | Bearer | Hybrid graph+text query (below) |
@@ -523,6 +563,9 @@ matching how the app resolves "today" from the device's local date.
 | `GET` `PUT` `DELETE` | `/api/bookmarks/{entityID}[/highlight,/note]`, `/by-id/{id}`, `/group/{groupID}` | Bearer | Read, annotate or remove a saved verse or group (404 if it was not saved with `POST` first) |
 | `POST` `GET` | `/api/streak/checkin`, `/api/streak`, `/api/streak/history?from=&to=` | Bearer | Credit a day / summary / past activity |
 | `GET` `PATCH` | `/api/preferences` | Bearer | Synced theme, language, reader and notification settings |
+| `GET` `DELETE` | `/api/account` | Bearer | How the user signs in / delete the account and all its data (asks for the password or a fresh Google token) |
+| `POST` | `/api/feedback` | Bearer | Send a comment |
+| `GET` | `/api/feedback` | **Admin** | Read the comments |
 | `POST` `DELETE` | `/api/notifications/token[/{token}]` | Bearer | Register / remove a device push token |
 | `POST` | `/api/chat` | Bearer | Streaming chat (SSE: token, tool_start, tool_end, done, error) |
 | `GET` | `/api/chat/conversations` | Bearer | List the user's conversations |
@@ -626,7 +669,8 @@ Relationships pending: `(:Saint)-[:READS]->(:Verse)` and
 
 The migrations in `libs/db/migrations/` are the reference; in short:
 
-- `users(id UUID PK, email UNIQUE, password_hash, email_verified, password_changed_at, role)`
+- `users(id UUID PK, email UNIQUE, password_hash, google_sub, email_verified, password_changed_at, role)`;
+  an empty `password_hash` means the account only signs in with Google
 - `auth_codes` — hashed verification/reset codes, with attempts and expiry
 - `text_documents(entity_id, language_code, translation_id, raw_content, metadata JSONB)`
   with composite `PRIMARY KEY (entity_id, language_code, translation_id)`
@@ -639,6 +683,9 @@ The migrations in `libs/db/migrations/` are the reference; in short:
 - `user_preferences`, `device_tokens` — synced settings and push tokens
 - `chat_conversations`, `chat_messages` — Ask history
 - `api_keys`, `api_key_usage` — MCP credentials and per-day usage
+- `feedback` — what users write from the app and the web
+
+Every user table cascades from `users`, so deleting the account deletes it all.
 
 ## Roadmap
 

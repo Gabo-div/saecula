@@ -76,7 +76,7 @@ export default function LoginForm({ title, subtitle, home, adminOnly }: LoginFor
           </button>
         </div>
         <p className="status-line" style={{ marginTop: 14 }}>
-          <Link href="/">← Volver a la landing</Link>
+          <Link href="/">Volver al inicio</Link>
         </p>
       </form>
     </div>

@@ -14,6 +14,7 @@ function Sidebar() {
     { href: '/admin/grafo', label: 'Grafo' },
     { href: '/admin/nodos', label: 'Nodos' },
     { href: '/admin/textos', label: 'Textos' },
+    { href: '/admin/comentarios', label: 'Comentarios' },
   ]
 
   function logout() {
@@ -59,11 +60,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (mounted && !isAdmin && !onLogin) router.replace('/admin/login')
   }, [mounted, isAdmin, onLogin, router])
 
-  if (onLogin) return <>{children}</>
+  if (onLogin) return <div className="admin">{children}</div>
   if (!mounted || !isAdmin) return null
 
   return (
-    <div className="admin-shell">
+    <div className="admin admin-shell">
       <Sidebar />
       <main className="admin-main">{children}</main>
     </div>

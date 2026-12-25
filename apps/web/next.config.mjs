@@ -3,8 +3,8 @@ const backend = process.env.BACKEND_URL || 'http://localhost:8080'
 
 const nextConfig = {
   reactStrictMode: true,
-  // A workspace package that ships TypeScript source.
-  transpilePackages: ['@saecula/contracts'],
+  // Workspace packages that ship TypeScript source.
+  transpilePackages: ['@saecula/contracts', '@saecula/shared'],
   async rewrites() {
     return [
       { source: '/api/:path*', destination: `${backend}/api/:path*` },

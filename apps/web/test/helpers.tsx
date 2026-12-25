@@ -77,6 +77,13 @@ export function fakeBackend(routes: Record<string, unknown>): SentRequest[] {
   return sent
 }
 
+// refuse is an answer with an error status.
+export function refuse(status: number, data: unknown = {}) {
+  return () => {
+    throw Object.assign(new Error(`status ${status}`), { isAxiosError: true, response: { status, data } })
+  }
+}
+
 // deferred is a response the test releases when it wants to.
 export function deferred() {
   let resolve!: (data: unknown) => void

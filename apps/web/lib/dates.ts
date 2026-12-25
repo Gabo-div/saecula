@@ -1,11 +1,20 @@
-// localISODate formats a Date's local calendar day as YYYY-MM-DD.
-export function localISODate(d: Date): string {
-  const month = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${d.getFullYear()}-${month}-${day}`
+import type { LanguageCode } from '@saecula/contracts'
+import { formatDate } from '@saecula/shared/src/lib/dates'
+import { capitalize } from '@saecula/shared/src/lib/text'
+import { LOCALES } from './i18n'
+
+export const DAY_AND_MONTH = { weekday: 'long', day: 'numeric', month: 'long' } as const
+export const SHORT_DAY = { day: 'numeric', month: 'short' } as const
+export const MONTH_AND_YEAR = { month: 'long', year: 'numeric' } as const
+
+// showDate writes an ISO day ("2026-12-25"), whatever the time zone of the browser.
+export function showDate(iso: string, language: LanguageCode, options: Intl.DateTimeFormatOptions): string {
+  return capitalize(formatDate(new Date(`${iso}T00:00:00Z`), LOCALES[language], { ...options, timeZone: 'UTC' }))
 }
 
-export function shiftISODate(iso: string, days: number): string {
-  const [year, month, day] = iso.split('-').map(Number)
-  return localISODate(new Date(year, month - 1, day + days))
+// stepMonth moves a month ("2026-12") forward or back.
+export function stepMonth(month: string, by: number): string {
+  const date = new Date(`${month}-01T00:00:00Z`)
+  date.setUTCMonth(date.getUTCMonth() + by)
+  return date.toISOString().slice(0, 7)
 }

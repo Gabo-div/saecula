@@ -13,15 +13,7 @@ import type {
   NodeDetail,
   NodesListResponse,
 } from './types'
-import type {
-  BibleSearchResponse,
-  BooksResponse,
-  ChapterResponse,
-  CatechismListResponse,
-  CatechismSearchResponse,
-  DailyReadingsResponse,
-  TranslationsResponse,
-} from '@saecula/contracts'
+import type { Account, FeedbackItem } from '@saecula/contracts'
 
 export const api = axios.create({ baseURL: '' })
 
@@ -57,9 +49,49 @@ export const authApi = {
     const { data } = await api.post<AuthResponse>('/auth/login', { email, password })
     return data
   },
+  async loginWithGoogle(idToken: string): Promise<AuthResponse> {
+    const { data } = await api.post<AuthResponse>('/auth/google', { id_token: idToken })
+    return data
+  },
+  async register(email: string, password: string): Promise<void> {
+    await api.post('/auth/register', { email, password })
+  },
+  async requestVerifyCode(email: string): Promise<void> {
+    await api.post('/auth/verify/request', { email })
+  },
+  async confirmVerifyCode(email: string, code: string): Promise<AuthResponse> {
+    const { data } = await api.post<AuthResponse>('/auth/verify/confirm', { email, code })
+    return data
+  },
+  async forgotPassword(email: string): Promise<void> {
+    await api.post('/auth/password/forgot', { email })
+  },
+  async resetPassword(email: string, code: string, newPassword: string): Promise<void> {
+    await api.post('/auth/password/reset', { email, code, new_password: newPassword })
+  },
+}
+
+// What shows that whoever deletes the account is its owner.
+export type AccountProof = { password: string } | { google_id_token: string }
+
+export const accountApi = {
+  async get(): Promise<Account> {
+    const { data } = await api.get<Account>('/api/account')
+    return data
+  },
+  async remove(proof: AccountProof): Promise<void> {
+    await api.delete('/api/account', { data: proof })
+  },
+  async sendFeedback(message: string): Promise<void> {
+    await api.post('/api/feedback', { message, platform: 'web', app_version: '' })
+  },
 }
 
 export const adminApi = {
+  async feedback(): Promise<FeedbackItem[]> {
+    const { data } = await api.get<{ feedback: FeedbackItem[] }>('/api/feedback')
+    return data.feedback
+  },
   async meta(): Promise<AdminMeta> {
     const { data } = await api.get<AdminMeta>('/api/admin/graph/meta')
     return data
@@ -127,54 +159,6 @@ export function apiErrorMessage(error: unknown): string {
   return String(error)
 }
 
-export const publicApi = {
-  async fetchBooks(lang = 'es', translation?: string): Promise<BooksResponse> {
-    const params: Record<string, string> = { lang }
-    if (translation) params.translation = translation
-    const { data } = await api.get<BooksResponse>('/api/bible/books', { params })
-    return data
-  },
-
-  async fetchChapter(
-    bookCode: string,
-    chapter: number,
-    lang = 'es',
-    translation?: string,
-  ): Promise<ChapterResponse> {
-    const params: Record<string, string> = { lang }
-    if (translation) params.translation = translation
-    const { data } = await api.get<ChapterResponse>(`/api/bible/${bookCode}/${chapter}`, { params })
-    return data
-  },
-
-  async fetchTranslations(): Promise<TranslationsResponse> {
-    const { data } = await api.get<TranslationsResponse>('/api/bible/translations')
-    return data
-  },
-
-  async searchBible(q: string, lang = 'es', translation?: string): Promise<BibleSearchResponse> {
-    const params: Record<string, string> = { q, lang }
-    if (translation) params.translation = translation
-    const { data } = await api.get<BibleSearchResponse>('/api/bible/search', { params })
-    return data
-  },
-
-  async fetchCatechism(from: number, to?: number, limit = 50, lang = 'es'): Promise<CatechismListResponse> {
-    const params: Record<string, string | number> = { from, limit, lang }
-    if (to) params.to = to
-    const { data } = await api.get<CatechismListResponse>('/api/catechism', { params })
-    return data
-  },
-
-  async searchCatechism(q: string, lang = 'es'): Promise<CatechismSearchResponse> {
-    const { data } = await api.get<CatechismSearchResponse>('/api/catechism/search', {
-      params: { q, lang },
-    })
-    return data
-  },
-
-  async fetchDailyReadings(date: string, lang = 'es'): Promise<DailyReadingsResponse> {
-    const { data } = await api.get<DailyReadingsResponse>(`/api/readings/${date}`, { params: { lang } })
-    return data
-  },
+export function errorStatus(error: unknown): number | undefined {
+  return axios.isAxiosError(error) ? error.response?.status : undefined
 }

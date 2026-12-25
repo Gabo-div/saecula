@@ -50,10 +50,10 @@ async function logIn(page: React.ReactNode, role: string) {
   return ui
 }
 
-test('a reader logs in and lands on the reader', async () => {
+test('a reader logs in and lands on today', async () => {
   await logIn(<LoginPage />, 'user')
   expect(useAuth.getState().token).toBe('abc')
-  expect(routerCalls).toEqual(['/biblia'])
+  expect(routerCalls).toEqual(['/hoy'])
 })
 
 test('an admin logs in and lands on the panel', async () => {

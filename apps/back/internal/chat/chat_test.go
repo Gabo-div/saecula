@@ -115,6 +115,14 @@ func TestChatCapsTheAnswer(t *testing.T) {
 	}
 }
 
+// A proxy that compresses would hold the answer back until it is whole.
+func TestChatForbidsCompressingTheStream(t *testing.T) {
+	rec, _, _ := ask(t, http.MethodPost, "/", `{"message":"hola","lang":"es"}`)
+	if got := rec.Header().Get("Cache-Control"); !strings.Contains(got, "no-transform") {
+		t.Errorf("Cache-Control = %q", got)
+	}
+}
+
 func TestChatRefusesAnOversizedMessage(t *testing.T) {
 	rec, seen, _ := ask(t, http.MethodPost, "/", `{"message":"`+strings.Repeat("ñ", 4001)+`","lang":"es"}`)
 	if rec.Code != http.StatusBadRequest || seen != nil {

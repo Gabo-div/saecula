@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -143,6 +144,10 @@ func Middleware(validator TokenValidator, checker PasswordChangeChecker) func(ht
 			}
 
 			changedAt, err := checker.PasswordChangedAt(r.Context(), claims.Subject)
+			if errors.Is(err, ErrUserNotFound) {
+				httpx.WriteError(w, http.StatusUnauthorized, "invalid or expired token")
+				return
+			}
 			if err != nil {
 				slog.Error("password changed at lookup", "error", err)
 				httpx.WriteError(w, http.StatusInternalServerError, "internal error")

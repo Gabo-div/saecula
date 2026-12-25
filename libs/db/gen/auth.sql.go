@@ -97,6 +97,29 @@ func (q *Queries) CreateAuthCode(ctx context.Context, arg CreateAuthCodeParams) 
 	return result.RowsAffected(), nil
 }
 
+const createGoogleUser = `-- name: CreateGoogleUser :one
+INSERT INTO users (email, password_hash, email_verified, google_sub)
+VALUES ($1, '', true, $2::text)
+RETURNING id, role
+`
+
+type CreateGoogleUserParams struct {
+	Email     string
+	GoogleSub string
+}
+
+type CreateGoogleUserRow struct {
+	ID   string
+	Role string
+}
+
+func (q *Queries) CreateGoogleUser(ctx context.Context, arg CreateGoogleUserParams) (CreateGoogleUserRow, error) {
+	row := q.db.QueryRow(ctx, createGoogleUser, arg.Email, arg.GoogleSub)
+	var i CreateGoogleUserRow
+	err := row.Scan(&i.ID, &i.Role)
+	return i, err
+}
+
 const createUser = `-- name: CreateUser :one
 INSERT INTO users (email, password_hash)
 VALUES ($1, $2)
@@ -120,6 +143,15 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (CreateU
 	return i, err
 }
 
+const deleteUser = `-- name: DeleteUser :exec
+DELETE FROM users WHERE id = $1
+`
+
+func (q *Queries) DeleteUser(ctx context.Context, id string) error {
+	_, err := q.db.Exec(ctx, deleteUser, id)
+	return err
+}
+
 const getUserByEmail = `-- name: GetUserByEmail :one
 SELECT id, password_hash, email_verified, role FROM users WHERE email = $1
 `
@@ -139,6 +171,56 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (GetUserByEm
 		&i.PasswordHash,
 		&i.EmailVerified,
 		&i.Role,
+	)
+	return i, err
+}
+
+const getUserByGoogleSub = `-- name: GetUserByGoogleSub :one
+SELECT id, email, password_hash, email_verified, role FROM users WHERE google_sub = $1::text
+`
+
+type GetUserByGoogleSubRow struct {
+	ID            string
+	Email         string
+	PasswordHash  string
+	EmailVerified bool
+	Role          string
+}
+
+func (q *Queries) GetUserByGoogleSub(ctx context.Context, googleSub string) (GetUserByGoogleSubRow, error) {
+	row := q.db.QueryRow(ctx, getUserByGoogleSub, googleSub)
+	var i GetUserByGoogleSubRow
+	err := row.Scan(
+		&i.ID,
+		&i.Email,
+		&i.PasswordHash,
+		&i.EmailVerified,
+		&i.Role,
+	)
+	return i, err
+}
+
+const getUserByID = `-- name: GetUserByID :one
+SELECT email, password_hash, email_verified, role, google_sub FROM users WHERE id = $1
+`
+
+type GetUserByIDRow struct {
+	Email         string
+	PasswordHash  string
+	EmailVerified bool
+	Role          string
+	GoogleSub     *string
+}
+
+func (q *Queries) GetUserByID(ctx context.Context, id string) (GetUserByIDRow, error) {
+	row := q.db.QueryRow(ctx, getUserByID, id)
+	var i GetUserByIDRow
+	err := row.Scan(
+		&i.Email,
+		&i.PasswordHash,
+		&i.EmailVerified,
+		&i.Role,
+		&i.GoogleSub,
 	)
 	return i, err
 }
@@ -174,6 +256,30 @@ type InvalidateOtherAuthCodesParams struct {
 func (q *Queries) InvalidateOtherAuthCodes(ctx context.Context, arg InvalidateOtherAuthCodesParams) error {
 	_, err := q.db.Exec(ctx, invalidateOtherAuthCodes, arg.UserID, arg.Purpose)
 	return err
+}
+
+const linkGoogle = `-- name: LinkGoogle :execrows
+UPDATE users
+SET google_sub = $1::text,
+    password_hash = CASE WHEN email_verified THEN password_hash ELSE '' END,
+    password_changed_at = CASE WHEN email_verified THEN password_changed_at ELSE now() END,
+    email_verified = true
+WHERE id = $2 AND google_sub IS NULL
+`
+
+type LinkGoogleParams struct {
+	GoogleSub string
+	ID        string
+}
+
+// The password of an account that never proved its email may belong to someone
+// else, so it goes away, together with any session opened with it.
+func (q *Queries) LinkGoogle(ctx context.Context, arg LinkGoogleParams) (int64, error) {
+	result, err := q.db.Exec(ctx, linkGoogle, arg.GoogleSub, arg.ID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const markEmailVerified = `-- name: MarkEmailVerified :exec

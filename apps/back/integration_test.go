@@ -31,6 +31,7 @@ import (
 	"saecula/back/internal/catechism"
 	"saecula/back/internal/config"
 	"saecula/back/internal/db"
+	"saecula/back/internal/feedback"
 	"saecula/back/internal/notifications"
 	"saecula/back/internal/preferences"
 	"saecula/back/internal/readings"
@@ -112,6 +113,9 @@ func TestMain(m *testing.M) {
 	readingsTextRepo := readings.NewPostgresTextRepository(pool)
 
 	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), testMailer, 1000)
+	authAPI.EnableGoogle(fakeGoogle{})
+	accountAPI := auth.NewAccountAPI(authAPI)
+	feedbackAPI := feedback.NewAPI(pool, auth.RequireAdmin(userRepo))
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
@@ -132,7 +136,7 @@ func TestMain(m *testing.M) {
 		Addr:           "127.0.0.1:0",
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     []server.API{authAPI},
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI, adminAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, streakAPI, bookmarksAPI, preferencesAPI, notificationsAPI, accountAPI, feedbackAPI, adminAPI},
 	})
 	testServer = httptest.NewServer(srv.Handler())
 	defer testServer.Close()

@@ -50,3 +50,27 @@ WHERE id = $1 AND attempts < $2;
 -- name: InvalidateOtherAuthCodes :exec
 UPDATE auth_codes SET consumed_at = now()
 WHERE user_id = $1 AND purpose = $2 AND consumed_at IS NULL;
+
+-- name: GetUserByID :one
+SELECT email, password_hash, email_verified, role, google_sub FROM users WHERE id = $1;
+
+-- name: GetUserByGoogleSub :one
+SELECT id, email, password_hash, email_verified, role FROM users WHERE google_sub = @google_sub::text;
+
+-- name: CreateGoogleUser :one
+INSERT INTO users (email, password_hash, email_verified, google_sub)
+VALUES (@email, '', true, @google_sub::text)
+RETURNING id, role;
+
+-- name: LinkGoogle :execrows
+-- The password of an account that never proved its email may belong to someone
+-- else, so it goes away, together with any session opened with it.
+UPDATE users
+SET google_sub = @google_sub::text,
+    password_hash = CASE WHEN email_verified THEN password_hash ELSE '' END,
+    password_changed_at = CASE WHEN email_verified THEN password_changed_at ELSE now() END,
+    email_verified = true
+WHERE id = @id AND google_sub IS NULL;
+
+-- name: DeleteUser :exec
+DELETE FROM users WHERE id = $1;

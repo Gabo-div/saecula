@@ -19,6 +19,7 @@ require (
 )
 
 require (
+	cloud.google.com/go/auth v0.16.2
 	github.com/firebase/genkit/go v1.11.0
 	github.com/mark3labs/mcp-go v0.58.0
 	golang.org/x/text v0.41.0
@@ -27,7 +28,6 @@ require (
 
 require (
 	cloud.google.com/go v0.120.0 // indirect
-	cloud.google.com/go/auth v0.16.2 // indirect
 	cloud.google.com/go/compute/metadata v0.9.0 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.1 // indirect

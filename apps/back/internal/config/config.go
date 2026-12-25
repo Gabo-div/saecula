@@ -41,6 +41,10 @@ type Config struct {
 	// per-account resend cooldown and daily code cap.
 	AuthRatePerMin int
 
+	// GoogleClientID is the web OAuth client whose ID tokens we accept. Empty
+	// turns Google sign-in off.
+	GoogleClientID string
+
 	// AI chat (Ask). Chat is enabled only when GeminiAPIKey is set; otherwise
 	// the endpoint is mounted but returns 503.
 	GeminiAPIKey        string
@@ -79,6 +83,8 @@ func Load() (*Config, error) {
 		EmailFrom:    getEnv("EMAIL_FROM", "Saecula <onboarding@saecula.app>"),
 
 		AuthRatePerMin: getEnvInt("AUTH_RATE_PER_MIN", 10),
+
+		GoogleClientID: getEnv("GOOGLE_CLIENT_ID", ""),
 
 		GeminiAPIKey:        getEnv("GEMINI_API_KEY", ""),
 		ChatModel:           getEnv("CHAT_MODEL", "googleai/gemini-flash-latest"),

@@ -20,6 +20,7 @@ import (
 	"saecula/back/internal/chat"
 	"saecula/back/internal/config"
 	"saecula/back/internal/db"
+	"saecula/back/internal/feedback"
 	"saecula/back/internal/images"
 	"saecula/back/internal/mailer"
 	"saecula/back/internal/mcpapi"
@@ -130,6 +131,14 @@ func run() error {
 
 	// --- APIs ---------------------------------------------------------------
 	authAPI := auth.NewAPI(userRepo, tokens, auth.NewPostgresCodeRepository(pool), mail, cfg.AuthRatePerMin)
+	if cfg.GoogleClientID != "" {
+		google, err := auth.NewGoogleVerifier(cfg.GoogleClientID)
+		if err != nil {
+			return err
+		}
+		authAPI.EnableGoogle(google)
+	}
+	accountAPI := auth.NewAccountAPI(authAPI)
 	timelineAPI := timeline.NewAPI(graphRepo, textRepo)
 	bibleAPI := bible.NewAPI(bibleTextRepo)
 	readingsAPI := readings.NewAPI(readingsGraphRepo, readingsTextRepo)
@@ -146,7 +155,9 @@ func run() error {
 	saintsAPI := saints.NewAPI(saintsRepo)
 	relatedSvc := related.NewService(driver, saintsRepo)
 	relatedAPI := related.NewAPI(relatedSvc)
-	adminAPI := admin.NewAPI(admin.NewNeo4jGraphStore(driver), admin.NewPostgresTextStore(pool), auth.RequireAdmin(userRepo))
+	requireAdmin := auth.RequireAdmin(userRepo)
+	adminAPI := admin.NewAPI(admin.NewNeo4jGraphStore(driver), admin.NewPostgresTextStore(pool), requireAdmin)
+	feedbackAPI := feedback.NewAPI(pool, requireAdmin)
 
 	// AI assistant ("Ask"): Genkit runs the agent; the tools read the app's
 	// own content and graph. Disabled (503) when no Gemini key is set.
@@ -186,7 +197,7 @@ func run() error {
 		TrustedProxies: cfg.TrustedProxies,
 		AuthMiddleware: auth.Middleware(tokens, userRepo),
 		PublicAPIs:     publicAPIs,
-		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI, adminAPI},
+		ProtectedAPIs:  []server.API{timelineAPI, bibleAPI, readingsAPI, calendarAPI, catechismAPI, chatAPI, bookmarksAPI, streakAPI, keysAPI, imagesAPI, saintsAPI, relatedAPI, preferencesAPI, notificationsAPI, accountAPI, feedbackAPI, adminAPI},
 	})
 
 	return srv.Run(ctx)

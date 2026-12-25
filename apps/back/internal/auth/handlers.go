@@ -27,15 +27,19 @@ type API struct {
 	codes   CodeRepository
 	mail    mailer.Mailer
 	limiter *ratelimit.Window
+	google  GoogleVerifier // nil until EnableGoogle
 }
 
 func NewAPI(users UserRepository, tokens TokenIssuer, codes CodeRepository, mail mailer.Mailer, ratePerMin int) *API {
 	return &API{users: users, tokens: tokens, codes: codes, mail: mail, limiter: ratelimit.New(ratePerMin)}
 }
 
+// EnableGoogle turns on Google sign-in.
+func (a *API) EnableGoogle(v GoogleVerifier) { a.google = v }
+
 // dummyPasswordHash is a real bcrypt hash of an arbitrary password, compared
-// against on an unknown-email login so a nonexistent account costs the same
-// wall-clock time as a wrong password on a real one.
+// against when the email is unknown or its account has no password, so that both
+// cost the same wall-clock time as a wrong password on a real one.
 var dummyPasswordHash = mustHash("saecula-timing-oracle-dummy-password")
 
 func mustHash(password string) string {
@@ -68,6 +72,7 @@ func (a *API) Routes() chi.Router {
 	r.Use(a.throttle)
 	r.Post("/register", a.Register)
 	r.Post("/login", a.Login)
+	r.Post("/google", a.Google)
 	r.Post("/verify/request", a.VerifyRequest)
 	r.Post("/verify/confirm", a.VerifyConfirm)
 	r.Post("/password/forgot", a.PasswordForgot)
@@ -184,7 +189,7 @@ func (a *API) Login(w http.ResponseWriter, r *http.Request) {
 	req.Email = normalizeEmail(req.Email)
 
 	user, err := a.users.ByEmail(r.Context(), req.Email)
-	if errors.Is(err, ErrUserNotFound) {
+	if errors.Is(err, ErrUserNotFound) || (err == nil && user.PasswordHash == "") {
 		bcrypt.CompareHashAndPassword([]byte(dummyPasswordHash), []byte(req.Password)) //nolint:errcheck // dummy compare purely to burn equivalent time; result is never meaningful
 		httpx.WriteError(w, http.StatusUnauthorized, "invalid credentials")
 		return

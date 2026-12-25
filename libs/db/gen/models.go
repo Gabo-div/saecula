@@ -85,6 +85,15 @@ type DeviceToken struct {
 	CreatedAt time.Time
 }
 
+type Feedback struct {
+	ID         string
+	UserID     string
+	Message    string
+	Platform   string
+	AppVersion string
+	CreatedAt  time.Time
+}
+
 type ImageAsset struct {
 	ID           string
 	Title        string
@@ -128,6 +137,7 @@ type User struct {
 	EmailVerified     bool
 	PasswordChangedAt time.Time
 	Role              string
+	GoogleSub         *string
 }
 
 type UserPreference struct {

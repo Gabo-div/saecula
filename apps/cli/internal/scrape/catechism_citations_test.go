@@ -1,6 +1,10 @@
 package scrape
 
-import "testing"
+import (
+	"slices"
+	"strings"
+	"testing"
+)
 
 // Fixture mirrors the real vatican.va Spanish page for CCC 963-975: inline
 // <a href> links to Vatican II / papal documents plus inline DS references.
@@ -111,6 +115,71 @@ func TestExtractCitationsSaint(t *testing.T) {
 	for _, want := range []string{"SAINT.AUGUSTINE", "WORK.AUGUSTINE.CONFESSIONES", "SAINT.THOMAS_AQUINAS"} {
 		if !got[want] {
 			t.Errorf("missing %s in %+v", want, cites)
+		}
+	}
+}
+
+func scriptureIDs(html string) []string {
+	var ids []string
+	for _, c := range extractCitations(html) {
+		if c.Type == "scripture" {
+			ids = append(ids, strings.TrimPrefix(c.ID, "BIBLE."))
+		}
+	}
+	return ids
+}
+
+func TestExtractCitationsFollowsMisprintsToTheVerseMeant(t *testing.T) {
+	for html, want := range map[string][]string{
+		"más fuerte que la fuerza de los hombres&quot; (<i>1 Co</i> 2, 24-25).":    {"1CO.1.24", "1CO.1.25"},
+		"con argumentos rabínicos (cf. <i>Mt</i> 2,25-27; <i>Jn</i> 7, 22)":        {"MRK.2.25", "MRK.2.26", "MRK.2.27", "JHN.7.22"},
+		"llamadas el Testimonio (<i>Ex</i> 25, 169, pues contienen)":               {"EXO.25.16"},
+		"según su voluntad (cf. <i>Est</i> 4,17c; <i>Pr</i> 21,1)":                 {"EST.4.102", "PRO.21.1"},
+		"(S. Juan Crisóstomo, <i>hom. in 1 Co</i> 27,4)":                           nil,
+		"un pueblo numeroso (<i>Gn</i> 45, 8;50, 20; cf <i>Tb</i> 2, 12-18 vulg.)": {"GEN.45.8"},
+	} {
+		if got := scriptureIDs(html); !slices.Equal(got, want) {
+			t.Errorf("%s = %v, want %v", html, got, want)
+		}
+	}
+}
+
+// "AG" is the decree Ad gentes; "Ag" is Haggai.
+func TestExtractCitationsTellsDocumentsFromBooks(t *testing.T) {
+	if got := scriptureIDs("dones del Pueblo de Dios (cf <i>LG</i> 17; <i>AG</i> 7,23)"); got != nil {
+		t.Errorf("AG 7,23 = %v, want nothing", got)
+	}
+	if got := scriptureIDs("el Templo (cf <i>Ag</i> 2,7)"); !slices.Equal(got, []string{"HAG.2.7"}) {
+		t.Errorf("Ag 2,7 = %v, want HAG.2.7", got)
+	}
+	if got := scriptureIDs("fiel (cf <i>Os</i> 1-3; <i>Is</i> 54.62; <i>Jr</i> 2-3. 31)"); got != nil {
+		t.Errorf("chapters cited whole = %v, want nothing", got)
+	}
+}
+
+func TestExtractCitationsKnowsNamesFromOrdinaryWords(t *testing.T) {
+	for html, want := range map[string][]string{
+		"En los orígenes de la Iglesia, refrena tus deseos con caridad desinteresada": nil,
+		"Al comienzo del Sermón de la Montaña, Jesús hace una advertencia solemne":    nil,
+		"conceptus est de Spiritu Sancto; doctrinam de fide definit":                  nil,
+		"(San Policarpo, <i>Epistula ad Philippenses</i> 5, 2)":                       {"SAINT.POLYCARP"},
+		"(Orígenes, <i>Contra Celsum</i>, 2, 40)":                                     {"SAINT.ORIGEN", "WORK.ORIGEN.CONTRA_CELSUM"},
+		"(San Basilio Magno, <i>Liber de Spiritu Sancto</i> 15, 36)":                  {"SAINT.BASIL", "WORK.BASIL.DE_SPIRITU_SANCTO"},
+		"(Santa Teresa del Niño Jesús, <i>Lettre</i>)":                                {"SAINT.THERESE_LISIEUX"},
+		"(San Ignacio de Loyola, <i>Ejercicios Espirituales</i>, 23)":                 nil,
+		"(San Clemente Romano, <i>Epistula ad Corinthios</i> 7, 4)":                   {"SAINT.CLEMENT"},
+		"Y santo Tomás Moro, poco antes de su martirio":                               nil,
+		"Santo Tomás resume así las diferentes dimensiones del signo sacramental":     {"SAINT.THOMAS_AQUINAS"},
+	} {
+		var got []string
+		for _, c := range extractCitations(html) {
+			if c.Type == "saint" || c.Type == "work" {
+				got = append(got, c.ID)
+			}
+		}
+		slices.Sort(got)
+		if !slices.Equal(got, want) {
+			t.Errorf("%s = %v, want %v", html, got, want)
 		}
 	}
 }

@@ -72,10 +72,8 @@ var vatConfigs = map[string]vatLangCfg{
 
 // VaticanCatechismScraper extracts one language edition. Scripture
 // cross-references are inline citations on the source and are not resolved to
-// verse IDs here (see the English scraper's ponytail note).
-// ponytail: coverage is complete (2865/2865) for en/es/la after tolerating the
-// source's inconsistent bold-number padding; if a future scrape drops a
-// paragraph, inspect its marker on the source page and widen vatBoldNumRe.
+// verse IDs here. If a scrape drops one of the 2865 paragraphs, inspect its
+// marker on the source page and widen vatBoldNumRe.
 type VaticanCatechismScraper struct {
 	fetcher Fetcher
 	lang    string
@@ -121,6 +119,16 @@ var (
 	vatTitleRe   = regexp.MustCompile(`^(?:[A-Z"]|\. \. \.)`)
 	vatStopRe    = regexp.MustCompile(`[.!?:;,'")\]]$`)
 	vatQuotedRe  = regexp.MustCompile(`^\. \. \.|(?:\. \. \."?|\?|[^.!?;:,]")$`)
+
+	// The paragraphs whose own text goes on after a bold line: 1471 asks "What is
+	// an indulgence?" and the English 2759 prints the Our Father in bold.
+	vatInnerHeading = map[int]bool{1471: true, 2759: true}
+	// The headings the English edition runs into the last line of a paragraph.
+	vatGluedHeadings = []string{
+		" Words and actions",
+		" the obligation of the Decalogue",
+		" The social duty of religion and the right to religious freedom",
+	}
 
 	// The letters that introduce the Catechism, with sections numbered from 1.
 	vatFrontMatterRe = regexp.MustCompile(`^(?:aposcons|lettera)`)
@@ -278,10 +286,15 @@ func paragraphChunks(page string) []paragraphChunk {
 			return
 		}
 		rest := page[start:end]
-		for _, re := range []*regexp.Regexp{vatCutRe, vatHeadingRe} {
-			if cut := re.FindStringIndex(rest); cut != nil {
-				rest = rest[:cut[0]]
-			}
+		if cut := vatCutRe.FindStringIndex(rest); cut != nil {
+			rest = rest[:cut[0]]
+		}
+		headings := vatHeadingRe.FindAllStringIndex(rest, 2)
+		if vatInnerHeading[last] && len(headings) > 0 {
+			headings = headings[1:]
+		}
+		if len(headings) > 0 {
+			rest = rest[:headings[0][0]]
 		}
 		chunks[len(chunks)-1].html = rest
 	}
@@ -324,7 +337,11 @@ func withoutHeadings(chunk string) string {
 	for n := len(lines); n > 1 && isTitle(lines[n-1], lines[n-2]); n-- {
 		lines = lines[:n-1]
 	}
-	return strings.Join(lines, " ")
+	text := strings.Join(lines, " ")
+	for _, heading := range vatGluedHeadings {
+		text = strings.TrimSuffix(text, heading)
+	}
+	return text
 }
 
 // opensSection recognizes the outline: "IN BRIEF", "ARTICLE 1", "II. GOD REVEALS

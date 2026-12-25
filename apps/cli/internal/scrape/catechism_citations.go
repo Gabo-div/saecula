@@ -5,8 +5,11 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // Citation is one normalized reference found in a Catechism paragraph.
@@ -150,8 +153,8 @@ var cfGroupRe = regexp.MustCompile(`(?i)\b(?:cf\.?|see)\s+([^;)\n]{2,160}(?:;[^;
 
 // inlineScriptureRe finds a "book chapter,verse" phrase anywhere in the text,
 // e.g. "(Lc 1, 48)" or "(2 Tm 1, 12)". Resolution succeeds only for real book
-// names, so lookalikes ("cap 1, 1") are skipped.
-var inlineScriptureRe = regexp.MustCompile(`(?i)(^|[\s(;])((?:[1-3][\s.])?[a-záéíóúñü]{2,}(?:[\s.][a-záéíóúñü]{2,}){0,2})\s+(\d{1,3})\s*[,.]\s*(\d{1,3}(?:[-–—]\d{1,3})?)`)
+// names, so lookalikes ("cap 1, 1") are skipped. "Is 54.62" is two chapters.
+var inlineScriptureRe = regexp.MustCompile(`(?i)(^|[\s(;])((?:[1-3][\s.])?[a-záéíóúñü]{2,}(?:[\s.][a-záéíóúñü]{2,}){0,2})\s+(\d{1,3})\s*(?:,|\.\s)\s*(\d{1,3}[a-z]?(?:[-–—]\d{1,3})?)`)
 
 // dsRe captures a Denzinger-Schönmetzer reference: "DS 3903".
 var dsRe = regexp.MustCompile(`(?i)\bDS\s+(\d+)`)
@@ -243,8 +246,15 @@ func extractCitations(html string) []Citation {
 	// 6. Saints and their works, councils, liturgical texts — dictionary
 	// substring matches (robust across name variants and editions), keeping
 	// only the most specific alias per group.
-	cites = append(cites, matchDict(saintIDs, "saint", text)...)
-	cites = append(cites, matchDict(workIDs, "work", text)...)
+	saints := matchDict(saintIDs, "saint", text)
+	cites = append(cites, saints...)
+	for _, work := range matchDict(workIDs, "work", text) {
+		byAuthor := slices.ContainsFunc(saints, func(saint Citation) bool { return wroteIt(saint.ID, work.ID) })
+		// 173 cites it alone: its author is named in 172.
+		if byAuthor || work.ID == "WORK.IRENAEUS.ADVERSUS_HAERESES" {
+			cites = append(cites, work)
+		}
+	}
 	cites = append(cites, matchDict(councilIDs, "council", text)...)
 	cites = append(cites, matchDict(liturgicalIDs, "liturgical", text)...)
 	return cites
@@ -254,14 +264,20 @@ func extractCitations(html string) []Citation {
 // the most specific match: when a matched key's folded form is a substring of
 // another matched key's, the shorter (less specific) one is dropped. Without
 // this, a bare alias like "cyril" would Contains-match inside "cyril of
-// jerusalem" and emit a second, ambiguous citation next to the real one.
+// jerusalem" and emit a second, ambiguous citation next to the real one. A key
+// with no id only keeps a shorter one from matching.
 func matchDict(dict map[string]string, typ, text string) []Citation {
 	folded := citationKey(text)
+	names := foldName(text)
 	type match struct{ folded, id string }
 	var matched []match
 	for key, id := range dict {
 		fk := citationKey(key)
-		if strings.Contains(folded, fk) {
+		found := strings.Contains(folded, fk)
+		if typ == "saint" || typ == "work" {
+			found = found && hasName(names, fk, typ == "saint")
+		}
+		if found {
 			matched = append(matched, match{fk, id})
 		}
 	}
@@ -275,7 +291,7 @@ func matchDict(dict map[string]string, typ, text string) []Citation {
 				break
 			}
 		}
-		if subsumed || seenID[a.id] {
+		if subsumed || a.id == "" || seenID[a.id] {
 			continue
 		}
 		seenID[a.id] = true
@@ -284,11 +300,65 @@ func matchDict(dict map[string]string, typ, text string) []Citation {
 	return out
 }
 
+// misprintedCitations maps what the Spanish edition prints, without spaces, to
+// the citation it stands for: the verses printed do not exist and the Latin
+// edition or the text quoted tells the right ones. The app corrects its links
+// with the same list (bibleCitations.ts).
+var misprintedCitations = map[string]string{
+	"1Co2,24-25": "1 Co 1,24-25",
+	"Dt6,59":     "Dt 6,5",
+	"Ex25,169":   "Ex 25,16",
+	"Mc3,31-55":  "Mc 3,31-35",
+	"Mt2,25-27":  "Mc 2,25-27",
+	"Qo14,9":     "Si 14,9",
+	"Sal14,9-10": "Sal 24,9-10",
+	"Est4,17c":   "Est 4,102", // the id of that lettered verse
+	"1Co27,4":    "",          // a homily of Saint John Chrysostom
+	"Tb2,12-18":  "",          // verses only the old Vulgate has
+}
+
+// documentSiglumRe tells "AG 7,23", the decree Ad gentes, from "Ag 2,7", Haggai.
+var documentSiglumRe = regexp.MustCompile(`^[A-Z]{2,} `)
+
+// hasName reports whether text has name as whole words, the last with a capital if
+// asked: "Orígenes" is a Father of the Church and "los orígenes" is not.
+func hasName(text, name string, capital bool) bool {
+	lower := strings.ToLower(text)
+	lastWord := strings.LastIndex(name, " ") + 1
+	for from := 0; ; {
+		i := strings.Index(lower[from:], name)
+		if i < 0 {
+			return false
+		}
+		i += from
+		from = i + len(name)
+		before, _ := utf8.DecodeLastRuneInString(text[:i])
+		initial, _ := utf8.DecodeRuneInString(text[i+lastWord:])
+		after, _ := utf8.DecodeRuneInString(text[from:])
+		if !unicode.IsLetter(before) && !unicode.IsLetter(after) && (!capital || unicode.IsUpper(initial)) {
+			return true
+		}
+	}
+}
+
+// wroteIt pairs "WORK.IGNATIUS.AD_ROMANOS" with "SAINT.IGNATIUS_ANTIOCH". Many
+// titles are ordinary words ("de fide"), so a work counts only next to its author.
+func wroteIt(saint, work string) bool {
+	author := strings.Split(work, ".")[1]
+	if author == "JOHN_CROSS" {
+		author = "JOHN_OF_THE_CROSS"
+	}
+	return strings.Contains(saint, author)
+}
+
 // resolveScripture resolves one inline scripture segment ("Mt 10,32" /
 // "Mt 10:32") into universal verse ids, tolerating failures.
 func resolveScripture(seg string) []string {
-	seg = strings.TrimSpace(seg)
-	if seg == "" {
+	seg = citationPrefix.ReplaceAllString(strings.TrimSpace(seg), "")
+	if meant, ok := misprintedCitations[strings.ReplaceAll(seg, " ", "")]; ok {
+		seg = meant
+	}
+	if seg == "" || documentSiglumRe.MatchString(seg) {
 		return nil
 	}
 	if ids, err := ExpandReferenceES(seg, nil); err == nil && len(ids) > 0 {

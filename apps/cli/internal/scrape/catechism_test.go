@@ -147,3 +147,36 @@ func TestParagraphsAreNotFootnotesNorOldVersions(t *testing.T) {
 			2267: "Recourse to the death penalty is inadmissible.",
 		})
 }
+
+// Paragraph 1471 has a heading inside, and the English 2759 prints the Our
+// Father in bold.
+func TestParagraphsKeepTheirInnerHeading(t *testing.T) {
+	checkParagraphs(t, `
+<p align="left"><b>1471</b> La doctrina de las indulgencias en la Iglesia.</p>
+<p align="left"><b>Qu&eacute; son las indulgencias</b></p>
+<p align="left">&quot;La indulgencia es la remisi&oacute;n de la pena temporal&quot;.</p>
+<p align="left">&quot;La indulgencia es parcial o plenaria&quot;.</p>
+<p align="left"><b>Las penas del pecado</b></p>
+<p align="left"><b>1472</b> Para entender esta doctrina.</p>
+<p class=MsoNormal>2759 The Church has retained St. Matthew's text:</p>
+<p class=MsoNormal><b style='mso'>Our Father who art in heaven, deliver us from evil.</b></p>
+<p class=MsoNormal>2760 Very early on, liturgical usage concluded the prayer with a doxology.</p>`,
+		map[int]string{
+			1471: `La doctrina de las indulgencias en la Iglesia. Qué son las indulgencias "La indulgencia es la remisión de la pena temporal". "La indulgencia es parcial o plenaria".`,
+			1472: "Para entender esta doctrina.",
+			2759: "The Church has retained St. Matthew's text: Our Father who art in heaven, deliver us from evil.",
+			2760: "Very early on, liturgical usage concluded the prayer with a doxology.",
+		})
+}
+
+// The English edition runs three headings into the line above them.
+func TestParagraphsDropHeadingsRunIntoTheirLastLine(t *testing.T) {
+	checkParagraphs(t, `
+<p class=MsoNormal>1152 They prefigure and anticipate the glory of heaven. Words
+and actions</p>
+<p class=MsoNormal>1153 A sacramental celebration is a meeting of God's children.</p>`,
+		map[int]string{
+			1152: "They prefigure and anticipate the glory of heaven.",
+			1153: "A sacramental celebration is a meeting of God's children.",
+		})
+}

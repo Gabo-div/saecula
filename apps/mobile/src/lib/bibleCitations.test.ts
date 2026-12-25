@@ -59,3 +59,20 @@ it('does not take other sources for Scripture', () => {
   expect(links('(GS 19,1; DS 1680; PL 35, 1491; San Agustín, Sermo 3, 4; CIC can. 983, § 1)')).toEqual([]);
   expect(links('En 1992 y en Is hay 3 partes; Amor 3, 4')).toEqual([]);
 });
+
+it('leads a misprinted citation to the verse meant, and prints it as it is', () => {
+  const text = 'la fuerza de los hombres ( 1 Co 2, 24-25). El Testimonio ( Ex 25, 169, pues contienen) (cf. Mt 2,25-27; Jn 7, 22)';
+  expect(links(text)).toEqual([
+    '1 Co 2, 24-25 → 1CO 1:24',
+    'Ex 25, 169 → EXO 25:16',
+    'Mt 2,25-27 → MRK 2:25',
+    'Jn 7, 22 → JHN 7:22',
+  ]);
+  expect(links('según su voluntad (cf. Est 4,17c; Pr 21,1)')).toEqual(['Est 4,17c → EST 4:102', 'Pr 21,1 → PRO 21:1']);
+});
+
+it('does not link a passage only the old Vulgate has, nor the number of a homily', () => {
+  expect(links('( Gn 45, 8;50, 20; cf Tb 2, 12-18 vulg.)')).toEqual(['Gn 45, 8 → GEN 45:8', '50, 20 → GEN 50:20']);
+  expect(links('(S. Juan Crisóstomo, hom. in 1 Co 27,4)')).toEqual([]);
+  expect(links('(cf. Origen, Hom. in Ex. 4, 5: PG 12, 320)')).toEqual([]);
+});

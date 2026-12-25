@@ -7,7 +7,11 @@ import (
 // citationKey folds a name into a stable dictionary key: lowercase, accents
 // stripped (reusing accentFolder), periods removed, whitespace collapsed.
 func citationKey(s string) string {
-	s = strings.ToLower(strings.TrimSpace(s))
+	return foldName(strings.ToLower(s))
+}
+
+// foldName is citationKey without the lowercase, for text whose capitals matter.
+func foldName(s string) string {
 	s = accentFolder.Replace(s)
 	s = strings.ReplaceAll(s, ".", "")
 	return strings.Join(strings.Fields(s), " ")
@@ -150,14 +154,20 @@ var councilIDs = map[string]string{
 var saintIDs = map[string]string{
 	"agustin":                  "SAINT.AUGUSTINE",
 	"san agustin":              "SAINT.AUGUSTINE",
+	"agustin de dacia":         "",
 	"augustine":                "SAINT.AUGUSTINE",
 	"aurelius augustinus":      "SAINT.AUGUSTINE",
 	"augustinus":               "SAINT.AUGUSTINE",
 	"tomas de aquino":          "SAINT.THOMAS_AQUINAS",
-	"tomas":                    "SAINT.THOMAS_AQUINAS",
+	"santo tomas":              "SAINT.THOMAS_AQUINAS",
+	"s tomas":                  "SAINT.THOMAS_AQUINAS",
+	"santo tomas moro":         "",
 	"aquinas":                  "SAINT.THOMAS_AQUINAS",
 	"thomas aquinas":           "SAINT.THOMAS_AQUINAS",
-	"thomas":                   "SAINT.THOMAS_AQUINAS",
+	"st thomas":                "SAINT.THOMAS_AQUINAS",
+	"sanctus thomas":           "SAINT.THOMAS_AQUINAS",
+	"st thomas more":           "",
+	"sanctus thomas more":      "",
 	"ireneo":                   "SAINT.IRENAEUS",
 	"irenaus":                  "SAINT.IRENAEUS",
 	"irenée":                   "SAINT.IRENAEUS",
@@ -169,10 +179,11 @@ var saintIDs = map[string]string{
 	"john chrysostom":          "SAINT.JOHN_CHRYSOSTOM",
 	"crisostomo":               "SAINT.JOHN_CHRYSOSTOM",
 	"chrysostom":               "SAINT.JOHN_CHRYSOSTOM",
+	"chrysostomus":             "SAINT.JOHN_CHRYSOSTOM",
+	"chrysostomi":              "SAINT.JOHN_CHRYSOSTOM",
 	"ignacio de antioquia":     "SAINT.IGNATIUS_ANTIOCH",
 	"ignatius of antioch":      "SAINT.IGNATIUS_ANTIOCH",
-	"ignacio":                  "SAINT.IGNATIUS_ANTIOCH",
-	"ignatius":                 "SAINT.IGNATIUS_ANTIOCH",
+	"ignatius antiochenus":     "SAINT.IGNATIUS_ANTIOCH",
 	"tertuliano":               "SAINT.TERTULLIAN",
 	"tertullian":               "SAINT.TERTULLIAN",
 	"cirilo de alejandria":     "SAINT.CYRIL_ALEXANDRIA",
@@ -183,6 +194,7 @@ var saintIDs = map[string]string{
 	"justin martyr":            "SAINT.JUSTIN_MARTYR",
 	"cipriano":                 "SAINT.CYPRIAN",
 	"cyprian":                  "SAINT.CYPRIAN",
+	"cypriani":                 "SAINT.CYPRIAN",
 	"cipriano de cartago":      "SAINT.CYPRIAN",
 	"cyprian of carthage":      "SAINT.CYPRIAN",
 	"gregorio nacianceno":      "SAINT.GREGORY_NAZIANZEN",
@@ -194,9 +206,10 @@ var saintIDs = map[string]string{
 	"gregorio de nisa":         "SAINT.GREGORY_NYSSA",
 	"gregory of nyssa":         "SAINT.GREGORY_NYSSA",
 	"origenes":                 "SAINT.ORIGEN",
-	"clemente":                 "SAINT.CLEMENT",
-	"clemente de roma":         "SAINT.CLEMENT_ROME",
-	"clement of rome":          "SAINT.CLEMENT_ROME",
+	"clemente romano":          "SAINT.CLEMENT",
+	"clemente de roma":         "SAINT.CLEMENT",
+	"clement of rome":          "SAINT.CLEMENT",
+	"clementem romanum":        "SAINT.CLEMENT",
 	"juan damasceno":           "SAINT.JOHN_DAMASCENE",
 	"john damascene":           "SAINT.JOHN_DAMASCENE",
 	"gregorio magno":           "SAINT.GREGORY_THE_GREAT",
@@ -212,6 +225,8 @@ var saintIDs = map[string]string{
 	"teresa de avila":          "SAINT.TERESA_AVILA",
 	"teresa":                   "SAINT.TERESA_AVILA",
 	"teresa of avila":          "SAINT.TERESA_AVILA",
+	"teresa del nino jesus":    "SAINT.THERESE_LISIEUX",
+	"therese of lisieux":       "SAINT.THERESE_LISIEUX",
 	"atanasio":                 "SAINT.ATHANASIUS",
 	"athanasius":               "SAINT.ATHANASIUS",
 	"jeronimo":                 "SAINT.JEROME",
@@ -226,6 +241,7 @@ var saintIDs = map[string]string{
 	"bonaventure":              "SAINT.BONAVENTURE",
 	"casiano":                  "SAINT.CASSIAN",
 	"cassian":                  "SAINT.CASSIAN",
+	"cassianum":                "SAINT.CASSIAN",
 	"hilario":                  "SAINT.HILARY",
 	"hilary":                   "SAINT.HILARY",
 	"francisco de sales":       "SAINT.FRANCIS_SALES",
@@ -238,9 +254,11 @@ var saintIDs = map[string]string{
 	"alphonsus liguori":        "SAINT.ALPHONSUS_LIGUORI",
 	"policarpo":                "SAINT.POLYCARP",
 	"polycarp":                 "SAINT.POLYCARP",
+	"polycarpi":                "SAINT.POLYCARP",
 	"efren":                    "SAINT.EPHREM",
 	"ephrem":                   "SAINT.EPHREM",
 	"eusebio":                  "SAINT.EUSEBIUS",
+	"pseudo-eusebio":           "",
 	"eusebius":                 "SAINT.EUSEBIUS",
 	"fulgencio":                "SAINT.FULGENTIUS",
 	"fulgentius":               "SAINT.FULGENTIUS",
@@ -260,7 +278,6 @@ var saintIDs = map[string]string{
 var workIDs = map[string]string{
 	// Augustine
 	"confessiones":                 "WORK.AUGUSTINE.CONFESSIONES",
-	"confessions":                  "WORK.AUGUSTINE.CONFESSIONES",
 	"de civitate dei":              "WORK.AUGUSTINE.CIVITATE_DEI",
 	"the city of god":              "WORK.AUGUSTINE.CIVITATE_DEI",
 	"de trinitate":                 "WORK.AUGUSTINE.TRINITATE",
@@ -274,7 +291,6 @@ var workIDs = map[string]string{
 	"de sancta virginitate":        "WORK.AUGUSTINE.SANCTA_VIRGINITATE",
 	"in iohannis evangelium":       "WORK.AUGUSTINE.IN_IOHANNIS_EVANGELIUM",
 	"sermones":                     "WORK.AUGUSTINE.SERMONES",
-	"sermon":                       "WORK.AUGUSTINE.SERMONES",
 	// Thomas Aquinas
 	"summa theologiae":      "WORK.THOMAS.SUMMA_THEOLOGIAE",
 	"summa theologica":      "WORK.THOMAS.SUMMA_THEOLOGIAE",
@@ -283,8 +299,7 @@ var workIDs = map[string]string{
 	"de malo":               "WORK.THOMAS.DE_MALO",
 	"commentum in symbolum": "WORK.THOMAS.SYMBOLUM",
 	// Irenaeus
-	"adversus haereses":    "WORK.IRENAEUS.ADVERSUS_HAERESES",
-	"against the heresies": "WORK.IRENAEUS.ADVERSUS_HAERESES",
+	"adversus haereses": "WORK.IRENAEUS.ADVERSUS_HAERESES",
 	// Ambrose
 	"de officiis":                        "WORK.AMBROSE.DE_OFFICIIS",
 	"de sacramentis":                     "WORK.AMBROSE.DE_SACRAMENTIS",

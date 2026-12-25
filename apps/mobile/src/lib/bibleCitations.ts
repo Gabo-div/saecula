@@ -78,13 +78,30 @@ const BOOKS = new Map(
   ),
 );
 
+// What the Spanish edition prints, without spaces, where the verse does not exist,
+// and the one it stands for. The scraper corrects its citations with the same list
+// (catechism_citations.go).
+const MISPRINTS: Record<string, CitedVerse | null> = {
+  '1Co2,24-25': { book: '1CO', chapter: 1, number: 24 },
+  'Dt6,59': { book: 'DEU', chapter: 6, number: 5 },
+  'Ex25,169': { book: 'EXO', chapter: 25, number: 16 },
+  'Mt2,25-27': { book: 'MRK', chapter: 2, number: 25 },
+  'Qo14,9': { book: 'SIR', chapter: 14, number: 9 },
+  'Sal14,9-10': { book: 'PSA', chapter: 24, number: 9 },
+  // The id of that lettered verse.
+  'Est4,17c': { book: 'EST', chapter: 4, number: 102 },
+  // Verses only the old Vulgate has.
+  'Tb2,12-18': null,
+};
+
 const ONE_CHAPTER = ['OBA', 'PHM', '2JN', '3JN', 'JUD'];
 
 const NAMES = [...new Set([...BOOKS.keys()].map((name) => name.replace('1 ', '')))].join('|');
 // Verses after the first: "6-13", "14. 16", "14, 18".
 const MORE = '[a-z]?(?: ?[-–.,] ?\\d{1,3}[a-z]?(?![\\d,:]))*';
 const PLACE = `(\\d{1,3})(?: ?[,:] ?(\\d{1,3})${MORE}|(?= ?[;)]))`;
-const CITATION = new RegExp(`(?<![A-Za-zÀ-ɏ\\d])(?:([1-3]|I{1,3}) ?)?(${NAMES})\\.? ${PLACE}`, 'g');
+// "Hom. in Ex. 4, 5" is the number of a homily.
+const CITATION = new RegExp(`(?<![A-Za-zÀ-ɏ\\d])(?<![Hh]om\\. in (?:[1-3] )?)(?:([1-3]|I{1,3}) ?)?(${NAMES})\\.? ${PLACE}`, 'g');
 const NEXT_CHAPTER = new RegExp(`(; ?)(\\d{1,3}) ?[,:] ?(\\d{1,3})${MORE}`, 'y');
 
 // splitCitations cuts a text around the verses it cites, so that each can be a
@@ -93,9 +110,11 @@ export function splitCitations(text: string): { text: string; verse?: CitedVerse
   const parts: { text: string; verse?: CitedVerse }[] = [];
   let last = 0;
   const link = (from: number, to: number, book: string, first: string, second?: string) => {
+    const meant = MISPRINTS[text.slice(from, to).replace(/ /g, '')];
+    if (meant === null) return;
     if (from > last) parts.push({ text: text.slice(last, from) });
     const [chapter, number] = second || !ONE_CHAPTER.includes(book) ? [first, second ?? '1'] : ['1', first];
-    parts.push({ text: text.slice(from, to), verse: { book, chapter: Number(chapter), number: Number(number) } });
+    parts.push({ text: text.slice(from, to), verse: meant ?? { book, chapter: Number(chapter), number: Number(number) } });
     last = to;
   };
 

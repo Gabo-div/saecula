@@ -136,7 +136,8 @@ const es: typeof en = {
   },
   apiKeys: {
     title: 'Claves de API',
-    subtitle: 'Permite que un asistente de IA lea tu biblioteca de Saecula por MCP.',
+    advanced: 'Para usuarios avanzados',
+    subtitle: 'Para usuarios avanzados: permite que tu propio asistente de IA lea tu biblioteca de Saecula por MCP. La aplicación no necesita ninguna clave.',
     newKey: 'Nueva clave',
     namePlaceholder: 'Nombre (p. ej. portátil)',
     create: 'Crear',

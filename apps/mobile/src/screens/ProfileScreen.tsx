@@ -78,6 +78,7 @@ export function ProfileScreen({ navigation }: Props) {
             <ListRow
               icon="key-outline"
               title={t('apiKeys.title')}
+              subtitle={t('apiKeys.advanced')}
               right={<Chevron />}
               onPress={() => navigation.navigate('ApiKeys')}
             />

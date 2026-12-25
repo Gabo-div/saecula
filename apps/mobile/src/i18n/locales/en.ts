@@ -136,7 +136,8 @@ const en: Translations = {
   },
   apiKeys: {
     title: 'API keys',
-    subtitle: 'Let an AI assistant read your Saecula library over MCP.',
+    advanced: 'For advanced users',
+    subtitle: 'For advanced users: let an AI assistant of your own read your Saecula library over MCP. The app does not need a key.',
     newKey: 'New key',
     namePlaceholder: 'Name (e.g. laptop)',
     create: 'Create',
@@ -423,6 +424,7 @@ export interface Translations {
   profile: { title: string; account: string; signOut: string };
   apiKeys: {
     title: string;
+    advanced: string;
     subtitle: string;
     newKey: string;
     namePlaceholder: string;

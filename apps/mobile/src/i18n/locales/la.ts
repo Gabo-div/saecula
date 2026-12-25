@@ -137,7 +137,8 @@ const la: typeof en = {
   },
   apiKeys: {
     title: 'Claves API',
-    subtitle: 'Sine adiutorem artificiosum bibliothecam tuam per MCP legere.',
+    advanced: 'Usoribus peritis',
+    subtitle: 'Usoribus peritis: sine adiutorem tuum artificiosum bibliothecam tuam per MCP legere. Applicatio ipsa clave non eget.',
     newKey: 'Clavis nova',
     namePlaceholder: 'Nomen (ex. gr. portatile)',
     create: 'Creare',

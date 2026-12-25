@@ -46,7 +46,7 @@ func Register(g *genkit.Genkit, d Deps) []ai.Tool {
 			"Full-text search the Bible. Returns matching verses with their id (e.g. JHN.3.16) and text. Use before quoting or citing Scripture.",
 			d.searchScripture),
 		genkit.DefineTool(g, "get_verses",
-			"Read a specific passage: a whole chapter, or a verse range within it. Returns verses with id, number and text.",
+			"Read a specific passage: a whole chapter, or a verse range within it. Returns verses with id, number and text. In many psalms the title is verse 1, so \"Have mercy on me, God\" is 51:3, not 51:1.",
 			d.getVerses),
 		genkit.DefineTool(g, "search_catechism",
 			"Full-text search the Catechism of the Catholic Church. Returns paragraph numbers and snippets. Use before quoting or citing the Catechism.",

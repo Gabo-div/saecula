@@ -28,9 +28,13 @@ chapter endpoint return the name for the selected `translation`, falling back
 to the `libs/canon` catalog when a source has none.
 
 **Alignment notes** (all three key on `(book code, chapter, verse)`):
-- NV and CEE agree on chapter counts for all 73 books. WEB-CE differs only on
-  **Joel** (English 3-chapter vs 4) and **Malachi** (English 4-chapter vs 3) —
-  the standard English-tradition splits.
+- NV and CEE agree on chapter counts for all 73 books. WEB-CE keeps the English
+  splits of **Joel** (3 chapters vs 4) and **Malachi** (4 chapters vs 3).
+- **Psalms:** English Bibles leave a psalm's title out of the count, so 63 psalms
+  ran one or two verses behind. The WEB-CE scraper renumbers them (`titleVerses`
+  in `apps/cli/internal/scrape/web.go`), and a test compares all 150 with CEE.
+- **Not aligned yet:** 98 chapters of other books, where the English chapter
+  starts or ends at another verse, e.g. Isaiah 9:1 (CEE) is 9:2 in WEB-CE.
 - The Greek additions to **Esther** and **Daniel** use their own sub-verse
   lettering; NV keeps the first marker per verse number (like the CEE scraper),
   and WEB-CE ships them as USFM `ESG`/`DAG`, mapped onto `EST`/`DAN`. Those

@@ -166,7 +166,7 @@ func run() error {
 		slog.Warn("no GEMINI_API_KEY: chat disabled, MCP tools still served")
 	}
 	chatAPI := chat.NewAPI(chat.NewPostgresRepository(pool), genkitApp, toolRefs(tools),
-		chatModel, cfg.ChatMaxToolIters, cfg.ChatMaxOutputTokens, cfg.ChatRatePerMin)
+		chatModel, cfg.ChatMaxToolIters, cfg.ChatMaxOutputTokens, cfg.ChatRatePerMin, cfg.ChatPerDay)
 
 	// The public MCP endpoint serves the same tools to external hosts,
 	// authenticated by API key rather than a session token. It is only mounted

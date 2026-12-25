@@ -384,6 +384,7 @@ export function ChatScreen({ navigation, route }: Props) {
   const [partial, setPartial] = useState('');
   const [currentToolCalls, setCurrentToolCalls] = useState<ToolCall[]>([]);
   const [error, setError] = useState(false);
+  const [dailyLimit, setDailyLimit] = useState<number | null>(null);
   const [disabled, setDisabled] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [detailsFor, setDetailsFor] = useState<Turn | null>(null);
@@ -468,6 +469,7 @@ export function ChatScreen({ navigation, route }: Props) {
     async (message: string) => {
       if (streaming) return;
       setError(false);
+      setDailyLimit(null);
       setPartial('');
       setCurrentToolCalls([]);
       streamTools.current = [];
@@ -505,6 +507,7 @@ export function ChatScreen({ navigation, route }: Props) {
         ]);
       } catch (e) {
         if (e instanceof ChatError && e.status === 503) setDisabled(true);
+        else if (e instanceof ChatError && e.dailyLimit) setDailyLimit(e.dailyLimit);
         else if (!ctrl.signal.aborted) {
           setError(true);
           lastFailed.current = message;
@@ -582,6 +585,7 @@ export function ChatScreen({ navigation, route }: Props) {
     convId.current = undefined;
     setTurns([]);
     setError(false);
+    setDailyLimit(null);
     lastFailed.current = null;
     setDetailsFor(null);
     setMoreFor(null);
@@ -716,6 +720,12 @@ export function ChatScreen({ navigation, route }: Props) {
                 />
                 {partial ? <View px={4}>{renderMarkdown(partial, c, cite, 'streaming')}</View> : null}
               </YStack>
+            )}
+
+            {dailyLimit !== null && (
+              <Text color={c.muted} fontSize={16} text="center">
+                {t('chat.dailyLimit', { limit: dailyLimit })}
+              </Text>
             )}
 
             {error && (

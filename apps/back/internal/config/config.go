@@ -48,6 +48,7 @@ type Config struct {
 	ChatMaxToolIters    int
 	ChatMaxOutputTokens int // per model call; a thinking model spends it on reasoning too
 	ChatRatePerMin      int
+	ChatPerDay          int // questions per user and UTC day, 0 for no limit
 
 	// Public MCP endpoint. Mounted only when the chat tools exist, since it
 	// serves the same tool layer.
@@ -84,6 +85,7 @@ func Load() (*Config, error) {
 		ChatMaxToolIters:    getEnvInt("CHAT_MAX_TOOL_ITERS", 5),
 		ChatMaxOutputTokens: getEnvInt("CHAT_MAX_OUTPUT_TOKENS", 8192),
 		ChatRatePerMin:      getEnvInt("CHAT_RATE_PER_MIN", 20),
+		ChatPerDay:          getEnvInt("CHAT_PER_DAY", 30),
 
 		MCPRatePerMin: getEnvInt("MCP_RATE_PER_MIN", 60),
 

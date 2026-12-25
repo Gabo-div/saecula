@@ -234,6 +234,7 @@ const la: typeof en = {
     thinking: 'Cogitans…',
     consulting: 'Consulens {{source}}…',
     error: 'Aliquid erravit. Iterum conare.',
+    dailyLimit: 'Hodie iam {{limit}} quaestiones posuisti. Cras iterum interrogare poteris.',
     retry: 'Iterum conare',
     disabled: 'Auxiliator nondum praesto est.',
     deleteConfirm: 'Hoc colloquium delere?',

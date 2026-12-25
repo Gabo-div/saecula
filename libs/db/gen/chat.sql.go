@@ -210,6 +210,35 @@ func (q *Queries) ListConversations(ctx context.Context, userID string) ([]ListC
 	return items, nil
 }
 
+const returnChatQuestion = `-- name: ReturnChatQuestion :exec
+UPDATE chat_usage SET questions = questions - 1
+WHERE user_id = $1 AND day = (now() AT TIME ZONE 'utc')::date AND questions > 0
+`
+
+func (q *Queries) ReturnChatQuestion(ctx context.Context, userID string) error {
+	_, err := q.db.Exec(ctx, returnChatQuestion, userID)
+	return err
+}
+
+const takeChatQuestion = `-- name: TakeChatQuestion :execrows
+INSERT INTO chat_usage (user_id) VALUES ($1)
+ON CONFLICT (user_id, day) DO UPDATE SET questions = chat_usage.questions + 1
+WHERE chat_usage.questions < $2::int
+`
+
+type TakeChatQuestionParams struct {
+	UserID     string
+	DailyLimit int32
+}
+
+func (q *Queries) TakeChatQuestion(ctx context.Context, arg TakeChatQuestionParams) (int64, error) {
+	result, err := q.db.Exec(ctx, takeChatQuestion, arg.UserID, arg.DailyLimit)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const touchConversation = `-- name: TouchConversation :exec
 UPDATE chat_conversations SET updated_at = now() WHERE id = $1
 `

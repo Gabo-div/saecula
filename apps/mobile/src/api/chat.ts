@@ -8,9 +8,12 @@ import { api } from './client';
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL;
 
 // ChatError carries the HTTP status so the UI can tell "chat disabled" (503)
-// apart from other failures.
+// apart from other failures, and the size of the daily limit once it is reached.
 export class ChatError extends Error {
-  constructor(public status: number) {
+  constructor(
+    public status: number,
+    public dailyLimit?: number,
+  ) {
     super(`chat request failed (${status})`);
     this.name = 'ChatError';
   }
@@ -64,7 +67,8 @@ export async function streamChat(
 
   if (!res.ok) {
     if (res.status === 401) useAuthStore.getState().logout();
-    throw new ChatError(res.status);
+    const body = res.status === 429 ? await res.json().catch(() => null) : null;
+    throw new ChatError(res.status, body?.daily_limit);
   }
   if (!res.body) throw new ChatError(0);
 

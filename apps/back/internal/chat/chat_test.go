@@ -2,6 +2,7 @@ package chat
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -22,6 +23,20 @@ type memRepo struct {
 	Repository
 	saved   []string
 	lookups int
+	asked   int
+}
+
+func (m *memRepo) TakeQuestion(_ context.Context, _ string, limit int) (bool, error) {
+	if m.asked >= limit {
+		return false, nil
+	}
+	m.asked++
+	return true, nil
+}
+
+func (m *memRepo) ReturnQuestion(context.Context, string) error {
+	m.asked--
+	return nil
 }
 
 func (m *memRepo) CreateConversation(context.Context, string, string) (Conversation, error) {
@@ -58,7 +73,7 @@ func ask(t *testing.T, method, path, body string) (*httptest.ResponseRecorder, *
 			return &ai.ModelResponse{Request: req, Message: ai.NewModelTextMessage("respuesta")}, nil
 		})
 	repo := &memRepo{}
-	h := auth.Middleware(session{}, session{})(NewAPI(repo, g, nil, "test/model", 3, 777, 0).Routes())
+	h := auth.Middleware(session{}, session{})(NewAPI(repo, g, nil, "test/model", 3, 777, 0, 0).Routes())
 	req := httptest.NewRequest(method, path, strings.NewReader(body))
 	req.Header.Set("Authorization", "Bearer x")
 	rec := httptest.NewRecorder()
@@ -118,5 +133,49 @@ func TestAMalformedConversationIDIsNotFound(t *testing.T) {
 	}
 	if rec, _, repo := ask(t, http.MethodPost, "/", `{"message":"hola","conversation_id":"abc"}`); rec.Code != http.StatusNotFound || repo.lookups != 0 {
 		t.Errorf("POST with a malformed id = %d after %d lookups", rec.Code, repo.lookups)
+	}
+}
+
+// limited sends one message, two questions a day allowed, to a model that fails
+// when fail is set.
+func limited(repo *memRepo, body string, fail bool) *httptest.ResponseRecorder {
+	g := genkit.Init(context.Background())
+	genkit.DefineModel(g, "test/model", &ai.ModelOptions{Supports: &ai.ModelSupports{Multiturn: true, SystemRole: true, Tools: true}},
+		func(_ context.Context, req *ai.ModelRequest, _ func(context.Context, *ai.ModelResponseChunk) error) (*ai.ModelResponse, error) {
+			if fail {
+				return nil, errors.New("boom")
+			}
+			return &ai.ModelResponse{Request: req, Message: ai.NewModelTextMessage("respuesta")}, nil
+		})
+	h := auth.Middleware(session{}, session{})(NewAPI(repo, g, nil, "test/model", 3, 777, 0, 2).Routes())
+	req := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(body))
+	req.Header.Set("Authorization", "Bearer x")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	return rec
+}
+
+func TestChatStopsAtTheDailyLimit(t *testing.T) {
+	repo := &memRepo{}
+	for range 2 {
+		if rec := limited(repo, `{"message":"hola"}`, false); rec.Code != http.StatusOK {
+			t.Fatalf("within the limit = %d", rec.Code)
+		}
+	}
+	rec := limited(repo, `{"message":"hola"}`, false)
+	if rec.Code != http.StatusTooManyRequests || !strings.Contains(rec.Body.String(), `"daily_limit":2`) {
+		t.Fatalf("over the limit = %d %s", rec.Code, rec.Body)
+	}
+	if len(repo.saved) != 4 {
+		t.Errorf("saved %v", repo.saved)
+	}
+}
+
+func TestOnlyAnswersCountTowardsTheDailyLimit(t *testing.T) {
+	repo := &memRepo{}
+	limited(repo, `{"message":" "}`, false)
+	limited(repo, `{"message":"hola"}`, true)
+	if repo.asked != 0 {
+		t.Errorf("an empty question and a failed answer counted %d", repo.asked)
 	}
 }

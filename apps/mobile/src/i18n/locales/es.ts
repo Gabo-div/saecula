@@ -233,6 +233,7 @@ const es: typeof en = {
     thinking: 'Pensando…',
     consulting: 'Consultando {{source}}…',
     error: 'Algo salió mal. Inténtalo de nuevo.',
+    dailyLimit: 'Ya hiciste las {{limit}} preguntas de hoy. Mañana podrás preguntar de nuevo.',
     retry: 'Reintentar',
     disabled: 'El asistente aún no está disponible.',
     deleteConfirm: '¿Eliminar esta conversación?',

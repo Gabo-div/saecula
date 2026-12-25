@@ -89,3 +89,33 @@ func TestConversationOwnershipIsolation(t *testing.T) {
 		t.Fatalf("owner delete: %v", err)
 	}
 }
+
+func TestDailyQuestions(t *testing.T) {
+	pool := dbOrSkip(t)
+	defer pool.Close()
+	repo := NewPostgresRepository(pool)
+	ctx := context.Background()
+	user, other := newUser(t, pool, "user"), newUser(t, pool, "other")
+
+	take := func(id string, want bool) {
+		t.Helper()
+		if ok, err := repo.TakeQuestion(ctx, id, 2); err != nil || ok != want {
+			t.Fatalf("take = %v, %v; want %v", ok, err, want)
+		}
+	}
+	take(user, true)
+	take(user, true)
+	take(user, false)
+	take(other, true)
+
+	if err := repo.ReturnQuestion(ctx, user); err != nil {
+		t.Fatal(err)
+	}
+	take(user, true)
+	take(user, false)
+
+	if _, err := pool.Exec(ctx, `UPDATE chat_usage SET day = day - 1 WHERE user_id = $1`, user); err != nil {
+		t.Fatal(err)
+	}
+	take(user, true)
+}

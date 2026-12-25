@@ -63,6 +63,12 @@ type ChatMessage struct {
 	CreatedAt      time.Time
 }
 
+type ChatUsage struct {
+	UserID    string
+	Day       time.Time
+	Questions int32
+}
+
 type DailyFeature struct {
 	FeatureDate      time.Time
 	VerseIds         []string

@@ -77,3 +77,8 @@ it('ends the session on 401 but not when chat is merely disabled', async () => {
   await expect(streamChat(request, { onToken: jest.fn() })).rejects.toMatchObject({ status: 401 });
   expect(useAuthStore.getState().token).toBeNull();
 });
+
+it('tells the daily limit apart, with its size', async () => {
+  mockFetch.mockResolvedValue({ ok: false, status: 429, json: async () => ({ error: 'x', daily_limit: 30 }) });
+  await expect(streamChat(request, { onToken: jest.fn() })).rejects.toMatchObject({ status: 429, dailyLimit: 30 });
+});

@@ -158,7 +158,8 @@ the proxy's budget. The Next.js server counts as a proxy for web users.
 
 The chat assistant is enabled only when `GEMINI_API_KEY` is set — with `CHAT_MODEL`
 (default `googleai/gemini-flash-latest`), `CHAT_MAX_TOOL_ITERS`,
-`CHAT_MAX_OUTPUT_TOKENS` and `CHAT_RATE_PER_MIN` as the tuning knobs.
+`CHAT_MAX_OUTPUT_TOKENS` and `CHAT_RATE_PER_MIN` as the tuning knobs. Each user can ask
+`CHAT_PER_DAY` questions a day (default 30, `0` for no limit).
 
 ### 3. Scrape and seed data
 

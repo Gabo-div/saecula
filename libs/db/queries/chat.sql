@@ -31,3 +31,12 @@ UPDATE chat_conversations SET updated_at = now() WHERE id = $1;
 
 -- name: DeleteConversation :execrows
 DELETE FROM chat_conversations WHERE id = $1 AND user_id = $2;
+
+-- name: TakeChatQuestion :execrows
+INSERT INTO chat_usage (user_id) VALUES (@user_id)
+ON CONFLICT (user_id, day) DO UPDATE SET questions = chat_usage.questions + 1
+WHERE chat_usage.questions < @daily_limit::int;
+
+-- name: ReturnChatQuestion :exec
+UPDATE chat_usage SET questions = questions - 1
+WHERE user_id = $1 AND day = (now() AT TIME ZONE 'utc')::date AND questions > 0;

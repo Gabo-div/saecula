@@ -233,6 +233,7 @@ const en: Translations = {
     thinking: 'Thinking…',
     consulting: 'Consulting {{source}}…',
     error: 'Something went wrong. Please try again.',
+    dailyLimit: 'You have asked today’s {{limit}} questions. You can ask again tomorrow.',
     retry: 'Retry',
     disabled: 'The assistant is not available yet.',
     deleteConfirm: 'Delete this conversation?',
@@ -474,6 +475,7 @@ export interface Translations {
     thinking: string;
     consulting: string;
     error: string;
+    dailyLimit: string;
     retry: string;
     disabled: string;
     deleteConfirm: string;

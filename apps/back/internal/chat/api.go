@@ -92,9 +92,10 @@ type API struct {
 	maxTurns  int
 	maxTokens int
 	limiter   *ratelimit.Window
+	perDay    int // questions per user, 0 for no limit
 }
 
-func NewAPI(repo Repository, g *genkit.Genkit, tools []ai.ToolRef, model string, maxTurns, maxTokens, ratePerMin int) *API {
+func NewAPI(repo Repository, g *genkit.Genkit, tools []ai.ToolRef, model string, maxTurns, maxTokens, ratePerMin, perDay int) *API {
 	return &API{
 		repo:      repo,
 		g:         g,
@@ -103,6 +104,7 @@ func NewAPI(repo Repository, g *genkit.Genkit, tools []ai.ToolRef, model string,
 		maxTurns:  maxTurns,
 		maxTokens: maxTokens,
 		limiter:   ratelimit.New(ratePerMin),
+		perDay:    perDay,
 	}
 }
 
@@ -194,6 +196,20 @@ func (a *API) Chat(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusInternalServerError, "streaming unsupported")
 		return
 	}
+	if a.perDay > 0 {
+		ok, err := a.repo.TakeQuestion(r.Context(), userID, a.perDay)
+		if err != nil {
+			httpx.WriteError(w, http.StatusInternalServerError, "count question failed")
+			return
+		}
+		if !ok {
+			httpx.WriteJSON(w, http.StatusTooManyRequests, map[string]any{
+				"error":       "daily question limit reached",
+				"daily_limit": a.perDay,
+			})
+			return
+		}
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
 	w.Header().Set("Connection", "keep-alive")
@@ -276,6 +292,12 @@ func (a *API) Chat(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		// Nothing is persisted on failure, so a retry re-asks cleanly.
 		slog.Error("chat generate failed", "error", err, "model", a.model)
+		// A reader who hangs up has still spent the question: the model ran.
+		if a.perDay > 0 && !streamed && r.Context().Err() == nil {
+			if rerr := a.repo.ReturnQuestion(r.Context(), userID); rerr != nil {
+				slog.Error("return chat question", "error", rerr)
+			}
+		}
 		msg := "the assistant could not answer"
 		if isTransient(err) {
 			msg = "the assistant is busy right now, please try again"

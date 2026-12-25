@@ -48,6 +48,10 @@ type Repository interface {
 	Messages(ctx context.Context, userID, convID string) ([]Message, error)
 	AddMessage(ctx context.Context, convID, role, content string, metadata map[string]any) (Message, error)
 	DeleteConversation(ctx context.Context, userID, convID string) error
+	// TakeQuestion counts one question of the user's day, or reports false when
+	// the limit is already used up.
+	TakeQuestion(ctx context.Context, userID string, dailyLimit int) (bool, error)
+	ReturnQuestion(ctx context.Context, userID string) error
 }
 
 type PostgresRepository struct {
@@ -143,6 +147,15 @@ func (r *PostgresRepository) DeleteConversation(ctx context.Context, userID, con
 		return ErrNotFound
 	}
 	return nil
+}
+
+func (r *PostgresRepository) TakeQuestion(ctx context.Context, userID string, dailyLimit int) (bool, error) {
+	n, err := r.q.TakeChatQuestion(ctx, gen.TakeChatQuestionParams{UserID: userID, DailyLimit: int32(dailyLimit)})
+	return n > 0, err
+}
+
+func (r *PostgresRepository) ReturnQuestion(ctx context.Context, userID string) error {
+	return r.q.ReturnChatQuestion(ctx, userID)
 }
 
 // ptrIfNotEmpty maps an empty title to NULL so the column keeps its nullable

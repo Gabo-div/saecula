@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { LANGUAGES } from '@/lib/i18n'
 import { useSettings } from '@/lib/settings'
 import type { LanguageCode } from '@saecula/contracts'
+import { PhoenixAvatar } from './Phoenix'
 
 // The top of the pages that are open to everyone.
 export function SiteHeader({ children }: { children?: React.ReactNode }) {
@@ -13,6 +14,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
   return (
     <header className="site">
       <Link className="name" href="/">
+        <PhoenixAvatar size={40} />
         Saecula
       </Link>
       {children}

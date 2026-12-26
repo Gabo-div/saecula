@@ -52,7 +52,9 @@ it becomes a full app of its own with the same features and look as the phone.
 - Wide screens: a rail on the left and content beside it. The image of the day is
   always on the home page. Narrow screens: a floating bar at the bottom.
 - Texts stay behind the login (rights). Public pages: the landing, the login,
-  `/privacidad` and `/eliminar-cuenta`.
+  `/privacidad`, `/eliminar-cuenta` and `/descargar`, which says that the app is not on
+  Google Play yet and has to change on the day it is. The landing shows short pieces of them: eight
+  numbers of the Catechism, and what can be read in the screenshots.
 - `/admin` stays as it was, in the new colours.
 - Not on the web: push notifications.
 

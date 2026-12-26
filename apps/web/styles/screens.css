@@ -2191,6 +2191,9 @@ header.site {
   gap: 24px;
 
   .name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
     margin-right: auto;
     font-size: 27px;
     font-weight: 800;
@@ -2326,79 +2329,452 @@ header.site {
   }
 }
 
+/* Every part starts and ends on the same two lines, however wide the page is. */
+/* The frames are drawn in hundredths of their own width, so they keep their shape at any
+   size. */
+.laptop,
+.phone {
+  container-type: inline-size;
+  perspective: 1600px;
+}
+
+/* The lid turns on its hinge. */
+.laptop > div {
+  position: relative;
+  margin: 0 6cqw;
+  padding: 1.1cqw 1.1cqw 1.7cqw;
+  border-radius: 2.4cqw 2.4cqw 0.6cqw 0.6cqw;
+  background: #08090b;
+  box-shadow: 0 0 0 max(1px, 0.22cqw) #565a63;
+  transform-origin: 50% 100%;
+}
+
+/* The camera. */
+.laptop > div::before {
+  position: absolute;
+  top: 0.35cqw;
+  left: calc(50% - 0.2cqw);
+  width: 0.4cqw;
+  height: 0.4cqw;
+  border-radius: 50%;
+  background: #2b2e35;
+  content: '';
+}
+
+.laptop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.3cqw 1.3cqw 0.3cqw 0.3cqw;
+}
+
+.laptop::after {
+  position: relative;
+  display: block;
+  height: 2.1cqw;
+  border-radius: 0.4cqw 0.4cqw 1.8cqw 1.8cqw;
+  background:
+    radial-gradient(ellipse at 50% 0, #23262c 68%, transparent 70%) 50% 0 / 14cqw 1.1cqw no-repeat,
+    linear-gradient(#8d929c, #5c6069 30%, #33363d);
+  content: '';
+}
+
+.phone > div {
+  position: relative;
+  padding: 1.7cqw;
+  border-radius: 16.5cqw;
+  background: linear-gradient(100deg, #b9b7b4, #63615f 9%, #3b3a39 50%, #6f6d6b 93%, #a3a19e);
+  box-shadow:
+    inset 0 0 0.5cqw rgba(0, 0, 0, 0.55),
+    0 0.12em 1.6em rgba(0, 0, 0, 0.35);
+}
+
+/* The buttons, on the left. */
+.phone > div::before {
+  position: absolute;
+  top: 49cqw;
+  left: -1cqw;
+  width: 1.3cqw;
+  height: 47cqw;
+  border-radius: 1cqw 0 0 1cqw;
+  background: linear-gradient(#8d8b88 31%, transparent 31% 42%, #8d8b88 42%);
+  content: '';
+}
+
+.phone > div > div {
+  position: relative;
+  display: flex;
+  padding-top: 8cqw;
+  border: 2.2cqw solid #050506;
+  border-radius: 14.8cqw;
+  background: #0e0f12;
+  overflow: hidden;
+}
+
+/* The camera. */
+.phone > div > div::before {
+  position: absolute;
+  z-index: 1;
+  top: 2.2cqw;
+  left: calc(50% - 2.3cqw);
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border-radius: 50%;
+  background: radial-gradient(#1b2740 18%, #050506 48%);
+  content: '';
+}
+
+.phone img {
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+
+.home-phone {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(-34px 44px 40px rgb(0 0 0 / 0.42));
+}
+
 .landing {
-  .arrive h1 {
-    margin-left: -0.05em;
-    font-size: clamp(54px, 7.2vw, 116px);
-    line-height: 0.94;
-    letter-spacing: -0.045em;
-    max-width: 6.2em;
-    text-wrap: wrap;
+  --edge: max(48px, (100% - 1200px) / 2);
+  overflow-x: clip;
+
+  header.site {
+    position: sticky;
+    z-index: 6;
+    top: 16px;
+    gap: 12px;
+    height: 72px;
+    margin: 16px var(--edge) 0;
+    padding: 0 13px 0 15px;
+    border: 1px solid var(--line);
+    border-radius: 36px;
+    background: color-mix(in srgb, var(--card) 72%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
-  .arrive main > p:not(.play) {
-    max-width: 27em;
-    margin: 30px 0 34px;
-    font-size: clamp(18px, 1.5vw, 22px);
-    text-wrap: pretty;
+  header .name {
+    margin-right: 28px;
   }
 
-  .play {
+  header nav {
     display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 26px;
-    color: var(--muted);
+    gap: 28px;
+    margin-right: auto;
+    font-size: 15px;
     font-weight: 600;
   }
 
-  .arrive nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    color: var(--muted);
-    font-weight: 600;
+  header nav a:hover {
+    color: var(--accent);
   }
 
-  .arrive nav a:hover,
+  header .pill {
+    order: 1;
+    white-space: nowrap;
+  }
+
   footer a:hover {
     color: var(--text);
   }
 
-  /* Ignis comes out of the fire once, when the page opens. */
-  .flames {
-    transform-origin: 50% 100%;
-    animation: kindle 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  .pill.big {
+    min-height: 56px;
+    border-radius: 28px;
+    padding: 0 26px;
+    font-size: 17px;
   }
 
-  .fire > i {
-    animation: dawn 0.9s 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  .pill.get {
+    gap: 14px;
+    padding-right: 7px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
   }
 
-  .fire > img:not(.flames, .embers) {
-    animation: rise 1s 0.45s cubic-bezier(0.2, 1.15, 0.35, 1) backwards;
+  .pill.get:hover {
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
   }
 
+  .get svg {
+    box-sizing: content-box;
+    padding: 11px;
+    border-radius: 50%;
+    background: var(--fill);
+    color: var(--on-fill);
+  }
+
+  /* The bar covers the top of the page, so a title stops under it. */
   > section {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 130px 56px 0;
+    padding: 280px var(--edge) 0;
+    scroll-margin-top: -144px;
   }
 
   h2 {
-    font-size: clamp(34px, 4.2vw, 60px);
+    font-size: clamp(30px, 3.6vw, 50px);
     font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
   > section > p,
   h2 ~ p {
+    max-width: 34em;
+    margin-top: 16px;
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .promise,
+  .cards,
+  .show,
+  .reading,
+  .gallery,
+  .asking,
+  .faq,
+  .begin {
+    text-align: center;
+  }
+
+  :is(.promise, .cards, .show, .reading, .gallery, .asking, .faq, .begin) > :is(h2, h2 ~ p) {
+    max-width: 16em;
+    margin-inline: auto;
+  }
+
+  :is(.promise, .cards, .show, .reading, .gallery, .asking, .faq, .begin) > h2 ~ p {
     max-width: 32em;
-    margin-top: 20px;
-    font-size: 19px;
-    line-height: 1.55;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  /* The phone stands on both rows: over the page and over the panel. */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 400px) minmax(0, 1fr);
+    grid-template-rows: 500px auto;
+    column-gap: 60px;
+    padding: 64px var(--edge) 0;
+  }
+
+  .hero > div:first-child {
+    z-index: 2;
+    padding-top: 30px;
+  }
+
+  .hero h1 {
+    max-width: 5em;
+    margin-bottom: 40px;
+    font-size: clamp(46px, 5.2vw, 78px);
+    line-height: 0.98;
+  }
+
+  .have {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 4px 0;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .have:hover {
+    color: var(--text);
+  }
+
+  .held {
+    z-index: 1;
+    grid-area: 1 / 2 / 3 / 3;
+    animation:
+      enter 1s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+      sway 7s 1.2s ease-in-out infinite alternate;
+  }
+
+  .home-phone {
+    width: 126%;
+    max-width: none;
+    margin: -18px 0 0 -13%;
+  }
+
+  .aside {
+    justify-self: end;
+    max-width: 236px;
+    padding-top: 56px;
+    font-size: 18px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .aside strong {
+    display: block;
+    margin: 44px 0 4px;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .aside strong + p {
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .panel {
+    grid-area: 2 / 1 / 3 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    min-height: 470px;
+    padding: 56px 0 52px;
+    border-radius: 48px;
+    background: var(--fill);
+    color: var(--on-fill);
+    overflow: clip;
+  }
+
+  .panel > p {
+    max-width: 17em;
+    margin: 0 auto;
+    padding: 0 24px;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .moving {
+    display: flex;
+    width: max-content;
+    color: color-mix(in srgb, var(--on-fill) 13%, transparent);
+    font-size: 190px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    animation: run 32s linear infinite;
+  }
+
+  .moving span {
+    padding-right: 0.3em;
+  }
+
+  .promise {
+    position: relative;
+  }
+
+  .promise > h2 {
+    max-width: 13em;
+    font-size: clamp(34px, 4.7vw, 66px);
+  }
+
+  .laptop {
+    max-width: 860px;
+    margin: 88px auto 0;
+  }
+
+  /* The shape of the windows that open each prayer in the app. */
+  .arches span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 116px;
+    height: 156px;
+    border-radius: 58px 58px 20px 20px;
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    color: var(--accent);
+  }
+
+  .arches span:nth-child(1) {
+    top: 180px;
+    left: var(--edge);
+  }
+
+  .arches span:nth-child(2) {
+    top: 230px;
+    right: var(--edge);
+  }
+
+  .arches span:nth-child(3) {
+    top: 378px;
+    left: calc(var(--edge) + 90px);
+  }
+
+  .arches span:nth-child(4) {
+    top: 424px;
+    right: calc(var(--edge) + 80px);
+  }
+
+  .cards ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 72px;
+    text-align: left;
+  }
+
+  .cards li {
+    display: flex;
+    flex: 0 1 388px;
+    gap: 18px;
+    padding: 24px 26px 26px 24px;
+    border-radius: 36px;
+    background: var(--card);
+  }
+
+  .cards svg {
+    flex: none;
+    box-sizing: content-box;
+    align-self: center;
+    padding: 14px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
+  }
+
+  .cards h3 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .cards li p {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .reel > div {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 330px);
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 80px;
+    text-align: left;
+  }
+
+  .reel li + li {
+    margin-top: 30px;
+  }
+
+  .reel strong {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .reel p {
+    font-size: 18px;
+    line-height: 1.45;
     text-wrap: pretty;
   }
 
@@ -2407,11 +2783,12 @@ header.site {
   .prayer {
     position: relative;
     max-width: none;
-    min-height: 470px;
-    margin: 56px 0 40px;
-    padding-right: calc(46% + 40px);
-    font-size: clamp(25px, 2.25vw, 32px);
-    line-height: 1.3;
+    min-height: 400px;
+    margin: 80px 0 72px;
+    padding-right: calc(43% + 32px);
+    font-size: 22px;
+    line-height: 1.35;
+    text-align: left;
   }
 
   .prayer li button {
@@ -2448,12 +2825,12 @@ header.site {
     position: absolute;
     top: 0;
     right: 0;
-    width: 46%;
-    padding: 30px 34px 28px;
-    border-radius: 28px;
+    width: 43%;
+    padding: 28px 32px 26px;
+    border-radius: 24px;
     background: var(--card);
-    font-size: 21px;
-    line-height: 1.5;
+    font-size: 18px;
+    line-height: 1.6;
     animation: answer 0.25s ease-out;
   }
 
@@ -2461,9 +2838,9 @@ header.site {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
-    margin-top: 18px;
+    margin-top: 16px;
     color: var(--muted);
-    font: 600 16px/1.5 var(--sans), system-ui, sans-serif;
+    font: 600 15px/1.5 var(--sans), system-ui, sans-serif;
   }
 
   .said .from strong {
@@ -2472,16 +2849,14 @@ header.site {
 
   .year,
   .rosary,
-  .asking,
-  .why,
-  .faq {
+  .why {
     display: grid;
     align-items: center;
-    gap: 72px;
+    gap: 96px;
   }
 
   .year {
-    grid-template-columns: 460px minmax(0, 1fr);
+    grid-template-columns: 380px minmax(0, 1fr);
   }
 
   .wheel {
@@ -2519,22 +2894,21 @@ header.site {
     align-content: center;
     gap: 6px;
     color: var(--muted);
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
     text-align: center;
   }
 
   .wheel strong {
     color: var(--text);
-    font-size: clamp(30px, 3.4vw, 46px);
+    font-size: 32px;
     font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
 
   .year ul {
-    max-width: 30em;
-    margin-top: 32px;
+    margin-top: 28px;
   }
 
   .year li {
@@ -2542,7 +2916,6 @@ header.site {
     align-items: center;
     gap: 12px;
     padding: 13px 0;
-    font-size: 17px;
   }
 
   .year li + li {
@@ -2555,89 +2928,174 @@ header.site {
     font-weight: 600;
   }
 
+  .paintings {
+    display: flex;
+    gap: 10px;
+    height: 500px;
+    margin-top: 80px;
+  }
+
+  .paintings li {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  .paintings .open {
+    flex-grow: 5.6;
+  }
+
+  .paintings button {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  /* The picture keeps its size; only the window over it opens. */
+  .paintings img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 480px;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    translate: var(--focus);
+    filter: brightness(0.62);
+    transition: filter 0.4s, translate 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  .paintings .open img {
+    translate: -50%;
+    filter: none;
+  }
+
+  .paintings span {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 9px 15px 10px;
+    border-radius: 15px;
+    background: rgba(14, 15, 18, 0.72);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: left;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .paintings .open span {
+    opacity: 1;
+    transition-delay: 0.25s;
+  }
+
+  .paintings strong {
+    display: block;
+    font-size: 16px;
+  }
+
   .rosary {
-    grid-template-columns: minmax(0, 1fr) 460px;
+    grid-template-columns: minmax(0, 1fr) 380px;
   }
 
   .rosary > img {
     width: 100%;
     height: auto;
-    border-radius: 28px;
+    border-radius: 24px;
   }
 
   .decade {
-    margin-top: 40px;
+    margin-top: 32px;
   }
 
   .decade h3 {
     min-height: 1.3em;
-    font-size: 22px;
+    font-size: 18px;
     line-height: 1.3;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   .decade .quiet {
     min-height: 1.5em;
-    margin: 2px 0 20px;
-    font-size: 16px;
+    margin: 2px 0 18px;
+    font-size: 15px;
   }
 
   .decade .serif {
     min-height: 13.2em;
-    margin: 22px 0 18px;
-    font-size: 21px;
-    line-height: 1.55;
+    margin: 20px 0 16px;
+    font-size: 18px;
+    line-height: 1.6;
     white-space: pre-line;
   }
 
-  .asking {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  .asking figure {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 18px;
+    margin-top: 72px;
+    text-align: left;
   }
 
-  .asked {
-    width: fit-content;
-    max-width: 86%;
-    margin: 0 0 24px auto;
-    padding: 12px 20px;
-    border-radius: 24px 24px 6px 24px;
-    background: var(--card);
-    font-size: 18px;
+  .asking figure > * {
+    padding: 36px 40px 40px;
+    border-radius: 40px;
+  }
+
+  .asking figure > p {
+    display: flex;
+    align-items: end;
+    background: var(--fill);
+    color: var(--on-fill);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
   .asking figure > div {
-    display: flex;
-    gap: 16px;
-    font-size: 19px;
+    background: var(--card);
+    font-size: 18px;
     line-height: 1.6;
   }
 
+  .asking figure div > p {
+    margin-top: 18px;
+  }
+
   .asking strong {
-    margin-left: 4px;
+    margin-right: 10px;
     color: var(--accent);
-    white-space: nowrap;
   }
 
   .why {
-    grid-template-columns: 420px minmax(0, 1fr);
+    grid-template-columns: 340px minmax(0, 1fr);
   }
 
   .why blockquote {
     max-width: 24em;
-    margin-top: 32px;
-    font-size: 26px;
-    line-height: 1.4;
+    margin-top: 28px;
+    font-size: 21px;
+    line-height: 1.45;
   }
 
   .why cite {
     display: block;
     margin-top: 8px;
     color: var(--accent);
-    font: 700 16px/1.5 var(--sans), system-ui, sans-serif;
+    font: 700 15px/1.5 var(--sans), system-ui, sans-serif;
   }
 
-  .faq {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
+  .faq > div {
+    max-width: 760px;
+    margin: 64px auto 0;
+    text-align: left;
   }
 
   details + details {
@@ -2649,11 +3107,10 @@ header.site {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 20px 0;
-    font-size: 20px;
+    padding: 18px 0;
+    font-size: 17px;
     font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    line-height: 1.35;
   }
 
   summary::-webkit-details-marker {
@@ -2662,8 +3119,8 @@ header.site {
 
   summary::after {
     flex: none;
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     margin: -6px 6px 0 0;
     border: solid var(--muted);
     border-width: 0 2px 2px 0;
@@ -2678,27 +3135,26 @@ header.site {
   }
 
   details p {
-    max-width: 34em;
-    padding-bottom: 24px;
+    max-width: 36em;
+    padding-bottom: 22px;
     color: var(--muted);
-    font-size: 18px;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
-  /* The fire keeps its night in every theme. */
   > .begin {
     position: relative;
     isolation: isolate;
-    max-width: 1128px;
-    margin-top: 130px;
-    padding: 84px 64px 300px;
+    margin: 260px 14px 0;
+    padding: 96px calc(var(--edge) - 14px) 300px;
     border-radius: 28px;
     background: #0e0f12;
-    color: #f6f4ef;
-    overflow: hidden;
+    color: var(--text);
+    overflow: clip;
   }
 
-  .begin .pill {
+  .begin .row,
+  > section > .pill {
+    justify-content: center;
     margin-top: 32px;
   }
 
@@ -2706,9 +3162,10 @@ header.site {
   .begin img {
     position: absolute;
     z-index: -1;
-    bottom: -70px;
+    bottom: min(-70px, 290px - 25vw);
     left: 0;
     width: 33.4%;
+    height: auto;
   }
 
   .begin img:nth-of-type(2) {
@@ -2724,10 +3181,9 @@ header.site {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 28px;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 48px 56px 40px;
+    padding: 56px var(--edge) 48px;
     color: var(--muted);
+    font-size: 15px;
     font-weight: 600;
   }
 
@@ -2736,64 +3192,247 @@ header.site {
   }
 
   @media (max-width: 1023px) {
+    --edge: 20px;
+
+    header nav {
+      display: none;
+    }
+
+    header.site {
+      top: 10px;
+      height: 60px;
+      margin-top: 10px;
+      margin-inline: 12px;
+      padding: 0 8px 0 9px;
+      border-radius: 30px;
+    }
+
+    header .name {
+      margin-right: auto;
+      font-size: 23px;
+    }
+
+    header .pill {
+      min-height: 44px;
+      padding: 0 18px;
+    }
+
     > section {
-      padding: 88px 20px 0;
+      padding-top: 180px;
+      scroll-margin-top: -76px;
+    }
+
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      justify-items: center;
+      padding: 52px 12px 0;
+      text-align: center;
+    }
+
+    .hero > div:first-child {
+      padding: 0;
+    }
+
+    .hero h1 {
+      max-width: 7em;
+      margin: 0 auto 28px;
+      font-size: clamp(44px, 12.6vw, 76px);
+    }
+
+    .hero .row {
+      justify-content: center;
+    }
+
+    .aside {
+      justify-self: center;
+      max-width: 25em;
+      padding: 44px 12px 0;
+      font-size: 17px;
+    }
+
+    .aside strong {
+      margin-top: 30px;
+    }
+
+    .held {
+      grid-area: auto;
+      order: 1;
+      width: min(350px, 80vw);
+      margin: 72px 0 -250px;
+    }
+
+    .home-phone {
+      width: 100%;
+      margin: 0;
+    }
+
+    .panel {
+      grid-area: auto;
+      order: 2;
+      justify-self: stretch;
+      min-height: 0;
+      padding: 40px 0 44px;
+      border-radius: 36px;
+    }
+
+    .panel > p {
+      margin-top: 150px;
+      font-size: 22px;
+    }
+
+    .moving {
+      font-size: 110px;
+    }
+
+    .pill.big {
+      min-height: 52px;
+      font-size: 16px;
+    }
+
+    .get svg {
+      padding: 9px;
+    }
+
+    .arches {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .arches span,
+    .arches span:nth-child(n) {
+      position: static;
+      width: 68px;
+      height: 92px;
+      border-radius: 34px 34px 14px 14px;
+    }
+
+    .arches svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .laptop {
+      margin-top: 56px;
+    }
+
+    .cards ul {
+      gap: 12px;
+      margin-top: 44px;
+    }
+
+    .cards li {
+      flex-basis: 440px;
+      padding: 18px 20px;
+      border-radius: 28px;
+    }
+
+    .reel > div {
+      grid-template-columns: minmax(0, 260px);
+      gap: 40px;
+      margin-top: 56px;
+    }
+
+    .asking figure {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 44px;
+    }
+
+    .asking figure > * {
+      padding: 26px 24px 28px;
+      border-radius: 30px;
+    }
+
+    .asking figure > p {
+      min-height: 200px;
+    }
+
+    .faq > div {
+      margin-top: 36px;
     }
 
     .year,
     .rosary,
-    .asking,
-    .why,
-    .faq {
+    .why {
       grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
+      gap: 36px;
     }
 
     .prayer {
       min-height: 0;
-      margin: 36px 0 32px;
+      margin: 32px 0 28px;
       padding: 0;
+      font-size: 20px;
     }
 
     .said {
       position: static;
       width: auto;
       margin: 10px 0 16px;
-      padding: 20px 22px;
-      border-radius: 22px;
-      font-size: 18px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      font-size: 17px;
     }
 
     .wheel {
-      width: min(400px, 100%);
+      width: min(340px, 100%);
       margin: 0 auto;
+    }
+
+    /* It goes on past the edge, to pull with a finger. */
+    .paintings {
+      display: flex;
+      gap: 14px;
+      height: auto;
+      margin: 32px -20px 0;
+      padding: 0 20px;
+      overflow: auto hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 20px;
+      scrollbar-width: none;
+    }
+
+    .paintings li,
+    .paintings .open {
+      flex: 0 0 min(300px, 76vw);
+      height: min(340px, 88vw);
+      scroll-snap-align: start;
+    }
+
+    .paintings img {
+      width: 100%;
+      translate: -50%;
+      filter: none;
+    }
+
+    .paintings span {
+      opacity: 1;
     }
 
     .rosary > img {
       order: -1;
-      height: min(440px, 72vw);
+      height: min(400px, 72vw);
       object-fit: cover;
       object-position: 50% 25%;
     }
 
     .why > img {
-      width: min(300px, 70vw);
+      width: min(260px, 64vw);
       height: auto;
       margin: 0 auto;
     }
 
-    .faq {
-      gap: 20px;
-    }
-
     > .begin {
-      margin: 88px 12px 0;
-      padding: 56px 28px 220px;
+      margin: 180px 8px 0;
+      padding: 56px 12px 230px;
+      border-radius: 24px;
     }
 
     .begin img {
-      bottom: -90px;
-      width: 50.1%;
+      width: 50.2%;
     }
 
     .begin img:nth-of-type(2) {
@@ -2803,11 +3442,30 @@ header.site {
     .begin img:nth-of-type(3) {
       display: none;
     }
+  }
 
-    footer {
-      padding: 40px 20px;
+  @media (max-width: 429px) {
+    header.site {
+      gap: 4px;
+    }
+
+    header .name {
+      gap: 8px;
+      font-size: 21px;
+    }
+
+    header select {
+      padding-left: 8px;
     }
   }
+
+  /* The page of a computer cannot be read at the size of a phone. */
+  @media (max-width: 759px) {
+    .quiet + .laptop {
+      display: none;
+    }
+  }
+
   @media (max-width: 599px) {
     .begin img {
       width: 420px;
@@ -2825,24 +3483,334 @@ header.site {
   }
 }
 
-@keyframes kindle {
+@keyframes enter {
   from {
     opacity: 0;
-    scale: 1 0.55;
+    translate: var(--from, 0 48px);
   }
 }
 
-@keyframes dawn {
+@keyframes glide {
   from {
-    opacity: 0;
-    scale: 0.6;
+    translate: var(--from);
+    rotate: var(--tilt, 0deg);
   }
 }
 
-@keyframes rise {
+@keyframes lid {
+  from {
+    rotate: x -82deg;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: var(--size, 0.6);
+  }
+}
+
+@keyframes wheel {
+  from {
+    rotate: -220deg;
+  }
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sway {
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes straighten {
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes pages {
+  0%,
+  21% {
+    transform: none;
+  }
+  29%,
+  46% {
+    transform: translateX(-100%);
+  }
+  54%,
+  71% {
+    transform: translateX(-200%);
+  }
+  79%,
+  100% {
+    transform: translateX(-300%);
+  }
+}
+
+@keyframes pass {
   from {
     opacity: 0;
-    translate: 0 34%;
+    transform: translateX(var(--way));
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--way)));
+  }
+}
+
+/* What moves with the scroll. A browser that cannot do it, and whoever asked for less
+   motion, find everything already in its place. */
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landing {
+      > section h2,
+      h2 ~ p,
+      h2 ~ .pill,
+      h2 ~ .row,
+      .cards li,
+      .prayer li button,
+      .prayer > p,
+      .wheel p,
+      .year li,
+      .rosary > img,
+      .decade > *,
+      .asking figure > *,
+      .why > img,
+      .why blockquote,
+      details {
+        animation: enter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+
+      /* The phone stands up as the page leaves. */
+      .home-phone {
+        animation: straighten linear both;
+        animation-timeline: scroll();
+        animation-range: 0 90vh;
+      }
+
+      .arches span {
+        --from: 0 220px;
+        animation: glide linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 60%;
+      }
+
+      .arches span:nth-child(even) {
+        --from: 0 380px;
+      }
+
+      .cards li {
+        --from: 0 90px;
+      }
+
+      .prayer li button {
+        --from: -32px 0;
+      }
+
+      .said {
+        --from: 90px 0;
+        animation:
+          answer 0.25s ease-out,
+          enter linear both;
+        animation-timeline: auto, view();
+        animation-range: normal, entry 0% cover 40%;
+      }
+
+      .year li {
+        --from: 90px 0;
+      }
+
+      .asking figure > p {
+        --from: -120px 0;
+      }
+
+      .asking figure > div {
+        --from: 120px 0;
+      }
+
+      .rosary > img {
+        --from: 0 140px;
+        animation-range: entry 0% cover 45%;
+      }
+
+      /* The phoenix rises. */
+      .why > img {
+        --from: 0 55%;
+        animation-name: enter, grow;
+        animation-range: entry 0% cover 50%;
+      }
+
+      /* The laptops open. */
+      .laptop > div {
+        animation: lid linear both;
+        animation-timeline: view();
+        animation-range: entry 15% cover 45%;
+      }
+
+      /* The seasons turn until today is in its place. */
+      .wheel svg {
+        animation: wheel linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+
+      /* The row of paintings scrolls by itself on a phone, so what is in it needs the
+         name of the part to follow the page. */
+      .paintings,
+      .reel,
+      > .begin {
+        view-timeline: --part;
+      }
+
+      .paintings li {
+        --from: 0 110px;
+        animation: enter linear both;
+        animation-timeline: --part;
+        animation-range: entry 0% cover 38%;
+      }
+
+      .paintings li:nth-child(even) {
+        --from: 0 240px;
+      }
+
+      .paintings img {
+        --size: 1.35;
+        animation: grow linear both;
+        animation-timeline: --part;
+        animation-range: entry 0% cover 50%;
+      }
+
+      /* The phone stays in the middle while its screens go by, each with its word. */
+      .show {
+        padding-inline: 0;
+      }
+
+      .show > p {
+        padding-inline: 20px;
+      }
+
+      .reel {
+        height: 440vh;
+        height: 440svh;
+      }
+
+      .reel > div {
+        --tall: min(720px, 100svh - 156px);
+        position: sticky;
+        top: 0;
+        display: grid;
+        grid-template-columns: calc(var(--tall) / 2.2);
+        height: 100vh;
+        height: 100svh;
+        margin: 0;
+        padding-top: 104px;
+        overflow: clip;
+      }
+
+      .reel .phone {
+        z-index: 1;
+      }
+
+      .reel .phone img {
+        animation: pages linear both;
+        animation-timeline: --part;
+        animation-range: contain;
+      }
+
+      .reel li {
+        margin: 0;
+      }
+
+      .reel li > * {
+        --way: 40vw;
+        position: absolute;
+        animation: pass linear both;
+        animation-timeline: --part;
+        animation-range: contain calc(var(--i) * 25% - 6%) contain calc(var(--i) * 25% + 31%);
+      }
+
+      .reel strong {
+        top: calc(50% + 52px);
+        left: 0;
+        width: 100%;
+        translate: 0 -50%;
+        color: color-mix(in srgb, var(--accent) 22%, transparent);
+        font-size: min(18.5vw, 400px);
+        line-height: 1;
+        letter-spacing: -0.055em;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .reel li p {
+        --way: 0px;
+        animation-range: contain calc(var(--i) * 25% + 1%) contain calc(var(--i) * 25% + 24%);
+        bottom: 13%;
+        left: calc(50% + var(--tall) / 4.4 + 48px);
+        width: 250px;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* The first is there before the phone stops, and the last until it leaves. */
+      .reel li:first-child > * {
+        animation-range-start: contain -30%;
+      }
+
+      .reel li:last-child > * {
+        animation-range-end: contain 145%;
+      }
+
+      /* The fire catches. */
+      .begin img {
+        --from: 0 75%;
+        animation: glide linear both;
+        animation-timeline: --part;
+        animation-range: entry 10% entry 100%;
+      }
+
+      @media (max-width: 1023px) {
+        .arches span:nth-child(n) {
+          --from: 0 24px;
+        }
+
+        /* A phone has no room at the sides, so the word stands behind its top. */
+        .reel > div {
+          --tall: min(640px, 100svh - 250px);
+          --top: calc(78px + min(14vw, 120px));
+          align-content: start;
+          padding-top: var(--top);
+        }
+
+        .reel strong {
+          top: 80px;
+          translate: none;
+          font-size: min(17.4vw, 170px);
+        }
+
+        .reel li p {
+          top: calc(var(--top) + var(--tall) + 18px);
+          bottom: auto;
+          left: 24px;
+          width: calc(100% - 48px);
+          font-size: 19px;
+          text-align: center;
+        }
+      }
+    }
   }
 }
 
@@ -2935,5 +3903,28 @@ header.site {
   .confirm .wrong,
   .confirm .google {
     margin-top: 16px;
+  }
+}
+
+.download {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: center;
+  gap: 64px;
+  max-width: none;
+
+  .pill {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 759px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 32px;
+
+    .home-phone {
+      width: min(300px, 100%);
+      margin: 0 auto;
+    }
   }
 }

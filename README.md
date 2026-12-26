@@ -401,6 +401,12 @@ The card for sharing a verse is drawn on a canvas with the picture of the day, s
 the R2 bucket must allow the site's origin for `GET` in its CORS policy. Without
 it the card is drawn on a plain background.
 
+The landing shows pictures of the app on Christmas Day, in the three languages
+(`apps/web/public/screens`). They are taken by hand: 1440x900 for the computer and 390x844
+for the phones, saved as WebP 1800 and 600 pixels wide. The phone at the top (`home.webp`) is
+drawn in Blender from one of them: `apps/web/art/phone.py` says how. Draw it again when the
+home of the app changes.
+
 Admin panel routes (`/admin/*`) require an account with the `admin` role — see the next section.
 
 ### 6. Run the admin panel

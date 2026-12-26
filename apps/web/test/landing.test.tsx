@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
 import { PRAYERS } from '@saecula/contracts/src/prayers'
+import Download from '@/components/Download'
 import Landing from '@/components/Landing'
 import { useAuth } from '@/lib/auth-store'
-import '@/lib/i18n'
+import i18n from '@/lib/i18n'
 import { liturgicalYear } from '@/lib/liturgical-year'
 import { PARAGRAPHS, prayerLines, SUMMARIES } from '@/lib/our-father'
 import { useSettings } from '@/lib/settings'
@@ -123,4 +125,119 @@ test('it says that it is free, at both ends and in the questions', async () => {
   const accounts = [...ui.querySelectorAll('a[href="/login?mode=register"]')].map((a) => a.textContent)
   expect(accounts).toEqual(['Crear cuenta gratis', 'Crear cuenta gratis'])
   expect(ui.querySelector('.faq details')?.textContent).toContain('es gratis')
+})
+
+test('the menu goes to parts of the page that exist', async () => {
+  const ui = await render(<Landing />)
+  const links = [...ui.querySelectorAll('header nav a')].map((a) => a.getAttribute('href')!)
+  expect(links).toEqual(['#dentro', '#pinturas', '#fenix', '#preguntas'])
+  for (const link of links) expect(ui.querySelector(link)).not.toBeNull()
+})
+
+test('the paintings start at Christmas and open one at a time', async () => {
+  const ui = await render(<Landing />)
+  const paintings = [...ui.querySelectorAll('.paintings button')]
+  const open = () => paintings.filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => b.textContent)
+  expect(paintings).toHaveLength(8)
+  expect(open()).toEqual(['NavidadGerard van Honthorst'])
+  await click(paintings.find((b) => b.textContent!.startsWith('Viernes Santo')))
+  expect(open()).toEqual(['Viernes SantoDiego Velázquez'])
+})
+
+test('the screens of the app are described in the language of the page', async () => {
+  const described = async () => {
+    const ui = await render(<Landing />)
+    const screens = [...ui.querySelectorAll('img[src^="/screens/"]')]
+    return screens.filter((img) => !img.closest('.hero')).map((img) => img.getAttribute('alt'))
+  }
+  const spanish = await described()
+  expect(spanish).toHaveLength(6)
+  expect(spanish.every(Boolean)).toBe(true)
+  await i18n.changeLanguage('en')
+  try {
+    const english = await described()
+    for (const [i, text] of english.entries()) expect(text).not.toBe(spanish[i])
+  } finally {
+    await i18n.changeLanguage('es')
+  }
+})
+
+test('the page opens with the home of the app on a phone, and nothing else', async () => {
+  const ui = await render(<Landing />)
+  const pictures = [...ui.querySelectorAll('.hero img')]
+  expect(pictures.map((img) => img.getAttribute('src'))).toEqual(['/screens/es/home.webp'])
+  expect(pictures[0].getAttribute('alt')).toBeTruthy()
+})
+
+test('Ignis is beside the name at the top, and the link is still called Saecula', async () => {
+  const ui = await render(<Landing />)
+  const name = ui.querySelector('header a[href="/"]')
+  expect(name?.textContent).toBe('Saecula')
+  expect(name?.querySelector('.avatar img')?.getAttribute('alt')).toBe('')
+})
+
+test('every screen on the page exists in the three languages', async () => {
+  const ui = await render(<Landing />)
+  const files = [...ui.querySelectorAll('img')].map((img) => img.getAttribute('src') ?? '')
+  const screens = [...new Set(files.filter((src) => src.startsWith('/screens/es/')))]
+  expect(screens).toHaveLength(7)
+  for (const src of screens)
+    for (const language of LANGUAGES)
+      expect(existsSync(`${import.meta.dir}/../public${src.replace('/es/', `/${language}/`)}`)).toBe(true)
+})
+
+test('the app can be asked for at the top, beside the phones and at the end', async () => {
+  const ui = await render(<Landing />)
+  const buttons = [...ui.querySelectorAll('a[href="/descargar"]')]
+  expect(buttons.map((a) => a.textContent)).toEqual(['Descargar la app', 'Descargar la app', 'Descargar la app'])
+  expect(buttons[0].closest('.hero')).not.toBeNull()
+  expect(buttons[2].closest('.begin')).not.toBeNull()
+})
+
+test('the download page says that there is no app yet and offers the browser', async () => {
+  const says = { es: 'todavía no está disponible', en: 'not available yet', la: 'nondum' }
+  try {
+    for (const language of LANGUAGES) {
+      await i18n.changeLanguage(language)
+      const ui = await render(<Download />)
+      expect(ui.querySelector('h1')?.textContent).toContain(says[language])
+      expect(ui.querySelector('a.main')?.getAttribute('href')).toBe('/hoy')
+      expect(ui.querySelector('a[href*="play.google"]')).toBeNull()
+    }
+  } finally {
+    await i18n.changeLanguage('es')
+  }
+})
+
+test('the bar at the top always has the way in', async () => {
+  const ui = await render(<Landing />)
+  expect(byText(ui, 'header a', 'Entrar')?.getAttribute('href')).toBe('/login')
+})
+
+test('what the app does is told in five cards, in every language', async () => {
+  const told = async () => {
+    const ui = await render(<Landing />)
+    return [...ui.querySelectorAll('.cards li')].map((li) => li.textContent)
+  }
+  const spanish = await told()
+  expect(spanish).toHaveLength(5)
+  try {
+    for (const language of ['en', 'la']) {
+      await i18n.changeLanguage(language)
+      for (const [i, text] of (await told()).entries()) {
+        expect(text).toBeTruthy()
+        expect(text).not.toBe(spanish[i])
+      }
+    }
+  } finally {
+    await i18n.changeLanguage('es')
+  }
+})
+
+test('each screen of the phone has its word and its line', async () => {
+  const ui = await render(<Landing />)
+  const words = [...ui.querySelectorAll('.reel li strong')].map((el) => el.textContent)
+  expect(words).toEqual(['Biblia', 'Oración', 'Santos', 'Calendario'])
+  expect(ui.querySelectorAll('.reel li p')).toHaveLength(4)
+  expect(ui.querySelectorAll('.reel .phone img')).toHaveLength(4)
 })

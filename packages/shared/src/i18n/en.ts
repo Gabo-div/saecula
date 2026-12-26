@@ -275,6 +275,10 @@ const en: Translations = {
     toolOutput: 'Output',
     copy: 'Copy',
     copied: 'Copied',
+    report: 'Report answer',
+    reportIntro: 'We will get this answer together with your question, and review it.',
+    reportReason: 'What is wrong? (optional)',
+    reported: 'Thank you. We will review this answer.',
     details: 'Details',
     close: 'Close',
     references: 'References',
@@ -529,6 +533,10 @@ export interface Translations {
     toolOutput: string;
     copy: string;
     copied: string;
+    report: string;
+    reportIntro: string;
+    reportReason: string;
+    reported: string;
     details: string;
     close: string;
     references: string;

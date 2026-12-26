@@ -1,5 +1,5 @@
-// Package feedback takes what users tell us about the app and shows it to the
-// admins.
+// Package feedback takes what users tell us about the app, and the answers of the
+// assistant they report, and shows it to the admins.
 package feedback
 
 import (
@@ -20,7 +20,8 @@ import (
 )
 
 const (
-	maxMessage = 4000 // characters
+	maxMessage = 4000 // characters, like a question to the assistant
+	maxAnswer  = 50_000
 	maxVersion = 64
 	perMinute  = 5
 	listSize   = 200
@@ -48,7 +49,10 @@ func (a *API) Routes() chi.Router {
 }
 
 type addRequest struct {
+	// Message is why, and can be empty, when an answer is reported.
 	Message    string `json:"message"`
+	Question   string `json:"question"`
+	Answer     string `json:"answer"`
 	Platform   string `json:"platform"`
 	AppVersion string `json:"app_version"`
 }
@@ -57,6 +61,8 @@ type item struct {
 	ID         string    `json:"id"`
 	Email      string    `json:"email"`
 	Message    string    `json:"message"`
+	Question   string    `json:"question"`
+	Answer     string    `json:"answer"`
 	Platform   string    `json:"platform"`
 	AppVersion string    `json:"app_version"`
 	CreatedAt  time.Time `json:"created_at"`
@@ -74,8 +80,15 @@ func (a *API) Add(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	req.Message = strings.TrimSpace(req.Message)
-	if req.Message == "" || utf8.RuneCountInString(req.Message) > maxMessage {
-		httpx.WriteError(w, http.StatusBadRequest, "message must be between 1 and 4000 characters")
+	req.Answer = strings.TrimSpace(req.Answer)
+	if req.Message == "" && req.Answer == "" {
+		httpx.WriteError(w, http.StatusBadRequest, "a message or an answer is required")
+		return
+	}
+	if utf8.RuneCountInString(req.Message) > maxMessage ||
+		utf8.RuneCountInString(req.Question) > maxMessage ||
+		utf8.RuneCountInString(req.Answer) > maxAnswer {
+		httpx.WriteError(w, http.StatusBadRequest, "message, question or answer is too long")
 		return
 	}
 	if !slices.Contains(platforms, req.Platform) || len(req.AppVersion) > maxVersion {
@@ -87,7 +100,8 @@ func (a *API) Add(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := a.q.AddFeedback(r.Context(), gen.AddFeedbackParams{
-		UserID: userID, Message: req.Message, Platform: req.Platform, AppVersion: req.AppVersion,
+		UserID: userID, Message: req.Message, Question: req.Question, Answer: req.Answer,
+		Platform: req.Platform, AppVersion: req.AppVersion,
 	}); err != nil {
 		slog.Error("add feedback", "error", err)
 		httpx.WriteError(w, http.StatusInternalServerError, "internal error")

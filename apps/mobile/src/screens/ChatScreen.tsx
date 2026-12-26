@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Spinner, View, XStack, YStack } from '@/components/box';
 import { Icon } from '@/components/Icon';
 import { ChatError, getConversation, streamChat, type ToolCall } from '@/api/chat';
+import { ReportSheet } from '@/components/ReportSheet';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { Sheet } from '@/components/Sheet';
 import { Phoenix, PhoenixAvatar } from '@/components/Phoenix';
@@ -36,7 +37,6 @@ interface Turn {
   id: string;
   model?: string;
   toolCalls?: ToolCall[];
-  rating?: 'up' | 'down' | null;
 }
 
 type Props = NativeStackScreenProps<AskStackParamList, 'Chat'>;
@@ -305,6 +305,7 @@ export function ChatScreen({ navigation, route }: Props) {
   const [disabled, setDisabled] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [detailsFor, setDetailsFor] = useState<Turn | null>(null);
+  const [reported, setReported] = useState<{ question: string; answer: string } | null>(null);
   const [moreFor, setMoreFor] = useState<{ turn: Turn; key: string } | null>(null);
   const [showScrollToBottom, setShowScrollToBottom] = useState(false);
 
@@ -486,12 +487,6 @@ export function ChatScreen({ navigation, route }: Props) {
     setTimeout(() => setCopiedId((cur) => (cur === key ? null : cur)), 1500);
   }, []);
 
-  const rate = useCallback((turn: Turn, val: 'up' | 'down') => {
-    setTurns((prev) =>
-      prev.map((x) => (x === turn ? { ...x, rating: x.rating === val ? null : val } : x)),
-    );
-  }, []);
-
   const newChat = () => {
     // Or the answer on its way would land in the new chat.
     abort.current?.abort();
@@ -509,26 +504,22 @@ export function ChatScreen({ navigation, route }: Props) {
     setCopiedId(null);
   };
 
-  // Rate, copy, then a "more" menu that holds the tool-call details view.
+  // Copy, report, then a "more" menu that holds the tool-call details view.
   const renderActions = (turn: Turn, key: string) => (
     <XStack ml={-11} items="center">
-      <IconButton
-        tone="plain"
-        icon={turn.rating === 'up' ? 'thumb-up' : 'thumb-up-outline'}
-        color={turn.rating === 'up' ? c.accent : c.muted}
-        onPress={() => rate(turn, 'up')}
-      />
-      <IconButton
-        tone="plain"
-        icon={turn.rating === 'down' ? 'thumb-down' : 'thumb-down-outline'}
-        color={turn.rating === 'down' ? c.accent : c.muted}
-        onPress={() => rate(turn, 'down')}
-      />
       <IconButton
         tone="plain"
         icon={copiedId === key ? 'check' : 'content-copy'}
         color={copiedId === key ? c.accent : c.muted}
         onPress={() => copyTurn(turn, key)}
+      />
+      <IconButton
+        tone="plain"
+        testID="chat-report"
+        label={t('chat.report')}
+        icon="flag-outline"
+        color={c.muted}
+        onPress={() => setReported({ question: turns[turns.indexOf(turn) - 1]?.content ?? '', answer: turn.content })}
       />
       <IconButton tone="plain" icon="dots-horizontal" color={c.muted} onPress={() => setMoreFor({ turn, key })} />
     </XStack>
@@ -756,6 +747,8 @@ export function ChatScreen({ navigation, route }: Props) {
           </ScrollView>
         )}
       </Sheet>
+
+      {reported && <ReportSheet reported={reported} onClose={() => setReported(null)} />}
 
       {/* Per-message "more" menu */}
       <Sheet visible={moreFor !== null} onClose={() => setMoreFor(null)}>

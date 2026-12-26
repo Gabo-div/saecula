@@ -4,12 +4,13 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { mdiArrowUp, mdiCheck, mdiClockOutline, mdiContentCopy, mdiPlus, mdiStop, mdiTrashCanOutline } from '@mdi/js'
+import { mdiArrowUp, mdiCheck, mdiClockOutline, mdiContentCopy, mdiFlagOutline, mdiPlus, mdiStop, mdiTrashCanOutline } from '@mdi/js'
 import type { ToolCall } from '@saecula/shared/src/lib/chatStream'
 import { SUGGESTION_KEYS, toolInputLabel, TOOL_KEYS, TOOL_KEYS_PAST } from '@saecula/shared/src/lib/chatTools'
 import { citationLabel, printedPlaces } from '@saecula/shared/src/lib/citationLabel'
 import { Phoenix, PhoenixAvatar } from '@/components/Phoenix'
 import { Dialog, Icon, IconButton, Problem, Spinner } from '@/components/ui'
+import { accountApi } from '@/lib/api'
 import { answerHtml, askIgnis, ChatError, deleteConversation, getConversation, listConversations } from '@/lib/chat'
 import { useLoad, useMedia } from '@/lib/hooks'
 import { fetchBooks } from '@/lib/library'
@@ -190,7 +191,7 @@ export default function Chat({ id, question }: { id: string | undefined; questio
                   {turn.content}
                 </p>
               ) : (
-                <Answer key={i} text={turn.content} tools={turn.tools ?? []} label={label} named={named} />
+                <Answer key={i} question={turns[i - 1]?.content ?? ''} text={turn.content} tools={turn.tools ?? []} label={label} named={named} />
               ),
             )
           )}
@@ -265,11 +266,13 @@ function Markdown({ text, label }: { text: string; label: (id: string) => string
 }
 
 function Answer({
+  question,
   text,
   tools,
   label,
   named,
 }: {
+  question: string
   text: string
   tools: ToolCall[]
   label: (id: string) => string
@@ -277,6 +280,7 @@ function Answer({
 }) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
+  const [reporting, setReporting] = useState(false)
   const sources = [
     ...new Set(
       tools
@@ -297,12 +301,57 @@ function Answer({
         )}
       </div>
       <Markdown text={text} label={label} />
-      <IconButton
-        icon={copied ? mdiCheck : mdiContentCopy}
-        label={t(copied ? 'chat.copied' : 'chat.copy')}
-        onClick={() => void navigator.clipboard.writeText(text).then(() => setCopied(true))}
-      />
+      <div className="acts">
+        <IconButton
+          icon={copied ? mdiCheck : mdiContentCopy}
+          label={t(copied ? 'chat.copied' : 'chat.copy')}
+          onClick={() => void navigator.clipboard.writeText(text).then(() => setCopied(true))}
+        />
+        <IconButton icon={mdiFlagOutline} label={t('chat.report')} onClick={() => setReporting(true)} />
+      </div>
+      {reporting && <Report question={question} answer={text} onClose={() => setReporting(false)} />}
     </article>
+  )
+}
+
+function Report({ question, answer, onClose }: { question: string; answer: string; onClose: () => void }) {
+  const { t } = useTranslation()
+  const [message, setMessage] = useState('')
+  const [state, setState] = useState<'writing' | 'sending' | 'sent' | 'failed'>('writing')
+
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setState('sending')
+    try {
+      await accountApi.reportAnswer({ question, answer, message: message.trim() })
+      setState('sent')
+    } catch {
+      setState('failed')
+    }
+  }
+
+  return (
+    <Dialog title={t('chat.report')} onClose={onClose}>
+      {state === 'sent' ? (
+        <p role="status">{t('chat.reported')}</p>
+      ) : (
+        <form className="report" onSubmit={(e) => void send(e)}>
+          <p className="quiet">{t('chat.reportIntro')}</p>
+          <label>
+            {t('chat.reportReason')}
+            <textarea rows={4} maxLength={4000} value={message} onChange={(e) => setMessage(e.target.value)} />
+          </label>
+          {state === 'failed' && (
+            <p className="wrong" role="alert">
+              {t('feedback.error')}
+            </p>
+          )}
+          <button className="pill main" disabled={state === 'sending'}>
+            {t('feedback.send')}
+          </button>
+        </form>
+      )}
+    </Dialog>
   )
 }
 

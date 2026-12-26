@@ -1,7 +1,7 @@
 import type { InternalAxiosRequestConfig } from 'axios';
 
 import { useAuthStore } from '@/store/authStore';
-import { api, deleteAccount, loginWithGoogle, sendFeedback } from './client';
+import { api, deleteAccount, loginWithGoogle, reportAnswer, sendFeedback } from './client';
 
 function answer(data: unknown) {
   const seen: InternalAxiosRequestConfig[] = [];
@@ -42,6 +42,19 @@ it('feedback says which app it comes from', async () => {
   await sendFeedback('The psalm is cut');
   expect(JSON.parse(seen[0].data)).toMatchObject({
     message: 'The psalm is cut',
+    platform: expect.stringMatching(/^(android|ios)$/),
+    app_version: expect.any(String),
+  });
+});
+
+it('a reported answer goes with its question', async () => {
+  const seen = answer({});
+  await reportAnswer({ question: 'Who wrote the Psalms?', answer: 'Saint Peter.', message: '' });
+  expect(seen[0].url).toBe('/api/feedback');
+  expect(JSON.parse(seen[0].data)).toMatchObject({
+    question: 'Who wrote the Psalms?',
+    answer: 'Saint Peter.',
+    message: '',
     platform: expect.stringMatching(/^(android|ios)$/),
     app_version: expect.any(String),
   });

@@ -436,7 +436,8 @@ phone; only admins see it. Admin routes:
 - `/admin/grafo` — interactive graph visualization + node relationship editor
 - `/admin/nodos` — CRUD for concept nodes (with JSON props editor)
 - `/admin/textos` — search entities and edit translations (EN/ES/LA)
-- `/admin/comentarios` — what users send from the feedback form
+- `/admin/comentarios` — what users send from the feedback form, and the answers of the
+  assistant they report
 
 **Once the panel is in use, the database is the source of truth.** `saecula-cli
 daily`, `images seed` and the saints seed overwrite what the panel saved for the
@@ -585,7 +586,7 @@ matching how the app resolves "today" from the device's local date.
 | `POST` `GET` | `/api/streak/checkin`, `/api/streak`, `/api/streak/history?from=&to=` | Bearer | Credit a day / summary / past activity |
 | `GET` `PATCH` | `/api/preferences` | Bearer | Synced theme, language, reader and notification settings |
 | `GET` `DELETE` | `/api/account` | Bearer | The role and how the user signs in / delete the account and all its data (asks for the password or a fresh Google token) |
-| `POST` | `/api/feedback` | Bearer | Send a comment |
+| `POST` | `/api/feedback` | Bearer | Send a comment, or report an answer of the assistant (`question`, `answer`) |
 | `GET` | `/api/feedback` | **Admin** | Read the comments |
 | `POST` `DELETE` | `/api/notifications/token[/{token}]` | Bearer | Register / remove a device push token |
 | `POST` | `/api/chat` | Bearer | Streaming chat (SSE: token, tool_start, tool_end, done, error) |
@@ -711,7 +712,8 @@ The migrations in `libs/db/migrations/` are the reference; in short:
 - `user_preferences`, `device_tokens` — synced settings and push tokens
 - `chat_conversations`, `chat_messages` — Ask history
 - `api_keys`, `api_key_usage` — MCP credentials and per-day usage
-- `feedback` — what users write from the app and the web
+- `feedback` — what users write from the app and the web, with the question and the answer when
+  they report one
 
 Every user table cascades from `users`, so deleting the account deletes it all.
 

@@ -9,6 +9,7 @@ import { useReaderStore } from '@/store/readerStore';
 import type {
   Account,
   ActivityType,
+  AnswerReport,
   ApiKeysResponse,
   ApiKeyUsageResponse,
   AuthResponse,
@@ -144,12 +145,14 @@ export async function deleteAccount(proof: AccountProof): Promise<void> {
   await api.delete('/api/account', { data: proof });
 }
 
+const fromThisApp = () => ({ platform: Platform.OS, app_version: Constants.expoConfig?.version ?? '' });
+
 export async function sendFeedback(message: string): Promise<void> {
-  await api.post('/api/feedback', {
-    message,
-    platform: Platform.OS,
-    app_version: Constants.expoConfig?.version ?? '',
-  });
+  await api.post('/api/feedback', { message, ...fromThisApp() });
+}
+
+export async function reportAnswer(report: AnswerReport): Promise<void> {
+  await api.post('/api/feedback', { ...report, ...fromThisApp() });
 }
 
 export async function requestVerifyCode(email: string): Promise<void> {

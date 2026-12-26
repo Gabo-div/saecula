@@ -92,6 +92,8 @@ type Feedback struct {
 	Platform   string
 	AppVersion string
 	CreatedAt  time.Time
+	Question   string
+	Answer     string
 }
 
 type ImageAsset struct {

@@ -244,3 +244,39 @@ func TestFeedbackReachesTheAdmins(t *testing.T) {
 		t.Fatalf("newest = %+v", newest)
 	}
 }
+
+func TestAReportedAnswerReachesTheAdmins(t *testing.T) {
+	token := authToken(t)
+	answer := unique("Saint Peter wrote the Psalms")
+	for name, body := range map[string]map[string]string{
+		"a question alone": {"question": "Who wrote the Psalms?", "platform": "web"},
+		"blank answer":     {"question": "Who wrote the Psalms?", "answer": " \n", "platform": "web"},
+		"long answer":      {"answer": strings.Repeat("ñ", 50_001), "platform": "web"},
+		"long question":    {"question": strings.Repeat("ñ", 4001), "answer": answer, "platform": "web"},
+	} {
+		if resp, _ := do(t, http.MethodPost, "/api/feedback", body, token); resp.StatusCode != http.StatusBadRequest {
+			t.Errorf("%s = %d, want 400", name, resp.StatusCode)
+		}
+	}
+	// The reason is optional: whoever reports an answer need not explain it.
+	if resp, raw := do(t, http.MethodPost, "/api/feedback", map[string]string{
+		"question": "Who wrote the Psalms?", "answer": answer, "platform": "android", "app_version": "1.2.0",
+	}, token); resp.StatusCode != http.StatusCreated {
+		t.Fatalf("report = %d (%s)", resp.StatusCode, raw)
+	}
+
+	_, raw := do(t, http.MethodGet, "/api/feedback", nil, adminToken(t))
+	list := decode[struct {
+		Feedback []struct {
+			Message  string `json:"message"`
+			Question string `json:"question"`
+			Answer   string `json:"answer"`
+		} `json:"feedback"`
+	}](t, raw)
+	if len(list.Feedback) == 0 {
+		t.Fatal("empty list")
+	}
+	if newest := list.Feedback[0]; newest.Answer != answer || newest.Question != "Who wrote the Psalms?" || newest.Message != "" {
+		t.Fatalf("newest = %+v", newest)
+	}
+}

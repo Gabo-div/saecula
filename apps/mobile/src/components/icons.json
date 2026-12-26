@@ -30,6 +30,7 @@
   "content-copy": 983439,
   "dots-horizontal": 983512,
   "fire": 983608,
+  "flag-outline": 983613,
   "format-size": 983679,
   "home-variant": 983774,
   "home-variant-outline": 986023,
@@ -50,10 +51,6 @@
   "star-outline": 984274,
   "text-box-outline": 985581,
   "text-box-search-outline": 986799,
-  "thumb-down": 984337,
-  "thumb-down-outline": 984338,
-  "thumb-up": 984339,
-  "thumb-up-outline": 984340,
   "trash-can-outline": 985722,
   "tune-variant": 988482
 }

@@ -13,7 +13,7 @@ import type {
   NodeDetail,
   NodesListResponse,
 } from './types'
-import type { Account, FeedbackItem } from '@saecula/contracts'
+import type { Account, AnswerReport, FeedbackItem } from '@saecula/contracts'
 
 export const api = axios.create({ baseURL: '' })
 
@@ -84,6 +84,9 @@ export const accountApi = {
   },
   async sendFeedback(message: string): Promise<void> {
     await api.post('/api/feedback', { message, platform: 'web', app_version: '' })
+  },
+  async reportAnswer(report: AnswerReport): Promise<void> {
+    await api.post('/api/feedback', { ...report, platform: 'web', app_version: '' })
   },
 }
 

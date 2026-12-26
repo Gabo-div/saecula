@@ -28,9 +28,19 @@ export interface FeedbackItem {
   id: string;
   email: string;
   message: string;
+  // Set when the message reports an answer of the assistant.
+  question: string;
+  answer: string;
   platform: 'android' | 'ios' | 'web';
   app_version: string;
   created_at: string;
+}
+
+// An answer of the assistant that a user reports. The message is why, and can be empty.
+export interface AnswerReport {
+  question: string;
+  answer: string;
+  message: string;
 }
 
 export interface RegisterResponse {

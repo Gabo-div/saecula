@@ -12,12 +12,14 @@ export { Text, type IconName };
 
 export function IconButton({
   icon,
+  label,
   onPress,
   testID,
   tone = 'card',
   color,
 }: {
   icon: IconName;
+  label?: string;
   onPress?: () => void;
   testID?: string;
   tone?: 'card' | 'raised' | 'glass' | 'plain';
@@ -29,6 +31,7 @@ export function IconButton({
     <View
       testID={testID}
       role="button"
+      aria-label={label}
       width={44}
       height={44}
       rounded={22}

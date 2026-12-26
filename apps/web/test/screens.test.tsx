@@ -183,6 +183,35 @@ test('an answer links the texts it comes from', async () => {
   expect(ui.querySelector('.question')?.textContent).toBe('¿Qué es el amor?')
 })
 
+test('a bad answer is reported with its question', async () => {
+  let refused = true
+  const sent = fakeBackend({
+    'GET /api/chat/conversations': { conversations: [] },
+    'POST /api/feedback': () => (refused ? refuse(500)() : { status: 'ok' }),
+  })
+  answerWith(['token', { text: 'San Pedro escribió los Salmos.' }], ['done', { conversation_id: 'c1', message_id: 'm1' }])
+  const ui = await render(<Chat id={undefined} question="" />)
+  await ask(ui, '¿Quién escribió los Salmos?')
+
+  await click(ui.querySelector('.answer button[aria-label="Reportar respuesta"]'))
+  await type(ui.querySelector('dialog textarea'), ' Fue David ')
+  await submit(ui.querySelector('dialog form'))
+  expect(ui.querySelector('dialog [role=alert]')?.textContent).toContain('No se pudo enviar')
+  expect(ui.querySelector<HTMLTextAreaElement>('dialog textarea')?.value).toBe(' Fue David ')
+
+  refused = false
+  await submit(ui.querySelector('dialog form'))
+  expect(sent.findLast((r) => r.url === '/api/feedback')?.body).toEqual({
+    message: 'Fue David',
+    question: '¿Quién escribió los Salmos?',
+    answer: 'San Pedro escribió los Salmos.',
+    platform: 'web',
+    app_version: '',
+  })
+  expect(ui.querySelector('dialog')?.textContent).toContain('Revisaremos esta respuesta')
+  expect(ui.querySelector('dialog textarea')).toBeNull()
+})
+
 test('the questions of the day run out, and the chat says so', async () => {
   fakeBackend({ 'GET /api/chat/conversations': { conversations: [] } })
   globalThis.fetch = (async () => Response.json({ daily_limit: 20 }, { status: 429 })) as unknown as typeof fetch

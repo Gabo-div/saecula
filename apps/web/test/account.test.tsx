@@ -167,4 +167,18 @@ test('the admins read the comments', async () => {
   expect(ui.textContent).toContain('Me falta una oración')
   expect(ui.textContent).toContain('a@b.c')
   expect(ui.textContent).toContain('android 1.0.0')
+  expect(ui.textContent).not.toContain('Respuesta reportada')
+})
+
+test('the admins see the answer that was reported and what was asked', async () => {
+  const report = { question: '¿Quién escribió los Salmos?', answer: 'San Pedro.', message: '' }
+  fakeBackend({
+    'GET /api/feedback': {
+      feedback: [{ id: '1', email: 'a@b.c', ...report, platform: 'web', app_version: '', created_at: '2026-12-25T10:00:00Z' }],
+    },
+  })
+  const ui = await render(<FeedbackPage />)
+  expect(ui.textContent).toContain('Respuesta reportada')
+  expect(ui.textContent).toContain('¿Quién escribió los Salmos?')
+  expect(ui.textContent).toContain('San Pedro.')
 })

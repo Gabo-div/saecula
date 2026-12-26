@@ -11,13 +11,15 @@ import (
 )
 
 const addFeedback = `-- name: AddFeedback :exec
-INSERT INTO feedback (user_id, message, platform, app_version)
-VALUES ($1, $2, $3, $4)
+INSERT INTO feedback (user_id, message, question, answer, platform, app_version)
+VALUES ($1, $2, $3, $4, $5, $6)
 `
 
 type AddFeedbackParams struct {
 	UserID     string
 	Message    string
+	Question   string
+	Answer     string
 	Platform   string
 	AppVersion string
 }
@@ -26,6 +28,8 @@ func (q *Queries) AddFeedback(ctx context.Context, arg AddFeedbackParams) error 
 	_, err := q.db.Exec(ctx, addFeedback,
 		arg.UserID,
 		arg.Message,
+		arg.Question,
+		arg.Answer,
 		arg.Platform,
 		arg.AppVersion,
 	)
@@ -33,7 +37,7 @@ func (q *Queries) AddFeedback(ctx context.Context, arg AddFeedbackParams) error 
 }
 
 const listFeedback = `-- name: ListFeedback :many
-SELECT f.id, u.email, f.message, f.platform, f.app_version, f.created_at
+SELECT f.id, u.email, f.message, f.question, f.answer, f.platform, f.app_version, f.created_at
 FROM feedback f
 JOIN users u ON u.id = f.user_id
 ORDER BY f.created_at DESC
@@ -44,6 +48,8 @@ type ListFeedbackRow struct {
 	ID         string
 	Email      string
 	Message    string
+	Question   string
+	Answer     string
 	Platform   string
 	AppVersion string
 	CreatedAt  time.Time
@@ -62,6 +68,8 @@ func (q *Queries) ListFeedback(ctx context.Context, limit int32) ([]ListFeedback
 			&i.ID,
 			&i.Email,
 			&i.Message,
+			&i.Question,
+			&i.Answer,
 			&i.Platform,
 			&i.AppVersion,
 			&i.CreatedAt,

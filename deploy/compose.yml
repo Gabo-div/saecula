@@ -1,0 +1,149 @@
+# Not "saecula", the name of the development databases, which would be replaced.
+name: saecula-prod
+
+# The journal deletes old records by their age (see journald.conf).
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: journald
+
+x-back: &back
+  <<: *service
+  image: saecula-back
+  build:
+    context: ..
+    dockerfile: deploy/back.Dockerfile
+  environment:
+    APP_ENV: production
+    POSTGRES_DSN: postgres://saecula:${POSTGRES_PASSWORD}@postgres:5432/saecula?sslmode=disable
+    NEO4J_URI: bolt://memgraph:7687
+    # Caddy, which tells who is behind each request.
+    TRUSTED_PROXIES: 172.31.77.0/24,fd77:5aec::/64
+    JWT_SECRET:
+    RESEND_API_KEY:
+    EMAIL_FROM:
+    GOOGLE_CLIENT_ID:
+    GEMINI_API_KEY:
+    CHAT_PER_DAY:
+    R2_PUBLIC_BASE:
+    R2_ENDPOINT:
+    R2_BUCKET:
+    R2_ACCESS_KEY:
+    R2_SECRET:
+
+services:
+  postgres:
+    <<: *service
+    image: postgres:18
+    environment:
+      POSTGRES_USER: saecula
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?is missing in deploy/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "saecula", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 20
+
+  memgraph:
+    <<: *service
+    image: memgraph/memgraph:3.12.0
+    command: ["--log-level=WARNING", "--log-file=", "--also-log-to-stderr", "--telemetry-enabled=false"]
+    volumes:
+      - memgraph_data:/var/lib/memgraph
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'RETURN 1;' | mgconsole"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    <<: *back
+    command: ["back", "migrate"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  back:
+    <<: *back
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      memgraph:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+
+  web:
+    <<: *service
+    image: saecula-web
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+
+  caddy:
+    <<: *service
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:?is missing in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - back
+      - web
+
+  # Loads the texts, the readings, the pictures and the days. Run by hand:
+  # docker compose run --rm content
+  content:
+    <<: *back
+    profiles: ["content"]
+    restart: "no"
+    working_dir: /content
+    command: ["sh", "/content.sh"]
+    volumes:
+      - ../apps/cli/data:/content/data:ro
+      - ./content.sh:/content.sh:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      memgraph:
+        condition: service_healthy
+
+  # Takes the backups out of the server. backup.sh runs it.
+  offsite:
+    profiles: ["offsite"]
+    image: rclone/rclone:1
+    environment:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ENDPOINT: https://${R2_ENDPOINT:-}
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${BACKUP_ACCESS_KEY:-}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${BACKUP_SECRET:-}
+      # The key may write in its bucket, not create it.
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+      RCLONE_CONFIG_OFFSITE_TYPE: alias
+      RCLONE_CONFIG_OFFSITE_REMOTE: r2:${BACKUP_BUCKET:-}
+    volumes:
+      - ./backups:/backups:ro
+
+networks:
+  default:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 172.31.77.0/24
+        - subnet: fd77:5aec::/64
+
+volumes:
+  postgres_data:
+  memgraph_data:
+  caddy_data:

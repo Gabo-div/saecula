@@ -1,0 +1,17 @@
+**/.env*
+**/node_modules
+**/.next
+**/.turbo
+**/.expo
+**/dist
+**/tmp
+.git
+.codegraph
+.playwright-mcp
+.superpowers
+.claude
+deploy/backups
+apps/mobile/*
+!apps/mobile/package.json
+!apps/mobile/assets
+apps/cli/data

@@ -40,6 +40,7 @@ saecula/
 │   ├── db/         # Shared Go module: goose migrations + sqlc queries
 │   ├── env/        # Shared Go module: root .env loader
 │   └── images/     # Shared Go module: picture sizes + R2 upload (back & cli)
+├── deploy/         # Dockerfiles, Compose file, backups: how to run it on a server
 ├── scripts/
 │   └── e2e.sh      # Repo-wide E2E orchestrator (compose + seed + back → delegates Maestro)
 ├── package.json    # bun workspaces + Turborepo root
@@ -442,6 +443,11 @@ phone; only admins see it. Admin routes:
 **Once the panel is in use, the database is the source of truth.** `saecula-cli
 daily`, `images seed` and the saints seed overwrite what the panel saved for the
 same dates and ids.
+
+## Running it on a server
+
+See [`deploy/README.md`](deploy/README.md): Docker Compose with HTTPS, nightly backups, and the
+deletion of logs and backups that the privacy policy promises.
 
 ## End-to-end testing (E2E)
 

@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# copies of the production databases
+deploy/backups/
+
 # node / expo / turbo
 node_modules/
 .expo/

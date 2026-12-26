@@ -1,0 +1,16 @@
+# HTTPS certificates are asked for and renewed on their own.
+{$DOMAIN} {
+	encode
+	@api path /api/* /auth/*
+	reverse_proxy @api back:8080
+	reverse_proxy web:3000
+}
+
+# The phone app and the MCP endpoint.
+api.{$DOMAIN} {
+	reverse_proxy back:8080
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

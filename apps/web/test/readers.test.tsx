@@ -77,6 +77,23 @@ test('a chapter shows its verses, their titles and the ways out of it', async ()
   expect(useSettings.getState()).toMatchObject({ book: 'JHN', chapter: 1 })
 })
 
+test('a chapter ends with the edition it is read in and who holds its rights', async () => {
+  fakeBackend(routes)
+  const ui = await render(<BibleReader book="JHN" chapter={1} verse={null} />)
+  const cee = ui.querySelector('.edition')!
+  expect(cee.textContent).toContain('versión oficial de la Conferencia Episcopal Española')
+  expect(cee.textContent).toContain('© Conferencia Episcopal Española')
+  expect(cee.textContent).toContain('conferenciaepiscopal.es')
+  await unmount()
+
+  forgetLibrary()
+  fakeBackend({ ...routes, 'GET /api/bible/JHN/1': { ...john, verses: [verse(1, 'In the beginning', { translation_id: 'web_ce' })] } })
+  const free = (await render(<BibleReader book="JHN" chapter={1} verse={null} />)).querySelector('.edition')!
+  expect(free.textContent).toContain('World English Bible, Catholic Edition')
+  expect(free.textContent).toContain('Dominio público')
+  expect(free.textContent).not.toContain('©')
+})
+
 test('a verse opens in the chapter where the edition prints it', async () => {
   const sent = fakeBackend({
     ...routes,

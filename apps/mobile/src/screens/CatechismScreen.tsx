@@ -324,7 +324,7 @@ export function CatechismScreen({ navigation }: Props) {
     return { section: CATECHISM_PROLOGUE, number: null, lang };
   });
   const { section, number, lang } = place;
-  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, place);
+  const { compact, scroll, bottom, room } = useReaderChrome(navigation, inStack, place);
   const [pickerOpen, setPickerOpen] = useState(false);
 
   const [loaded, setLoaded] = useState<{ place: Place; items: CitedParagraph[] } | null>(null);
@@ -508,7 +508,7 @@ export function CatechismScreen({ navigation }: Props) {
             after ? (
               <Spinner mt="$4" size="large" color={c.accent} />
             ) : (
-              <View height={56} />
+              <View height={room} />
             )
           }
         />

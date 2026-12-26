@@ -683,6 +683,24 @@
     box-shadow: inset 0 -2px 0 var(--accent);
   }
 
+  .edition {
+    display: grid;
+    gap: 3px;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .edition strong {
+    color: var(--text);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
   .turn {
     display: flex;
     flex-wrap: wrap;
@@ -717,9 +735,13 @@
       font-size: 64px;
     }
 
-    /* A passage that is opened stays over the sheet with its gloss. */
+    /* A passage that is opened stays over the sheet with its gloss, the last one too. */
     [data-entity] {
       scroll-margin-bottom: 50dvh;
+    }
+
+    &:has(.gloss:not(.idle)) .text {
+      padding-bottom: 50dvh;
     }
   }
 

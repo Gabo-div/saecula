@@ -2,6 +2,11 @@ import { create } from 'zustand';
 
 import { collapseVerses } from '@saecula/shared/src/lib/verseRange';
 
+// The closed sheet, which floats a little off the edges over the end of a text; open,
+// it reaches them.
+export const MINI_HEIGHT = 258;
+export const MINI_MARGIN = 8;
+
 // A selectable item (a Bible verse or a Catechism paragraph). It carries
 // everything the sheet needs so the sheet stays content-agnostic.
 export interface SelectionItem {

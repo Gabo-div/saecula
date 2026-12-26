@@ -5,12 +5,12 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ApiKey, ApiKeysResponse, CreatedApiKey, LanguageCode } from '@saecula/contracts'
+import { EDITIONS } from '@saecula/shared/src/data/editions'
 import { ACCENT_KEYS, ACCENTS } from '@saecula/shared/src/theme/colors'
 import { PhoenixAvatar } from '@/components/Phoenix'
 import { Field, Problem, Segmented } from '@/components/ui'
 import { accountApi, api, errorStatus } from '@/lib/api'
 import { useAuth } from '@/lib/auth-store'
-import { EDITIONS } from '@/lib/editions'
 import { useLoad } from '@/lib/hooks'
 import { LANGUAGES } from '@/lib/i18n'
 import { fetchTranslations } from '@/lib/library'
@@ -80,7 +80,7 @@ export default function Profile() {
               <option value="">{t('settings.defaultTranslation')}</option>
               {translations.map((tr) => (
                 <option key={tr.id} value={tr.id}>
-                  {EDITIONS[tr.id] ?? tr.id}
+                  {EDITIONS[tr.id]?.name ?? tr.id}
                 </option>
               ))}
             </select>

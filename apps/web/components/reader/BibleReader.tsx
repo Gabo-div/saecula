@@ -6,11 +6,11 @@ import { useRouter } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { mdiChevronLeft, mdiChevronRight } from '@mdi/js'
 import type { Book, Verse } from '@saecula/contracts'
+import { EDITIONS } from '@saecula/shared/src/data/editions'
 import { adjacentChapter } from '@saecula/shared/src/lib/chapters'
 import { verseLines, verseProse } from '@saecula/shared/src/lib/verseText'
 import { Icon, Problem, SearchBox, Spinner } from '@/components/ui'
 import { useBookmarks } from '@/lib/bookmarks'
-import { EDITIONS } from '@/lib/editions'
 import { useLoad } from '@/lib/hooks'
 import { fetchBooks, fetchChapter, fetchTranslations, fetchVerseChapter, searchBible } from '@/lib/library'
 import { chapterHref, entityHref } from '@/lib/paths'
@@ -82,6 +82,8 @@ export default function BibleReader({
 
   const chosen = translationId || translations.find((tr) => tr.language_code === language)?.id
 
+  const source = EDITIONS[content?.verses[0]?.translation_id ?? '']
+
   return (
     <ReaderFrame
       place={`${book}.${chapter}.${verse}`}
@@ -95,7 +97,7 @@ export default function BibleReader({
         >
           {translations.map((tr) => (
             <option key={tr.id} value={tr.id}>
-              {EDITIONS[tr.id] ?? tr.id}
+              {EDITIONS[tr.id]?.name ?? tr.id}
             </option>
           ))}
         </select>
@@ -139,6 +141,13 @@ export default function BibleReader({
               </p>
             </Fragment>
           ))}
+          {source && (
+            <footer className="edition" lang={language}>
+              <strong>{source.title}</strong>
+              <span>{source.rights ? `© ${source.rights}` : t('bible.publicDomain')}</span>
+              <span>{t('bible.textFrom', { site: source.site })}</span>
+            </footer>
+          )}
           <nav className="turn">
             {before && (
               <Link className="pill" href={chapterHref(before.code, before.chapter)}>

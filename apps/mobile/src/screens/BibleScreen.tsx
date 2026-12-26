@@ -22,6 +22,7 @@ import {
 } from '@/components/ReaderChrome';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { BottomFade, Chip, SectionLabel, Text } from '@/components/ui';
+import { EDITIONS } from '@saecula/shared/src/data/editions';
 import { adjacentChapter, type ChapterRef } from '@saecula/shared/src/lib/chapters';
 import { verseLines, verseProse } from '@saecula/shared/src/lib/verseText';
 import type { AskStackParamList, RootTabParamList } from '@/navigation/RootTabs';
@@ -238,6 +239,27 @@ function ChapterButton({
   );
 }
 
+// EditionNote closes a chapter with where its text comes from.
+function EditionNote({ id = '' }: { id?: string }) {
+  const c = useAppTheme();
+  const { t } = useTranslation();
+  const edition = EDITIONS[id];
+  if (!edition) return null;
+  return (
+    <YStack testID="bible-edition" gap={3} mt={14} pt={18} borderTopWidth={1} borderTopColor={c.border}>
+      <Text color={c.text} fontSize={15} lineHeight={21} fontWeight="600">
+        {edition.title}
+      </Text>
+      <Text color={c.muted} fontSize={14} lineHeight={20}>
+        {edition.rights ? `© ${edition.rights}` : t('bible.publicDomain')}
+      </Text>
+      <Text color={c.muted} fontSize={14} lineHeight={20}>
+        {t('bible.textFrom', { site: edition.site })}
+      </Text>
+    </YStack>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Reader
 // ---------------------------------------------------------------------------
@@ -287,7 +309,7 @@ export function BibleScreen({ navigation }: Props) {
   // Turning the page keeps the chapter until the next one arrives, but a verse
   // asked for from elsewhere must not show the text read before.
   const content = targetVerse == null ? opened?.text : null;
-  const { compact, scroll, bottom } = useReaderChrome(navigation, inStack, opened);
+  const { compact, scroll, bottom, room } = useReaderChrome(navigation, inStack, opened);
   const [error, setError] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -456,13 +478,16 @@ export function BibleScreen({ navigation }: Props) {
               />
             )}
             ListFooterComponent={
-              <View minH={80} maxW="48%" justify="flex-end">
-                <ChapterButton
-                  to={adjacentChapter(books, bookCode, chapter, -1)}
-                  icon="chevron-left"
-                  testID="bible-prev-chapter"
-                />
-              </View>
+              <YStack minH={room} justify="space-between" gap={24}>
+                <EditionNote id={content.verses[0]?.translation_id} />
+                <View minH={44} maxW="48%">
+                  <ChapterButton
+                    to={adjacentChapter(books, bookCode, chapter, -1)}
+                    icon="chevron-left"
+                    testID="bible-prev-chapter"
+                  />
+                </View>
+              </YStack>
             }
           />
           <BottomFade height={bottom + 24} />

@@ -111,6 +111,8 @@ const es: typeof en = {
     newTestament: 'Nuevo Testamento',
     chaptersAbbr: 'cap.',
     loadError: 'No se pudo cargar el capítulo',
+    publicDomain: 'Dominio público',
+    textFrom: 'Texto tomado de {{site}}',
   },
   explore: {
     title: 'Explorar',

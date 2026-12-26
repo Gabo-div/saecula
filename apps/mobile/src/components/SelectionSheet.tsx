@@ -21,7 +21,7 @@ import { navigationRef } from '@/navigation/ref';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { useCatechismStore } from '@/store/catechismStore';
 import { useReaderStore } from '@/store/readerStore';
-import { selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
+import { MINI_HEIGHT, MINI_MARGIN, selectionRangeLabel, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme } from '@/store/themeStore';
 import { FONT, serif } from '@/theme/colors';
 import type { RelatedNeighbor, SavedVerse } from '@/types/api';
@@ -35,9 +35,6 @@ const KIND_ICON: Record<string, IconName> = {
 };
 
 const HIGHLIGHT_COLORS = ['#F5D063', '#E88B8B', '#7BAFD4', '#8BC68B', '#B39DDB'];
-const MINI_HEIGHT = 258;
-// The closed sheet floats a little off the edges; open, it reaches them.
-const MINI_MARGIN = 8;
 
 export function SelectionSheet() {
   const insets = useSafeAreaInsets();

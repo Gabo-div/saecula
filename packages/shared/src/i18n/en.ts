@@ -111,6 +111,8 @@ const en: Translations = {
     newTestament: 'New Testament',
     chaptersAbbr: 'ch.',
     loadError: 'Could not load the chapter',
+    publicDomain: 'Public domain',
+    textFrom: 'Text taken from {{site}}',
   },
   explore: {
     title: 'Explore',
@@ -432,6 +434,8 @@ export interface Translations {
     newTestament: string;
     chaptersAbbr: string;
     loadError: string;
+    publicDomain: string;
+    textFrom: string;
   };
   explore: {
     title: string;

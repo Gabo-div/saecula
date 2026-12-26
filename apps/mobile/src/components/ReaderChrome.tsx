@@ -27,7 +27,7 @@ import { readingMode } from '@/lib/readingMode';
 import { TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/navigation/tabs';
 import { useBookmarksStore } from '@/store/bookmarksStore';
 import { FONT_STEPS, useReaderPrefs } from '@/store/readerPrefsStore';
-import { useSelectionStore } from '@/store/selectionUiStore';
+import { MINI_HEIGHT, MINI_MARGIN, useSelectionStore } from '@/store/selectionUiStore';
 import { useAppTheme } from '@/store/themeStore';
 import { FONT, serif } from '@/theme/colors';
 
@@ -61,7 +61,8 @@ const MINI_BAR_HEIGHT = 36;
 // list takes `scroll` as props. `page` stands for what is open: another one comes
 // with its chrome, which stays until a finger scrolls. `bottom` is what floats over
 // the end of the text, the tab bar or the mini bar; it stays the same in both
-// modes, so nothing moves under a thumb.
+// modes, so nothing moves under a thumb. `room` is what has to follow the last row,
+// over `bottom`, for it to scroll clear of the sheet that opens when it is picked.
 export function useReaderChrome(
   navigation: { setOptions: (o: object) => void },
   inStack: boolean,
@@ -112,7 +113,8 @@ export function useReaderChrome(
   );
 
   const bottom = insets.bottom + TAB_BAR_GAP + (inStack ? MINI_BAR_HEIGHT : TAB_BAR_HEIGHT);
-  return { compact, scroll, bottom };
+  const room = insets.bottom + MINI_MARGIN + MINI_HEIGHT - bottom;
+  return { compact, scroll, bottom, room };
 }
 
 // What is open, as a button that changes it, plus the reader's tools.

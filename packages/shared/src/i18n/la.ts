@@ -112,6 +112,8 @@ const la: typeof en = {
     newTestament: 'Novum Testamentum',
     chaptersAbbr: 'cap.',
     loadError: 'Caput legi non potuit',
+    publicDomain: 'Publici iuris',
+    textFrom: 'Textus sumptus ex {{site}}',
   },
   explore: {
     title: 'Explora',

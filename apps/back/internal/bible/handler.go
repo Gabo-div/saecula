@@ -289,7 +289,9 @@ func (a *API) Daily(w http.ResponseWriter, r *http.Request) {
 	catechismParagraphs, err := a.texts.CatechismParagraphs(r.Context(), catechismNums, lang)
 	if err != nil {
 		slog.Warn("bible: daily catechism lookup failed", "error", err)
-		catechismParagraphs = nil
+	}
+	if catechismParagraphs == nil {
+		catechismParagraphs = []CatechismParagraph{}
 	}
 
 	httpx.WriteJSON(w, http.StatusOK, dailyResponse{

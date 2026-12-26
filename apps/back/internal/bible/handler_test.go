@@ -64,6 +64,23 @@ func TestDailyWithoutACuratedRowRotates(t *testing.T) {
 	}
 }
 
+type verseOnly struct{ stubTexts }
+
+func (*verseOnly) DailyFeature(context.Context, string) (*DailyFeature, error) {
+	return &DailyFeature{VerseIDs: []string{"ACT.7.59"}}, nil
+}
+
+func (*verseOnly) CatechismParagraphs(context.Context, []int, string) ([]CatechismParagraph, error) {
+	return nil, nil
+}
+
+func TestDailyWithoutAParagraphSendsAnEmptyList(t *testing.T) {
+	got := get[map[string]json.RawMessage](t, &verseOnly{}, "/daily?date=2026-12-26")
+	if list := string(got["catechism_paragraphs"]); list != "[]" {
+		t.Errorf("catechism_paragraphs = %s, want []", list)
+	}
+}
+
 func TestSearchStaysInTheReadersLanguage(t *testing.T) {
 	texts := &stubTexts{}
 	got := get[struct {

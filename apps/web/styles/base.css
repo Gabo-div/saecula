@@ -405,6 +405,26 @@ textarea {
   &:has(.share) {
     width: min(860px, calc(100vw - 24px));
   }
+
+  &:has(.whole) {
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+.whole {
+  img {
+    max-height: calc(100dvh - 180px);
+    margin: 0 auto;
+    border-radius: 14px;
+  }
+
+  figcaption {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+  }
 }
 
 .share {
@@ -441,22 +461,20 @@ textarea {
   border-radius: 28px;
   background: var(--card);
 
-  > img {
+  img,
+  button {
     width: 100%;
     height: 100%;
+  }
+
+  img {
     object-fit: cover;
   }
 
-  figcaption {
-    position: absolute;
-    left: 20px;
-    bottom: 18px;
-    max-width: calc(100% - 40px);
-    padding: 6px 13px;
-    border-radius: 14px;
-    background: rgba(14, 15, 18, 0.62);
-    color: #fff;
-    font-size: 13px;
+  button {
+    display: block;
+    border-radius: inherit;
+    outline-offset: -4px;
   }
 }
 

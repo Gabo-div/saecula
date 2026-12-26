@@ -16,7 +16,7 @@ import { verseProse } from '@saecula/shared/src/lib/verseText'
 import { Rank } from '@/components/Rank'
 import { useReadingName } from '@/components/readings'
 import { ShareDialog } from '@/components/ShareDialog'
-import { Icon, Problem, Spinner } from '@/components/ui'
+import { Dialog, Icon, Problem, Spinner } from '@/components/ui'
 import { DEFAULT_PICTURE } from '@/lib/art'
 import { DAY_AND_MONTH, showDate } from '@/lib/dates'
 import { useLoad } from '@/lib/hooks'
@@ -37,6 +37,7 @@ export default function Today() {
   const streak = useStreak((s) => s.current)
   const readingName = useReadingName()
   const [sharing, setSharing] = useState(false)
+  const [whole, setWhole] = useState(false)
   const date = todayLocalISO()
 
   // Each part is worth showing without the others.
@@ -58,6 +59,8 @@ export default function Today() {
   const verse = data?.verse
   const text = verse ? verseProse(verse.verses.map((v) => v.text).join(' ')) : ''
   const paragraph = verse?.catechism_paragraphs[0]
+  const credits = data?.picture?.attribution
+  const picture = data && <img src={data.picture?.url ?? DEFAULT_PICTURE} alt="" />
 
   return (
     <main className="today">
@@ -132,8 +135,13 @@ export default function Today() {
       </section>
 
       <figure className="plate">
-        {data && <img src={data.picture?.url ?? DEFAULT_PICTURE} alt={data.picture?.attribution ?? ''} />}
-        {data?.picture?.attribution && <figcaption>{data.picture.attribution}</figcaption>}
+        {credits ? (
+          <button type="button" aria-label={t('home.picture')} onClick={() => setWhole(true)}>
+            {picture}
+          </button>
+        ) : (
+          picture
+        )}
       </figure>
       <div className="corner">
         <Link href="/racha" aria-label={t('streak.title')}>
@@ -144,6 +152,14 @@ export default function Today() {
           <Icon path={mdiAccountOutline} />
         </Link>
       </div>
+      {whole && (
+        <Dialog title={t('home.picture')} onClose={() => setWhole(false)}>
+          <figure className="whole">
+            {picture}
+            <figcaption>{credits}</figcaption>
+          </figure>
+        </Dialog>
+      )}
       {sharing && verse && (
         <ShareDialog reference={verse.reference} text={text} onClose={() => setSharing(false)} />
       )}

@@ -2,12 +2,21 @@ import { useIsFocused } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, type ReactElement, type ReactNode } from 'react';
-import { Image, ScrollView, StyleSheet, useWindowDimensions, type RefreshControlProps } from 'react-native';
+import {
+  Image,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  type ImageSourcePropType,
+  type RefreshControlProps,
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { View } from '@/components/box';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { Text } from '@/components/ui';
+import { IconButton, Text } from '@/components/ui';
 import { useTabBarSpace } from '@/navigation/tabs';
 import { dayImage, useDayStore } from '@/store/dayStore';
 import { useOpeningStore } from '@/store/openingStore';
@@ -30,15 +39,9 @@ export function HeaderShade() {
   );
 }
 
-function DayPicture({ height, attribution }: { height: number; attribution?: string }) {
+function DayPicture({ height, source, onError }: { height: number; source: ImageSourcePropType; onError: () => void }) {
   const c = useAppTheme();
   const light = c.mode === 'light';
-  const url = useDayStore((s) => dayImage(s).url);
-  const [failed, setFailed] = useState(false);
-
-  // Retry a new day's image instead of staying stuck on the fallback.
-  useEffect(() => setFailed(false), [url]);
-
   return (
     <View
       position="absolute"
@@ -51,13 +54,13 @@ function DayPicture({ height, attribution }: { height: number; attribution?: str
       borderBottomRightRadius={light ? 28 : 0}
     >
       <Image
-        source={url && !failed ? { uri: url } : DEFAULT_PICTURE}
+        source={source}
         style={StyleSheet.absoluteFill}
         resizeMode="cover"
         // Decoded no bigger than the screen, and with its usual fade (-1) except under the opening.
         resizeMethod="resize"
         fadeDuration={useOpeningStore.getState().done ? -1 : 0}
-        onError={() => setFailed(true)}
+        onError={onError}
       />
       <HeaderShade />
       {/* On dark surfaces the picture melts into the page, so the text below
@@ -69,12 +72,36 @@ function DayPicture({ height, attribution }: { height: number; attribution?: str
           style={StyleSheet.absoluteFill}
         />
       )}
-      {attribution && (
-        <Text position="absolute" b={light ? 10 : 92} r={16} color="#ffffff" fontSize={10} opacity={0.75}>
-          {attribution}
-        </Text>
-      )}
     </View>
+  );
+}
+
+// The whole picture, which the screens crop, with its credits.
+function WholePicture({
+  visible,
+  source,
+  credits,
+  onClose,
+}: {
+  visible: boolean;
+  source: ImageSourcePropType;
+  credits: string;
+  onClose: () => void;
+}) {
+  const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
+  return (
+    <Modal visible={visible} animationType="fade" transparent statusBarTranslucent onRequestClose={onClose}>
+      <View testID="whole-picture" flex={1} bg="#0e0f12" pt={insets.top + 8} pb={insets.bottom + 20} gap={16} onPress={onClose}>
+        <View self="flex-end" px="$4">
+          <IconButton icon="close" tone="glass" label={t('common.close')} onPress={onClose} />
+        </View>
+        <Image source={source} style={{ flex: 1 }} resizeMode="contain" resizeMethod="resize" />
+        <Text px="$4" color="#ffffff" fontSize={15} lineHeight={20} text="center">
+          {credits}
+        </Text>
+      </View>
+    </Modal>
   );
 }
 
@@ -98,8 +125,17 @@ export function DayScreen({
   const c = useAppTheme();
   const focused = useIsFocused();
   const { height } = useWindowDimensions();
+  const { t } = useTranslation();
+  const url = useDayStore((s) => dayImage(s).url);
   const attribution = useDayStore((s) => dayImage(s).attribution);
+  const [failed, setFailed] = useState(false);
+  const [whole, setWhole] = useState(false);
   const [contentY, setContentY] = useState(height * 0.45);
+  const source = url && !failed ? { uri: url } : DEFAULT_PICTURE;
+  const credits = failed ? undefined : attribution;
+
+  // Retry a new day's image instead of staying stuck on the fallback.
+  useEffect(() => setFailed(false), [url]);
 
   return (
     <View flex={1} bg={c.bg}>
@@ -108,11 +144,27 @@ export function DayScreen({
         refreshControl={refreshControl}
         contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + 8, paddingBottom: space }}
       >
-        <DayPicture height={contentY + (c.mode === 'light' ? -14 : 84)} attribution={attribution} />
+        <DayPicture
+          height={contentY + (c.mode === 'light' ? -14 : 84)}
+          source={source}
+          onError={() => setFailed(true)}
+        />
         <ScreenHeader title={title} right={right} glass />
-        <View flex={pinned ? 1 : undefined} minH={height * (pinned ? 0.22 : 0.28)} />
+        {/* What the header and the content leave of the picture. */}
+        <View
+          testID="day-picture"
+          flex={pinned ? 1 : undefined}
+          minH={height * (pinned ? 0.22 : 0.28)}
+          accessible={!!credits}
+          role={credits ? 'button' : undefined}
+          aria-label={credits && t('home.picture')}
+          onPress={credits ? () => setWhole(true) : undefined}
+        />
         <View onLayout={(e) => setContentY(e.nativeEvent.layout.y)}>{children}</View>
       </ScrollView>
+      {credits && (
+        <WholePicture visible={whole} source={source} credits={credits} onClose={() => setWhole(false)} />
+      )}
     </View>
   );
 }

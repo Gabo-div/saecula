@@ -5,6 +5,7 @@ const la: typeof en = {
   common: {
     appName: 'Saecula',
     cancel: 'Cancella',
+    close: 'Claude',
     delete: 'Dele',
   },
   tabs: {
@@ -61,6 +62,7 @@ const la: typeof en = {
     title: 'Hodie',
     dailyVerse: 'Versiculus diei',
     dailyCatechism: 'Catechismus diei',
+    picture: 'Imago diei',
     prayers: 'Preces',
     ask: 'Interroga',
     bible: 'Biblia',
@@ -281,7 +283,6 @@ const la: typeof en = {
     reportReason: 'Quid falsum est? (si vis)',
     reported: 'Gratias agimus. Hoc responsum recognoscemus.',
     details: 'Singula',
-    close: 'Claude',
     references: 'Loci',
     model: 'Pondus genit',
     tools: 'Instrumenta',

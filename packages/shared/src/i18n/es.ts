@@ -4,6 +4,7 @@ const es: typeof en = {
   common: {
     appName: 'Saecula',
     cancel: 'Cancelar',
+    close: 'Cerrar',
     delete: 'Eliminar',
   },
   tabs: {
@@ -60,6 +61,7 @@ const es: typeof en = {
     title: 'Hoy',
     dailyVerse: 'Versículo del día',
     dailyCatechism: 'Catecismo del día',
+    picture: 'Imagen del día',
     prayers: 'Oración',
     ask: 'Preguntar',
     bible: 'Biblia',
@@ -280,7 +282,6 @@ const es: typeof en = {
     reportReason: '¿Qué está mal? (opcional)',
     reported: 'Gracias. Revisaremos esta respuesta.',
     details: 'Detalles',
-    close: 'Cerrar',
     references: 'Referencias',
     model: 'Modelo',
     tools: 'Herramientas',

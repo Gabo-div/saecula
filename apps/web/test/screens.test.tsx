@@ -61,6 +61,23 @@ test('today brings the celebration, the verse, the Catechism, the readings and t
   expect(ui.querySelector('figure img')?.getAttribute('src')).toBe('http://img.test/day.jpg')
 })
 
+test('the credits of the picture come with the whole picture, once it is pressed', async () => {
+  fakeBackend(day)
+  const ui = await render(<Today />)
+  expect(ui.textContent).not.toContain('Gerard van Honthorst')
+  await click(ui.querySelector('figure button'))
+  const whole = ui.querySelector('dialog')
+  expect(whole?.textContent).toContain('Gerard van Honthorst')
+  expect(whole?.querySelector('img')?.getAttribute('src')).toBe('http://img.test/day.jpg')
+})
+
+test('a picture without credits has nothing to open', async () => {
+  fakeBackend({ ...day, 'GET /api/bible/daily': { ...day['GET /api/bible/daily'], attribution: '' } })
+  const ui = await render(<Today />)
+  expect(ui.querySelector('figure img')).not.toBeNull()
+  expect(ui.querySelector('figure button')).toBeNull()
+})
+
 test('today works without the parts that do not load', async () => {
   fakeBackend({
     ...day,

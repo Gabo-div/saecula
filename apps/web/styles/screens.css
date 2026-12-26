@@ -260,10 +260,7 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(transparent 40%, var(--bg) 98%);
-    }
-
-    > .plate figcaption {
-      display: none;
+      pointer-events: none;
     }
   }
 
@@ -377,7 +374,7 @@
     text-align: right;
   }
 
-  .plate > img {
+  .plate img {
     object-position: 38% 50%;
   }
 

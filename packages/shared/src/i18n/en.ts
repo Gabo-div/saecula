@@ -4,6 +4,7 @@ const en: Translations = {
   common: {
     appName: 'Saecula',
     cancel: 'Cancel',
+    close: 'Close',
     delete: 'Delete',
   },
   tabs: {
@@ -60,6 +61,7 @@ const en: Translations = {
     title: 'Today',
     dailyVerse: 'Daily verse',
     dailyCatechism: 'Catechism of the day',
+    picture: 'Picture of the day',
     prayers: 'Prayers',
     ask: 'Ask',
     bible: 'Bible',
@@ -280,7 +282,6 @@ const en: Translations = {
     reportReason: 'What is wrong? (optional)',
     reported: 'Thank you. We will review this answer.',
     details: 'Details',
-    close: 'Close',
     references: 'References',
     model: 'Model',
     tools: 'Tools',
@@ -347,7 +348,7 @@ const en: Translations = {
 
 // Shared shape: same keys everywhere, free values per locale.
 export interface Translations {
-  common: { appName: string; cancel: string; delete: string };
+  common: { appName: string; cancel: string; close: string; delete: string };
   tabs: {
     home: string;
     calendar: string;
@@ -387,6 +388,7 @@ export interface Translations {
     title: string;
     dailyVerse: string;
     dailyCatechism: string;
+    picture: string;
     prayers: string;
     ask: string;
     bible: string;
@@ -538,7 +540,6 @@ export interface Translations {
     reportReason: string;
     reported: string;
     details: string;
-    close: string;
     references: string;
     model: string;
     tools: string;

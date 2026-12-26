@@ -164,16 +164,16 @@ The chat assistant is enabled only when `GEMINI_API_KEY` is set — with `CHAT_M
 `CHAT_PER_DAY` questions a day (default 30, `0` for no limit).
 
 **Google sign-in** is on only when `GOOGLE_CLIENT_ID` is set; without it the
-endpoint answers 503 and the phone and the web hide their button. In Google
-Cloud, under *Google Auth Platform*:
+endpoint answers 503, the phone hides its button and the web shows it disabled. In
+Google Cloud, under *Google Auth Platform*:
 
 1. Fill in the branding (consent screen) with the domain and the links to
    `/privacidad`, and publish it. The app asks only for the basic profile.
 2. Create a client of type **Web application**. Its authorized JavaScript
-   origins are the site's address and `http://localhost:3000`. This one id goes
-   in the three variables: `GOOGLE_CLIENT_ID` (backend),
-   `EXPO_PUBLIC_GOOGLE_CLIENT_ID` (phone) and `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
-   (web).
+   origins are the site's address, `http://localhost` and `http://localhost:3000`
+   (Google wants both for a local site). This one id goes in the three
+   variables: `GOOGLE_CLIENT_ID` (backend), `EXPO_PUBLIC_GOOGLE_CLIENT_ID`
+   (phone) and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (web).
 3. Create a client of type **Android** for the package `com.saecula.app` with the
    SHA-1 of each key that signs the app: the upload key (`eas credentials`) and
    the app signing key (Play Console, *App integrity*). Its id is not used
@@ -379,6 +379,7 @@ are copyrighted and not cleared for public distribution, see
 |---|---|
 | `/` | Public landing; a signed-in user goes to `/hoy` |
 | `/login`, `/privacidad`, `/privacy`, `/eliminar-cuenta` | Public: sign-in and recovery, privacy policy (ES/EN), account deletion |
+| `/bienvenida` | The five steps with Ignis, shown once, after the first sign-in of an account |
 | `/hoy` | Celebration, image and verse of the day, readings, Catechism, saint |
 | `/biblia/[book]/[chapter]/[verse]`, `/catecismo/[number]` | Readers; choosing a verse opens its notes, highlights and related texts |
 | `/oracion`, `/oracion/[id]` | Prayers and the guided ones, step by step |
@@ -560,8 +561,8 @@ matching how the app resolves "today" from the device's local date.
 |---|---|---|---|
 | `POST` | `/auth/register` | — | `{email, password}` → user; emails a 6-digit code |
 | `POST` | `/auth/login` | — | `{email, password}` → JWT + user (403 until verified) |
-| `POST` | `/auth/google` | — | `{id_token}` → JWT + user (503 without `GOOGLE_CLIENT_ID`, 409 if the email belongs to a password account Google cannot vouch for) |
-| `POST` | `/auth/verify/{request,confirm}` | — | Resend the code / `{email, code}` → JWT + user |
+| `POST` | `/auth/google` | — | `{id_token}` → JWT + user, with `first_sign_in` when the account is new (503 without `GOOGLE_CLIENT_ID`, 409 if the email belongs to a password account Google cannot vouch for) |
+| `POST` | `/auth/verify/{request,confirm}` | — | Resend the code / `{email, code}` → JWT + user, with `first_sign_in` |
 | `POST` | `/auth/password/{forgot,reset}` | — | Email a reset code / `{email, code, new_password}` |
 | `GET` | `/api/timeline` | Bearer | Hybrid graph+text query (below) |
 | `GET` | `/api/bible/books?lang=` | Bearer | Canonical catalog + chapter counts of the edition, localized names |

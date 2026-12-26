@@ -2214,94 +2214,398 @@ header.site {
 }
 
 .arrive {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(420px, 44.4vw, 760px);
+  --edge: max(48px, (100% - 1200px) / 2);
+  /* What the rest of the card leaves free. */
+  --bird: clamp(110px, 100dvh - 524px, 250px);
+  --pad: 36px;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
 
-  > section {
+  /* The form to sign up is the tallest one. */
+  &:has(.agree) {
+    --bird: clamp(110px, 100dvh - 584px, 250px);
+  }
+
+  /* Where the bar of the landing has them. The card goes up between the two. */
+  header.site {
+    position: absolute;
+    top: 16px;
+    left: var(--edge);
+    right: var(--edge);
+    height: 72px;
+    padding: 1px 14px 1px 16px;
+  }
+
+  main {
+    width: min(484px, 100% - 24px);
+    margin: auto;
+    padding: 12px 0 20px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 7.2vw, 32px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .card {
+    position: relative;
+    padding: 0 var(--pad) 16px;
+    border-radius: 36px;
+    overflow: clip;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line), 0 24px 70px rgba(0, 0, 0, 0.45);
+    text-align: center;
+  }
+
+  .card > p,
+  .story p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .pill.main {
+    width: 100%;
+    min-height: 56px;
+    border-radius: 28px;
+    font-size: 17px;
+  }
+
+  .others {
     display: flex;
-    flex-direction: column;
-    padding: 26px 40px 40px 56px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 22px;
+    margin-top: 12px;
   }
 
-  > section > main {
-    margin: auto 0;
-    padding: 40px 0;
+  .others button {
+    min-height: 40px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
   }
 
-  > .plate {
-    position: sticky;
-    top: 14px;
-    height: calc(100dvh - 28px);
-    margin: 14px 14px 14px 0;
+  .others button:hover {
+    color: var(--text);
   }
 
   @media (max-width: 1023px) {
-    display: flex;
-    flex-direction: column;
-
-    > section {
-      flex: 1;
-      padding: 14px 20px 32px;
+    --edge: 12px;
+    &,
+    &:has(.agree) {
+      --bird: clamp(110px, 100dvh - 650px, 210px);
     }
 
-    > section > main {
-      margin: 0;
-      padding: 28px 0;
+    header.site {
+      position: static;
+      height: 60px;
+      margin: 10px var(--edge) 0;
+      padding: 1px 9px 1px 10px;
     }
 
-    > .plate {
-      position: relative;
-      top: 0;
-      order: -1;
-      height: min(330px, 40dvh);
-      margin: 0;
-      border-radius: 0 0 28px 28px;
+    header .name {
+      font-size: 23px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    --pad: 20px;
+
+    main {
+      padding-bottom: 12px;
+    }
+
+    .card {
+      padding-bottom: 12px;
+      border-radius: 32px;
     }
   }
 }
 
+/* The picture at the top of the card, lit from below. The bird comes up from its
+   lower edge and stays on it. */
+.perch {
+  display: flex;
+  justify-content: center;
+  height: calc(var(--bird) * 0.975 + 18px);
+  margin: 0 calc(var(--pad) * -1) 24px;
+  padding-top: 18px;
+  background: radial-gradient(75% 105% at 50% 100%, #7a2c12, #3c1a12 48%, #16110f) #16110f;
+  overflow: clip;
+
+  img {
+    flex: none;
+    width: var(--bird);
+    max-width: none;
+    height: var(--bird);
+    transform-origin: 50% 100%;
+    animation: emerge 0.75s cubic-bezier(0.2, 1.25, 0.4, 1) backwards;
+  }
+
+  /* Its spread wings need a wider picture for a bird of the same size. */
+  &[data-pose='party'] img {
+    width: calc(var(--bird) * 1.3);
+    height: calc(var(--bird) * 1.3);
+    margin-top: calc(var(--bird) * -0.3);
+  }
+}
+
+@keyframes emerge {
+  from {
+    transform: translateY(88%) scale(0.86, 1.05);
+  }
+}
+
+.fire {
+  --wide: clamp(430px, 36vw, 640px);
+  position: fixed;
+  z-index: -1;
+  inset: auto 0 0;
+  height: calc(var(--wide) * 1.1);
+  overflow-x: clip;
+  background: linear-gradient(transparent, #4a1711 45%, #c23a19);
+  pointer-events: none;
+  translate: 0 calc((1 - var(--heat)) * 64%);
+  transition: translate 1.3s cubic-bezier(0.3, 0.8, 0.3, 1);
+  animation: kindle 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+  /* Rows of feathers, each one standing in front of the one above it. */
+  i {
+    position: absolute;
+    bottom: calc((0.824 - var(--row) * 0.1376) * var(--wide));
+    left: -4%;
+    width: 108%;
+    height: calc(var(--wide) * 330 / 860);
+    background: 50% 100% / var(--wide) 100% repeat-x;
+    transform-origin: 50% 100%;
+    animation: lick 2.6s calc(var(--row) * 0.34s - 4s) ease-in-out infinite alternate;
+  }
+
+  i:nth-of-type(even) {
+    animation-name: lick-back;
+    animation-duration: 3.1s;
+  }
+
+  b {
+    position: absolute;
+    bottom: 30%;
+    left: calc(4% + var(--at) * 1%);
+    width: 9px;
+    height: 13px;
+    border-radius: 100% 0 100% 0 / 70% 0 70% 0;
+    background: #ffb43c;
+    opacity: 0;
+    animation: spark 5s var(--after) linear infinite;
+  }
+}
+
+@keyframes kindle {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes lick {
+  from {
+    transform: translateX(-0.9%) scaleY(0.94);
+  }
+  to {
+    transform: translateX(0.9%) scaleY(1.1);
+  }
+}
+
+@keyframes lick-back {
+  from {
+    transform: translateX(0.9%) scaleY(0.96);
+  }
+  to {
+    transform: translateX(-0.9%) scaleY(1.12);
+  }
+}
+
+@keyframes spark {
+  from {
+    transform: translateY(0) rotate(40deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(34px, -46vh) rotate(70deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.fire b:nth-of-type(1) { --at: 2; --after: -0.4s; }
+.fire b:nth-of-type(2) { --at: 11; --after: -3.1s; }
+.fire b:nth-of-type(3) { --at: 19; --after: -1.7s; }
+.fire b:nth-of-type(4) { --at: 27; --after: -4.3s; }
+.fire b:nth-of-type(5) { --at: 48; --after: -2.2s; }
+.fire b:nth-of-type(6) { --at: 66; --after: -0.9s; }
+.fire b:nth-of-type(7) { --at: 74; --after: -3.6s; }
+.fire b:nth-of-type(8) { --at: 83; --after: -2.6s; }
+.fire b:nth-of-type(9) { --at: 91; --after: -1.2s; }
+
 .arrive form {
   display: grid;
-  gap: 18px;
-  max-width: 440px;
-  margin-top: 26px;
+  gap: 12px;
+  margin-top: 20px;
+  text-align: left;
 
   .pill {
-    min-height: 54px;
-    border-radius: 27px;
-    font-size: 17px;
+    margin-top: 6px;
   }
 
   .agree {
     color: var(--muted);
     font-size: 14px;
+    text-align: center;
   }
 
   .agree a {
     color: var(--text);
     text-decoration: underline;
   }
+
+  .wrong {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .field {
+    position: relative;
+  }
+
+  .field span {
+    position: absolute;
+    top: 10px;
+    left: 21px;
+    color: var(--muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .field small {
+    padding-left: 21px;
+  }
+
+  input {
+    width: 100%;
+    height: 62px;
+    padding: 22px 20px 0;
+    border-radius: 20px;
+    background: var(--bg);
+    font-size: 17px;
+  }
+
+  input::placeholder {
+    color: color-mix(in srgb, var(--muted) 70%, var(--bg));
+  }
+
+  input:focus-visible {
+    outline-offset: 0;
+  }
+
+  input:autofill {
+    -webkit-text-fill-color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--line), inset 0 0 0 99px var(--bg);
+  }
+
+  /* One field drawn as a box for each digit. It is wider than the six, or it would
+     scroll to make room after the last one. */
+  .field:has(.code) {
+    --cell: min(64px, (100vw - 64px) / 6);
+    grid-template-columns: 100%;
+    justify-self: center;
+    width: calc(var(--cell) * 6);
+  }
+
+  .field:has(.code) span {
+    position: static;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .code {
+    width: calc(var(--cell) * 7);
+    height: 68px;
+    padding: 0 0 0 calc((var(--cell) - 1ch) / 2);
+    border-radius: 0;
+    box-shadow: none;
+    background: color-mix(in srgb, var(--text) 9%, var(--bg));
+    clip-path: inset(0 var(--cell) 0 0);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 68' preserveAspectRatio='none'%3E%3Crect x='4' width='56' height='68' rx='16'/%3E%3C/svg%3E")
+      0 0 / var(--cell) 100% repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 68' preserveAspectRatio='none'%3E%3Crect x='4' width='56' height='68' rx='16'/%3E%3C/svg%3E")
+      0 0 / var(--cell) 100% repeat-x;
+    color: var(--text);
+    caret-color: var(--accent);
+    font: 700 28px/1 ui-monospace, 'SF Mono', 'Roboto Mono', 'DejaVu Sans Mono', monospace;
+    letter-spacing: calc(var(--cell) - 1ch);
+    text-align: left;
+  }
+
+  .code::placeholder {
+    color: color-mix(in srgb, var(--muted) 42%, var(--bg));
+  }
+
+  .code:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--accent) 24%, var(--bg));
+  }
 }
 
-.arrive main > .google {
-  margin-top: 30px;
+.arrive .card > .google {
+  margin-top: 20px;
+}
+
+/* The button of Google is 40 px high; ours are 56. */
+.google-off {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 54px;
+  margin-top: 20px;
+  border-radius: 27px;
+  box-shadow: inset 0 0 0 1px #8e918f;
+  background: #131314;
+  color: #e3e3e3;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.google-off:disabled {
+  opacity: 0.6;
 }
 
 .google {
-  max-width: 400px;
-  min-height: 44px;
+  width: min(306px, 100% / 1.35);
+  height: 54px;
   /* Its frame is white on a dark page. */
   color-scheme: light;
+
+  > div {
+    transform: scale(1.35);
+    transform-origin: 0 0;
+  }
 }
 
 .or {
   display: flex;
   align-items: center;
   gap: 14px;
-  max-width: 440px;
-  margin-top: 22px;
-  color: var(--muted);
 
   &::before,
   &::after {
@@ -2312,21 +2616,111 @@ header.site {
   }
 }
 
-.others {
+.story {
+  display: grid;
+  align-items: center;
+  min-height: 208px;
+
+  p {
+    font-size: 17px;
+  }
+
+  > div {
+    animation: answer 0.35s ease-out;
+  }
+
+  .does {
+    display: grid;
+    gap: 12px;
+    width: max-content;
+    max-width: 100%;
+    margin: 20px auto 0;
+    text-align: left;
+  }
+
+  .does li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .does svg {
+    flex: none;
+    color: var(--accent);
+  }
+
+  blockquote {
+    margin: 16px 0 0;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  cite {
+    display: block;
+    margin-top: 6px;
+    color: var(--accent);
+    font: 700 15px/1.5 var(--sans), system-ui, sans-serif;
+  }
+
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    max-width: 340px;
+    margin: 20px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .week li {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+  }
+
+  .week svg {
+    color: var(--ember);
+    animation: light 0.4s calc(0.5s + var(--day) * 0.14s) cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  }
+}
+
+@keyframes light {
+  from {
+    color: var(--raised);
+    scale: 0.5;
+  }
+}
+
+.steps {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin-top: 24px;
+  justify-content: center;
+  margin: 16px 0 14px;
 
   button {
-    min-height: 32px;
-    color: var(--muted);
-    font-weight: 600;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--ember);
   }
 
-  button:hover {
-    color: var(--text);
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--muted) 40%, transparent);
   }
+
+  button:hover i {
+    background: var(--muted);
+  }
+}
+
+.arrive .others button:disabled {
+  visibility: hidden;
 }
 
 /* Every part starts and ends on the same two lines, however wide the page is. */

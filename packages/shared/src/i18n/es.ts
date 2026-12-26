@@ -249,6 +249,9 @@ const es: typeof en = {
     google: 'Continuar con Google',
     googleFailed: 'Google no respondió. Inténtalo de nuevo.',
     googleConflict: 'Ya hay una cuenta con este email. Entra con su contraseña.',
+    emailExample: 'nombre@ejemplo.com',
+    yourPassword: 'Tu contraseña',
+    createPassword: 'Crea una contraseña',
   },
   chat: {
     title: 'Preguntar',

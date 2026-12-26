@@ -126,6 +126,8 @@ type authResponse struct {
 	Token     string    `json:"token"`
 	ExpiresAt time.Time `json:"expires_at"`
 	User      userDTO   `json:"user"`
+	// The first time anyone gets into the account, for the welcome.
+	FirstSignIn bool `json:"first_sign_in,omitempty"`
 }
 
 type registerResponse struct {
@@ -210,7 +212,7 @@ func (a *API) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	a.respondWithToken(w, user, http.StatusOK)
+	a.respondWithToken(w, user, false)
 }
 
 func (a *API) VerifyRequest(w http.ResponseWriter, r *http.Request) {
@@ -272,9 +274,10 @@ func (a *API) VerifyConfirm(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusInternalServerError, "internal error")
 		return
 	}
+	first := !user.EmailVerified
 	user.EmailVerified = true
 
-	a.respondWithToken(w, user, http.StatusOK)
+	a.respondWithToken(w, user, first)
 }
 
 func (a *API) PasswordForgot(w http.ResponseWriter, r *http.Request) {
@@ -378,17 +381,18 @@ func (a *API) onCooldown(ctx context.Context, userID string, purpose CodePurpose
 	return time.Since(active.CreatedAt) < codeResendCooldown
 }
 
-func (a *API) respondWithToken(w http.ResponseWriter, user *User, status int) {
+func (a *API) respondWithToken(w http.ResponseWriter, user *User, first bool) {
 	token, expiresAt, err := a.tokens.Issue(user.ID, user.Email)
 	if err != nil {
 		slog.Error("issue token", "error", err)
 		httpx.WriteError(w, http.StatusInternalServerError, "internal error")
 		return
 	}
-	httpx.WriteJSON(w, status, authResponse{
-		Token:     token,
-		ExpiresAt: expiresAt,
-		User:      toUserDTO(user),
+	httpx.WriteJSON(w, http.StatusOK, authResponse{
+		Token:       token,
+		ExpiresAt:   expiresAt,
+		User:        toUserDTO(user),
+		FirstSignIn: first,
 	})
 }
 

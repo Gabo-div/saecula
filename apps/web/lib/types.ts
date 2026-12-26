@@ -4,6 +4,8 @@ export interface AuthResponse {
   token: string
   expires_at: string
   user: { id: string; email: string; role: string }
+  // Only the first time anyone gets into the account.
+  first_sign_in?: boolean
 }
 
 export interface AdminMeta {

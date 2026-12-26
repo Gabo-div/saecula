@@ -249,6 +249,9 @@ const en: Translations = {
     google: 'Continue with Google',
     googleFailed: 'Google did not answer. Try again.',
     googleConflict: 'There is already an account with this email. Sign in with its password.',
+    emailExample: 'name@example.com',
+    yourPassword: 'Your password',
+    createPassword: 'Create a password',
   },
   chat: {
     title: 'Ask',
@@ -594,6 +597,9 @@ export interface Translations {
     google: string;
     googleFailed: string;
     googleConflict: string;
+    emailExample: string;
+    yourPassword: string;
+    createPassword: string;
   };
   bookmarks: {
     title: string;

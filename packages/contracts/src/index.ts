@@ -11,6 +11,8 @@ export interface AuthResponse {
   token: string;
   expires_at: string;
   user: User;
+  // Only the first time anyone gets into the account.
+  first_sign_in?: boolean;
 }
 
 // GET /api/account: how the signed-in user gets in.

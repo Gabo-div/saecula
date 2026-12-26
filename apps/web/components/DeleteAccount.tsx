@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth-store'
 import { useLoad, useMounted } from '@/lib/hooks'
 import { SUPPORT_EMAIL } from '@/lib/paths'
 import { endAccount } from '@/lib/session'
-import { GoogleButton, googleEnabled } from './GoogleButton'
+import { GoogleButton } from './GoogleButton'
 import { Field, Problem, Spinner } from './ui'
 
 // DeleteAccount is open to everyone: whoever is not signed in reads here how to do it.
@@ -90,7 +90,7 @@ function Confirm({ onDone }: { onDone: () => void }) {
           </button>
         </form>
       )}
-      {account.has_google && googleEnabled && (
+      {account.has_google && (
         <>
           <p>{t('deleteAccount.withGoogle')}</p>
           <GoogleButton onToken={(google_id_token) => void remove({ google_id_token })} />

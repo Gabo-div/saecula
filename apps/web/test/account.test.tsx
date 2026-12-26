@@ -42,6 +42,47 @@ test('a new account is confirmed with the code of the email', async () => {
   expect(routerCalls).toEqual(['/hoy'])
 })
 
+test('a new account is welcomed before going where it was heading', async () => {
+  window.history.replaceState(null, '', '/login?next=%2Fbiblia&mode=register')
+  fakeBackend({ 'POST /auth/verify/confirm': { ...session, first_sign_in: true } })
+  const ui = await render(<SignIn />)
+  await fill(ui, { email: 'a@b.c', password: 'saecula123' })
+  await fill(ui, { code: '123456' })
+  expect(routerCalls).toEqual(['/bienvenida?next=%2Fbiblia'])
+})
+
+test('Google has its place before it can be used', async () => {
+  const ui = await render(<SignIn />)
+  const google = byText(ui, 'button', 'Continuar con Google')
+  expect(google?.hasAttribute('disabled')).toBe(true)
+  await click(byText(ui, 'button', '¿Olvidaste tu contraseña?'))
+  expect(byText(ui, 'button', 'Continuar con Google')).toBeUndefined()
+})
+
+test('every field shows what goes in it', async () => {
+  fakeBackend({})
+  const ui = await render(<SignIn />)
+  const examples = () => [...ui.querySelectorAll('input')].map((i) => i.getAttribute('placeholder'))
+  expect(examples()).toEqual(['nombre@ejemplo.com', 'Tu contraseña'])
+  await click(byText(ui, 'button', '¿No tienes cuenta? Regístrate'))
+  expect(examples()).toEqual(['nombre@ejemplo.com', 'Crea una contraseña'])
+  await fill(ui, { email: 'a@b.c', password: 'saecula123' })
+  expect(examples()).toEqual(['000000'])
+})
+
+test('Ignis changes with every step', async () => {
+  fakeBackend({})
+  const ui = await render(<SignIn />)
+  const bird = () => ui.querySelector('main img')?.getAttribute('src')
+  const seen = [bird()]
+  await click(byText(ui, 'button', '¿No tienes cuenta? Regístrate'))
+  seen.push(bird())
+  await fill(ui, { email: 'a@b.c', password: 'saecula123' })
+  seen.push(bird())
+  expect(seen.every(Boolean)).toBe(true)
+  expect(new Set(seen).size).toBe(3)
+})
+
 test('an account that was never confirmed is asked for its code', async () => {
   fakeBackend({ 'POST /auth/login': refuse(403) })
   const ui = await render(<SignIn />)

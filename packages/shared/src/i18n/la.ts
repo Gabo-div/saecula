@@ -250,6 +250,9 @@ const la: typeof en = {
     google: 'Per Google perge',
     googleFailed: 'Google non respondit. Iterum conare.',
     googleConflict: 'Iam est ratio cum hac inscriptione. Tessera eius ingredere.',
+    emailExample: 'nomen@exemplum.com',
+    yourPassword: 'Tessera tua',
+    createPassword: 'Tesseram crea',
   },
   chat: {
     title: 'Interroga',

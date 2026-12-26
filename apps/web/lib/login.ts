@@ -10,3 +10,6 @@ export function loginPathFor(pathname: string): string | null {
 export function safeNext(next: string | null, fallback: string): string {
   return next && /^\/(?![/\\])[^\\\x00-\x1f]*$/.test(next) ? next : fallback
 }
+
+// welcomePathFor returns the page that greets a new account before it goes to next.
+export const welcomePathFor = (next: string) => `/bienvenida?next=${encodeURIComponent(next)}`

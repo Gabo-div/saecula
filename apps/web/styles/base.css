@@ -461,42 +461,6 @@ textarea {
 }
 
 /* The fire keeps its night in every theme. */
-.plate.fire {
-  container-type: size;
-  background: #0e0f12;
-
-  > * {
-    position: absolute;
-    max-width: none;
-    height: auto;
-  }
-
-  .flames {
-    left: -9.4cqw;
-    bottom: 0;
-    width: 116.6cqw;
-  }
-
-  > i,
-  > img:not(.flames, .embers) {
-    left: 50%;
-    bottom: 5cqh;
-    width: min(75cqw, 78cqh);
-    height: min(75cqw, 78cqh);
-    margin-left: calc(min(75cqw, 78cqh) / -2);
-  }
-
-  > i {
-    border-radius: 50%;
-    background: #fdeed0;
-  }
-
-  .embers {
-    left: -4.7cqw;
-    bottom: 0;
-    width: 109cqw;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -67,6 +67,33 @@ func TestGoogleOpensAnAccountAndFindsItAgain(t *testing.T) {
 	}
 }
 
+func TestOnlyTheFirstSignInIsMarked(t *testing.T) {
+	sub := unique("sub")
+	google := sub + " " + sub + "@gmail.com hosted"
+	if !mustGoogle(t, google).FirstSignIn {
+		t.Error("google opened the account without saying so")
+	}
+	if mustGoogle(t, google).FirstSignIn {
+		t.Error("google says that a known account is new")
+	}
+
+	_, email := registerUser(t)
+	_, raw := do(t, http.MethodPost, "/auth/verify/confirm", map[string]string{"email": email, "code": testMailer.codeFor(t, email)}, "")
+	if !decode[authResponse](t, raw).FirstSignIn {
+		t.Errorf("confirming the email is the first way in: %s", raw)
+	}
+	_, raw = do(t, http.MethodPost, "/auth/login", map[string]string{"email": email, "password": "correct-horse"}, "")
+	if got := decode[authResponse](t, raw); got.Token == "" || got.FirstSignIn {
+		t.Errorf("a login is not the first way in: %s", raw)
+	}
+
+	// Registered, never confirmed, and in through Google.
+	_, pending := registerUser(t)
+	if !mustGoogle(t, unique("sub")+" "+pending+" hosted").FirstSignIn {
+		t.Error("nobody had been in this account before")
+	}
+}
+
 func TestGoogleJoinsAnAccountWithAVerifiedEmail(t *testing.T) {
 	id, email := registerUser(t)
 	code := testMailer.codeFor(t, email)

@@ -92,7 +92,7 @@ func (a *API) Google(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	user, err := a.googleUser(r.Context(), identity)
+	user, first, err := a.googleUser(r.Context(), identity)
 	if errors.Is(err, ErrEmailTaken) {
 		httpx.WriteError(w, http.StatusConflict, "email already registered, sign in with its password")
 		return
@@ -102,29 +102,32 @@ func (a *API) Google(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusInternalServerError, "internal error")
 		return
 	}
-	a.respondWithToken(w, user, http.StatusOK)
+	a.respondWithToken(w, user, first)
 }
 
-// googleUser finds, joins or opens the account of a Google identity. It returns
-// ErrEmailTaken when the address belongs to an account Google cannot vouch for.
-func (a *API) googleUser(ctx context.Context, identity *GoogleIdentity) (*User, error) {
-	user, err := a.users.ByGoogleSub(ctx, identity.Subject)
+// googleUser finds, joins or opens the account of a Google identity, and reports
+// whether nobody had been in it before. It returns ErrEmailTaken when the address
+// belongs to an account Google cannot vouch for.
+func (a *API) googleUser(ctx context.Context, identity *GoogleIdentity) (user *User, first bool, err error) {
+	user, err = a.users.ByGoogleSub(ctx, identity.Subject)
 	if !errors.Is(err, ErrUserNotFound) {
-		return user, err
+		return user, false, err
 	}
 	user, err = a.users.ByEmail(ctx, identity.Email)
 	if errors.Is(err, ErrUserNotFound) {
-		return a.users.CreateWithGoogle(ctx, identity.Email, identity.Subject)
+		user, err = a.users.CreateWithGoogle(ctx, identity.Email, identity.Subject)
+		return user, true, err
 	}
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	if user.EmailVerified && !identity.HostsEmail {
-		return nil, ErrEmailTaken
+		return nil, false, ErrEmailTaken
 	}
 	if err := a.users.LinkGoogle(ctx, user.ID, identity.Subject); err != nil {
-		return nil, err
+		return nil, false, err
 	}
+	first = !user.EmailVerified
 	user.EmailVerified = true
-	return user, nil
+	return user, first, nil
 }

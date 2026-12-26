@@ -73,6 +73,9 @@ const es = {
     agree: 'Al crear una cuenta aceptas la',
     passwordHint: 'Al menos 8 caracteres.',
   },
+  welcome: {
+    start: 'Empezar',
+  },
   download: {
     title: 'La app todavía no está disponible',
     text: 'Estamos preparando Saecula para Android. Se podrá descargar gratis de Google Play. Aún no hay versión para iPhone.',
@@ -268,6 +271,9 @@ const en: WebTexts = {
     agree: 'By creating an account you accept the',
     passwordHint: 'At least 8 characters.',
   },
+  welcome: {
+    start: 'Start',
+  },
   download: {
     title: 'The app is not available yet',
     text: 'We are getting Saecula ready for Android. It will be free to download from Google Play. There is no iPhone version yet.',
@@ -460,6 +466,9 @@ const la: WebTexts = {
     or: 'vel inscriptione electronica',
     agree: 'Rationem creando accipis',
     passwordHint: 'Saltem 8 litterae.',
+  },
+  welcome: {
+    start: 'Incipe',
   },
   download: {
     title: 'Applicatio nondum praesto est',

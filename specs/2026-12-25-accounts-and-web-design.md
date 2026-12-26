@@ -15,7 +15,7 @@ it becomes a full app of its own with the same features and look as the phone.
   which answers like `/auth/login`.
 - One setting, `GOOGLE_CLIENT_ID` (the *web* client), is the only audience we
   accept: Android asks for its token with that same id. Without it the endpoint
-  answers 503 and the clients hide the button.
+  answers 503, the phone hides the button and the web shows it disabled.
 - An account is found by the Google account id (`users.google_sub`) and only then
   by email. Linking by email has three guards:
   - an account that never proved its email loses its password when Google proves
@@ -55,6 +55,12 @@ it becomes a full app of its own with the same features and look as the phone.
   `/privacidad`, `/eliminar-cuenta` and `/descargar`, which says that the app is not on
   Google Play yet and has to change on the day it is. The landing shows short pieces of them: eight
   numbers of the Catechism, and what can be read in the screenshots.
+- The login and the welcome share one scene: Ignis at the top of a card, in front of
+  a fire that burns higher or lower with each step. It is dark in every theme, and it
+  carries on the fire that closes the landing.
+- `/bienvenida` tells the same five steps as the phone. The phone shows them before the
+  login; the web after it, because the landing has already introduced the app. It comes
+  once: the answer that signs in carries `first_sign_in` the first time.
 - `/admin` stays as it was, in the new colours.
 - Not on the web: push notifications.
 

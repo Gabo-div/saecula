@@ -228,8 +228,9 @@ func authToken(t *testing.T) string {
 // ---------------------------------------------------------------------------
 
 type authResponse struct {
-	Token string `json:"token"`
-	User  struct {
+	Token       string `json:"token"`
+	FirstSignIn bool   `json:"first_sign_in"`
+	User        struct {
 		ID            string `json:"id"`
 		Email         string `json:"email"`
 		EmailVerified bool   `json:"email_verified"`

@@ -296,7 +296,7 @@ export function Field({ label, style, ...input }: { label: string } & TextInputP
             backgroundColor: c.bgElevated,
             color: c.text,
             // Figtree spreads the password dots so wide that long ones do not fit.
-            fontFamily: input.secureTextEntry ? undefined : FONT.body,
+            fontFamily: input.secureTextEntry && input.value ? undefined : FONT.body,
             fontSize: 17,
           },
           style,

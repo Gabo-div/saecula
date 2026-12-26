@@ -152,6 +152,7 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
     <Field
       testID={testID}
       label={t('login.email')}
+      placeholder={t('login.emailExample')}
       autoCapitalize="none"
       autoComplete="email"
       keyboardType="email-address"
@@ -164,6 +165,7 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
     <Field
       testID={testID}
       label={t('login.codePlaceholder')}
+      placeholder="000000"
       keyboardType="number-pad"
       maxLength={6}
       value={code}
@@ -215,6 +217,7 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
               <Field
                 testID="login-password"
                 label={t('login.password')}
+                placeholder={t(mode === 'login' ? 'login.yourPassword' : 'login.createPassword')}
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
@@ -229,6 +232,7 @@ export function LoginScreen({ start = 'login' }: { start?: 'login' | 'register' 
               <Field
                 testID="reset-new-password"
                 label={t('login.newPassword')}
+                placeholder={t('login.createPassword')}
                 secureTextEntry
                 value={newPassword}
                 onChangeText={setNewPassword}
